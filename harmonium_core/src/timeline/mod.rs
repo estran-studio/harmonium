@@ -51,6 +51,8 @@ pub enum TrackId {
     Snare,
     /// Hi-Hat / Cymbals (MIDI channel 3)
     Hat,
+    /// Chord / Comping (MIDI channel 4)
+    Chord,
 }
 
 impl TrackId {
@@ -62,11 +64,12 @@ impl TrackId {
             Self::Lead => 1,
             Self::Snare => 2,
             Self::Hat => 3,
+            Self::Chord => 4,
         }
     }
 
     /// All track IDs in canonical order
-    pub const ALL: [TrackId; 4] = [Self::Bass, Self::Lead, Self::Snare, Self::Hat];
+    pub const ALL: [TrackId; 5] = [Self::Bass, Self::Lead, Self::Snare, Self::Hat, Self::Chord];
 }
 
 /// Musical position within the score (bar, beat, tick)
@@ -216,7 +219,7 @@ impl Measure {
     /// Create an empty measure with the given parameters
     #[must_use]
     pub fn new(index: usize, time_signature: TimeSignature, tempo: f32, steps: usize) -> Self {
-        let mut tracks = HashMap::with_capacity(4);
+        let mut tracks = HashMap::with_capacity(TrackId::ALL.len());
         for &track_id in &TrackId::ALL {
             tracks.insert(track_id, Vec::new());
         }
@@ -414,6 +417,7 @@ mod tests {
         assert_eq!(TrackId::Lead.channel(), 1);
         assert_eq!(TrackId::Snare.channel(), 2);
         assert_eq!(TrackId::Hat.channel(), 3);
+        assert_eq!(TrackId::Chord.channel(), 4);
     }
 
     #[test]
@@ -422,7 +426,7 @@ mod tests {
         assert_eq!(measure.index, 1);
         assert_eq!(measure.steps, 16);
         assert_eq!(measure.total_notes(), 0);
-        assert_eq!(measure.tracks.len(), 4);
+        assert_eq!(measure.tracks.len(), 5);
     }
 
     #[test]

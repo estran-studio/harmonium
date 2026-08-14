@@ -26,6 +26,7 @@ use crate::{
     params::{CurrentState, MusicalParams},
     sequencer::{RhythmMode, Sequencer, StepTrigger},
     tuning::TuningParams,
+    voicing::get_guide_tones,
 };
 
 /// Generates measures offline (on the main thread) using the same algorithms
@@ -323,6 +324,43 @@ impl TimelineGenerator {
         (i32::from(self.musical_params.key_root) + self.chord_root_offset).rem_euclid(12)
     }
 
+    /// Phase 1 chord track: one shell-voiced block chord at beat 1 of every
+    /// measure, conditioned by `enable_voicing` — the parameter finally
+    /// becomes effective. Phase 3 replaces this with trigger-based comping
+    /// rhythm generation driven by `CompingParams`.
+    ///
+    /// Shell voicing = guide tones (3rd + 7th); the root is left to the bass
+    /// instead of being doubled. Deterministic: no RNG draws (Phase 2 adds the
+    /// dedicated child stream alongside the real rhythm generation).
+    fn generate_phase1_block_chord(&mut self, measure: &mut Measure, steps: usize) {
+        if !self.musical_params.enable_voicing {
+            return;
+        }
+        if self.musical_params.muted_channels.get(4).copied().unwrap_or(false) {
+            return;
+        }
+
+        // Root placed at C3, guide tones resolved just below C5: a comping
+        // register that sits above the bass and under the melody.
+        let chord_root_midi = 48 + self.sounding_root_pc() as u8;
+        let (third, seventh) = get_guide_tones(chord_root_midi, self.current_chord_type, 72);
+
+        let base_vel = (70.0 + self.current_state.arousal * 30.0) as u8;
+        for pitch in [third, seventh] {
+            measure.add_note(
+                TrackId::Chord,
+                TimelineNote {
+                    id: self.next_id(),
+                    pitch,
+                    start_step: 0,
+                    duration_steps: steps,
+                    velocity: base_vel,
+                    articulation: Articulation::Normal,
+                },
+            );
+        }
+    }
+
     pub fn generate_measure(&mut self, bar_index: usize, rng: &mut dyn RngCore) -> Measure {
         self.current_bar = bar_index;
 
@@ -372,6 +410,11 @@ impl TimelineGenerator {
             chord_name: self.chord_name.clone(),
             scale_guidance,
         };
+
+        // === CHORD TRACK (Phase 1) ===
+        // One shell-voiced block chord at beat 1 of every measure. Phase 3
+        // replaces this with trigger-based comping rhythm generation.
+        self.generate_phase1_block_chord(&mut measure, steps);
 
         // === PER-STEP LOGIC (replicates tick() event generation) ===
         let rhythm_enabled = self.musical_params.enable_rhythm;

@@ -79,8 +79,11 @@ pub fn create_timeline_stream(
     let font_queue = Arc::new(std::sync::Mutex::new(Vec::new()));
 
     // Create renderer
-    // Route to Oxisynth only when a SoundFont is loaded; otherwise use FundSP
-    let default_routing = if sf2_bytes.is_some() { vec![0, 1, 2, 3] } else { vec![-1, -1, -1, -1] };
+    // Route to Oxisynth only when a SoundFont is loaded; otherwise use FundSP.
+    // Channel 4 (chords) is included: FundSP has no polyphonic chord voice,
+    // so the comping track needs Oxisynth to be audible.
+    let default_routing =
+        if sf2_bytes.is_some() { vec![0, 1, 2, 3, 4] } else { vec![-1, -1, -1, -1, -1] };
     let inner_backend: Box<dyn AudioRenderer> = match backend_type {
         AudioBackendType::FundSP => {
             Box::new(SynthBackend::new(sample_rate, sf2_bytes, &default_routing))

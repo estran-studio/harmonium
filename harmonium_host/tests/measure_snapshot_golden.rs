@@ -516,7 +516,7 @@ fn golden_note_validity() {
             assert!(note.pitch <= 127, "MIDI pitch out of range: {}", note.pitch);
             assert!(note.velocity <= 127, "Velocity out of range: {}", note.velocity);
             assert!(note.velocity > 0, "Velocity should be > 0 for triggered notes");
-            assert!(note.track <= 3, "Track/channel out of range: {} (expected 0-3)", note.track);
+            assert!(note.track <= 4, "Track/channel out of range: {} (expected 0-4)", note.track);
             assert!(
                 note.start_step < m.steps,
                 "Note start_step {} >= measure steps {} in measure {}",

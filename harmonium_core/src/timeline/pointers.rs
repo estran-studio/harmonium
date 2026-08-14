@@ -83,8 +83,10 @@ pub struct Playhead {
     active_bass_note: Option<u8>,
     /// Active lead notes for NoteOff tracking
     active_lead_notes: Vec<u8>,
+    /// Active chord notes for NoteOff tracking
+    active_chord_notes: Vec<u8>,
     /// Next note indices per track (to avoid re-scanning)
-    track_cursors: [usize; 4],
+    track_cursors: [usize; 5],
 }
 
 impl Playhead {
@@ -103,7 +105,8 @@ impl Playhead {
             events: Vec::with_capacity(8),
             active_bass_note: None,
             active_lead_notes: Vec::with_capacity(8),
-            track_cursors: [0; 4],
+            active_chord_notes: Vec::with_capacity(8),
+            track_cursors: [0; 5],
         }
     }
 
@@ -121,7 +124,7 @@ impl Playhead {
         };
         self.time_signature = measure.time_signature;
         self.current_measure = Some(measure);
-        self.track_cursors = [0; 4];
+        self.track_cursors = [0; 5];
     }
 
     /// Process one step's worth of audio events from the current measure.
@@ -187,6 +190,22 @@ impl Playhead {
                                 channel,
                             });
                         }
+                        // Phase 1: polyphonic, cut by replacement. Duration-based
+                        // NoteOff scheduling for the chord track arrives in Phase 4
+                        // (Charleston ties must survive the barline).
+                        TrackId::Chord => {
+                            if !self.active_chord_notes.is_empty() {
+                                self.events
+                                    .push(AudioEvent::AllNotesOff { channel: TrackId::Chord.channel() });
+                                self.active_chord_notes.clear();
+                            }
+                            self.events.push(AudioEvent::NoteOn {
+                                note: note.pitch,
+                                velocity: note.velocity,
+                                channel,
+                            });
+                            self.active_chord_notes.push(note.pitch);
+                        }
                     }
 
                     new_cursor += 1;
@@ -233,10 +252,11 @@ impl Playhead {
     pub fn seek_to_bar(&mut self, bar: usize) {
         self.position = MusicalPosition::new(bar, 1, 0);
         self.current_measure = None;
-        self.track_cursors = [0; 4];
+        self.track_cursors = [0; 5];
         // Stop any active notes
         self.active_bass_note = None;
         self.active_lead_notes.clear();
+        self.active_chord_notes.clear();
     }
 
     /// Reset the playhead to bar 1

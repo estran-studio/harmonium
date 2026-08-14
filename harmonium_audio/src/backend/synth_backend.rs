@@ -197,14 +197,14 @@ impl AudioRenderer for SynthBackend {
 
     fn process_buffer(&mut self, output: &mut [f32], channels: usize) {
         // Check if any channel uses FundSP (if all are OxiSynth, skip FundSP entirely)
-        let has_fundsp = self.voice_manager.channel_routing[..4]
+        let has_fundsp = self.voice_manager.channel_routing[..5]
             .iter()
             .any(|r| matches!(r, crate::voice_manager::ChannelType::FundSP));
 
         // Log routing once
         static LOGGED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
         if !LOGGED.swap(true, std::sync::atomic::Ordering::Relaxed) {
-            let routing: Vec<String> = self.voice_manager.channel_routing[..4]
+            let routing: Vec<String> = self.voice_manager.channel_routing[..5]
                 .iter()
                 .map(|r| format!("{:?}", r))
                 .collect();

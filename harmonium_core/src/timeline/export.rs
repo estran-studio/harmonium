@@ -116,6 +116,7 @@ pub fn timeline_to_musicxml_with_instruments(
     writeln!(xml, "    <score-part id=\"P2\"><part-name>{lead_name}</part-name></score-part>")
         .unwrap();
     writeln!(xml, "    <score-part id=\"P3\"><part-name>Drums</part-name></score-part>").unwrap();
+    writeln!(xml, "    <score-part id=\"P4\"><part-name>Chords</part-name></score-part>").unwrap();
     writeln!(xml, "  </part-list>").unwrap();
 
     // Bass part
@@ -126,6 +127,9 @@ pub fn timeline_to_musicxml_with_instruments(
 
     // Drums part (combined snare + hat)
     write_drum_part(&mut xml, "P3", measures);
+
+    // Chords part (comping)
+    write_part(&mut xml, "P4", measures, TrackId::Chord, &InstrumentConfig::default());
 
     writeln!(xml, "</score-partwise>").unwrap();
     xml

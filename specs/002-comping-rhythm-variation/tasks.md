@@ -23,16 +23,16 @@ réelle : la PR doit passer.
 se raffine dessus, et le jugement d'écoute peut corriger le tir avant que le
 rythme ne soit construit.
 
-- [ ] T001 Ajouter la variante `Chord` à `TrackId` avec le canal MIDI 4 et étendre `ALL` à 5 dans `harmonium_core/src/timeline/mod.rs` — puis laisser le compilateur énumérer les sites cassés (c'est la liste de travail des tâches suivantes)
-- [ ] T002 Étendre `track_cursors` de `[usize; 4]` à `[usize; 5]` et ajouter le bras `TrackId::Chord` au `match` de `Playhead::tick` dans `harmonium_core/src/timeline/pointers.rs` — polyphonique, NoteOn de chaque hauteur, coupure par remplacement pour l'instant (la durée arrive en phase 4)
-- [ ] T003 [P] Ajouter la piste d'accords à l'export MIDI dans `harmonium_core/src/timeline/midi_export.rs`
-- [ ] T004 [P] Ajouter la portée d'accords à l'export MusicXML dans `harmonium_core/src/timeline/export.rs`
-- [ ] T005 Porter le choix des hauteurs de `harmonium_audio/src/voicing/` vers `harmonium_core/src/voicing/` (shell + block chord, `get_guide_tones`, `apply_drop_two`) et **supprimer `harmonium_audio/src/voicing/` ainsi que son réexport dans `harmonium_host/src/lib.rs`** dans le même commit (constitution II — pas de chemin parallèle)
-- [ ] T006 Générer un accord plaqué au temps 1 de chaque mesure sur `TrackId::Chord` dans `harmonium_core/src/timeline/generator.rs`, en voicing shell depuis `Measure::chord_context`, conditionné par `enable_voicing` — le paramètre devient enfin effectif
-- [ ] T007 Router le canal 4 vers un programme GM de piano au chargement d'un soundfont dans `harmonium_host/src/main.rs` et `harmonium_host/src/timeline_engine.rs`
-- [ ] T008 Passer `enable_voicing` à `true` par défaut dans `harmonium_core/src/params.rs` (lignes 390 et 712) — SC-003
-- [ ] T008b **Bump de version `TuningParams` + note de migration** dans `harmonium_core/src/tuning.rs` — constitution locale I : le snapshot n'est plus le même à seed et entrées identiques (une piste de plus, et le voicing actif par défaut), donc c'est un changement cassant du contrat audio et le bump est le mécanisme canonique. À faire dans le même commit que T006/T008, pas après
-- [ ] T008c [P] Vérifier que le module `voicing` porté garde le core compilable en wasm : `cargo check -p harmonium_core --target wasm32-unknown-unknown` — constitution locale III/IV, `harmonium_core` est « fully wasm-safe, no I/O » et le portage vient d'un crate qui n'a pas cette contrainte
+- [x] T001 Ajouter la variante `Chord` à `TrackId` avec le canal MIDI 4 et étendre `ALL` à 5 dans `harmonium_core/src/timeline/mod.rs` — puis laisser le compilateur énumérer les sites cassés (c'est la liste de travail des tâches suivantes)
+- [x] T002 Étendre `track_cursors` de `[usize; 4]` à `[usize; 5]` et ajouter le bras `TrackId::Chord` au `match` de `Playhead::tick` dans `harmonium_core/src/timeline/pointers.rs` — polyphonique, NoteOn de chaque hauteur, coupure par remplacement pour l'instant (la durée arrive en phase 4)
+- [x] T003 [P] Ajouter la piste d'accords à l'export MIDI dans `harmonium_core/src/timeline/midi_export.rs`
+- [x] T004 [P] Ajouter la portée d'accords à l'export MusicXML dans `harmonium_core/src/timeline/export.rs`
+- [x] T005 Porter le choix des hauteurs de `harmonium_audio/src/voicing/` vers `harmonium_core/src/voicing/` (shell + block chord, `get_guide_tones`, `apply_drop_two`) et **supprimer `harmonium_audio/src/voicing/` ainsi que son réexport dans `harmonium_host/src/lib.rs`** dans le même commit (constitution II — pas de chemin parallèle)
+- [x] T006 Générer un accord plaqué au temps 1 de chaque mesure sur `TrackId::Chord` dans `harmonium_core/src/timeline/generator.rs`, en voicing shell depuis `Measure::chord_context`, conditionné par `enable_voicing` — le paramètre devient enfin effectif
+- [x] T007 Router le canal 4 vers un programme GM de piano au chargement d'un soundfont dans `harmonium_host/src/main.rs` et `harmonium_host/src/timeline_engine.rs`
+- [x] T008 Passer `enable_voicing` à `true` par défaut dans `harmonium_core/src/params.rs` (lignes 390 et 712) — SC-003
+- [x] T008b **Bump de version `TuningParams` + note de migration** dans `harmonium_core/src/tuning.rs` — constitution locale I : le snapshot n'est plus le même à seed et entrées identiques (une piste de plus, et le voicing actif par défaut), donc c'est un changement cassant du contrat audio et le bump est le mécanisme canonique. À faire dans le même commit que T006/T008, pas après
+- [x] T008c [P] Vérifier que le module `voicing` porté garde le core compilable en wasm : `cargo check -p harmonium_core --target wasm32-unknown-unknown` — constitution locale III/IV, `harmonium_core` est « fully wasm-safe, no I/O » et le portage vient d'un crate qui n'a pas cette contrainte
 
 **Point de contrôle** : `cargo run -p harmonium_cli` sur un blues en Si♭ →
 on entend un piano. Moche, plaqué, mais présent. **Ne pas continuer sans

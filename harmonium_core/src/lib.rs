@@ -11,6 +11,7 @@ pub mod sequencer;
 pub mod style_profile;
 pub mod timeline;
 pub mod tuning;
+pub mod voicing;
 
 // Re-export common types
 pub use command::EngineCommand;

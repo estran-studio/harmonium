@@ -88,7 +88,7 @@ impl Voicer for ShellVoicer {
 
 #[cfg(test)]
 mod tests {
-    use harmonium_core::harmony::chord::ChordType;
+    use crate::harmony::chord::ChordType;
 
     use super::*;
 

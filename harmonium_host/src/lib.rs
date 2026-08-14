@@ -20,7 +20,7 @@ pub mod playback;
 #[cfg(feature = "ai")]
 pub use harmonium_ai::ai;
 pub use harmonium_ai::mapper;
-pub use harmonium_audio::{backend, realtime, synthesis, voice_manager, voicing};
+pub use harmonium_audio::{backend, realtime, synthesis, voice_manager};
 pub use harmonium_core::{events, fractal, harmony, log, params, sequencer};
 
 // Real-time safety: Global allocator that panics on allocations in audio thread (debug builds only)

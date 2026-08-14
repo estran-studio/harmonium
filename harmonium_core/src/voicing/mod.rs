@@ -14,7 +14,7 @@
 //! # Exemple
 //!
 //! ```ignore
-//! use harmonium::voicing::{Voicer, BlockChordVoicer, VoicerContext};
+//! use harmonium_core::voicing::{Voicer, BlockChordVoicer, VoicerContext};
 //!
 //! let mut voicer = BlockChordVoicer::new(4);
 //! let ctx = VoicerContext::default();

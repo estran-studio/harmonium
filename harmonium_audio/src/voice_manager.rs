@@ -172,6 +172,7 @@ impl VoiceManager {
     /// - Channel 0 → Bass (GM program 32)
     /// - Channel 1 → Piano (GM program 0)
     /// - Channels 2,3 → Drums on MIDI channel 9 (GM bank 128, program 0)
+    /// - Channel 4 → Piano (GM program 0, comping chords)
     ///
     /// When `gm_compatible` is false (small/test SoundFonts):
     /// - All channels use program 0 (first available patch)
@@ -196,9 +197,11 @@ impl VoiceManager {
             self.set_channel_program(0, 32);
             // Lead: GM program 0 (Acoustic Grand Piano)
             self.set_channel_program(1, 0);
+            // Chords: GM program 0 (Acoustic Grand Piano)
+            self.set_channel_program(4, 0);
         } else {
             // Non-GM: all channels use program 0
-            for ch in 0..4 {
+            for ch in 0..5 {
                 self.set_channel_program(ch, 0);
             }
         }

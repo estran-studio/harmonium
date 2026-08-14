@@ -38,6 +38,7 @@ const GM_HIHAT: u8 = 42;
 /// - Track 1: Bass (MIDI channel 0)
 /// - Track 2: Lead (MIDI channel 1)
 /// - Track 3: Drums (MIDI channel 9, snare + hat combined)
+/// - Track 4: Chords (MIDI channel 4)
 pub fn timeline_to_midi(timeline: &ScoreTimeline) -> Vec<u8> {
     let measures = timeline.measures();
     if measures.is_empty() {
@@ -58,6 +59,9 @@ pub fn timeline_to_midi(timeline: &ScoreTimeline) -> Vec<u8> {
 
     // Track 3: Drums (channel 9, combining snare + hat)
     smf.tracks.push(build_drum_track(measures));
+
+    // Track 4: Chords (channel 4)
+    smf.tracks.push(build_instrument_track(measures, TrackId::Chord, 4, "Chords"));
 
     let mut buf = Vec::new();
     smf.write_std(&mut buf).expect("MIDI write to Vec should not fail");
@@ -470,8 +474,8 @@ mod tests {
         // Parse it back
         let smf = Smf::parse(&bytes).expect("generated MIDI should parse");
 
-        // Should have 4 tracks: tempo + bass + lead + drums
-        assert_eq!(smf.tracks.len(), 4);
+        // Should have 5 tracks: tempo + bass + lead + drums + chords
+        assert_eq!(smf.tracks.len(), 5);
 
         // Verify header
         assert_eq!(smf.header.format, Format::Parallel);
@@ -594,7 +598,7 @@ mod tests {
         // Read back and verify
         let bytes = std::fs::read(&path).unwrap();
         let smf = Smf::parse(&bytes).expect("written file should parse");
-        assert_eq!(smf.tracks.len(), 4);
+        assert_eq!(smf.tracks.len(), 5);
 
         // Cleanup
         std::fs::remove_dir_all(&dir).ok();

@@ -428,10 +428,35 @@ impl Default for EmotionalQuadrantParams {
 // Root TuningParams
 // ---------------------------------------------------------------------------
 
+/// Snapshot schema version carried by [`TuningParams`].
+///
+/// **Migration note (constitution I — breaking audio contract).** The
+/// engine's only commitment is the `MeasureSnapshot` stream; a change that
+/// alters the snapshot at identical seed + inputs requires a version bump
+/// on `TuningParams`.
+///
+/// - `1` — legacy: serialized configs from before the `version` field
+///   existed (deserialized via [`legacy_version`]).
+/// - `2` (2026-08, W1 « Hear the harmony ») — the snapshot gains a 5th
+///   track (`TrackId::Chord`, MIDI channel 4) and `enable_voicing` now
+///   defaults to `true`: one shell-voiced chord per measure at beat 1.
+pub const TUNING_PARAMS_VERSION: u32 = 2;
+
+/// Version assigned when a serialized `TuningParams` predates the `version`
+/// field — see [`TUNING_PARAMS_VERSION`] for the migration history.
+const fn legacy_version() -> u32 {
+    1
+}
+
 /// All style personality constants. Defaults match the current hardcoded values
 /// so loading `TuningParams::default()` produces identical engine behaviour.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct TuningParams {
+    /// Snapshot schema version — see [`TUNING_PARAMS_VERSION`]. Missing in
+    /// legacy configs, which deserialize as v1 so migration tooling can
+    /// detect them.
+    #[serde(default = "legacy_version")]
+    pub version: u32,
     pub harmony_driver: HarmonyDriverParams,
     pub grammar: GrammarParams,
     pub neo_riemannian: NeoRiemannianParams,
@@ -446,6 +471,7 @@ pub struct TuningParams {
 impl Default for TuningParams {
     fn default() -> Self {
         Self {
+            version: TUNING_PARAMS_VERSION,
             harmony_driver: HarmonyDriverParams::default(),
             grammar: GrammarParams::default(),
             neo_riemannian: NeoRiemannianParams::default(),

@@ -387,7 +387,7 @@ impl Default for ControlMode {
             enable_rhythm: true,
             enable_harmony: true,
             enable_melody: true,
-            enable_voicing: false,
+            enable_voicing: true,
             fixed_kick: false,
             // Start with DAW params as source of truth
             webview_controls_emotions: false,
@@ -709,7 +709,7 @@ impl Default for MusicalParams {
             enable_rhythm: true,
             enable_harmony: true,
             enable_melody: true,
-            enable_voicing: false,
+            enable_voicing: true,
 
             // Rythme
             rhythm_mode: RhythmMode::Euclidean,
