@@ -81,6 +81,9 @@ pub enum EngineCommand {
     /// Set measures per chord (1 or 2)
     SetHarmonyMeasuresPerChord(usize),
 
+    /// Set the chord chart used in Chart harmony mode (e.g. `Bb7 Eb7 F7`)
+    SetChordChart(Vec<arrayvec::ArrayString<16>>),
+
     /// Set key root (0-11, where 0 is C)
     SetKeyRoot(u8),
 

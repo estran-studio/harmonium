@@ -121,7 +121,7 @@ sur le « et du 4 » et s'efface quand la mélodie s'active.
 
 - [x] T031 [P] Vérifier le mixer : `muted_channels[4]` coupe le piano et laisse le reste jouer
 - [x] T032 [P] Passe complète de `quickstart.md`, y compris les exports
-- [ ] T033 **La recette d'écoute** — blues en Si♭ à 120, swing medium, 12 mesures **sans regarder l'écran** : peut-on suivre les changements d'accord à l'oreille ? C'est le critère d'arrêt du workstream (research R8). Consigner le jugement dans la PR. — **rendu prêt (`/tmp/w1_final.wav`, 40 s / 20 mesures) et mesures objectives consignées dans `LISTENING.md` ; le jugement d'oreille reste à porter par un humain, il ne peut pas être coché par l'agent**
+- [ ] T033 **La recette d'écoute** — blues en Si♭ à 120, swing medium, 12 mesures **sans regarder l'écran** : peut-on suivre les changements d'accord à l'oreille ? C'est le critère d'arrêt du workstream (research R8). Consigner le jugement dans la PR. — **rendu prêt (`/tmp/w1_final.wav`, 40 s / 20 mesures) et mesures objectives consignées dans `LISTENING.md` ; la recette interactive du blues était inutilisable (`set chord_chart` n'existait pas dans le CLI) — commande ajoutée (EngineCommand::SetChordChart + parser + REPL + tests) ; le jugement d'oreille reste à porter par un humain, il ne peut pas être coché par l'agent**
 - [x] T034 `cargo test --workspace` vert, `cargo check -p harmonium_core --target wasm32-unknown-unknown` vert, et CI GitHub verte sur la PR
 - [x] T035 Remonter l'avancement au méta-epic `harmonium_specs/specs/012-w1-chord-voice/tasks.md` et ouvrir le volet `harmonium_training` (routage soundfont, mixer, profils de style)
 

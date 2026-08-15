@@ -21,6 +21,7 @@ harmonium = { path = "../harmonium_host", default-features = false, features = [
 rustyline = "14.0"  # Interactive line editing with history
 clap = { version = "4.5", features = ["derive", "cargo"] }
 colored = "2.1"     # Colored terminal output
+arrayvec = "0.7"    # Chord chart payload (EngineCommand::SetChordChart)
 
 # Ring buffer for decoupled architecture
 rtrb = "0.3"

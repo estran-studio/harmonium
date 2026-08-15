@@ -387,6 +387,7 @@ impl TimelineEngine {
         self.renderer.handle_event(AudioEvent::AllNotesOff { channel: 1 });
         self.renderer.handle_event(AudioEvent::AllNotesOff { channel: 2 });
         self.renderer.handle_event(AudioEvent::AllNotesOff { channel: 3 });
+        self.renderer.handle_event(AudioEvent::AllNotesOff { channel: 4 });
         self.playhead.seek_to_bar(1);
         while self.measure_rx.pop().is_ok() {}
         self.writehead.reset();
@@ -500,6 +501,7 @@ impl TimelineEngine {
                 self.renderer.handle_event(AudioEvent::AllNotesOff { channel: 1 });
                 self.renderer.handle_event(AudioEvent::AllNotesOff { channel: 2 });
                 self.renderer.handle_event(AudioEvent::AllNotesOff { channel: 3 });
+                self.renderer.handle_event(AudioEvent::AllNotesOff { channel: 4 });
                 self.playhead.seek_to_bar(start_bar);
                 // Drain ring buffer
                 while self.measure_rx.pop().is_ok() {}
@@ -698,6 +700,10 @@ impl TimelineEngine {
                     self.musical_params.harmony_measures_per_chord = m;
                     self.params_dirty = true;
                 }
+                EngineCommand::SetChordChart(chart) => {
+                    self.musical_params.chord_chart = chart;
+                    self.params_dirty = true;
+                }
                 EngineCommand::SetKeyRoot(r) => {
                     // A key change is a session re-key: navigator scale,
                     // harmonic driver and key_root must move together or
@@ -875,6 +881,7 @@ impl TimelineEngine {
                     self.renderer.handle_event(AudioEvent::AllNotesOff { channel: 1 });
                     self.renderer.handle_event(AudioEvent::AllNotesOff { channel: 2 });
                     self.renderer.handle_event(AudioEvent::AllNotesOff { channel: 3 });
+                    self.renderer.handle_event(AudioEvent::AllNotesOff { channel: 4 });
                     // Seek playhead
                     self.playhead.seek_to_bar(target_bar);
                     // Drain the measure ring buffer
@@ -934,7 +941,7 @@ impl TimelineEngine {
                     self.output_muted = muted;
                     if muted {
                         // Stop any active notes so the un-mute is clean
-                        for ch in 0..4u8 {
+                        for ch in 0..5u8 {
                             self.renderer.handle_event(AudioEvent::AllNotesOff { channel: ch });
                         }
                     }
@@ -943,7 +950,7 @@ impl TimelineEngine {
                     let target_bar = bar.max(1);
                     log::info(&format!("SeekPlayhead to bar {target_bar}"));
                     // Stop active notes
-                    for ch in 0..4u8 {
+                    for ch in 0..5u8 {
                         self.renderer.handle_event(AudioEvent::AllNotesOff { channel: ch });
                     }
                     // Reset playhead to target bar
@@ -1004,7 +1011,7 @@ impl TimelineEngine {
                 self.playhead.current_bar() + 1
             };
             // Stop active notes to avoid lingering sounds from old params
-            for ch in 0..4u8 {
+            for ch in 0..5u8 {
                 self.renderer.handle_event(AudioEvent::AllNotesOff { channel: ch });
             }
             // Drain ring buffer

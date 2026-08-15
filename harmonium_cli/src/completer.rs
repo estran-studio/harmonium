@@ -40,6 +40,7 @@ impl HarmoniumCompleter {
                 "rhythm_density",
                 "rhythm_tension",
                 "harmony_mode",
+                "chord_chart",
                 "harmony_tension",
                 "valence",
                 "harmony_valence",
@@ -62,7 +63,7 @@ impl HarmoniumCompleter {
                 "classic",
                 "classicgroove",
             ],
-            harmony_modes: vec!["basic", "driver"],
+            harmony_modes: vec!["basic", "driver", "chart"],
         }
     }
 

@@ -40,7 +40,8 @@ pub fn print_help() {
     print_section(
         "HARMONY PARAMETERS",
         &[
-            ("set harmony_mode <mode>", "basic | driver"),
+            ("set harmony_mode <mode>", "basic | driver | chart"),
+            ("set chord_chart <chords...>", "e.g. Bb7 Eb7 F7 (chart mode)"),
             ("set valence <-1 to 1>", "Positive/negative emotion"),
             ("set harmony_tension <0-1>", "Harmonic dissonance"),
         ],
@@ -146,7 +147,8 @@ pub fn print_command_help(command: &str) {
             println!("  {}  - Pattern pulses (1-16)", "pulses".green());
             println!("  {}  - Pattern rotation (0-15)", "rotation".green());
             println!("  {}  - Rhythmic density (0-1)", "density".green());
-            println!("  {}  - basic|driver", "harmony_mode".green());
+            println!("  {}  - basic|driver|chart", "harmony_mode".green());
+            println!("  {}  - Chord chart for chart mode (e.g. Bb7 Eb7 F7)", "chord_chart".green());
             println!("  {}  - Emotion (-1 to 1)", "valence".green());
             println!("  {}  - Melodic smoothness (0-1)", "smoothness".green());
             println!("  {}  - Octave shift (-2 to 2)", "octave".green());

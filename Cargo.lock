@@ -4205,6 +4205,7 @@ name = "harmonium-cli"
 version = "0.1.0"
 dependencies = [
  "anyhow",
+ "arrayvec",
  "clap 4.5.60",
  "colored",
  "dirs",

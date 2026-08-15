@@ -21,13 +21,18 @@ cargo run -p harmonium-cli -- -s web/static/test.sf2 --export -d 40 \
 40 s, 20 mesures à 120 BPM, swing medium (les `CompingParams` par défaut),
 soundfont de test du repo.
 
-Pour la session interactive :
+Pour la session interactive (le `set chord_chart` a été ajouté au CLI par ce
+workstream — le Composer l'avait déjà, la commande n'était pas exposée) :
 
 ```bash
 cargo run -p harmonium-cli -- -s web/static/test.sf2
 > set harmony_mode chart
 > set chord_chart Bb7 Eb7 F7      # blues en Si♭
 ```
+
+`harmony_measures_per_chord` vaut 2 par défaut : le cycle Bb7 → Eb7 → F7
+change donc **toutes les 2 mesures** (Bb7|Eb7|F7 sur 6, puis recommence — une
+grille de blues simplifiée, suffisante pour l'exercice d'oreille).
 
 ## Ce qui a été mesuré sur ce rendu
 

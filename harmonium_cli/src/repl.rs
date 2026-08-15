@@ -434,6 +434,16 @@ fn dispatch_command(state: &mut ReplState, cmd: EngineCommand) -> Result<()> {
             print_success_msg(&format!("Harmony mode set to {:?}", mode));
         }
 
+        EngineCommand::SetChordChart(chart) => {
+            let label = chart.iter().map(|s| s.as_str()).collect::<Vec<_>>().join(" ");
+            if let Ok(mut c) = state.composer.lock() {
+                c.set_chord_chart(chart);
+                c.invalidate_future();
+            }
+            state.send_invalidate();
+            print_success_msg(&format!("Chord chart set: {}", label));
+        }
+
         EngineCommand::SetHarmonyTension(tension) => {
             if let Ok(mut c) = state.composer.lock() {
                 c.set_harmony_tension(tension);

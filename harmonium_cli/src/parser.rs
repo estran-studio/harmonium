@@ -151,6 +151,24 @@ fn parse_set_command(tokens: &[&str]) -> Result<EngineCommand> {
             Ok(EngineCommand::SetHarmonyMode(mode))
         }
 
+        "chord_chart" | "chord-chart" | "chart" => {
+            let mut chart = Vec::new();
+            for token in &tokens[1..] {
+                harmonium_core::harmony::Chord::from_name(token).map_err(|_| {
+                    anyhow!(
+                        "Unknown chord in chart: {}. Example: set chord_chart Bb7 Eb7 F7",
+                        token
+                    )
+                })?;
+                let mut name = arrayvec::ArrayString::<16>::new();
+                if name.try_push_str(token).is_err() {
+                    return Err(anyhow!("Chord name too long: {}", token));
+                }
+                chart.push(name);
+            }
+            Ok(EngineCommand::SetChordChart(chart))
+        }
+
         "harmony_tension" | "harmony-tension" => {
             let tension =
                 value.parse::<f32>().map_err(|_| anyhow!("Invalid tension value: {}", value))?;
@@ -311,6 +329,22 @@ mod tests {
     fn test_parse_emotion() {
         let cmd = parse_command("emotion 0.9 0.5 0.7 0.6").unwrap();
         assert!(matches!(cmd, EngineCommand::SetEmotionParams { .. }));
+    }
+
+    #[test]
+    fn test_parse_chord_chart() {
+        let cmd = parse_command("set chord_chart Bb7 Eb7 F7").unwrap();
+        assert!(matches!(
+            cmd,
+            EngineCommand::SetChordChart(ref chart)
+                if chart.iter().map(|s| s.as_str()).collect::<Vec<_>>() == ["Bb7", "Eb7", "F7"]
+        ));
+    }
+
+    #[test]
+    fn test_parse_chord_chart_rejects_unknown_chord() {
+        let result = parse_command("set chord_chart Bb7 notachord F7");
+        assert!(result.is_err());
     }
 
     #[test]
