@@ -623,6 +623,7 @@ fn generate_timeline_export(
         params.clone(),
         state,
         harmonium_core::TuningParams::default(),
+        42,
     );
 
     let mut rng = TestRng::new(seed);
@@ -743,6 +744,7 @@ fn generate_lab_export(name: &str, params: &MusicalParams, num_measures: usize, 
         params.clone(),
         state.clone(),
         harmonium_core::TuningParams::default(),
+        42,
     );
 
     let mut rng = TestRng::new(seed);

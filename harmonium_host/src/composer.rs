@@ -171,6 +171,7 @@ impl MusicComposer {
             musical_params.clone(),
             initial_state,
             tuning,
+            session_seed,
         );
 
         let writehead = Writehead::new(sample_rate, 4);
@@ -406,6 +407,10 @@ impl MusicComposer {
         // (issue #26); the generator gets the fresh copy before regeneration.
         self.musical_params.key_root = self.init_key_pc;
         self.generator.update_params(self.musical_params.clone());
+        // The comping draws from a child stream of the session seed (R5) —
+        // it has to follow the reseed or the chord track would keep replaying
+        // the previous session.
+        self.generator.set_session_seed(seed);
     }
 
     /// Generate a new melody with a fresh random seed.

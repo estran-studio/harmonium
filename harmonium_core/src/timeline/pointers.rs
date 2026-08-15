@@ -195,8 +195,9 @@ impl Playhead {
                         // (Charleston ties must survive the barline).
                         TrackId::Chord => {
                             if !self.active_chord_notes.is_empty() {
-                                self.events
-                                    .push(AudioEvent::AllNotesOff { channel: TrackId::Chord.channel() });
+                                self.events.push(AudioEvent::AllNotesOff {
+                                    channel: TrackId::Chord.channel(),
+                                });
                                 self.active_chord_notes.clear();
                             }
                             self.events.push(AudioEvent::NoteOn {

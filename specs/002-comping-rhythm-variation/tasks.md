@@ -46,10 +46,10 @@ avoir écouté.**
 parce qu'une régression introduite ici serait invisible et empoisonnerait
 tout le workstream.
 
-- [ ] T009 Dériver un RNG enfant pour le comping depuis `(session_seed, index de mesure)` dans `harmonium_core/src/timeline/generator.rs` — aucun tirage de comping dans le flux principal (research R5)
-- [ ] T010 Test `comping_does_not_perturb_existing_tracks` dans `harmonium_core/tests/` : rendre 100 mesures à graine fixe avec comping désactivé puis activé, affirmer que les notes de Bass, Lead, Snare et Hat sont strictement identiques
-- [ ] T011 Test de déterminisme du comping lui-même : deux rendus à graine identique produisent des **notes de piste d'accords identiques dans le snapshot** — on affirme sur le flux de `MeasureSnapshot`, jamais sur les `CompingTrigger` internes (constitution locale II : les tests portent sur le snapshot, pas sur les internes) (FR-010)
-- [ ] T012 Vérifier que la suite existante passe intégralement avec les `CompingParams` par défaut (FR-011) : `cargo test --workspace`
+- [x] T009 Dériver un RNG enfant pour le comping depuis `(session_seed, index de mesure)` dans `harmonium_core/src/timeline/generator.rs` — aucun tirage de comping dans le flux principal (research R5)
+- [x] T010 Test `comping_does_not_perturb_existing_tracks` dans `harmonium_core/tests/` : rendre 100 mesures à graine fixe avec comping désactivé puis activé, affirmer que les notes de Bass, Lead, Snare et Hat sont strictement identiques
+- [x] T011 Test de déterminisme du comping lui-même : deux rendus à graine identique produisent des **notes de piste d'accords identiques dans le snapshot** — on affirme sur le flux de `MeasureSnapshot`, jamais sur les `CompingTrigger` internes (constitution locale II : les tests portent sur le snapshot, pas sur les internes) (FR-010)
+- [x] T012 Vérifier que la suite existante passe intégralement avec les `CompingParams` par défaut (FR-011) : `cargo test --workspace`
 
 **Point de contrôle** : l'invariant est vert. À partir d'ici, toute
 régression sur les pistes existantes est détectée automatiquement.

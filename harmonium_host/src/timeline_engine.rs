@@ -224,6 +224,7 @@ impl TimelineEngine {
             musical_params.clone(),
             initial_state,
             tuning.clone(),
+            session_seed,
         );
 
         // Create writehead and playhead
@@ -372,6 +373,10 @@ impl TimelineEngine {
         // Keep the relative→absolute chord-root conversion on the new key
         // (issue #26).
         self.musical_params.key_root = self.init_key_pc;
+        // The comping draws from a child stream of the session seed (R5) —
+        // it has to follow the reseed or the chord track would keep replaying
+        // the previous session.
+        self.generator.set_session_seed(seed);
         self.params_dirty = true;
     }
 

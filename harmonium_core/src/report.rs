@@ -14,9 +14,9 @@ use crate::{
 };
 
 /// Lightweight snapshot of a note for score rendering (e.g., VexFlow).
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct NoteSnapshot {
-    /// Track: 0=Bass, 1=Lead, 2=Snare, 3=Hat
+    /// Track: 0=Bass, 1=Lead, 2=Snare, 3=Hat, 4=Chord
     pub track: u8,
     /// MIDI note number (0-127)
     pub pitch: u8,

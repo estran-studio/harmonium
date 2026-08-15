@@ -112,14 +112,14 @@
         "pitch": 69,
         "start_step": 0,
         "duration_steps": 20,
-        "velocity": 81
+        "velocity": 83
       },
       {
         "track": 4,
         "pitch": 63,
         "start_step": 0,
         "duration_steps": 20,
-        "velocity": 81
+        "velocity": 83
       }
     ],
     "composition_bpm": 120.0,
@@ -292,14 +292,14 @@
         "pitch": 62,
         "start_step": 0,
         "duration_steps": 20,
-        "velocity": 85
+        "velocity": 89
       },
       {
         "track": 4,
         "pitch": 68,
         "start_step": 0,
         "duration_steps": 20,
-        "velocity": 85
+        "velocity": 89
       }
     ],
     "composition_bpm": 120.0,
@@ -759,14 +759,14 @@
         "pitch": 69,
         "start_step": 0,
         "duration_steps": 20,
-        "velocity": 82
+        "velocity": 86
       },
       {
         "track": 4,
         "pitch": 63,
         "start_step": 0,
         "duration_steps": 20,
-        "velocity": 82
+        "velocity": 86
       }
     ],
     "composition_bpm": 120.0,
@@ -932,14 +932,14 @@
         "pitch": 65,
         "start_step": 0,
         "duration_steps": 20,
-        "velocity": 84
+        "velocity": 80
       },
       {
         "track": 4,
         "pitch": 60,
         "start_step": 0,
         "duration_steps": 20,
-        "velocity": 84
+        "velocity": 80
       }
     ],
     "composition_bpm": 120.0,
@@ -1105,14 +1105,14 @@
         "pitch": 65,
         "start_step": 0,
         "duration_steps": 20,
-        "velocity": 85
+        "velocity": 82
       },
       {
         "track": 4,
         "pitch": 60,
         "start_step": 0,
         "duration_steps": 20,
-        "velocity": 85
+        "velocity": 82
       }
     ],
     "composition_bpm": 120.0,
@@ -1257,14 +1257,14 @@
         "pitch": 69,
         "start_step": 0,
         "duration_steps": 20,
-        "velocity": 76
+        "velocity": 73
       },
       {
         "track": 4,
         "pitch": 63,
         "start_step": 0,
         "duration_steps": 20,
-        "velocity": 76
+        "velocity": 73
       }
     ],
     "composition_bpm": 120.0,
@@ -1394,14 +1394,14 @@
         "pitch": 60,
         "start_step": 0,
         "duration_steps": 20,
-        "velocity": 74
+        "velocity": 73
       },
       {
         "track": 4,
         "pitch": 67,
         "start_step": 0,
         "duration_steps": 20,
-        "velocity": 74
+        "velocity": 73
       }
     ],
     "composition_bpm": 120.0,
@@ -1589,14 +1589,14 @@
         "pitch": 69,
         "start_step": 0,
         "duration_steps": 20,
-        "velocity": 77
+        "velocity": 80
       },
       {
         "track": 4,
         "pitch": 63,
         "start_step": 0,
         "duration_steps": 20,
-        "velocity": 77
+        "velocity": 80
       }
     ],
     "composition_bpm": 120.0,
@@ -1782,14 +1782,14 @@
         "pitch": 69,
         "start_step": 0,
         "duration_steps": 20,
-        "velocity": 77
+        "velocity": 79
       },
       {
         "track": 4,
         "pitch": 63,
         "start_step": 0,
         "duration_steps": 20,
-        "velocity": 77
+        "velocity": 79
       }
     ],
     "composition_bpm": 120.0,

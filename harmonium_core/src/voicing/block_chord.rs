@@ -99,9 +99,8 @@ impl Voicer for BlockChordVoicer {
 
 #[cfg(test)]
 mod tests {
-    use crate::harmony::chord::ChordType;
-
     use super::*;
+    use crate::harmony::chord::ChordType;
 
     #[test]
     fn test_block_chord_voicing() {

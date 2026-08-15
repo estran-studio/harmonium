@@ -88,9 +88,8 @@ impl Voicer for ShellVoicer {
 
 #[cfg(test)]
 mod tests {
-    use crate::harmony::chord::ChordType;
-
     use super::*;
+    use crate::harmony::chord::ChordType;
 
     #[test]
     fn test_shell_voicing() {

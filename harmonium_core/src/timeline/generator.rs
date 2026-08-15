@@ -10,6 +10,9 @@
 //! The algorithms are IDENTICAL to the legacy engine - just writing to
 //! `Measure` structs instead of emitting ephemeral `AudioEvent`s.
 
+use rand::SeedableRng;
+use rand_chacha::ChaCha8Rng;
+
 use super::{
     Articulation, ChordContext, GenerationContext, Measure, NoteId, StateSnapshot, TimelineNote,
     TrackId,
@@ -75,6 +78,11 @@ pub struct TimelineGenerator {
 
     // === Style tuning ===
     pub tuning: TuningParams,
+
+    // === Comping RNG root (research R5) ===
+    /// Session seed, kept so the comping voice can derive a child RNG per bar
+    /// instead of drawing from the main stream. See [`Self::comping_rng`].
+    session_seed: u64,
 }
 
 impl TimelineGenerator {
@@ -88,6 +96,7 @@ impl TimelineGenerator {
         musical_params: MusicalParams,
         current_state: CurrentState,
         tuning: TuningParams,
+        session_seed: u64,
     ) -> Self {
         let current_progression = Progression::get_palette(
             current_state.valence,
@@ -122,7 +131,37 @@ impl TimelineGenerator {
             phrase_len: 4,
             phrase_bar_counter: 0,
             tuning,
+            session_seed,
         }
+    }
+
+    /// Dedicated RNG for the comping voice, derived from
+    /// `(session_seed, bar_index)` — research R5.
+    ///
+    /// The comping MUST NOT draw from the main stream: inserting draws in the
+    /// middle of it would shift every subsequent draw, so melody and drums
+    /// would change at identical seed and every saved session would replay
+    /// differently. A per-bar child stream also makes mid-song resumption
+    /// (`SeekPlayhead`, `reset_to_initial()`) exact without replaying from bar 1.
+    ///
+    /// The seed goes through a SplitMix64 finalizer so that adjacent bars —
+    /// whose inputs differ by one — land in unrelated regions of the stream.
+    fn comping_rng(&self, bar_index: usize) -> ChaCha8Rng {
+        let mut z =
+            self.session_seed.wrapping_add((bar_index as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15));
+        z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+        z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+        z ^= z >> 31;
+        ChaCha8Rng::seed_from_u64(z)
+    }
+
+    /// Re-seed the comping's child stream (called on `SetSeed` / new melody).
+    ///
+    /// The session seed defines the comping just as it defines the main
+    /// stream: restoring a seed must restore the chord track too, otherwise
+    /// the same session replays with a different piano part.
+    pub const fn set_session_seed(&mut self, seed: u64) {
+        self.session_seed = seed;
     }
 
     /// Update tuning parameters (called when a style profile is loaded/cleared).
@@ -330,8 +369,11 @@ impl TimelineGenerator {
     /// rhythm generation driven by `CompingParams`.
     ///
     /// Shell voicing = guide tones (3rd + 7th); the root is left to the bass
-    /// instead of being doubled. Deterministic: no RNG draws (Phase 2 adds the
-    /// dedicated child stream alongside the real rhythm generation).
+    /// instead of being doubled.
+    ///
+    /// Every draw goes through the per-bar child stream of [`Self::comping_rng`],
+    /// never the main one (R5) — that is what makes the comping repeatable at
+    /// identical seed without shifting bass, lead or drums by a single bit.
     fn generate_phase1_block_chord(&mut self, measure: &mut Measure, steps: usize) {
         if !self.musical_params.enable_voicing {
             return;
@@ -340,12 +382,17 @@ impl TimelineGenerator {
             return;
         }
 
+        let mut rng = self.comping_rng(measure.index);
+
         // Root placed at C3, guide tones resolved just below C5: a comping
         // register that sits above the bass and under the melody.
         let chord_root_midi = 48 + self.sounding_root_pc() as u8;
         let (third, seventh) = get_guide_tones(chord_root_midi, self.current_chord_type, 72);
 
-        let base_vel = (70.0 + self.current_state.arousal * 30.0) as u8;
+        // Per-hit velocity: arousal sets the level, the child stream keeps
+        // successive bars from landing on the exact same value.
+        let jitter = rng.next_range_usize(0..9) as f32 - 4.0;
+        let base_vel = (70.0 + self.current_state.arousal * 30.0 + jitter).clamp(1.0, 127.0) as u8;
         for pitch in [third, seventh] {
             measure.add_note(
                 TrackId::Chord,
@@ -1328,6 +1375,7 @@ mod tests {
             params,
             state,
             TuningParams::default(),
+            42,
         )
     }
 
@@ -1384,6 +1432,7 @@ mod tests {
             params,
             state,
             TuningParams::default(),
+            42,
         );
 
         let mut rng = rand::thread_rng();
@@ -1604,6 +1653,7 @@ mod tests {
                     params,
                     state,
                     TuningParams::default(),
+                    42,
                 );
                 let mut rng = rand::thread_rng();
 
@@ -1674,6 +1724,7 @@ mod tests {
                     params,
                     state,
                     TuningParams::default(),
+                    42,
                 );
 
                 let mut lead_counts: Vec<usize> = Vec::new();
@@ -1737,6 +1788,7 @@ mod tests {
             params.clone(),
             state,
             TuningParams::default(),
+            42,
         );
 
         // Step 2: Switch to PerfectBalance with high density (mimics sync_generator)
@@ -1808,6 +1860,7 @@ mod tests {
             params,
             state,
             TuningParams::default(),
+            42,
         );
         let mut rng = rand::thread_rng();
 
@@ -1860,6 +1913,7 @@ mod tests {
             params,
             state,
             TuningParams::default(),
+            42,
         );
         let mut rng = rand::thread_rng();
 
@@ -1908,6 +1962,7 @@ mod tests {
             params,
             state,
             TuningParams::default(),
+            42,
         );
         let mut rng = rand::thread_rng();
 
@@ -1962,6 +2017,7 @@ mod tests {
             params,
             state,
             TuningParams::default(),
+            42,
         );
         let mut rng = ChaCha8Rng::seed_from_u64(42);
 
@@ -2053,6 +2109,7 @@ mod tests {
             params,
             state,
             TuningParams::default(),
+            42,
         );
         let mut rng = ChaCha8Rng::seed_from_u64(123);
 
@@ -2120,6 +2177,7 @@ mod tests {
                 params,
                 state,
                 TuningParams::default(),
+                42,
             );
             let mut rng = rand::thread_rng();
             let mut durations_seen = std::collections::HashSet::new();

@@ -72,6 +72,7 @@ fn make_g_session() -> TimelineGenerator {
         params,
         state,
         TuningParams::default(),
+        42,
     )
 }
 
