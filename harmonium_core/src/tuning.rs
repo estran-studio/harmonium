@@ -424,6 +424,124 @@ impl Default for EmotionalQuadrantParams {
     }
 }
 
+/// Comping voice feel — how the chord track places its hits (comping spec
+/// 002, data-model). This decides *when* the piano plays; `voicing` decides
+/// *what* pitches come out.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct CompingParams {
+    /// Average hits per bar. 1.5 = ballad, 2.5 = medium swing, 6.0 = funk.
+    /// Clamped to the bar's step count at generation time, never rejected
+    /// (research R4): the value arrives from continuous sources (morphing,
+    /// emotional mapping) where a transient out-of-range value is normal.
+    #[serde(default = "default_hits_per_bar")]
+    pub hits_per_bar: f32,
+    /// Probability of a hit on the "and" of beat 4.
+    #[serde(default = "default_anticipation_probability")]
+    pub anticipation_probability: f32,
+    /// Probability of laying out — an entirely silent bar.
+    #[serde(default = "default_layoff_probability")]
+    pub layoff_probability: f32,
+    /// Probability that an anticipation is tied over into the next beat 1
+    /// (the Charleston figure). Only drawn when an anticipation was placed.
+    #[serde(default = "default_charleston_probability")]
+    pub charleston_probability: f32,
+    /// Whether comping density inversely tracks the lead's density.
+    #[serde(default = "default_responsive_to_melody")]
+    pub responsive_to_melody: bool,
+    /// How strongly a busy lead thins the comping, when `responsive_to_melody`
+    /// is on: the bar's hit count is scaled by
+    /// `1 - melody_response * (lead notes / steps)`. 0.0 disables the effect
+    /// while leaving the flag on. Lives here rather than inline because the
+    /// `harmonium_lab` tuning chain needs full parameter coverage
+    /// (constitution V).
+    #[serde(default = "default_melody_response")]
+    pub melody_response: f32,
+}
+
+fn default_hits_per_bar() -> f32 {
+    2.5
+}
+fn default_anticipation_probability() -> f32 {
+    0.4
+}
+fn default_layoff_probability() -> f32 {
+    0.15
+}
+fn default_charleston_probability() -> f32 {
+    0.3
+}
+const fn default_responsive_to_melody() -> bool {
+    true
+}
+fn default_melody_response() -> f32 {
+    0.6
+}
+
+impl Default for CompingParams {
+    /// Medium swing — the product's reference style. These must sound
+    /// listenable with no configuration at all (SC-003).
+    fn default() -> Self {
+        Self {
+            hits_per_bar: default_hits_per_bar(),
+            anticipation_probability: default_anticipation_probability(),
+            layoff_probability: default_layoff_probability(),
+            charleston_probability: default_charleston_probability(),
+            responsive_to_melody: default_responsive_to_melody(),
+            melody_response: default_melody_response(),
+        }
+    }
+}
+
+impl CompingParams {
+    /// Per-style presets from the spec's table.
+    #[must_use]
+    pub fn bossa_nova() -> Self {
+        Self {
+            hits_per_bar: 4.0,
+            anticipation_probability: 0.1,
+            layoff_probability: 0.05,
+            charleston_probability: 0.0,
+            ..Self::default()
+        }
+    }
+
+    /// Whole-note pads: rare hits, frequent lay-outs.
+    #[must_use]
+    pub fn ballad() -> Self {
+        Self {
+            hits_per_bar: 1.5,
+            anticipation_probability: 0.2,
+            layoff_probability: 0.3,
+            charleston_probability: 0.1,
+            ..Self::default()
+        }
+    }
+
+    /// Sixteenth-note stabs, almost never laying out.
+    #[must_use]
+    pub fn funk() -> Self {
+        Self {
+            hits_per_bar: 6.0,
+            anticipation_probability: 0.5,
+            layoff_probability: 0.05,
+            charleston_probability: 0.0,
+            ..Self::default()
+        }
+    }
+
+    /// Busier than medium swing and much more anticipated.
+    #[must_use]
+    pub fn bebop() -> Self {
+        Self {
+            hits_per_bar: 3.0,
+            anticipation_probability: 0.5,
+            layoff_probability: 0.2,
+            charleston_probability: 0.4,
+            ..Self::default()
+        }
+    }
+}
+
 // ---------------------------------------------------------------------------
 // Root TuningParams
 // ---------------------------------------------------------------------------
@@ -466,6 +584,10 @@ pub struct TuningParams {
     pub perfect_balance: PerfectBalanceParams,
     pub arrangement: ArrangementParams,
     pub emotional_quadrant: EmotionalQuadrantParams,
+    /// Comping voice feel. `serde(default)` so style profiles written before
+    /// the chord track existed still load.
+    #[serde(default)]
+    pub comping: CompingParams,
 }
 
 impl Default for TuningParams {
@@ -481,6 +603,7 @@ impl Default for TuningParams {
             perfect_balance: PerfectBalanceParams::default(),
             arrangement: ArrangementParams::default(),
             emotional_quadrant: EmotionalQuadrantParams::default(),
+            comping: CompingParams::default(),
         }
     }
 }
@@ -897,6 +1020,21 @@ impl TuningParams {
             eq.energetic_tension_threshold,
         );
 
+        // --- comping ---
+        // hits_per_bar is deliberately absent: it is clamped at generation
+        // time against the bar's step count, never rejected (research R4).
+        let cp = &self.comping;
+        check_01(&mut errors, "comping.anticipation_probability", cp.anticipation_probability);
+        check_01(&mut errors, "comping.layoff_probability", cp.layoff_probability);
+        check_01(&mut errors, "comping.charleston_probability", cp.charleston_probability);
+        check_01(&mut errors, "comping.melody_response", cp.melody_response);
+        if cp.hits_per_bar.is_nan() || cp.hits_per_bar < 0.0 {
+            errors.push(ValidationError {
+                field: "comping.hits_per_bar",
+                message: format!("must be finite and >= 0.0, got {}", cp.hits_per_bar),
+            });
+        }
+
         if errors.is_empty() { Ok(()) } else { Err(errors) }
     }
 }
@@ -1120,6 +1258,23 @@ pub struct EmotionalQuadrantOverlay {
     pub energetic_tension_threshold: Option<f32>,
 }
 
+/// Partial overlay for `CompingParams`.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct CompingOverlay {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hits_per_bar: Option<f32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub anticipation_probability: Option<f32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layoff_probability: Option<f32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub charleston_probability: Option<f32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub responsive_to_melody: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub melody_response: Option<f32>,
+}
+
 // ---------------------------------------------------------------------------
 // Root TuningOverlay
 // ---------------------------------------------------------------------------
@@ -1145,6 +1300,8 @@ pub struct TuningOverlay {
     pub arrangement: Option<ArrangementOverlay>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub emotional_quadrant: Option<EmotionalQuadrantOverlay>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub comping: Option<CompingOverlay>,
 }
 
 // ---------------------------------------------------------------------------
@@ -1284,6 +1441,16 @@ impl TuningParams {
             apply!(b.happy_valence_threshold, o.happy_valence_threshold);
             apply!(b.sad_valence_threshold, o.sad_valence_threshold);
             apply!(b.energetic_tension_threshold, o.energetic_tension_threshold);
+        }
+
+        if let Some(ref o) = overlay.comping {
+            let b = &mut result.comping;
+            apply!(b.hits_per_bar, o.hits_per_bar);
+            apply!(b.anticipation_probability, o.anticipation_probability);
+            apply!(b.layoff_probability, o.layoff_probability);
+            apply!(b.charleston_probability, o.charleston_probability);
+            apply!(b.responsive_to_melody, o.responsive_to_melody);
+            apply!(b.melody_response, o.melody_response);
         }
 
         result

@@ -159,6 +159,9 @@ fn write_part(
 ) {
     writeln!(xml, "  <part id=\"{part_id}\">").unwrap();
 
+    // Pitches tied in from the previous measure, with the steps they still owe.
+    let mut carry: Vec<(u8, usize)> = Vec::new();
+
     for (i, measure) in measures.iter().enumerate() {
         writeln!(xml, "    <measure number=\"{}\">", i + 1).unwrap();
 
@@ -220,7 +223,10 @@ fn write_part(
         }
 
         let notes = measure.notes_for_track(track);
-        write_notes_for_measure(xml, notes, measure.steps);
+        // A chord tied over the barline ends here as a carry-in; the last
+        // measure gets none, so its tie is simply trimmed (data-model).
+        let is_last = i + 1 == measures.len();
+        carry = write_notes_for_measure(xml, notes, measure.steps, &carry, is_last);
 
         writeln!(xml, "    </measure>").unwrap();
     }
@@ -310,18 +316,56 @@ fn write_drum_part(xml: &mut String, part_id: &str, measures: &[Measure]) {
     writeln!(xml, "  </part>").unwrap();
 }
 
-fn write_notes_for_measure(xml: &mut String, notes: &[TimelineNote], total_steps: usize) {
-    if notes.is_empty() {
+/// Write one measure's worth of notes for a pitched part.
+///
+/// Handles three things the single-voice tracks never needed and the chord
+/// track does: simultaneous pitches (`<chord/>`), notes whose duration
+/// overruns the barline (written as a tie start, trimmed to the bar), and
+/// the matching tie stop at the top of the next measure.
+///
+/// `carry_in` is what the previous measure tied over; the return value is
+/// what this measure ties into the next. On the last measure (`is_last`)
+/// nothing may be tied onward: the overrun is trimmed to the bar's end and
+/// no tie is opened — the "shorten rather than drop or dangle" decision from
+/// the data model.
+fn write_notes_for_measure(
+    xml: &mut String,
+    notes: &[TimelineNote],
+    total_steps: usize,
+    carry_in: &[(u8, usize)],
+    is_last: bool,
+) -> Vec<(u8, usize)> {
+    if notes.is_empty() && carry_in.is_empty() {
         // Full measure rest
         writeln!(xml, "      <note>").unwrap();
         writeln!(xml, "        <rest/>").unwrap();
         writeln!(xml, "        <duration>{total_steps}</duration>").unwrap();
         writeln!(xml, "      </note>").unwrap();
-        return;
+        return Vec::new();
     }
 
+    let mut carry_out: Vec<(u8, usize)> = Vec::new();
     let mut current_step = 0;
 
+    // Tie stops first: they sound from the very start of the measure.
+    for (idx, &(pitch, remaining)) in carry_in.iter().enumerate() {
+        let duration = remaining.min(total_steps).max(1);
+        let continues = remaining > total_steps && !is_last;
+        write_pitched_note(
+            xml,
+            pitch,
+            duration,
+            0,
+            idx > 0,
+            TieState { starts: continues, stops: true },
+        );
+        if continues {
+            carry_out.push((pitch, remaining - total_steps));
+        }
+        current_step = current_step.max(duration);
+    }
+
+    let mut group_step = usize::MAX;
     for note in notes {
         // Insert rest if there's a gap
         if note.start_step > current_step {
@@ -330,33 +374,33 @@ fn write_notes_for_measure(xml: &mut String, notes: &[TimelineNote], total_steps
             writeln!(xml, "        <rest/>").unwrap();
             writeln!(xml, "        <duration>{rest_duration}</duration>").unwrap();
             writeln!(xml, "      </note>").unwrap();
+            current_step = note.start_step;
         }
 
-        let duration = note.duration_steps.max(1);
-        let pitch = midi_to_pitch(note.pitch);
-        let (note_type, dotted) = step_duration_to_type(duration);
+        // Notes sharing a start step are one chord, not a sequence.
+        let in_chord = note.start_step == group_step;
+        group_step = note.start_step;
 
-        writeln!(xml, "      <note>").unwrap();
-        writeln!(xml, "        <pitch>").unwrap();
-        writeln!(xml, "          <step>{}</step>", pitch.step).unwrap();
-        if pitch.alter != 0 {
-            writeln!(xml, "          <alter>{}</alter>", pitch.alter).unwrap();
-        }
-        writeln!(xml, "          <octave>{}</octave>", pitch.octave).unwrap();
-        writeln!(xml, "        </pitch>").unwrap();
-        writeln!(xml, "        <duration>{duration}</duration>").unwrap();
-        writeln!(xml, "        <type>{note_type}</type>").unwrap();
-        if dotted {
-            writeln!(xml, "        <dot/>").unwrap();
-        }
-        // Dynamics from velocity
-        if note.velocity > 0 {
-            let dynamics = velocity_to_dynamics(note.velocity);
-            writeln!(xml, "        <dynamics><{dynamics}/></dynamics>").unwrap();
-        }
-        writeln!(xml, "      </note>").unwrap();
+        let full_duration = note.duration_steps.max(1);
+        let overruns = note.start_step + full_duration > total_steps;
+        let duration = if overruns { total_steps - note.start_step } else { full_duration };
+        let continues = overruns && !is_last;
 
-        current_step = note.start_step + duration;
+        write_pitched_note(
+            xml,
+            note.pitch,
+            duration,
+            note.velocity,
+            in_chord,
+            TieState { starts: continues, stops: false },
+        );
+
+        if continues {
+            carry_out.push((note.pitch, note.start_step + full_duration - total_steps));
+        }
+        if !in_chord {
+            current_step = note.start_step + duration;
+        }
     }
 
     // Trailing rest if notes don't fill the measure
@@ -367,6 +411,69 @@ fn write_notes_for_measure(xml: &mut String, notes: &[TimelineNote], total_steps
         writeln!(xml, "        <duration>{rest_duration}</duration>").unwrap();
         writeln!(xml, "      </note>").unwrap();
     }
+
+    carry_out
+}
+
+/// Which side(s) of a tie a note carries.
+#[derive(Clone, Copy)]
+struct TieState {
+    starts: bool,
+    stops: bool,
+}
+
+/// Emit a single `<note>` element, with velocity 0 meaning "no dynamics".
+fn write_pitched_note(
+    xml: &mut String,
+    midi_pitch: u8,
+    duration: usize,
+    velocity: u8,
+    in_chord: bool,
+    tie: TieState,
+) {
+    let pitch = midi_to_pitch(midi_pitch);
+    let (note_type, dotted) = step_duration_to_type(duration);
+
+    writeln!(xml, "      <note>").unwrap();
+    if in_chord {
+        writeln!(xml, "        <chord/>").unwrap();
+    }
+    writeln!(xml, "        <pitch>").unwrap();
+    writeln!(xml, "          <step>{}</step>", pitch.step).unwrap();
+    if pitch.alter != 0 {
+        writeln!(xml, "          <alter>{}</alter>", pitch.alter).unwrap();
+    }
+    writeln!(xml, "          <octave>{}</octave>", pitch.octave).unwrap();
+    writeln!(xml, "        </pitch>").unwrap();
+    writeln!(xml, "        <duration>{duration}</duration>").unwrap();
+    // <tie> is the sounding instruction, <tied> is the engraved slur —
+    // MusicXML wants both, and stop comes before start on a note that does
+    // each at once.
+    if tie.stops {
+        writeln!(xml, "        <tie type=\"stop\"/>").unwrap();
+    }
+    if tie.starts {
+        writeln!(xml, "        <tie type=\"start\"/>").unwrap();
+    }
+    writeln!(xml, "        <type>{note_type}</type>").unwrap();
+    if dotted {
+        writeln!(xml, "        <dot/>").unwrap();
+    }
+    if velocity > 0 {
+        let dynamics = velocity_to_dynamics(velocity);
+        writeln!(xml, "        <dynamics><{dynamics}/></dynamics>").unwrap();
+    }
+    if tie.starts || tie.stops {
+        writeln!(xml, "        <notations>").unwrap();
+        if tie.stops {
+            writeln!(xml, "          <tied type=\"stop\"/>").unwrap();
+        }
+        if tie.starts {
+            writeln!(xml, "          <tied type=\"start\"/>").unwrap();
+        }
+        writeln!(xml, "        </notations>").unwrap();
+    }
+    writeln!(xml, "      </note>").unwrap();
 }
 
 fn velocity_to_dynamics(velocity: u8) -> &'static str {
@@ -418,6 +525,60 @@ fn empty_musicxml(title: &str) -> String {
 mod tests {
     use super::*;
     use crate::{params::TimeSignature, timeline::Articulation};
+
+    /// Build two bars where the chord track holds a Charleston tie: a hit on
+    /// the and of 4 of bar 1, held into bar 2.
+    fn tied_chord_timeline(bars: usize) -> ScoreTimeline {
+        let mut timeline = ScoreTimeline::new(bars + 1);
+        for index in 1..=bars {
+            let mut measure = Measure::new(index, TimeSignature::default(), 120.0, 16);
+            // Two-pitch shell voicing, so the chord case is exercised too.
+            for (id, pitch) in [(index as u64 * 10, 64u8), (index as u64 * 10 + 1, 71)] {
+                measure.add_note(
+                    TrackId::Chord,
+                    TimelineNote {
+                        id,
+                        pitch,
+                        start_step: 14,
+                        duration_steps: 6, // 2 to the barline, 4 beyond
+                        velocity: 90,
+                        articulation: Articulation::Normal,
+                    },
+                );
+            }
+            timeline.push_measure(measure);
+        }
+        timeline
+    }
+
+    /// T026 — the tie engraves as one held note across the barline, not two
+    /// re-struck notes.
+    #[test]
+    fn charleston_tie_exports_as_a_tie_in_musicxml() {
+        let xml = timeline_to_musicxml(&tied_chord_timeline(2), "Tie");
+
+        assert!(xml.contains("<tie type=\"start\"/>"), "missing the sounding tie start");
+        assert!(xml.contains("<tie type=\"stop\"/>"), "missing the sounding tie stop");
+        assert!(xml.contains("<tied type=\"start\"/>"), "missing the engraved tie start");
+        assert!(xml.contains("<tied type=\"stop\"/>"), "missing the engraved tie stop");
+        // The simultaneous pitches of the voicing must engrave as a chord.
+        assert!(xml.contains("<chord/>"), "a two-pitch voicing must use <chord/>");
+    }
+
+    /// T026 — a tie on the very last measure is shortened to the bar's end,
+    /// never left dangling with nothing to resolve into.
+    #[test]
+    fn last_measure_tie_is_trimmed_in_musicxml() {
+        let xml = timeline_to_musicxml(&tied_chord_timeline(1), "Trim");
+
+        // One bar only: the overhang has nowhere to go, so no tie is opened.
+        assert!(
+            !xml.contains("<tie type=\"start\"/>"),
+            "a single-measure export must not open a tie it cannot close"
+        );
+        // And the note is still there, trimmed to the two steps that fit.
+        assert!(xml.contains("<duration>2</duration>"), "the trimmed hit should still sound");
+    }
 
     #[test]
     fn test_midi_to_pitch() {

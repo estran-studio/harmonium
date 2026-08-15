@@ -150,6 +150,24 @@ pub struct TimelineNote {
     pub articulation: Articulation,
 }
 
+/// One comping hit, before pitches are chosen.
+///
+/// The generator decides *when* the piano plays and produces these; the
+/// voicing module then decides *what* comes out of each one (FR-009).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct CompingTrigger {
+    /// Step index within the measure, 0-based.
+    pub step: usize,
+    /// MIDI velocity (0-127).
+    pub velocity: u8,
+    /// Duration in steps. **May exceed the measure's step count** — that is
+    /// how a tie over the barline is represented (research R3).
+    pub duration_steps: usize,
+    /// Marks a Charleston anticipation tied into the next beat 1. Informative
+    /// for exports and debugging; the audio path only needs `duration_steps`.
+    pub tied: bool,
+}
+
 /// Snapshot of the engine's morphed state at the time a measure was generated.
 ///
 /// Captures the `CurrentState` values that influenced generation decisions,

@@ -14,8 +14,8 @@ use rand::SeedableRng;
 use rand_chacha::ChaCha8Rng;
 
 use super::{
-    Articulation, ChordContext, GenerationContext, Measure, NoteId, StateSnapshot, TimelineNote,
-    TrackId,
+    Articulation, ChordContext, CompingTrigger, GenerationContext, Measure, NoteId, StateSnapshot,
+    TimelineNote, TrackId,
 };
 use crate::{
     harmony::{
@@ -363,19 +363,17 @@ impl TimelineGenerator {
         (i32::from(self.musical_params.key_root) + self.chord_root_offset).rem_euclid(12)
     }
 
-    /// Phase 1 chord track: one shell-voiced block chord at beat 1 of every
-    /// measure, conditioned by `enable_voicing` — the parameter finally
-    /// becomes effective. Phase 3 replaces this with trigger-based comping
-    /// rhythm generation driven by `CompingParams`.
+    /// Comping rhythm for one measure: decide *when* the piano plays, then
+    /// hand each hit to the voicing module which decides *what* it plays
+    /// (FR-009).
     ///
-    /// Shell voicing = guide tones (3rd + 7th); the root is left to the bass
-    /// instead of being doubled.
-    ///
-    /// Every draw goes through the per-bar child stream of [`Self::comping_rng`],
-    /// never the main one (R5) — that is what makes the comping repeatable at
-    /// identical seed without shifting bass, lead or drums by a single bit.
-    fn generate_phase1_block_chord(&mut self, measure: &mut Measure, steps: usize) {
-        if !self.musical_params.enable_voicing {
+    /// Draw order is fixed and documented because it is the contract the
+    /// tests lock onto: lay-out first (a silent bar consumes no other draw),
+    /// then the anticipation, then its Charleston tie, then the remaining
+    /// hits. Every draw comes from the per-bar child stream of
+    /// [`Self::comping_rng`], never the main one (R5).
+    fn generate_comping(&mut self, measure: &mut Measure, steps: usize) {
+        if !self.musical_params.enable_voicing || steps == 0 {
             return;
         }
         if self.musical_params.muted_channels.get(4).copied().unwrap_or(false) {
@@ -383,28 +381,149 @@ impl TimelineGenerator {
         }
 
         let mut rng = self.comping_rng(measure.index);
+        let triggers = self.comping_triggers(measure, steps, &mut rng);
+        self.voice_comping_triggers(measure, &triggers);
+    }
 
-        // Root placed at C3, guide tones resolved just below C5: a comping
-        // register that sits above the bass and under the melody.
+    /// Step placement for one measure — the *when*.
+    fn comping_triggers(
+        &self,
+        measure: &Measure,
+        steps: usize,
+        rng: &mut dyn RngCore,
+    ) -> Vec<CompingTrigger> {
+        let cp = &self.tuning.comping;
+
+        // 1. Lay-out: a single draw, and a silent bar consumes nothing else.
+        if rng.next_f32() < cp.layoff_probability {
+            return Vec::new();
+        }
+
+        // The "and of 4" is the measure's last eighth note: step 14 on a
+        // 16-step grid.
+        let and_of_four = steps.saturating_sub(2);
+        let lead_steps: Vec<usize> =
+            measure.notes_for_track(TrackId::Lead).iter().map(|n| n.start_step).collect();
+
+        let base_vel = 70.0 + self.current_state.arousal * 30.0;
+        let hit_velocity = |rng: &mut dyn RngCore| {
+            let jitter = rng.next_range_usize(0..9) as f32 - 4.0;
+            (base_vel + jitter).clamp(1.0, 127.0) as u8
+        };
+
+        let mut triggers: Vec<CompingTrigger> = Vec::new();
+
+        // 2. Anticipation on the "and of 4".
+        let anticipated = rng.next_f32() < cp.anticipation_probability;
+        if anticipated {
+            // 3. Charleston: the anticipation is tied over the barline. The
+            //    duration deliberately exceeds the measure — that is how a tie
+            //    is represented (R3). Beat 1 of the next bar is `steps`, and
+            //    the note is held through it.
+            let tied = rng.next_f32() < cp.charleston_probability;
+            let duration_steps =
+                if tied { steps - and_of_four + self.sequencer_primary.ticks_per_beat } else { 2 };
+            triggers.push(CompingTrigger {
+                step: and_of_four,
+                velocity: hit_velocity(rng),
+                duration_steps,
+                tied,
+            });
+        }
+
+        // 4. Remaining hits, minus the anticipation already placed.
+        //    hits_per_bar is clamped, never rejected (R4), and 0.0 must give a
+        //    silent bar rather than a division by zero.
+        let target = self.responsive_hits_per_bar(&lead_steps, steps);
+        let already = triggers.len() as f32;
+        let mut remaining = (target - already).round().max(0.0) as usize;
+        remaining = remaining.min(steps.saturating_sub(triggers.len()));
+
+        // Candidate steps, weighted against the lead: coinciding with a lead
+        // note is discouraged, not forbidden — an occasional coincidence is
+        // musically normal, so FR-001 is verified statistically (SC-001).
+        let mut candidates: Vec<usize> = (0..steps)
+            .filter(|s| !triggers.iter().any(|t| t.step == *s))
+            .filter(|s| !(anticipated && *s == and_of_four))
+            .collect();
+        candidates.sort_by_key(|s| usize::from(lead_steps.contains(s)));
+        let free = candidates.iter().filter(|s| !lead_steps.contains(s)).count();
+
+        for _ in 0..remaining {
+            if candidates.is_empty() {
+                break;
+            }
+            // Draw from the lead-free head of the list while it lasts, so
+            // overlap stays incidental rather than systematic.
+            let pool = if free > 0 { free.min(candidates.len()) } else { candidates.len() };
+            let idx = rng.next_range_usize(0..pool);
+            let step = candidates.remove(idx);
+            triggers.push(CompingTrigger {
+                step,
+                velocity: hit_velocity(rng),
+                duration_steps: 2,
+                tied: false,
+            });
+        }
+
+        triggers.sort_by_key(|t| t.step);
+        triggers
+    }
+
+    /// Hits to aim for in this bar, after the melody response (FR-007).
+    ///
+    /// A busy lead thins the comping; an **empty** lead returns to the
+    /// reference density rather than dropping the comping to zero.
+    fn responsive_hits_per_bar(&self, lead_steps: &[usize], steps: usize) -> f32 {
+        let cp = &self.tuning.comping;
+        // Clamp rather than reject: these values arrive from continuous
+        // sources (morphing, emotional mapping) where a transient
+        // out-of-range value is normal (R4).
+        let base = cp.hits_per_bar.max(0.0).min(steps as f32);
+        if !cp.responsive_to_melody || lead_steps.is_empty() {
+            return base;
+        }
+        let lead_density = lead_steps.len() as f32 / steps as f32;
+        (base * (1.0 - cp.melody_response.clamp(0.0, 1.0) * lead_density)).max(0.0)
+    }
+
+    /// Turn each trigger into pitches — the *what*.
+    ///
+    /// Shell voicing = guide tones (3rd + 7th), the root left to the bass
+    /// instead of being doubled. `voicing_density` adds the root back on top
+    /// for a thicker sound, `voicing_tension` lifts the voicing's ceiling.
+    fn voice_comping_triggers(&mut self, measure: &mut Measure, triggers: &[CompingTrigger]) {
+        if triggers.is_empty() {
+            return;
+        }
+
+        // Root placed at C3; the guide tones resolve under a ceiling that
+        // rises with tension, keeping the comping above the bass and below
+        // the melody.
         let chord_root_midi = 48 + self.sounding_root_pc() as u8;
-        let (third, seventh) = get_guide_tones(chord_root_midi, self.current_chord_type, 72);
+        let ceiling = 72 + (self.musical_params.voicing_tension.clamp(0.0, 1.0) * 5.0) as u8;
+        let (third, seventh) = get_guide_tones(chord_root_midi, self.current_chord_type, ceiling);
 
-        // Per-hit velocity: arousal sets the level, the child stream keeps
-        // successive bars from landing on the exact same value.
-        let jitter = rng.next_range_usize(0..9) as f32 - 4.0;
-        let base_vel = (70.0 + self.current_state.arousal * 30.0 + jitter).clamp(1.0, 127.0) as u8;
-        for pitch in [third, seventh] {
-            measure.add_note(
-                TrackId::Chord,
-                TimelineNote {
-                    id: self.next_id(),
-                    pitch,
-                    start_step: 0,
-                    duration_steps: steps,
-                    velocity: base_vel,
-                    articulation: Articulation::Normal,
-                },
-            );
+        // Thin voicings stay on the guide tones; denser ones add the root.
+        let mut pitches = vec![third, seventh];
+        if self.musical_params.voicing_density > 0.66 {
+            pitches.push(chord_root_midi);
+        }
+
+        for trigger in triggers {
+            for &pitch in &pitches {
+                measure.add_note(
+                    TrackId::Chord,
+                    TimelineNote {
+                        id: self.next_id(),
+                        pitch,
+                        start_step: trigger.step,
+                        duration_steps: trigger.duration_steps,
+                        velocity: trigger.velocity,
+                        articulation: Articulation::Normal,
+                    },
+                );
+            }
         }
     }
 
@@ -457,11 +576,6 @@ impl TimelineGenerator {
             chord_name: self.chord_name.clone(),
             scale_guidance,
         };
-
-        // === CHORD TRACK (Phase 1) ===
-        // One shell-voiced block chord at beat 1 of every measure. Phase 3
-        // replaces this with trigger-based comping rhythm generation.
-        self.generate_phase1_block_chord(&mut measure, steps);
 
         // === PER-STEP LOGIC (replicates tick() event generation) ===
         let rhythm_enabled = self.musical_params.enable_rhythm;
@@ -929,6 +1043,13 @@ impl TimelineGenerator {
                 );
             }
         }
+
+        // === CHORD TRACK ===
+        // Generated last, on purpose: the comping reads the lead notes of
+        // this measure to place its hits away from them (FR-001) and to thin
+        // out when the melody is busy (FR-007), so they must already be in
+        // the measure.
+        self.generate_comping(&mut measure, steps);
 
         // Advance sequencer positions to match (they were read but not ticked)
         self.sequencer_primary.current_step = 0;

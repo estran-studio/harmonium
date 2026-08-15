@@ -66,12 +66,12 @@ fixe, 100 mesures — les steps de comping ne sont pas un sous-ensemble des
 steps de lead, la moyenne est dans ±20 % de 2.5, et ~15 % des mesures sont
 muettes.
 
-- [ ] T013 [US1] Définir `CompingParams` (les cinq champs de `data-model.md`) comme dixième sous-structure de `TuningParams` dans `harmonium_core/src/tuning.rs`, avec `serde(default)` et couverture dans `validate()`
-- [ ] T014 [US1] Définir `CompingTrigger { step, velocity, duration_steps, tied }` dans `harmonium_core/src/timeline/mod.rs`
-- [ ] T015 [P] [US1] Tests du placement des frappes dans `harmonium_core/tests/` : moyenne de frappes par mesure dans ±20 %, mesures muettes au taux configuré, `hits_per_bar = 0.0` sans division par zéro, `hits_per_bar` au-delà de la grille clampé et non rejeté (research R4)
-- [ ] T016 [P] [US1] Test d'indépendance : sur 100 mesures, le recouvrement entre steps de comping et steps de lead reste sous 50 % (SC-001)
-- [ ] T017 [US1] Implémenter la génération des `CompingTrigger` dans `harmonium_core/src/timeline/generator.rs` : tirage de mesure muette d'abord, puis placement irrégulier des frappes, en remplacement de l'accord plaqué de T006
-- [ ] T018 [US1] Résoudre chaque déclencheur en voicing via `harmonium_core/src/voicing/`, piloté par `voicing_density` et `voicing_tension` (FR-009 — cette spec décide du *quand*, le voicing décide du *quoi*)
+- [x] T013 [US1] Définir `CompingParams` (les cinq champs de `data-model.md`) comme dixième sous-structure de `TuningParams` dans `harmonium_core/src/tuning.rs`, avec `serde(default)` et couverture dans `validate()`
+- [x] T014 [US1] Définir `CompingTrigger { step, velocity, duration_steps, tied }` dans `harmonium_core/src/timeline/mod.rs`
+- [x] T015 [P] [US1] Tests du placement des frappes dans `harmonium_core/tests/` : moyenne de frappes par mesure dans ±20 %, mesures muettes au taux configuré, `hits_per_bar = 0.0` sans division par zéro, `hits_per_bar` au-delà de la grille clampé et non rejeté (research R4)
+- [x] T016 [P] [US1] Test d'indépendance : sur 100 mesures, le recouvrement entre steps de comping et steps de lead reste sous 50 % (SC-001)
+- [x] T017 [US1] Implémenter la génération des `CompingTrigger` dans `harmonium_core/src/timeline/generator.rs` : tirage de mesure muette d'abord, puis placement irrégulier des frappes, en remplacement de l'accord plaqué de T006
+- [x] T018 [US1] Résoudre chaque déclencheur en voicing via `harmonium_core/src/voicing/`, piloté par `voicing_density` et `voicing_tension` (FR-009 — cette spec décide du *quand*, le voicing décide du *quoi*)
 
 **Point de contrôle** : US1 livrée. Le comping sonne comme un pianiste
 éparse, plus comme un séquenceur.
@@ -88,14 +88,14 @@ FR-007)
 ⚠️ **Phase à risque** : elle touche au chemin audio temps réel. La réserve
 « piste d'accords uniquement » est ce qui contient le risque.
 
-- [ ] T019 [US2] Ajouter au playhead un ordonnancement des NoteOff par durée **pour la piste d'accords seule**, en échéances de steps absolus qui survivent à `load_measure()`, dans `harmonium_core/src/timeline/pointers.rs` (research R3 — `duration_steps` n'est aujourd'hui jamais lu par le playhead)
-- [ ] T020 [US2] Test du playhead : une note d'accords de durée supérieure au reste de la mesure reçoit son NoteOff dans la mesure suivante, à la bonne échéance ; les pistes Bass, Lead, Snare et Hat gardent exactement leur comportement de coupure par remplacement
-- [ ] T021 [US2] Placer les anticipations sur le « et du 4 » selon `anticipation_probability` dans `harmonium_core/src/timeline/generator.rs` (FR-005)
-- [ ] T022 [US2] Poser la liaison Charleston selon `charleston_probability` : `duration_steps` qui dépasse la mesure, `tied = true` ; raccourcir en dernière mesure générée plutôt que de supprimer ou de laisser pendre (data-model.md)
-- [ ] T023 [P] [US2] Tests des anticipations : à `anticipation_probability = 1.0` chaque mesure porte une frappe sur le « et du 4 » ; à `charleston_probability = 1.0` chaque anticipation se prolonge sur le temps 1 suivant ; le cas de la dernière mesure ne laisse aucune note bloquée
-- [ ] T024 [US2] Implémenter la réponse à la mélodie dans `harmonium_core/src/timeline/generator.rs` : densité de comping inversement corrélée à la densité de lead de la mesure ; un lead vide revient à la densité de référence et ne tombe pas à zéro (FR-007). **Le coefficient de réponse va dans `CompingParams`, pas en constante inline** — constitution locale V : toute constante qui affecte la sortie musicale vit dans `TuningParams`, la chaîne de tuning LLM de `harmonium_lab` en dépend
-- [ ] T025 [P] [US2] Test de la réponse à la mélodie : sur un passage de croches denses au lead, la densité de comping baisse sous la référence ; avec un lead vide, elle y revient
-- [ ] T026 [US2] Vérifier que la liaison ressort correctement dans les deux exports : note tenue par-dessus la barre en MusicXML, durée MIDI correcte — pas deux notes réattaquées
+- [x] T019 [US2] Ajouter au playhead un ordonnancement des NoteOff par durée **pour la piste d'accords seule**, en échéances de steps absolus qui survivent à `load_measure()`, dans `harmonium_core/src/timeline/pointers.rs` (research R3 — `duration_steps` n'est aujourd'hui jamais lu par le playhead)
+- [x] T020 [US2] Test du playhead : une note d'accords de durée supérieure au reste de la mesure reçoit son NoteOff dans la mesure suivante, à la bonne échéance ; les pistes Bass, Lead, Snare et Hat gardent exactement leur comportement de coupure par remplacement
+- [x] T021 [US2] Placer les anticipations sur le « et du 4 » selon `anticipation_probability` dans `harmonium_core/src/timeline/generator.rs` (FR-005)
+- [x] T022 [US2] Poser la liaison Charleston selon `charleston_probability` : `duration_steps` qui dépasse la mesure, `tied = true` ; raccourcir en dernière mesure générée plutôt que de supprimer ou de laisser pendre (data-model.md)
+- [x] T023 [P] [US2] Tests des anticipations : à `anticipation_probability = 1.0` chaque mesure porte une frappe sur le « et du 4 » ; à `charleston_probability = 1.0` chaque anticipation se prolonge sur le temps 1 suivant ; le cas de la dernière mesure ne laisse aucune note bloquée
+- [x] T024 [US2] Implémenter la réponse à la mélodie dans `harmonium_core/src/timeline/generator.rs` : densité de comping inversement corrélée à la densité de lead de la mesure ; un lead vide revient à la densité de référence et ne tombe pas à zéro (FR-007). **Le coefficient de réponse va dans `CompingParams`, pas en constante inline** — constitution locale V : toute constante qui affecte la sortie musicale vit dans `TuningParams`, la chaîne de tuning LLM de `harmonium_lab` en dépend
+- [x] T025 [P] [US2] Test de la réponse à la mélodie : sur un passage de croches denses au lead, la densité de comping baisse sous la référence ; avec un lead vide, elle y revient
+- [x] T026 [US2] Vérifier que la liaison ressort correctement dans les deux exports : note tenue par-dessus la barre en MusicXML, durée MIDI correcte — pas deux notes réattaquées
 
 **Point de contrôle** : US1 et US2 livrées. À l'écoute, le comping pousse
 sur le « et du 4 » et s'efface quand la mélodie s'active.

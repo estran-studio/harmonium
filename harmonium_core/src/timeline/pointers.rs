@@ -87,6 +87,15 @@ pub struct Playhead {
     active_chord_notes: Vec<u8>,
     /// Next note indices per track (to avoid re-scanning)
     track_cursors: [usize; 5],
+    /// Steps elapsed since the session started (or since the last seek).
+    ///
+    /// The chord track schedules its NoteOffs against this counter rather
+    /// than against the current measure, which is what lets a Charleston tie
+    /// survive `load_measure()` (research R3).
+    absolute_step: usize,
+    /// Pending chord NoteOffs as `(deadline in absolute steps, pitch)`.
+    /// Pre-allocated; the hot path only pushes and swap-removes.
+    chord_note_offs: Vec<(usize, u8)>,
 }
 
 impl Playhead {
@@ -102,11 +111,15 @@ impl Playhead {
             samples_per_step,
             time_signature: TimeSignature::default(),
             ticks_per_beat,
-            events: Vec::with_capacity(8),
+            // Room for a bar's worth of NoteOns plus the chord NoteOffs that
+            // can come due on the same step — the hot path must not allocate.
+            events: Vec::with_capacity(32),
             active_bass_note: None,
             active_lead_notes: Vec::with_capacity(8),
             active_chord_notes: Vec::with_capacity(8),
             track_cursors: [0; 5],
+            absolute_step: 0,
+            chord_note_offs: Vec::with_capacity(32),
         }
     }
 
@@ -125,6 +138,8 @@ impl Playhead {
         self.time_signature = measure.time_signature;
         self.current_measure = Some(measure);
         self.track_cursors = [0; 5];
+        // `absolute_step` and `chord_note_offs` are deliberately untouched:
+        // a chord note tied over the barline must keep its deadline.
     }
 
     /// Process one step's worth of audio events from the current measure.
@@ -135,6 +150,23 @@ impl Playhead {
     /// This is the hot path - must be allocation-free.
     pub fn tick(&mut self) -> &[AudioEvent] {
         self.events.clear();
+
+        // Chord NoteOffs that have come due, emitted before this step's
+        // NoteOns so a chord re-struck on the same step still retriggers.
+        let mut i = 0;
+        while i < self.chord_note_offs.len() {
+            let (deadline, pitch) = self.chord_note_offs[i];
+            if deadline <= self.absolute_step {
+                self.events
+                    .push(AudioEvent::NoteOff { note: pitch, channel: TrackId::Chord.channel() });
+                if let Some(pos) = self.active_chord_notes.iter().position(|p| *p == pitch) {
+                    self.active_chord_notes.swap_remove(pos);
+                }
+                self.chord_note_offs.swap_remove(i);
+            } else {
+                i += 1;
+            }
+        }
 
         let current_step = self.position.step_in_bar(self.ticks_per_beat);
 
@@ -190,15 +222,23 @@ impl Playhead {
                                 channel,
                             });
                         }
-                        // Phase 1: polyphonic, cut by replacement. Duration-based
-                        // NoteOff scheduling for the chord track arrives in Phase 4
-                        // (Charleston ties must survive the barline).
+                        // Polyphonic and duration-scheduled — the only track
+                        // that reads `duration_steps`. Cutting by replacement
+                        // would kill a Charleston tie the moment the next
+                        // measure loads.
                         TrackId::Chord => {
-                            if !self.active_chord_notes.is_empty() {
-                                self.events.push(AudioEvent::AllNotesOff {
-                                    channel: TrackId::Chord.channel(),
-                                });
-                                self.active_chord_notes.clear();
+                            // Same pitch struck again while still sounding:
+                            // release it first, and drop its stale deadline.
+                            if let Some(pos) =
+                                self.active_chord_notes.iter().position(|p| *p == note.pitch)
+                            {
+                                self.events.push(AudioEvent::NoteOff { note: note.pitch, channel });
+                                self.active_chord_notes.swap_remove(pos);
+                                if let Some(d) =
+                                    self.chord_note_offs.iter().position(|(_, p)| *p == note.pitch)
+                                {
+                                    self.chord_note_offs.swap_remove(d);
+                                }
                             }
                             self.events.push(AudioEvent::NoteOn {
                                 note: note.pitch,
@@ -206,6 +246,10 @@ impl Playhead {
                                 channel,
                             });
                             self.active_chord_notes.push(note.pitch);
+                            // A zero duration would come due on this very
+                            // step; one step is the shortest audible stab.
+                            let duration = note.duration_steps.max(1);
+                            self.chord_note_offs.push((self.absolute_step + duration, note.pitch));
                         }
                     }
 
@@ -218,6 +262,7 @@ impl Playhead {
 
         // Advance position
         self.advance_position();
+        self.absolute_step += 1;
 
         &self.events
     }
@@ -258,6 +303,10 @@ impl Playhead {
         self.active_bass_note = None;
         self.active_lead_notes.clear();
         self.active_chord_notes.clear();
+        // Deadlines are meaningless across a seek — drop them with the
+        // counter they were expressed against.
+        self.chord_note_offs.clear();
+        self.absolute_step = 0;
     }
 
     /// Reset the playhead to bar 1
@@ -339,6 +388,128 @@ mod tests {
             .iter()
             .any(|e| matches!(e, AudioEvent::NoteOn { note: 36, velocity: 100, channel: 0 }));
         assert!(has_note_on, "Expected NoteOn for bass at step 0");
+    }
+
+    /// T020 — a chord note longer than the rest of its measure gets its
+    /// NoteOff in the *next* measure, at the right deadline (research R3).
+    #[test]
+    fn chord_note_off_survives_the_barline() {
+        let mut ph = Playhead::new(44100.0, 4);
+
+        // Hit on the "and of 4" (step 14 of 16), held 6 steps: 2 to the end
+        // of the bar, then 4 more — landing on step 4 of the next measure.
+        let mut bar1 = Measure::new(1, TimeSignature::default(), 120.0, 16);
+        bar1.add_note(
+            TrackId::Chord,
+            TimelineNote {
+                id: 1,
+                pitch: 64,
+                start_step: 14,
+                duration_steps: 6,
+                velocity: 90,
+                articulation: Articulation::Normal,
+            },
+        );
+        ph.load_measure(bar1);
+
+        let mut note_on_step = None;
+        for step in 0..16 {
+            let events = ph.tick();
+            if events.iter().any(|e| matches!(e, AudioEvent::NoteOn { note: 64, channel: 4, .. })) {
+                note_on_step = Some(step);
+            }
+            assert!(
+                !events.iter().any(|e| matches!(e, AudioEvent::NoteOff { note: 64, .. })),
+                "step {step}: the tie must not be released inside its own bar"
+            );
+        }
+        assert_eq!(note_on_step, Some(14), "the anticipation should sound on the and of 4");
+
+        // The next measure is loaded, and the pending deadline must survive it.
+        ph.load_measure(Measure::new(2, TimeSignature::default(), 120.0, 16));
+
+        let mut off_step = None;
+        for step in 0..16 {
+            if ph.tick().iter().any(|e| matches!(e, AudioEvent::NoteOff { note: 64, channel: 4 })) {
+                off_step = Some(step);
+                break;
+            }
+        }
+        assert_eq!(off_step, Some(4), "the tie should release 6 steps after it started");
+    }
+
+    /// T020 — the other four tracks keep their cut-by-replacement behaviour
+    /// untouched. This change is additive by construction.
+    #[test]
+    fn duration_scheduling_is_chord_track_only() {
+        let mut ph = Playhead::new(44100.0, 4);
+
+        let mut measure = Measure::new(1, TimeSignature::default(), 120.0, 16);
+        // Two bass notes with absurdly long durations: the second must still
+        // cut the first, exactly as before.
+        for (id, step, pitch) in [(1u64, 0usize, 40u8), (2, 4, 45)] {
+            measure.add_note(
+                TrackId::Bass,
+                TimelineNote {
+                    id,
+                    pitch,
+                    start_step: step,
+                    duration_steps: 64,
+                    velocity: 100,
+                    articulation: Articulation::Normal,
+                },
+            );
+        }
+        ph.load_measure(measure);
+
+        let mut cut_at_step_4 = false;
+        for step in 0..8 {
+            let events = ph.tick();
+            if step == 4 {
+                cut_at_step_4 = events
+                    .iter()
+                    .any(|e| matches!(e, AudioEvent::NoteOff { note: 40, channel: 0 }));
+            }
+        }
+        assert!(cut_at_step_4, "bass must still be cut by replacement, duration ignored");
+    }
+
+    /// A stab shorter than the bar is released inside the bar, and the same
+    /// pitch struck again is retriggered rather than left hanging.
+    #[test]
+    fn chord_stabs_release_and_retrigger() {
+        let mut ph = Playhead::new(44100.0, 4);
+
+        let mut measure = Measure::new(1, TimeSignature::default(), 120.0, 16);
+        for (id, step) in [(1u64, 0usize), (2, 4)] {
+            measure.add_note(
+                TrackId::Chord,
+                TimelineNote {
+                    id,
+                    pitch: 67,
+                    start_step: step,
+                    duration_steps: 2,
+                    velocity: 88,
+                    articulation: Articulation::Normal,
+                },
+            );
+        }
+        ph.load_measure(measure);
+
+        let mut ons = Vec::new();
+        let mut offs = Vec::new();
+        for step in 0..8 {
+            let events = ph.tick();
+            for e in events {
+                match e {
+                    AudioEvent::NoteOn { note: 67, channel: 4, .. } => ons.push(step),
+                    AudioEvent::NoteOff { note: 67, channel: 4 } => offs.push(step),
+                    _ => {}
+                }
+            }
+        }
+        assert_eq!(ons, vec![0, 4], "both stabs should sound");
+        assert_eq!(offs, vec![2, 6], "each stab should release after its 2 steps");
     }
 
     #[test]

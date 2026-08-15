@@ -159,16 +159,27 @@ fn build_instrument_track(
     let mut events: Vec<(u32, TrackEventKind<'static>)> = Vec::new();
 
     // Collect all note events with absolute tick positions
-    for measure in measures {
+    let last_index = measures.len().saturating_sub(1);
+    for (i, measure) in measures.iter().enumerate() {
         let base_tick = measure_start(measure);
         for note in measure.notes_for_track(track_id) {
             let on_tick = base_tick + (note.start_step as u32) * TICKS_PER_STEP;
             let vel = if note.velocity == 0 { DEFAULT_TRIGGER_VELOCITY } else { note.velocity };
-            let dur_ticks = if note.duration_steps == 0 {
+            // A Charleston tie on the very last measure has no next beat 1 to
+            // resolve into: shorten it to the bar's end rather than dropping
+            // the hit or letting the NoteOff fall past the end of the file
+            // (data-model, "fin de la liaison en dernière mesure").
+            let duration_steps =
+                if i == last_index && note.start_step + note.duration_steps > measure.steps {
+                    measure.steps - note.start_step
+                } else {
+                    note.duration_steps
+                };
+            let dur_ticks = if duration_steps == 0 {
                 // Trigger: short duration
                 TICKS_PER_STEP / 2
             } else {
-                (note.duration_steps as u32) * TICKS_PER_STEP
+                (duration_steps as u32) * TICKS_PER_STEP
             };
             let off_tick = on_tick + dur_ticks;
 
@@ -455,6 +466,97 @@ mod tests {
 
         timeline.push_measure(measure);
         timeline
+    }
+
+    /// T026 — a Charleston tie exports as one sustained note across the
+    /// barline, not two re-struck notes.
+    #[test]
+    fn charleston_tie_is_one_sustained_midi_note() {
+        let mut timeline = ScoreTimeline::new(3);
+        for index in 1..=2 {
+            let mut measure = Measure::new(index, TimeSignature::new(4, 4), 120.0, 16);
+            if index == 1 {
+                measure.add_note(
+                    TrackId::Chord,
+                    TimelineNote {
+                        id: 1,
+                        pitch: 64,
+                        start_step: 14,
+                        duration_steps: 6, // 2 steps to the barline, 4 beyond
+                        velocity: 90,
+                        articulation: Articulation::Normal,
+                    },
+                );
+            }
+            timeline.push_measure(measure);
+        }
+
+        let bytes = timeline_to_midi(&timeline);
+        let smf = Smf::parse(&bytes).expect("should parse");
+        let chords = &smf.tracks[4];
+
+        let mut tick = 0u32;
+        let mut on_tick = None;
+        let mut off_tick = None;
+        for ev in chords {
+            tick += ev.delta.as_int();
+            if let TrackEventKind::Midi { message, .. } = ev.kind {
+                match message {
+                    MidiMessage::NoteOn { key, vel } if key.as_int() == 64 && vel.as_int() > 0 => {
+                        assert!(on_tick.is_none(), "the tie must be struck once, not twice");
+                        on_tick = Some(tick);
+                    }
+                    MidiMessage::NoteOff { key, .. } if key.as_int() == 64 => {
+                        off_tick = Some(tick);
+                    }
+                    _ => {}
+                }
+            }
+        }
+
+        let on = on_tick.expect("the anticipation should sound");
+        let off = off_tick.expect("the tie should be released");
+        assert_eq!(off - on, 6 * TICKS_PER_STEP, "the note should last its full 6 steps");
+        // Bar 2 starts at 16 steps: the release genuinely falls inside it.
+        assert!(off > 16 * TICKS_PER_STEP, "the release should land in the next bar");
+    }
+
+    /// T026 — on the last measure the tie is shortened to the bar's end
+    /// instead of running past the end of the file.
+    #[test]
+    fn last_measure_tie_is_trimmed_in_midi() {
+        let mut timeline = ScoreTimeline::new(2);
+        let mut measure = Measure::new(1, TimeSignature::new(4, 4), 120.0, 16);
+        measure.add_note(
+            TrackId::Chord,
+            TimelineNote {
+                id: 1,
+                pitch: 64,
+                start_step: 14,
+                duration_steps: 6,
+                velocity: 90,
+                articulation: Articulation::Normal,
+            },
+        );
+        timeline.push_measure(measure);
+
+        let bytes = timeline_to_midi(&timeline);
+        let smf = Smf::parse(&bytes).expect("should parse");
+        let mut tick = 0u32;
+        let mut off_tick = None;
+        for ev in &smf.tracks[4] {
+            tick += ev.delta.as_int();
+            if let TrackEventKind::Midi { message: MidiMessage::NoteOff { key, .. }, .. } = ev.kind
+                && key.as_int() == 64
+            {
+                off_tick = Some(tick);
+            }
+        }
+        assert_eq!(
+            off_tick,
+            Some(16 * TICKS_PER_STEP),
+            "the trimmed tie should end exactly at the barline"
+        );
     }
 
     #[test]
