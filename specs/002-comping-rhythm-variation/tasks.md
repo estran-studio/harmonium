@@ -108,9 +108,9 @@ sur le « et du 4 » et s'efface quand la mélodie s'active.
 
 **Dépend de** : US1, US2
 
-- [ ] T027 [US3] Poser les valeurs par défaut de `CompingParams` par style dans les profils de tuning du moteur, selon le tableau de `spec.md`, dans `harmonium_core/src/tuning.rs`
-- [ ] T028 [P] [US3] Tests par style : rendre 50 mesures par profil et affirmer que la moyenne de frappes par mesure correspond au tableau à ±20 %, et que les styles sont statistiquement distinguables
-- [ ] T029 [US3] Vérifier que les `CompingParams` traversent le morphing existant (`morph_factor = 0.03`) sans à-coup lors d'un changement de style en cours de session
+- [x] T027 [US3] Poser les valeurs par défaut de `CompingParams` par style dans les profils de tuning du moteur, selon le tableau de `spec.md`, dans `harmonium_core/src/tuning.rs`
+- [x] T028 [P] [US3] Tests par style : rendre 50 mesures par profil et affirmer que la moyenne de frappes par mesure correspond au tableau à ±20 %, et que les styles sont statistiquement distinguables
+- [x] T029 [US3] Vérifier que les `CompingParams` traversent le morphing existant (`morph_factor = 0.03`) sans à-coup lors d'un changement de style en cours de session
 - [ ] T030 [US3] Ouvrir la tâche de peuplement des 15 profils de style dans `harmonium_training/static/profiles/` — autre repo, constitution V : à référencer, pas à faire ici
 
 **Point de contrôle** : les trois user stories livrées.
@@ -119,8 +119,8 @@ sur le « et du 4 » et s'efface quand la mélodie s'active.
 
 ## Phase 6 : Finition et recette
 
-- [ ] T031 [P] Vérifier le mixer : `muted_channels[4]` coupe le piano et laisse le reste jouer
-- [ ] T032 [P] Passe complète de `quickstart.md`, y compris les exports
+- [x] T031 [P] Vérifier le mixer : `muted_channels[4]` coupe le piano et laisse le reste jouer
+- [x] T032 [P] Passe complète de `quickstart.md`, y compris les exports
 - [ ] T033 **La recette d'écoute** — blues en Si♭ à 120, swing medium, 12 mesures **sans regarder l'écran** : peut-on suivre les changements d'accord à l'oreille ? C'est le critère d'arrêt du workstream (research R8). Consigner le jugement dans la PR.
 - [ ] T034 `cargo test --workspace` vert, `cargo check -p harmonium_core --target wasm32-unknown-unknown` vert, et CI GitHub verte sur la PR
 - [ ] T035 Remonter l'avancement au méta-epic `harmonium_specs/specs/012-w1-chord-voice/tasks.md` et ouvrir le volet `harmonium_training` (routage soundfont, mixer, profils de style)

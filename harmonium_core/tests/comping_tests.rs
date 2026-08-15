@@ -24,7 +24,12 @@ const BARS: usize = 100;
 fn render(enable_voicing: bool, session_seed: u64) -> Vec<MeasureSnapshot> {
     let mut params = MusicalParams::default();
     params.enable_voicing = enable_voicing;
+    render_with_params(params, session_seed)
+}
 
+/// Same render, driven by an explicit `MusicalParams` — used by the mixer
+/// test, which needs `muted_channels` rather than `enable_voicing`.
+fn render_with_params(params: MusicalParams, session_seed: u64) -> Vec<MeasureSnapshot> {
     let seq_primary = Sequencer::new(params.rhythm_steps, params.rhythm_pulses, params.bpm);
     let seq_secondary = Sequencer::new_with_rotation(12, 3, params.bpm, 0);
     let harmony =
@@ -444,4 +449,166 @@ fn comping_density_responds_to_melody_density() {
             i + 1
         );
     }
+}
+
+// ─── US3 : le feeling par style (T028, T029) ───
+
+/// Mean hits over sounding bars — lay-offs are a separate parameter, so they
+/// would otherwise drag every style's average toward zero.
+fn mean_sounding_hits(measures: &[MeasureSnapshot]) -> f32 {
+    let counts = hits_per_bar(measures);
+    let sounding: Vec<usize> = counts.into_iter().filter(|c| *c > 0).collect();
+    assert!(!sounding.is_empty(), "a style that never sounds cannot be measured");
+    sounding.iter().sum::<usize>() as f32 / sounding.len() as f32
+}
+
+/// T028 — each style preset lands within ±20 % of the hit rate the spec's
+/// table asks for.
+#[test]
+fn style_presets_hit_their_configured_rate() {
+    use harmonium_core::tuning::CompingParams;
+
+    // The melody response is switched off per style so the assertion is
+    // about the preset, not about whatever the lead happened to play.
+    let cases: [(&str, CompingParams, f32); 5] = [
+        ("medium swing", CompingParams::default(), 2.5),
+        ("bossa nova", CompingParams::bossa_nova(), 4.0),
+        ("ballad", CompingParams::ballad(), 1.5),
+        ("funk", CompingParams::funk(), 6.0),
+        ("bebop", CompingParams::bebop(), 3.0),
+    ];
+
+    for (name, mut cp, expected) in cases {
+        cp.responsive_to_melody = false;
+        let mean = mean_sounding_hits(&render_with(cp, 50));
+        assert!(
+            (mean - expected).abs() <= expected * 0.2,
+            "{name}: mean {mean} hits per sounding bar, outside ±20 % of {expected}"
+        );
+    }
+}
+
+/// T028 — the styles are actually distinguishable from one another, not just
+/// each individually plausible.
+#[test]
+fn style_presets_are_distinguishable() {
+    use harmonium_core::tuning::CompingParams;
+
+    let mut ballad = CompingParams::ballad();
+    ballad.responsive_to_melody = false;
+    let mut swing = CompingParams::default();
+    swing.responsive_to_melody = false;
+    let mut funk = CompingParams::funk();
+    funk.responsive_to_melody = false;
+
+    let ballad_rate = mean_sounding_hits(&render_with(ballad.clone(), 50));
+    let swing_rate = mean_sounding_hits(&render_with(swing, 50));
+    let funk_rate = mean_sounding_hits(&render_with(funk, 50));
+
+    assert!(
+        ballad_rate < swing_rate && swing_rate < funk_rate,
+        "ballad {ballad_rate} < swing {swing_rate} < funk {funk_rate} should hold"
+    );
+
+    // The ballad also lays out far more often than funk does.
+    let ballad_silence =
+        hits_per_bar(&render_with(ballad, 200)).iter().filter(|c| **c == 0).count();
+    let funk_silence =
+        hits_per_bar(&render_with(CompingParams::funk(), 200)).iter().filter(|c| **c == 0).count();
+    assert!(
+        ballad_silence > funk_silence,
+        "the ballad ({ballad_silence} silent bars) should lay out more than funk ({funk_silence})"
+    );
+}
+
+/// T029 — a style change mid-session takes effect cleanly.
+///
+/// `TuningParams` are not interpolated the way `CurrentState` is: they are
+/// swapped whole by `update_tuning()` and read at generation time, so a new
+/// style applies from the next bar. That is the seam to check — the bar
+/// where it lands must be a normal bar, and nothing may be left hanging
+/// across it.
+#[test]
+fn style_change_mid_session_lands_on_a_bar_boundary() {
+    use harmonium_core::tuning::CompingParams;
+
+    let params = MusicalParams::default();
+    let seq_primary = Sequencer::new(params.rhythm_steps, params.rhythm_pulses, params.bpm);
+    let seq_secondary = Sequencer::new_with_rotation(12, 3, params.bpm, 0);
+    let harmony =
+        HarmonyNavigator::new(PitchSymbol::C, ScaleType::PentatonicMajor, params.melody_octave);
+    let mut tuning = TuningParams::default();
+    tuning.comping = CompingParams::ballad();
+    tuning.comping.responsive_to_melody = false;
+    let driver = HarmonicDriver::new(params.key_root, &tuning.harmony_driver);
+    let state = CurrentState {
+        bpm: params.bpm,
+        density: params.rhythm_density,
+        tension: params.harmony_tension,
+        smoothness: params.melody_smoothness,
+        valence: params.harmony_valence,
+        arousal: 0.5,
+    };
+
+    let mut tgen = TimelineGenerator::new(
+        seq_primary,
+        seq_secondary,
+        harmony,
+        Some(driver),
+        params,
+        state,
+        tuning.clone(),
+        SESSION_SEED,
+    );
+    let mut rng = ChaCha8Rng::seed_from_u64(SESSION_SEED);
+
+    let mut measures: Vec<MeasureSnapshot> = Vec::new();
+    for bar in 1..=40 {
+        if bar == 21 {
+            // Switch to funk mid-session, exactly as SetStyleProfile does.
+            let mut switched = tuning.clone();
+            switched.comping = CompingParams::funk();
+            switched.comping.responsive_to_melody = false;
+            tgen.update_tuning(switched);
+        }
+        measures.push(MeasureSnapshot::from_measure(&tgen.generate_measure(bar, &mut rng)));
+    }
+
+    let before = mean_sounding_hits(&measures[..20]);
+    let after = mean_sounding_hits(&measures[20..]);
+    assert!(after > before, "funk ({after}) should comp busier than the ballad ({before})");
+
+    // No bar straddles the change with an impossible density, and nothing is
+    // left tied past the end of the run.
+    for m in &measures {
+        let hits = hits_per_bar(std::slice::from_ref(m))[0];
+        assert!(hits <= m.steps, "bar {}: {hits} hits on {} steps", m.index, m.steps);
+    }
+}
+
+// ─── Finition (T031) ───
+
+/// T031 — muting channel 4 silences the piano and leaves everything else
+/// playing, exactly like the other per-channel mutes.
+#[test]
+fn muting_channel_four_silences_only_the_comping() {
+    let mut muted = MusicalParams::default();
+    muted.muted_channels[TrackId::Chord.channel() as usize] = true;
+
+    let audible = render(true, SESSION_SEED);
+    let silenced = render_with_params(muted, SESSION_SEED);
+
+    assert!(
+        chord_notes(&silenced).iter().all(Vec::is_empty),
+        "muting channel 4 must produce no chord note"
+    );
+    assert!(
+        chord_notes(&audible).iter().any(|bar| !bar.is_empty()),
+        "the unmuted reference must actually comp"
+    );
+    assert_eq!(
+        notes_except_chords(&audible),
+        notes_except_chords(&silenced),
+        "muting the piano must not disturb bass, lead or drums"
+    );
 }

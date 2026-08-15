@@ -556,12 +556,15 @@ impl MusicXmlBuilder {
             writeln!(xml, r#"    <score-part id="P2"><part-name>Bass</part-name></score-part>"#);
         let _ =
             writeln!(xml, r#"    <score-part id="P3"><part-name>Drums</part-name></score-part>"#);
+        let _ =
+            writeln!(xml, r#"    <score-part id="P4"><part-name>Chords</part-name></score-part>"#);
         let _ = writeln!(xml, "  </part-list>");
 
-        // Parts
+        // Parts. P4 last so the existing three keep their identifiers.
         self.write_part(&mut xml, "P1", 1, ClefType::Treble);
         self.write_part(&mut xml, "P2", 0, ClefType::Bass);
         self.write_drum_part(&mut xml, "P3");
+        self.write_part(&mut xml, "P4", 4, ClefType::Treble);
 
         let _ = writeln!(xml, "</score-partwise>");
         xml

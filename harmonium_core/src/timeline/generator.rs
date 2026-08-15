@@ -435,8 +435,12 @@ impl TimelineGenerator {
         //    hits_per_bar is clamped, never rejected (R4), and 0.0 must give a
         //    silent bar rather than a division by zero.
         let target = self.responsive_hits_per_bar(&lead_steps, steps);
-        let already = triggers.len() as f32;
-        let mut remaining = (target - already).round().max(0.0) as usize;
+        // A fractional target is an *average*: rounding it would turn 1.5
+        // into "always 2" and the configured rate would never be met. The
+        // fractional part becomes the probability of one extra hit.
+        let floor = target.floor();
+        let total = floor as usize + usize::from(rng.next_f32() < (target - floor));
+        let mut remaining = total.saturating_sub(triggers.len());
         remaining = remaining.min(steps.saturating_sub(triggers.len()));
 
         // Candidate steps, weighted against the lead: coinciding with a lead
