@@ -175,7 +175,9 @@ impl LiveHost {
         self.stream.as_ref().map_or(Ok(()), |s| s.0.play().map_err(|e| e.to_string()))
     }
 
-    /// Pause the output stream (no-op on a detached host). Avec une horloge externe, le
+    /// Pause the output stream (no-op on a detached host): nothing sounds, played notes
+    /// included. To stop the music while played notes stay audible, use
+    /// [`EngineCommand::SetTransportPaused`]. Avec une horloge externe, le
     /// playback est mis en attente : à la reprise il se réaligne sur l'horloge.
     pub fn pause(&mut self) -> Result<(), String> {
         use cpal::traits::StreamTrait;
@@ -514,6 +516,9 @@ impl LiveHost {
                 self.send(PlaybackCommand::SetChannelRoute { channel, bank_id })
             }
             EngineCommand::SetOutputMute(muted) => self.send(PlaybackCommand::SetOutputMute(muted)),
+            EngineCommand::SetTransportPaused(paused) => {
+                self.send(PlaybackCommand::SetTransportPaused(paused))
+            }
 
             // === Recording ===
             EngineCommand::StartRecording(format) => {

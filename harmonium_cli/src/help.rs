@@ -79,6 +79,7 @@ pub fn print_help() {
             ("set unmute <ch>", "Unmute channel"),
             ("set route <ch> <bank>", "Route a channel to a SoundFont bank (-1 = bank 0)"),
             ("set output <mute|unmute>", "Silence the output (generation keeps running)"),
+            ("set transport <pause|play>", "Pause the music; played notes still sound"),
         ],
     );
 
@@ -159,6 +160,10 @@ pub fn print_command_help(command: &str) {
                 "route".green()
             );
             println!("  {}  - Silence the output: set output mute|unmute", "output".green());
+            println!(
+                "  {}  - Pause the music, played notes still sound: set transport pause|play",
+                "transport".green()
+            );
             println!("  {}  - Writehead lookahead in bars (minimum 4)", "lookahead".green());
             println!("  {}  - Session seed (see also: seed new)", "seed".green());
         }

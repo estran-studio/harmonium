@@ -59,8 +59,9 @@ pub struct TransportClock {
     /// Micro-ajustement de la conversion instants → frames en vigueur pour la pulsation
     /// courante, en millionièmes (suivi d'une horloge externe ; `> 0` : l'audio va plus vite).
     pub nudge_ppm: i32,
-    /// Le callback attend en silence un instant de l'horloge externe (démarrage, reprise,
-    /// saut) : la position et la pulsation publiées ne sont pas celles d'une mesure jouée.
+    /// Le callback ne joue pas la grille : attente en silence d'un instant de l'horloge externe
+    /// (démarrage, reprise, saut) ou transport en pause (`SetTransportPaused`). La position et la
+    /// pulsation publiées ne sont pas celles d'une mesure jouée.
     pub holding: bool,
 }
 
