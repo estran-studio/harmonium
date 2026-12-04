@@ -1137,6 +1137,7 @@ impl TuneGenerator {
                         *next_note_id += 1;
                         id
                     };
+                    let mut played = false;
                     if let Some(accompaniment) =
                         dressed(&self.session, &tuning.profile.accompaniment)
                     {
@@ -1151,7 +1152,12 @@ impl TuneGenerator {
                             &mut next_id,
                         ) {
                             measure.add_note(TrackId::Chords, note);
+                            played = true;
                         }
+                    }
+                    if played {
+                        measure.chord_context =
+                            self.modal_chord_context(tonic, plan.key, plan.mode);
                     }
                 }
             }
@@ -1384,6 +1390,19 @@ impl TuneGenerator {
                 self.musical_params.harmony_tension,
             )
         })
+    }
+
+    /// Accord de tonique de l'air en `mode` : celui des accords candidats du profil, à défaut
+    /// la triade du mode.
+    fn tonic_chord(&self, mode: Mode) -> DegreeChord {
+        super::harmony::candidate_chords(mode, &self.profile)
+            .iter()
+            .copied()
+            .find(|chord| chord.degree == ChordDegree::I)
+            .unwrap_or(DegreeChord::new(
+                ChordDegree::I,
+                if mode.is_minor() { ChordQuality::Minor } else { ChordQuality::Major },
+            ))
     }
 
     /// Contexte d'un accord relatif à la tonique (modèles `loop` et `melody_functional`),
@@ -1649,6 +1668,11 @@ impl TuneGenerator {
 
         // Accompagnement : tonique accentuée
         if self.musical_params.enable_harmony {
+            if self.tuning.profile.has_track(TrackId::Chords) {
+                // L'accord joué est publié, comme dans une mesure de forme.
+                let tonic = self.tonic_chord(plan.mode);
+                measure.chord_context = self.modal_chord_context(tonic, plan.key, plan.mode);
+            }
             let next_id = &mut self.next_note_id;
             if self.tuning.profile.has_track(TrackId::Chords) {
                 // Accords : accord tonique accentué
@@ -2495,8 +2519,9 @@ pub fn build_chord_context(chord: DegreeChord, key: PitchClass, mode: Mode) -> C
     }
 }
 
-/// Contexte d'une mesure sans accord joué (intro, outro, harmonie `none`) : la tonique de
-/// l'air comme fondamentale et basse, aucune qualité ni note d'accord.
+/// Contexte d'une mesure sans accord joué (intro ou outro sans la piste `Chords`, harmonie
+/// `none`) : la tonique de l'air comme fondamentale et basse, aucune qualité ni note d'accord.
+/// Une mesure qui joue la piste `Chords` publie l'accord joué à la place.
 fn key_context(key: PitchClass, mode: Mode) -> ChordContext {
     ChordContext {
         is_minor: mode.is_minor(),

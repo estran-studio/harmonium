@@ -68,7 +68,7 @@ pub struct MeasureSnapshot {
     #[serde(default)]
     pub chord_bass_pc: u8,
     /// Qualité typée du premier accord, en texte de suffixe (`""`, `m7`, `7b9`, `7alt`…) ;
-    /// `null` sans qualité (pédale, mesure sans accord joué).
+    /// `null` sans qualité (pédale, mesure sans notes de la piste `Chords` jouées).
     #[serde(default)]
     pub chord_quality: Option<crate::theory::quality::Quality>,
     /// Intervalles des extensions de la qualité (`G7b9` → `[1]`), croissants.
