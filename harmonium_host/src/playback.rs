@@ -156,6 +156,8 @@ pub enum PlaybackCommand {
         bank_id: i32,
     },
     SetOutputMute(bool),
+    /// Voir [`harmonium_core::EngineCommand::SetTransportPaused`].
+    SetTransportPaused(bool),
     /// Volume linéaire, lissé après rendu ; révision acquittée dans `TransportClock`.
     SetMasterVolume {
         volume: f32,
@@ -326,6 +328,10 @@ pub struct PlaybackEngine {
     fresh_start: bool,
     // Silence jusqu'à cette frame de moteur (attente d'un instant de l'horloge externe).
     silence_until: Option<u64>,
+    // Frame où le transport a été mis en pause (`SetTransportPaused`) ; `None` : en marche.
+    // Pendant la pause, la grille ne s'avance pas, seule la voie jouée et les queues de
+    // relâchement du moteur généré se rendent.
+    transport_paused_at: Option<u64>,
     // Réalignement différé à la fin de la mesure en cours : (mesure, frame).
     pending_resync: Option<(usize, u64)>,
     // An explicit SetTempo wins over data-driven measure ramps.
@@ -518,6 +524,7 @@ impl PlaybackEngine {
             nudge_pulses_left: 0,
             active_nudge_ppm: 0,
             silence_until: None,
+            transport_paused_at: None,
             fresh_start: false,
             pending_resync: None,
             tempo_override_explicit: false,
@@ -693,13 +700,13 @@ impl PlaybackEngine {
         self.clock.buffer_start_frame = self.frame_counter;
         self.clock.buffer_start_instant = buffer_start_instant;
         self.clock.nudge_ppm = self.active_nudge_ppm;
-        self.clock.holding = self.silence_until.is_some();
+        self.clock.holding = self.holding();
         self.publish_clock();
 
         // Pre-load the first measure (or the measure after a seek) before
         // rendering, so the opening pulse is frozen at the right frame and the
         // first step's notes are emitted.
-        if self.playhead.needs_measure() {
+        if self.transport_paused_at.is_none() && self.playhead.needs_measure() {
             let _loaded = {
                 let _rt = RtGuard::enter();
                 self.drain_staged();
@@ -712,6 +719,17 @@ impl PlaybackEngine {
         let mut processed = 0;
 
         while processed < total_samples {
+            // Transport en pause : la grille reste sur son échantillon, le moteur généré ne rend
+            // que ses queues de relâchement (coupées à la pause).
+            if self.transport_paused_at.is_some() {
+                let chunk = total_samples - processed;
+                self.renderer.process_buffer(&mut output[processed * channels..], channels);
+                #[cfg(feature = "odin")]
+                self.finish_odin_update();
+                self.frame_counter += chunk as u64;
+                processed += chunk;
+                continue;
+            }
             // Attente d'un instant de l'horloge externe (J6) : silence, rien ne se rend ni
             // ne s'avance dans la grille.
             if let Some(until) = self.silence_until {
@@ -807,7 +825,7 @@ impl PlaybackEngine {
         self.apply_master_volume(output, channels);
         self.clock.output_gain = self.master_gain;
         self.clock.nudge_ppm = self.active_nudge_ppm;
-        self.clock.holding = self.silence_until.is_some();
+        self.clock.holding = self.holding();
         self.publish_clock();
 
         // Le mute de sortie s'applique aussi à la voie jouée.
@@ -1080,6 +1098,26 @@ impl PlaybackEngine {
         self.nudge_pulses_left = 0;
         self.active_nudge_ppm = 0;
         self.silence_until = (frame > self.frame_counter).then_some(frame);
+    }
+
+    /// La position publiée n'est pas celle d'une grille qui joue : attente de l'horloge
+    /// externe ou transport en pause.
+    fn holding(&self) -> bool {
+        self.silence_until.is_some() || self.transport_paused_at.is_some()
+    }
+
+    /// Reprise après une pause de `frames` frames : la pulsation, le pas et l'ancre du plan
+    /// déjà gelés glissent d'autant, la prochaine pulsation publiée reste exacte et la pause
+    /// n'apparaît pas comme un écart au plan.
+    fn shift_clock(&mut self, frames: u64) {
+        if self.clock.next_pulse_frame != 0 {
+            self.clock.pulse_start_frame += frames;
+            self.clock.next_pulse_frame += frames;
+        }
+        self.clock.step_start_frame += frames;
+        if let Some(anchor) = &mut self.plan_anchor_frame {
+            *anchor += frames;
+        }
     }
 
     /// Start a tempo ramp from the audible tempo, landing on `target` after
@@ -1505,6 +1543,20 @@ impl PlaybackEngine {
                             self.renderer
                                 .handle_event(AudioEvent::AllNotesOff { channel: track.channel() });
                         }
+                    }
+                }
+                PlaybackCommand::SetTransportPaused(true) => {
+                    if self.transport_paused_at.is_none() {
+                        self.transport_paused_at = Some(self.frame_counter);
+                        for track in harmonium_core::timeline::TrackId::ALL {
+                            self.renderer
+                                .handle_event(AudioEvent::AllNotesOff { channel: track.channel() });
+                        }
+                    }
+                }
+                PlaybackCommand::SetTransportPaused(false) => {
+                    if let Some(at) = self.transport_paused_at.take() {
+                        self.shift_clock(self.frame_counter - at);
                     }
                 }
                 PlaybackCommand::SetMasterVolume { volume, revision } => {

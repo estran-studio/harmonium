@@ -356,6 +356,11 @@ fn report(command: &EngineCommand, host: &LiveHost) {
         EngineCommand::SetOutputMute(muted) => {
             print_success_msg(&format!("Output {}", if *muted { "muted" } else { "unmuted" }))
         }
+        EngineCommand::SetTransportPaused(paused) => print_success_msg(if *paused {
+            "Transport en pause (les notes jouées sonnent encore)"
+        } else {
+            "Transport relancé"
+        }),
         EngineCommand::StartRecording(format) => {
             print_success_msg(&format!("Recording {format:?} started"));
         }

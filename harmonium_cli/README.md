@@ -73,6 +73,8 @@ set unmute 3
 set route 2 0
 set output mute
 set output unmute
+set transport pause
+set transport play
 set rhythm off
 set harmony on
 set melody off
@@ -95,7 +97,9 @@ PercussionLow=3 et PercussionHigh=4.
 sont rejouées, rien n'est recomposé). `set rhythm|harmony|melody on|off`
 active ou coupe un module de génération. `set route <canal> <banque>` envoie un
 canal vers une banque SoundFont (`-1` = banque 0). `set output mute|unmute`
-coupe la sortie sans arrêter la génération. `set lookahead <n>` règle
+coupe la sortie sans arrêter la génération. `set transport pause|play` arrête
+la musique sur l'échantillon en cours et la relance au même endroit ; les notes
+jouées sonnent encore pendant la pause. `set lookahead <n>` règle
 l'anticipation de génération (minimum 4 mesures).
 
 ### Enregistrement et état

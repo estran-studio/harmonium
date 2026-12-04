@@ -74,6 +74,13 @@ pub enum EngineCommand {
     /// Clear loop region
     ClearLoop,
 
+    /// Transport en pause (`true`) ou en marche (`false`), le flux audio continuant : la tête
+    /// de lecture, les pistes générées et l'horloge de transport s'arrêtent sur l'échantillon en
+    /// cours, les notes jouées (`NoteOn`, poignée MIDI) restent audibles. La reprise repart du
+    /// même échantillon. `LiveHost::pause` arrête au contraire le flux : aucun son, notes jouées
+    /// comprises.
+    SetTransportPaused(bool),
+
     /// Generate a new melody with a fresh random seed.
     /// Resets the entire session to bar 1 with new random content.
     NewMelody,

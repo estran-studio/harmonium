@@ -144,6 +144,12 @@ fn parse_set_command(tokens: &[&str]) -> Result<EngineCommand> {
             _ => Err(anyhow!("Usage: set output <mute|unmute>")),
         },
 
+        "transport" => match value.to_lowercase().as_str() {
+            "pause" => Ok(EngineCommand::SetTransportPaused(true)),
+            "play" => Ok(EngineCommand::SetTransportPaused(false)),
+            _ => Err(anyhow!("Usage: set transport <pause|play>")),
+        },
+
         // === SESSION ===
         "seed" => {
             let seed =
@@ -555,6 +561,15 @@ mod tests {
             Some(EngineCommand::SetOutputMute(false))
         );
         assert!(parse_command("set output half").is_err());
+        assert_eq!(
+            parse_command("set transport pause").ok(),
+            Some(EngineCommand::SetTransportPaused(true))
+        );
+        assert_eq!(
+            parse_command("set transport PLAY").ok(),
+            Some(EngineCommand::SetTransportPaused(false))
+        );
+        assert!(parse_command("set transport stop").is_err());
         assert_eq!(
             parse_command("set lookahead 8").ok(),
             Some(EngineCommand::SetWriteheadLookahead(8))
