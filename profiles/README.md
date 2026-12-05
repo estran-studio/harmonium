@@ -481,8 +481,11 @@ noms sans préfixe :
 - La basse d'un accord slash n'est dans `pitch_classes` que si elle appartient à l'accord
   (`C/E` : `[0, 4, 7]` ; `D/C` : `[2, 6, 9]`, la basse `0` est seulement dans `bass_pc`).
 - `quality = null` : pédale (`pitch_classes` = la hauteur tenue, plus son voisin
-  éventuel) et mesures sans accord joué (intro, outro, harmonie `none` : `root_pc` et
-  `bass_pc` = la tonique de l'air, `pitch_classes` vide).
+  éventuel) et mesures sans accord joué (intro ou outro sans notes de la piste `Chords`,
+  harmonie `none` : `root_pc` et `bass_pc` = la tonique de l'air, `pitch_classes` vide).
+  Une intro (vamp) ou une clôture qui joue la piste `Chords` publie l'accord joué (la
+  tonique de l'air) comme une mesure de forme : qualité, `pitch_classes`, gammes (E16,
+  `TUNING_VERSION` 35).
 - `quality = ""` est la triade majeure ; `"m"` la mineure.
 
 `scale_guidance = true` publie les gammes (`ScaleGuidance`, Lydian Chromatic) pour `loop` et

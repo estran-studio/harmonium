@@ -37,6 +37,10 @@ la basse, motifs de basse) est tirée une fois par air dans le RNG de session, a
 l'intro et le matériel, au lieu d'être dérivée de la mélodie écrite ; tout profil dont
 l'accompagnement tire au sort change de notes d'accompagnement, la mélodie et les ornements du
 premier air non (`specs/019-bibliotheque-accompagnements/s0-graine-accompagnement.md`).
+`TUNING_VERSION = 35` (E16) : une mesure d'intro (vamp) ou de clôture qui joue la piste `Chords`
+publie l'accord joué (qualité, notes de l'accord, gammes si le profil les demande) comme une
+mesure de forme, au lieu de la seule tonique sans qualité ; sans piste `Chords`, le contexte de la
+tonique reste. Les notes ne changent pas.
 
 ## Modules
 

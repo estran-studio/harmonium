@@ -10,7 +10,9 @@ use crate::{
     style_profile::StyleProfile,
 };
 
-/// Version du contrat : 34 (020, Q0) retire le swing léger du rock et du hip-hop,
+/// Version du contrat : 35 (E16) publie l'accord réellement joué par une mesure d'intro (vamp) ou
+/// de clôture qui joue la piste `Chords` (qualité, notes de l'accord, gammes) au lieu de la seule
+/// tonique ; les notes ne changent pas. 34 (020, Q0) retire le swing léger du rock et du hip-hop,
 /// accentue comping et basse des 13 accompagnements prioritaires, tient les grooves
 /// de batterie par phrase et rapproche basse et accords de la batterie.
 /// 33 ajoute A7 (019 : motifs de basse étiquetés et plan de basse tiré à
@@ -28,7 +30,7 @@ use crate::{
 /// probabilistes. S0 (26) tire la graine d'accompagnement une fois par air après la mélodie ;
 /// R1 (25) intègre P1/P2 aux profils `nt_desert`, `isaac_basement`, `isaac_burning` et
 /// `isaac_downpour`.
-pub const TUNING_VERSION: u32 = 34;
+pub const TUNING_VERSION: u32 = 35;
 
 /// Paramètres de réalisation de la mélodie du profil.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
