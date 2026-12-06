@@ -224,3 +224,12 @@ Compte rendu, mesures avant / après et limites : `specs/020-qualite-des-styles/
 - **Mise en place** : basse sur les décalages de la grosse caisse (A6, par pas), accords sur la moyenne caisse claire / timekeeper ; `jitter` basse 0,02 et accords 0,02 pas ; `jitter` de la batterie 0,06 pas (écart-type intra-fichier du GMD) ; égrenage ancré sur la première corde (`anchor = 0`).
 
 <!-- q0:fin -->
+
+## Corrections Q1 (phase 021, `TUNING_VERSION` 37)
+
+Compte rendu, sources et mesures avant / après : `specs/021-sous-styles/q1-corrections.md`. Données seulement.
+
+- **Vélocité de la charleston pédale et de la charleston ouverte** : dans les patterns de `percussion.toml`, `delta_velocity` du coup `pedal` (pas 0) 63 / 65 → 20 et du coup `open` (pas 14) 51 → 3 ; les voix gardent leur niveau (62 et 76) : les deltas de 019 faisaient jouer ces deux coups à 125 et 127 (saturés). Mesuré par le labo : pédale 121 → 80, ouverte 122 → 77 ; cibles : pédale Dubroom 108 / LMD 79 / RWC 84 (GMD 45, hors de la plage des trois autres) soit la médiane 82 ; ouverte GMD 64 / Dubroom 67 / LMD 91 / RWC 113 soit la médiane 79. Écart à la banque : pédale 3,1 → 1,5, ouverte 2,9 → 1,7.
+- **Comping : coups sur les temps 2 et 4** : motifs 8 (médian), 9 (dense) et 10 (clairsemé) dans `comping` et trois phrases dans `profile.toml`, voir le commentaire de la table. Part d'attaques hors temps 0,98 → 0,88 (références 0,58 à 0,68), anticipations 0,29 → 0,27 (références 0,13 à 0,24), notes fantômes 0,19 → 0,14. Un poids deux fois plus fort donnait 0,85 et 0,27 : on s'arrête là pour garder le skank. Distance du comping 1,60 → 1,56 ; de la batterie 1,55 → 1,43.
+
+<!-- q1:fin -->

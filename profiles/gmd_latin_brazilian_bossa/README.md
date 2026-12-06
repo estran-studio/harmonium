@@ -196,3 +196,11 @@ Compte rendu, mesures avant / après et limites : `specs/020-qualite-des-styles/
 - **Mise en place** : basse sur les décalages de la grosse caisse (A6, par pas), accords sur la moyenne caisse claire / timekeeper ; `jitter` basse 0,02 et accords 0,02 pas (celui de la batterie est déjà mesuré) ; égrenage ancré sur la première corde quand le profil en a un (`anchor = 0`).
 
 <!-- q0:fin -->
+
+## Corrections Q1 (phase 021, `TUNING_VERSION` 37)
+
+Compte rendu, sources et mesures avant / après : `specs/021-sous-styles/q1-corrections.md`. Données seulement.
+
+- **Anticipation de l'accord suivant** (basse) : chaque gabarit existe en trois versions qui ne diffèrent que par la dernière note de la mesure : anticipation de la fondamentale de l'accord suivant (poids 4 sur 36), de sa quinte (poids 6) et aucune anticipation (poids 26). Avant, toute mesure se terminait par l'anticipation de la fondamentale (`same_root` 1,00 dans la mesure du labo) ; après : fondamentale 0,12, quinte 0,34, demi-ton 0,09 / 0,09, ton 0,21 / 0,12, autre 0,04, contre LMD / RWC : fondamentale 0,10 / 0,07, quinte 0,28 / 0,31, demi-ton ou ton 0,41 / 0,47. Écart à la banque 4,0 → 1,5 ; distance de la basse 1,08 → 0,98. `passing.none_weight` (599) ne change pas : il règle l'approche des mesures sans anticipation, et la mesure d'approche tombe sur le bon ordre de grandeur. Limite : l'anticipation du « et » du quatre est un idiome de la bossa que les références MIDI n'attestent que sur une mesure sur dix ; William tranche à l'écoute si 28 % de mesures anticipées est trop peu.
+
+<!-- q1:fin -->

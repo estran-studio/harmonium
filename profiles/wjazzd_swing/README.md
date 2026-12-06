@@ -225,3 +225,11 @@ Compte rendu, mesures avant / après et limites : `specs/020-qualite-des-styles/
 - **Mise en place** : basse et accords sans décalage systématique (la batterie n'a aucun décalage par voix ; le retard de +0,2 pas du piano est retiré : aucun instrument ne dérive de la grille plus que la batterie) ; `jitter` 0,02 pas.
 
 <!-- q0:fin -->
+
+## Corrections Q1 (phase 021, `TUNING_VERSION` 37)
+
+Compte rendu, sources et mesures avant / après : `specs/021-sous-styles/q1-corrections.md`. Données seulement.
+
+- **Vélocité du tom** : voix `tom` de `percussion.toml` 40 → 84. Vélocité moyenne des toms mesurée par le labo (distance généré ↔ banque) : 36 → 78 ; cible 80 (médiane de GMD 87, LMD 78, RWC 80) ; écart à la banque 4,0 → 0,33 (distance de la batterie 1,51 → 1,32).
+
+<!-- q1:fin -->

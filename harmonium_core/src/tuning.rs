@@ -10,7 +10,10 @@ use crate::{
     style_profile::StyleProfile,
 };
 
-/// Version du contrat : 35 (E16) publie l'accord réellement joué par une mesure d'intro (vamp) ou
+/// Version du contrat : 37 (021, Q1) rapproche douze profils des mesures du labo (vélocités de
+/// batterie par voix, basse du bossa, crash du rock, comping du reggae et de la soul) : données
+/// seulement ; 36 est réservé au pilote P1 (`gmd_afrocuban`, sous-styles). 35 (E16) publie
+/// l'accord réellement joué par une mesure d'intro (vamp) ou
 /// de clôture qui joue la piste `Chords` (qualité, notes de l'accord, gammes) au lieu de la seule
 /// tonique ; les notes ne changent pas. 34 (020, Q0) retire le swing léger du rock et du hip-hop,
 /// accentue comping et basse des 13 accompagnements prioritaires, tient les grooves
@@ -30,7 +33,7 @@ use crate::{
 /// probabilistes. S0 (26) tire la graine d'accompagnement une fois par air après la mélodie ;
 /// R1 (25) intègre P1/P2 aux profils `nt_desert`, `isaac_basement`, `isaac_burning` et
 /// `isaac_downpour`.
-pub const TUNING_VERSION: u32 = 35;
+pub const TUNING_VERSION: u32 = 37;
 
 /// Paramètres de réalisation de la mélodie du profil.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]

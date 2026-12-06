@@ -187,3 +187,11 @@ Compte rendu, mesures avant / après et limites : `specs/020-qualite-des-styles/
 - **Mise en place** : basse sur les décalages de la grosse caisse (A6, par pas), accords sur la moyenne caisse claire / timekeeper ; `jitter` basse 0,02 et accords 0,02 pas (celui de la batterie est déjà mesuré) ; égrenage ancré sur la première corde quand le profil en a un (`anchor = 0`).
 
 <!-- q0:fin -->
+
+## Corrections Q1 (phase 021, `TUNING_VERSION` 37)
+
+Compte rendu, sources et mesures avant / après : `specs/021-sous-styles/q1-corrections.md`. Données seulement.
+
+- **Vélocité des toms et de la charleston ouverte** : voix `tom_high` 48 → 108, `tom_low` 60 → 120, `open` 54 → 118 de `percussion.toml` (les toms ne jouent que dans les relances, aux deltas de -32 à 0 ; la charleston ouverte aux deltas de -19 à -1). Mesuré par le labo : toms 37 → 94, charleston ouverte 34 → 91 ; cibles : toms GMD 105 / LMD 90, charleston ouverte GMD 98 / LMD 92 / RWC 99. Écart à la banque : toms 4,0 → 0,73, charleston ouverte 4,0 → 0,44 ; distance de la batterie 1,56 → 1,34.
+
+<!-- q1:fin -->

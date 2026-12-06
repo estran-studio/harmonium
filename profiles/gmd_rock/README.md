@@ -245,3 +245,11 @@ Compte rendu, mesures avant / après et limites : `specs/020-qualite-des-styles/
 - **Mise en place** : basse sur les décalages de la grosse caisse (A6, par pas), accords sur la moyenne caisse claire / timekeeper ; `jitter` basse 0,02 et accords 0,02 pas ; `jitter` de la batterie 0,07 pas (écart-type intra-fichier du GMD) ; égrenage ancré sur la première corde (`anchor = 0`).
 
 <!-- q0:fin -->
+
+## Corrections Q1 (phase 021, `TUNING_VERSION` 37)
+
+Compte rendu, sources et mesures avant / après : `specs/021-sous-styles/q1-corrections.md`. Données seulement.
+
+- **Crash** : voix `crash` (note 49, vélocité 85, moyenne du GMD) et coups probabilistes aux pas 0 (0,17), 4 (0,08), 8 (0,06), 10 (0,05), 12 (0,06) et 14 (0,07) de tous les patterns de densité 1 et 2 (probabilités par pas du GMD rock 4/4 droit ; la densité 0 reste le timekeeper seul). Mesuré par le labo : 0 → 0,32 coup par mesure (GMD 0,55, LMD 0,55, RWC 0,74) ; vélocité 82 (85 / 93 / 99). Écart à la banque 3,7 → 1,9 ; distance de la batterie 1,42 → 1,39. Les pas faibles du GMD viennent aussi des relances, que la table ne peut pas placer : le nombre reste sous la cible.
+
+<!-- q1:fin -->

@@ -114,3 +114,11 @@ Compte rendu, mesures avant / après et limites : `specs/020-qualite-des-styles/
 - **Mise en place** : basse et accords sans décalage systématique (la batterie n'a aucun décalage par voix ; le retard de +0,2 pas du piano est retiré : aucun instrument ne dérive de la grille plus que la batterie) ; `jitter` 0,02 pas.
 
 <!-- q0:fin -->
+
+## Corrections Q1 (phase 021, `TUNING_VERSION` 37)
+
+Compte rendu, sources et mesures avant / après : `specs/021-sous-styles/q1-corrections.md`. Données seulement.
+
+- **Vélocité des toms et de la charleston pédale** : voix `tom` 41 → 70 et `pedal` 58 → 74 de `percussion.toml`. Mesuré par le labo : toms 44 → 73, pédale 53 → 68 ; cibles LMD (seule source de la couche) 102 et 86, donc **moitié de l'écart** : LMD est séquencé, ses vélocités sont celles d'un fichier et non d'un batteur. Écart à la banque : toms 4,0 → 2,8, pédale 2,9 → 1,6 ; distance de la batterie 2,40 → 2,27.
+
+<!-- q1:fin -->

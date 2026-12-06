@@ -41,6 +41,9 @@ premier air non (`specs/019-bibliotheque-accompagnements/s0-graine-accompagnemen
 publie l'accord joué (qualité, notes de l'accord, gammes si le profil les demande) comme une
 mesure de forme, au lieu de la seule tonique sans qualité ; sans piste `Chords`, le contexte de la
 tonique reste. Les notes ne changent pas.
+`TUNING_VERSION = 37` (021, Q1) : données de douze profils d'accompagnement (vélocités de batterie
+par voix, basse du bossa, crash du rock, comping du reggae et de la soul), aucun changement de
+schéma ni de moteur ; 36 est réservé au pilote P1 (`gmd_afrocuban`).
 
 ## Modules
 
