@@ -447,6 +447,18 @@ impl LiveHost {
                 self.composer.clear_session_variants();
                 self.restart_session()
             }
+            EngineCommand::ForceSessionVariantNamedAtBoundary { group, name } => {
+                self.composer.force_session_variant_named_at_boundary(&group, &name)?;
+                self.publish()?;
+                self.stage_after_seek();
+                Ok(())
+            }
+            EngineCommand::RedrawSessionVariants { keep_groups } => {
+                self.composer.redraw_session_variants(&keep_groups)?;
+                self.publish()?;
+                self.stage_after_seek();
+                Ok(())
+            }
             EngineCommand::NewMelody => {
                 self.composer.new_melody();
                 self.restart_session()

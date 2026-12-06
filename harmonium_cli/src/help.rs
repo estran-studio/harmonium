@@ -63,6 +63,14 @@ pub fn print_help() {
                 "Impose la variante de session (indice ou nom dans [[session.variants]]) au groupe, quelle que soit la graine",
             ),
             ("variant clear", "Rend les groupes de session au tirage de la graine"),
+            (
+                "variant next <groupe> <nom>",
+                "Change la variante du groupe à la prochaine frontière de chorus, sans repartir de la mesure 1",
+            ),
+            (
+                "variant redraw [groupe…]",
+                "Retire au hasard les groupes d'habillage (sauf ceux listés) à la prochaine frontière de chorus",
+            ),
             ("seed <u64>", "Fixe le seed de session et régénère depuis la mesure 1"),
             ("seed new", "Tire un nouveau seed au hasard et repart de la mesure 1"),
         ],
@@ -172,6 +180,9 @@ pub fn print_command_help(command: &str) {
             println!("variant <groupe> <indice|nom> : impose la variante `indice` (ou de ce nom) de [[session.variants]] au groupe,");
             println!("quelle que soit la graine ; les autres groupes gardent leur tirage. Rejoue depuis la mesure 1.");
             println!("variant clear : rend tous les groupes au tirage de la graine.");
+            println!("variant next <groupe> <nom> : change la variante à la prochaine frontière de chorus, sans rejeu ;");
+            println!("refusé si le groupe règle le tempo, la tonalité, l'arc ou des presets Odin.");
+            println!("variant redraw [groupe…] : retire au hasard les groupes d'habillage, sauf ceux listés, à la même frontière.");
         }
 
         "intensity" => {

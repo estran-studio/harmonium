@@ -132,6 +132,25 @@ pub enum EngineCommand {
     /// Rend tous les groupes de session au tirage de la graine ; rejoue depuis la mesure 1.
     ClearSessionVariants,
 
+    /// Change à chaud la variante du groupe `group` (désignée par son nom), à la frontière de
+    /// chorus (ou d'air) qui suit la tête de lecture : la tête, le tempo, la tonalité, les mesures
+    /// déjà jouées et celles d'avant la frontière ne bougent pas, sans rejeu depuis la mesure 1 ;
+    /// les mesures déjà composées à partir de la frontière sont recomposées avec la nouvelle
+    /// habillage (instrument, voicings, registre, tags, énergie de base). Le choix reste imposé
+    /// aux prochaines graines, comme `ForceSessionVariantNamed`. Refusée si le groupe règle le
+    /// tempo, la tonalité, l'arc ou des presets Odin (ces groupes ne se changent qu'avec
+    /// `ForceSessionVariantNamed`, depuis la mesure 1), si le nom ou le groupe est inconnu, si le
+    /// profil n'a pas de variantes, ou avant la première mesure composée.
+    ForceSessionVariantNamedAtBoundary { group: String, name: String },
+
+    /// Retire au hasard, à la même frontière et sans rejeu, la variante de chaque groupe
+    /// d'habillage hors `keep_groups` (« nouvelle variante ») ; un groupe retiré change toujours
+    /// de variante. Les groupes qui règlent le tempo, la tonalité, l'arc ou des presets Odin ne
+    /// sont jamais retirés. Le tirage n'est pas imposé aux prochaines graines. Refusée si un
+    /// groupe de `keep_groups` est inconnu, si aucun groupe n'est à retirer, si le profil n'a pas
+    /// de variantes, ou avant la première mesure composée.
+    RedrawSessionVariants { keep_groups: Vec<String> },
+
     // === UTILITY ===
     /// Back to the active profile's defaults (emotions, direct tempo, swing,
     /// meter), no loop, no imposed audible tempo; replays from bar 1 with

@@ -2165,6 +2165,21 @@ nom : tempo, kit et arc d'une variante de groupe que `SetBpm` seul n'impose pas,
 graine ; les autres groupes gardent leur tirage (flux dérivés par groupe) ; rejeu depuis la mesure 1.
 Un changement de profil retire les variantes imposées.
 
+**Changer une variante à chaud** (E19) : `ForceSessionVariantNamedAtBoundary { group, name }` et
+`RedrawSessionVariants { keep_groups }` ; REPL : `variant next <groupe> <nom>`, `variant redraw [groupe…]`. Le
+changement prend effet à la première mesure qui ouvre un chorus (une passe de la forme) ou un air après la tête de
+lecture, **sans rejeu** : la tête, la graine, le tempo, la tonalité et les mesures d'avant la frontière ne bougent
+pas ; les mesures déjà composées à partir de la frontière sont jetées (`DropFrom`, nouvelle époque) et recomposées
+avec le nouvel habillage, sur les mêmes airs (mélodie, harmonie et graines gardées, RNG intacte). Le seek rejoue le
+changement à la même mesure. `RedrawSessionVariants` retire au hasard chaque groupe hors `keep_groups` (une variante
+autre que celle en vigueur, graine de session gardée) ; un groupe dont une variante règle `bpm`, `tonality`, `arc`
+ou des zones `odin` n'est jamais retiré et est **refusé** par la commande nommée (il se change avec
+`ForceSessionVariantNamed`, depuis la mesure 1). Refus (rien n'est changé) : groupe ou nom inconnu, groupe couplé,
+aucun groupe à retirer, profil sans variantes, aucune mesure encore composée. Le choix nommé reste imposé aux
+prochaines graines (comme `ForceSessionVariantNamed`) ; un tirage au hasard n'est pas imposé. Un nouveau changement
+à la même frontière part du tirage en vigueur (les changements se cumulent) ; un changement plus proche remplace
+ceux prévus plus loin. Compte rendu : `specs/019-bibliotheque-accompagnements/e19-variante-a-chaud.md`.
+
 ## Difficulté de la mélodie (`[melody.difficulty]`, phase 019 E10)
 
 Section optionnelle de `[melody]`, absente des profils distribués : sans elle le flux est celui
