@@ -228,6 +228,12 @@ comping = [
   { weight = 4, tag = "dense", hits = [{ step = 2, duration = 2, velocity = 81, direction = "up" }, { step = 3, duration = 1, velocity = 32, direction = "up" }, { step = 6, duration = 2, velocity = 89, direction = "up" }, { step = 7, duration = 1, velocity = 32, direction = "up" }, { step = 10, duration = 2, velocity = 81, direction = "up" }, { step = 11, duration = 1, velocity = 32, direction = "up" }, { step = 14, duration = 2, velocity = 89, direction = "up" }, { step = 15, duration = 1, velocity = 32, direction = "up" }] },
   # 7 dense : skank et gratté sur le temps 4
   { weight = 2, tag = "dense", hits = [{ step = 2, duration = 2, velocity = 83, direction = "up" }, { step = 6, duration = 2, velocity = 91, direction = "up" }, { step = 10, duration = 2, velocity = 83, direction = "up" }, { step = 12, duration = 2, velocity = 42, direction = "down" }, { step = 14, duration = 2, velocity = 91, direction = "up" }] },
+  # 8 medium : coups sur les temps 2 et 4 (pas 4 et 12) et leurs contretemps (pas 6 et 14), Q1 (021) : voir le commentaire ci-dessous
+  { weight = 4, tag = "medium", hits = [{ step = 4, duration = 2, velocity = 68, direction = "down" }, { step = 6, duration = 2, velocity = 89, direction = "up" }, { step = 12, duration = 2, velocity = 68, direction = "down" }, { step = 14, duration = 2, velocity = 89, direction = "up" }] },
+  # 9 dense : skank sur tous les contretemps et coups sur les temps 2 et 4
+  { weight = 3, tag = "dense", hits = [{ step = 2, duration = 2, velocity = 81, direction = "up" }, { step = 4, duration = 2, velocity = 70, direction = "down" }, { step = 6, duration = 2, velocity = 89, direction = "up" }, { step = 10, duration = 2, velocity = 81, direction = "up" }, { step = 12, duration = 2, velocity = 70, direction = "down" }, { step = 14, duration = 2, velocity = 89, direction = "up" }] },
+  # 10 sparse : coups sur les temps 2 et 4 seuls (pas 4 et 12)
+  { weight = 2, tag = "sparse", hits = [{ step = 4, duration = 4, velocity = 70, direction = "down" }, { step = 12, duration = 4, velocity = 70, direction = "down" }] },
 ]
 
 [accompaniment.chords.spread]
@@ -304,6 +310,33 @@ weight = 3
 tag = "dense"
 at = "part_end"
 motifs = [6, 3]
+
+# Q1 (021) : le comping n'était que du skank sur les contretemps (part d'attaques hors temps 0,98, anticipations 0,29). Les
+# références du labo (distance généré <-> banque, 021/L3) attaquent aussi les temps 2 et 4 (pas 4 et 12) : Dubroom 0,80 et 0,82,
+# RWC 1,14 et 1,07 (plusieurs attaques par pas), LMD 0,60 et 0,68, contre 0,33 / 0,34 au temps 1 et 3 (Dubroom) ; part
+# d'attaques hors temps 0,58 à 0,68, anticipations 0,13 à 0,24. Les motifs 8, 9 et 10 ajoutent ces coups ; les phrases ci-dessous
+# les placent dans un peu plus d'un quart des mesures médianes, un septième des denses et la moitié des phrases clairsemées de
+# deux mesures sur quatre (le chorus d'exposition garde surtout le skank). Mesuré par le labo : part hors temps 0,98 -> 0,88,
+# anticipations 0,29 -> 0,27 ; un poids deux fois plus fort ne gagne presque plus (0,85, 0,27) et éloigne du skank.
+[[accompaniment.chords.phrases]]
+weight = 4
+tag = "medium"
+motifs = [8, 3, 8, 4]
+
+[[accompaniment.chords.phrases]]
+weight = 3
+tag = "medium"
+motifs = [8, 8]
+
+[[accompaniment.chords.phrases]]
+weight = 4
+tag = "dense"
+motifs = [9, 6, 9, 7]
+
+[[accompaniment.chords.phrases]]
+weight = 3
+tag = "sparse"
+motifs = [10, 0, 10, 0]
 
 [instruments]
 melody_program = 0
