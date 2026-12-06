@@ -201,6 +201,7 @@ impl Desk {
             EngineCommand::SetBpm(bpm) => self.imposed_bpm = Some(*bpm),
             EngineCommand::ResetBpm => self.imposed_bpm = None,
             EngineCommand::SetSwing(swing) => self.imposed_swing = Some(*swing),
+            EngineCommand::ClearSwing => self.imposed_swing = None,
             EngineCommand::SetStyleProfile(_) => {
                 self.imposed_bpm = None;
                 self.imposed_swing = None;

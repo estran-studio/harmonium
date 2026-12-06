@@ -59,6 +59,7 @@ impl HarmoniumCompleter {
                 "output",
                 "lookahead",
                 "seed",
+                "density",
             ],
             record_formats: vec!["wav", "midi", "musicxml"],
         }

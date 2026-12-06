@@ -39,6 +39,7 @@ style valse_quebecoise
 style profiles/mon_style
 percussion 0|1|2
 intensity 0.8
+set density 0.7
 seed 42
 seed new
 emotion
@@ -60,6 +61,7 @@ recommence à la mesure 1 avec la même graine.
 set bpm 230
 reset bpm
 swing 0.6
+swing clear
 tempo 200 8
 tempo off
 beat
@@ -87,7 +89,9 @@ seek 2 soft
 `set bpm` modifie le tempo nominal des prochaines mesures ; `tempo` pilote
 le tempo audible à la prochaine pulse ou par rampe de N pulses (40–300 BPM).
 `reset bpm` retire la surcharge nominale. Le swing est borné à 0,5–0,75 et
-ignoré par la grille composée. `beat` lit `BeatInfo` ; Entrée, Échap, q ou
+ignoré par la grille composée ; `swing clear` le rend au profil (courbe selon le
+tempo). `set density` règle la densité de texture, `0..1` (rendue au défaut par `style`
+et `reset`). `beat` lit `BeatInfo` ; Entrée, Échap, q ou
 Ctrl+C reviennent au REPL. Les pistes sont Melody=0, Chords=1, Bass=2,
 PercussionLow=3 et PercussionHigh=4.
 

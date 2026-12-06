@@ -39,6 +39,10 @@ pub fn print_help() {
             ("beat", "Métronome visuel calé sur BeatInfo (Entrée/Échap/q/Ctrl+C pour sortir)"),
             ("swing <0.5-0.75>", "Swing des croches (0.5 = droit ; effet à la prochaine mesure)"),
             (
+                "swing clear",
+                "Rend le swing au profil (courbe selon le tempo) ; effet à la prochaine mesure",
+            ),
+            (
                 "tempo <bpm> [pulses]",
                 "Rampe vers le tempo audible (défaut : saut, moteur borné à 40–300)",
             ),
@@ -53,6 +57,10 @@ pub fn print_help() {
             (
                 "percussion <0|1|2>",
                 "Densité de percussion (0 = grave seule ; 1 = standard ; 2 = ornée)",
+            ),
+            (
+                "set density <0..1>",
+                "Densité de texture (accords, basse, percussion selon le profil) ; effet à la prochaine mesure",
             ),
             (
                 "intensity <0..1>",
@@ -165,6 +173,10 @@ pub fn print_command_help(command: &str) {
                 "transport".green()
             );
             println!("  {}  - Writehead lookahead in bars (minimum 4)", "lookahead".green());
+            println!(
+                "  {}  - Texture density (0-1), read by the profile's density curves",
+                "density".green()
+            );
             println!("  {}  - Session seed (see also: seed new)", "seed".green());
         }
 
@@ -233,12 +245,17 @@ pub fn print_command_help(command: &str) {
             println!();
             println!("{}", "SYNTAX:".bold());
             println!("  swing <0.5-0.75>");
+            println!("  swing clear");
             println!();
             println!("0.5 = droit, 0.6 ≈ swing marqué. Hors plage : borné et signalé.");
             println!("Prend effet à la prochaine mesure générée.");
             println!(
                 "Le rapport demandé vaut pour toutes les pistes et l'emporte sur la courbe de swing \
-                 selon le tempo du profil (jusqu'à `reset` ou à un autre profil)."
+                 selon le tempo du profil (jusqu'à `swing clear`, `reset` ou à un autre profil)."
+            );
+            println!(
+                "`swing clear` rend le swing au profil (courbe selon le tempo, ou rapport de la \
+                 variante de session), sans repartir de la mesure 1."
             );
             println!();
             println!("{}", "EXAMPLES:".bold());
