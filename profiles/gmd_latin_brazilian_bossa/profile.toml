@@ -157,9 +157,16 @@ high = 45
 walk_low = 28
 walk_high = 53
 
+# Q1 (021) : chaque gabarit existe en trois versions, qui ne diffèrent que par la dernière note de la mesure : anticipation de
+# la FONDAMENTALE de l'accord suivant (poids 4 sur 36, 11 % des mesures), anticipation de sa QUINTE (poids 6, 17 %) et aucune
+# anticipation (poids 26, 72 % : la dernière note est celle du gabarit, ou l'approche chromatique / diatonique de `passing`).
+# Cible : la distribution d'« approche de l'accord suivant » mesurée par le labo (distance généré <-> banque, 021/L3 : LMD et
+# RWC, quinte 0,28 à 0,31, même fondamentale 0,07 à 0,10 ; WJazzD LATIN : même fondamentale 0,09), contre 1,00 de même
+# fondamentale quand toute mesure se terminait par l'anticipation.
+
 # 1. Bossa classique : fondamentale, quinte au « et » du deux, fondamentale au trois, anticipation au pas 14.
 [[accompaniment.bass.templates]]
-weight = 5
+weight = 2
 bars = 1
 rhythm = [
   { step = 0, duration = 6, velocity = 103 },
@@ -169,11 +176,32 @@ rhythm = [
 cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }]
 pickup = { when = "bar_end", lead = 2, duration = 2, velocity = 80 }
 
-# 2. Deux temps : fondamentale puis quinte (`fifth_if_held` : la basse de l'accord si l'accord change au temps 3), tenues
-#    de trois noires, anticipation au pas 14 (WJazzD LATIN : mesures
-#    « halves » 8 %, « half_quarters » 19 %, compatibles avec des tenues : la source ne les distingue pas des noires).
 [[accompaniment.bass.templates]]
 weight = 3
+bars = 1
+rhythm = [
+  { step = 0, duration = 6, velocity = 103 },
+  { step = 6, duration = 2, velocity = 75 },
+  { step = 8, duration = 6, velocity = 87 },
+]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }]
+pickup = { when = "bar_end", degree = "fifth", lead = 2, duration = 2, velocity = 80 }
+
+[[accompaniment.bass.templates]]
+weight = 12
+bars = 1
+rhythm = [
+  { step = 0, duration = 6, velocity = 103 },
+  { step = 6, duration = 2, velocity = 75 },
+  { step = 8, duration = 6, velocity = 87 },
+]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }]
+
+# 2. Deux temps : fondamentale puis quinte (`fifth_if_held` : la basse de l'accord si l'accord change au temps 3), tenues
+#    de trois noires (WJazzD LATIN : mesures
+#    « halves » 8 %, « half_quarters » 19 %, compatibles avec des tenues : la source ne les distingue pas des noires).
+[[accompaniment.bass.templates]]
+weight = 1
 bars = 1
 rhythm = [
   { step = 0, duration = 8, velocity = 103 },
@@ -182,9 +210,28 @@ rhythm = [
 cycle = [{ degree = "root" }, { degree = "fifth_if_held" }]
 pickup = { when = "bar_end", lead = 2, duration = 2, velocity = 80 }
 
-# 3. Quatre attaques : un, « et » du deux, trois, quatre (quinte), puis l'anticipation.
 [[accompaniment.bass.templates]]
 weight = 2
+bars = 1
+rhythm = [
+  { step = 0, duration = 8, velocity = 103 },
+  { step = 8, duration = 6, velocity = 85 },
+]
+cycle = [{ degree = "root" }, { degree = "fifth_if_held" }]
+pickup = { when = "bar_end", degree = "fifth", lead = 2, duration = 2, velocity = 80 }
+
+[[accompaniment.bass.templates]]
+weight = 8
+bars = 1
+rhythm = [
+  { step = 0, duration = 8, velocity = 103 },
+  { step = 8, duration = 6, velocity = 85 },
+]
+cycle = [{ degree = "root" }, { degree = "fifth_if_held" }]
+
+# 3. Quatre attaques : un, « et » du deux, trois, quatre (quinte), puis l'anticipation éventuelle.
+[[accompaniment.bass.templates]]
+weight = 1
 bars = 1
 rhythm = [
   { step = 0, duration = 6, velocity = 103 },
@@ -194,6 +241,29 @@ rhythm = [
 ]
 cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }]
 pickup = { when = "bar_end", lead = 2, duration = 2, velocity = 80 }
+
+[[accompaniment.bass.templates]]
+weight = 1
+bars = 1
+rhythm = [
+  { step = 0, duration = 6, velocity = 103 },
+  { step = 6, duration = 2, velocity = 73 },
+  { step = 8, duration = 4, velocity = 87 },
+  { step = 12, duration = 2, velocity = 70 },
+]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }]
+pickup = { when = "bar_end", degree = "fifth", lead = 2, duration = 2, velocity = 80 }
+
+[[accompaniment.bass.templates]]
+weight = 6
+bars = 1
+rhythm = [
+  { step = 0, duration = 6, velocity = 103 },
+  { step = 6, duration = 2, velocity = 73 },
+  { step = 8, duration = 4, velocity = 87 },
+  { step = 12, duration = 2, velocity = 70 },
+]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }]
 
 # Approche d'un changement d'accord : parts mesurées de WJazzD LATIN (approche de la dernière note de la mesure d'avant un
 # changement à la barre, c'est-à-dire du temps 4 : changement à la barre, 1 205 événements, 22 solos) ; une règle par
