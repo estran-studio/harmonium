@@ -2053,6 +2053,8 @@ tirée). Bornes : 64 variantes, 16 groupes, 16 arcs nommés.
 | `comping`, `percussion` | 0..=8 `{ tag, weight }` | Tags de repli pour le comping (motifs et phrases) et la batterie (patterns, phrases, relances) : le chorus d'un arc qui déclare les siens passe devant |
 | `arc` | nom d'un arc de `[arcs]` | Remplace `[arc]` pour la session |
 | `intensity`, `density` | 0..=2 | Multiplicateurs de base de l'intensité et de la densité lues par `dynamics`, comme ceux de l'arc (intensité × densité de session × celles du chorus) ; ni le tempo ni la mélodie |
+| `clave` | `three_two`, `two_three`, `either` ; exige `[clave]` | Sens de la clave de la session (phase 021, plus bas) |
+| `when` | `{ groupe = ["nom", …] }`, groupes cités précédents | Condition de tirage de la variante (phase 021, plus bas) |
 
 **Orchestration par chorus.** `instruments = { … }` dans une variante de **l'arc** (étape ou
 `fall`) remplace les programmes à partir de la première mesure du chorus, par-dessus ceux de la
@@ -2099,6 +2101,83 @@ Fixture de contrat : `tests/fixtures/profiles/grille_habillage/` (blues de douze
 chorus, arc et phrases ; 23 variantes en neuf groupes, 3 456 habillages) ; tests :
 `harmonium_core/tests/session_variants_tests.rs`, `harmonium_host/tests/session_orchestration_tests.rs`.
 Compte rendu : [`specs/019-bibliotheque-accompagnements/a2-habillage.md`](../specs/019-bibliotheque-accompagnements/a2-habillage.md).
+
+### Sous-styles : groupes exposés, couplage et clave de variante (phase 021, M1)
+
+Un style iReal ou un choix de l'utilisateur désigne souvent une **variante** d'un style existant
+(« Son », « Cha-Cha-Chá », « Bolero », « Mambo »). Règle de découpe : un **nouveau profil** quand la
+variante change le mètre, les pas par mesure, la courbe de swing ou toutes les banques de motifs ;
+sinon un **sous-style**, c'est-à-dire une variante d'un groupe de session déclaré exposé. Trois
+champs, tous optionnels (un profil qui n'en déclare aucun donne les mêmes flux, dumps et rendus
+qu'avant) :
+
+```toml
+# session.toml
+exposed = ["sous_style", "clave"]     # groupes que l'hôte peut proposer et imposer
+
+[[variants]]
+group = "sous_style"
+name = "bolero"                       # nom obligatoire et unique dans un groupe exposé
+[[variants]]
+group = "sous_style"
+name = "mambo"
+
+[[variants]]                          # tirable seulement si sous_style a retenu « bolero »
+group = "tempo"
+name = "lent"
+when = { sous_style = ["bolero"] }
+bpm = [70.0, 90.0]
+[[variants]]
+group = "tempo"
+name = "vif"
+when = { sous_style = ["mambo"] }
+bpm = [160.0, 200.0]
+
+[[variants]]
+group = "clave"
+name = "deux_trois"
+clave = "two_three"                   # remplace [clave].direction pour la session
+```
+
+| Champ | Règle | Erreur (chemin) |
+|---|---|---|
+| `[session] exposed = ["groupe", …]` | chaque nom est un groupe de `[[variants]]`, sans doublon ; chaque variante d'un groupe exposé a un `name` non vide et unique dans le groupe. Public et sérialisé (`StyleProfile.session.exposed`) pour l'hôte : **le moteur ne lit rien d'autre** de cette liste (aucun nom de style ni de groupe dans l'algorithme) | `session.exposed[i]` (groupe inconnu ou doublon), `session.variants[v].name` (nom vide ou dupliqué) |
+| `when = { groupe = ["nom", …] }` (variante) | le groupe cité **précède** celui de la variante dans l'ordre d'apparition (tirage en un passage) ; liste non vide de noms existants dans ce groupe. Plusieurs groupes cités : **tous** doivent concorder (ET), les noms d'un groupe sont des alternatives (OU) | `session.variants[v].when.<groupe>` |
+| couverture | pour **toute combinaison** des variantes des groupes cités par un groupe (y compris celles qu'une imposition peut atteindre hors condition), au moins une variante du groupe est tirable ; le produit est borné à **1 024** combinaisons par groupe | `session.variants[v].when` (la première variante conditionnelle du groupe ; le message donne la combinaison) |
+| `clave = "three_two" \| "two_three" \| "either"` (variante) | exige `[clave]` dans le profil ; revendiqué comme tout champ (deux groupes ne la règlent pas, plusieurs variantes d'un même groupe oui) | `session.variants[v].clave` |
+
+**Tirage.** Les groupes se tirent dans l'ordre d'apparition. Pour un groupe, le moteur retient les
+variantes **tirables** (celles dont le `when` est satisfait par les variantes déjà retenues, tirées
+**ou imposées**) et tire parmi elles, poids conservés (somme en `u64`), sur le flux ChaCha8 du
+groupe : le flux est celui de la graine, sans tirage de RNG de plus. Sans `when`, toutes les
+variantes sont tirables et le tirage est identique, bit pour bit, à celui d'avant. Une variante
+**imposée** (`ForceSessionVariant*`) l'emporte toujours, même hors de sa condition ; les groupes qui
+en dépendent se retirent parmi leurs variantes tirables. Imposer une variante ne déplace aucun
+autre tirage, sauf ceux des groupes dont un `when` cite le groupe imposé.
+
+**Clave de variante.** La variante tirée (ou imposée) remplace `[clave].direction` pour toute la
+session, partout où la clave est lue : comping, batterie et cadre des phrases (`clave = "three" |
+"two"` d'une phrase). `either` d'une variante tire le sens par air comme `[clave] direction =
+"either"`. Aucun changement dans le callback audio.
+
+**Qui gagne.**
+
+| Réglage | Sans commande de l'hôte | Commande de l'hôte, qui l'emporte |
+|---|---|---|
+| variante d'un groupe | tirée parmi les variantes **tirables** (`when` satisfait par les groupes précédents) | `ForceSessionVariant` / `ForceSessionVariantNamed` : la variante imposée, même hors de sa condition ; `ClearSessionVariants` rend au tirage |
+| groupes dépendants d'un groupe imposé | tirés parmi leurs variantes tirables selon la variante imposée | imposés eux aussi : l'imposition de l'hôte l'emporte sur la condition |
+| sens de la clave | `clave` de la variante tirée, sinon `[clave].direction` | imposer la variante du groupe qui règle `clave` |
+| tempo, tonalité, swing | comme plus haut : la variante tirée règle (`bpm`, `tonality`, `swing`) | `SetBpm`, `[fixed_tonality]`, `SetSwing` l'emportent sur la variante, quel que soit son groupe |
+
+Côté hôte (D6, hors dépôt) : lire `StyleProfile.session.exposed` puis, pour chaque groupe exposé,
+les `name` de ses variantes (`session.variants` filtrées par `group`) ; libellés traduits côté hôte
+(`styles.<id>.variants.<groupe>.<nom>`) ; imposer par `ForceSessionVariantNamed { group, name }`.
+Un groupe exposé qui dépend d'un autre (`when`) reste imposable seul ; imposer le groupe cité
+d'abord garde la combinaison cohérente.
+
+Fixture de contrat : `tests/fixtures/profiles/grille_sous_styles/` (cinq groupes : `sous_style`,
+`tempo`, `energie`, `kit`, `clave`) ; tests : `harmonium_core/tests/sous_styles_tests.rs`. Compte
+rendu : [`specs/021-sous-styles/m1-moteur.md`](../specs/021-sous-styles/m1-moteur.md).
 
 ## Manques de schéma comblés (phase 019, A7)
 

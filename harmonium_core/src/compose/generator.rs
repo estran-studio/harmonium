@@ -340,6 +340,18 @@ impl TuneGenerator {
         &self.forced_variants
     }
 
+    /// Clave de la session : `[clave]` du profil, dont le sens est celui de la variante tirée
+    /// quand elle en règle un. Sert au comping, à la batterie et aux phrases de la session.
+    fn session_clave(&self) -> Option<Clave> {
+        self.profile.clave.map(|clave| Clave {
+            direction: self
+                .session
+                .as_deref()
+                .and_then(SessionDraw::clave)
+                .unwrap_or(clave.direction),
+        })
+    }
+
     /// Variantes de session tirées pour la graine ; `None` tant qu'aucune mesure n'est générée
     /// et pour un profil sans `[[session.variants]]`.
     #[must_use]
@@ -745,7 +757,7 @@ impl TuneGenerator {
                 let (tiling, rank) = comping_tiling(
                     &self.profile.form,
                     &a.chords,
-                    self.profile.clave.as_ref(),
+                    self.session_clave().as_ref(),
                     tune.accompaniment_seed,
                     self.performed_bar(&position),
                     tags,
@@ -1546,7 +1558,7 @@ impl TuneGenerator {
             let performed = self.performed_bar(position);
             let (window, rank, part) = phrasing_frame(
                 form,
-                self.profile.clave.as_ref(),
+                self.session_clave().as_ref(),
                 tune.accompaniment_seed,
                 performed,
                 PERCUSSION_PHRASES,
@@ -1916,7 +1928,7 @@ impl TuneGenerator {
         let (tiling, rank) = comping_tiling(
             &self.profile.form,
             &harmony.chords,
-            self.profile.clave.as_ref(),
+            self.session_clave().as_ref(),
             tune.accompaniment_seed,
             bar_in_tour,
             tags,

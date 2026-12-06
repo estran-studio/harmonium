@@ -1,0 +1,102 @@
+# Habillage par graine de la fixture sous-styles (phase 021) : groupes exposés, couplage `when`,
+# clave de session. Valeurs d'exercice, aucune mesure de corpus. Kit : banque 128, programmes de
+# percussion du kit GM de GeneralUser GS (32 jazz, 40 balais).
+#
+# Ordre des groupes : sous_style, tempo, energie, kit, clave (un groupe ne cite que ceux qui le
+# précèdent). Le groupe `sous_style` est tiré le premier, puis le tempo parmi ses variantes
+# tirables, etc. Seuls `sous_style` et `clave` sont exposés à l'hôte.
+
+exposed = ["sous_style", "clave"]
+
+# Le sous-style ne règle rien lui-même : il conditionne les autres groupes.
+[[variants]]
+group = "sous_style"
+name = "bolero"
+weight = 1
+
+[[variants]]
+group = "sous_style"
+name = "mambo"
+weight = 1
+
+[[variants]]
+group = "sous_style"
+name = "son"
+weight = 2
+
+# Tempo : plages disjointes (l'écart dépasse la courbe de `dynamics`).
+[[variants]]
+group = "tempo"
+name = "lent"
+weight = 1
+when = { sous_style = ["bolero"] }
+bpm = [70.0, 90.0]
+
+[[variants]]
+group = "tempo"
+name = "vif"
+weight = 1
+when = { sous_style = ["mambo"] }
+bpm = [160.0, 200.0]
+
+[[variants]]
+group = "tempo"
+name = "moyen"
+weight = 1
+when = { sous_style = ["son", "mambo"] }
+bpm = [100.0, 120.0]
+
+# Énergie : « douce » ne va qu'avec un tempo lent ou moyen d'un bolero ou d'un son, « forte » ne
+# va qu'avec un mambo ou un son ; « normale » n'a pas de condition (couvre toutes les combinaisons).
+[[variants]]
+group = "energie"
+name = "douce"
+weight = 1
+when = { sous_style = ["bolero", "son"], tempo = ["lent", "moyen"] }
+intensity = 0.6
+
+[[variants]]
+group = "energie"
+name = "forte"
+weight = 1
+when = { sous_style = ["mambo", "son"] }
+intensity = 1.4
+
+[[variants]]
+group = "energie"
+name = "normale"
+weight = 1
+intensity = 1.0
+
+# Kit : les balais exigent un tempo lent.
+[[variants]]
+group = "kit"
+name = "balais"
+weight = 1
+when = { tempo = ["lent"] }
+instruments = { percussion_program = 40 }
+
+[[variants]]
+group = "kit"
+name = "jazz"
+weight = 1
+instruments = { percussion_program = 32 }
+
+# Sens de la clave de la session : remplace `[clave].direction` (`either` dans le profil).
+[[variants]]
+group = "clave"
+name = "trois_deux"
+weight = 1
+clave = "three_two"
+
+[[variants]]
+group = "clave"
+name = "deux_trois"
+weight = 1
+clave = "two_three"
+
+[[variants]]
+group = "clave"
+name = "libre"
+weight = 1
+clave = "either"

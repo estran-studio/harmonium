@@ -120,8 +120,10 @@ pub enum EngineCommand {
     SetIntensity(f32),
 
     /// Impose la variante `index` (de `[[session.variants]]` du profil) au groupe `group`,
-    /// quelle que soit la graine ; les autres groupes gardent leur tirage. Rejoue depuis la
-    /// mesure 1. Refusée si l'indice est inconnu ou d'un autre groupe.
+    /// quelle que soit la graine, même hors du `when` de la variante ; les autres groupes
+    /// gardent leur tirage, sauf ceux dont un `when` cite `group` (ils se retirent parmi leurs
+    /// variantes tirables). Rejoue depuis la mesure 1. Refusée si l'indice est inconnu ou d'un
+    /// autre groupe.
     ForceSessionVariant { group: String, index: usize },
 
     /// Comme `ForceSessionVariant`, la variante étant désignée par son nom (`name` de

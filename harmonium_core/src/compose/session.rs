@@ -23,12 +23,23 @@
 //! | tonalité et mode | ceux de la variante, au premier air de la session | `[fixed_tonality]` (donc une grille utilisateur transposée par lui) l'emporte : la variante est ignorée |
 //! | swing | celui de la variante | `SetSwing` l'emporte |
 //! | programmes, voicings, registre, tags, arc, intensité, densité | ceux de la variante | aucune commande de l'hôte ne les touche ; un profil de l'hôte sans variante ne les tire pas |
+//! | sens de la clave | celui de la variante (`clave`), sinon `[clave].direction` ; `either` se tire par air | `ForceSessionVariant*` sur le groupe qui règle `clave` |
+//! | variante d'un groupe | tirée parmi les variantes **tirables** (`when` satisfait par les groupes déjà retenus) | `ForceSessionVariant*` l'emporte, même hors de sa condition ; les groupes qui en dépendent se retirent |
+//!
+//! **Sous-styles** (phase 021) : `[session] exposed = ["groupe", …]` publie les groupes que l'hôte
+//! peut proposer et imposer (le moteur n'en fait rien d'autre que valider : groupes existants,
+//! variantes nommées de façon unique) ; `when = { groupe = ["nom", …] }` sur une variante la rend
+//! tirable seulement si chaque groupe cité, **qui précède** dans l'ordre d'apparition, a retenu
+//! l'un de ces noms (le tirage reste en un passage). Le tirage d'un groupe choisit, sur le flux
+//! du groupe, parmi les variantes tirables, poids conservés : sans `when`, ce sont toutes les
+//! variantes et le flux est celui d'avant. Imposer une variante ne déplace aucun tirage, sauf
+//! ceux des groupes dont une variante cite le groupe imposé.
 //!
 //! Le tirage vient du RNG injecté (deux entiers de 32 bits, **seulement si le profil a des
 //! variantes** : sans elles le flux est celui d'avant), puis de flux ChaCha8 dérivés de cette
 //! graine, un par groupe : le seek et le rejeu retrouvent la même variante.
 
-use std::collections::{BTreeMap, HashMap, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 use rand::SeedableRng;
 use rand_chacha::ChaCha8Rng;
@@ -37,6 +48,7 @@ use serde::{Deserialize, Serialize};
 use super::{
     accomp_profile::{ChordVoicing, require},
     arc::{ArcVariant, ChorusArc, TagWeight, validate_tags},
+    phrase::ClaveDirection,
 };
 use crate::{
     algo::RngCore,
@@ -58,6 +70,8 @@ pub const MAX_REGISTER_OCTAVES: i8 = 1;
 
 const GROUP_STREAM: u64 = 0x5345_4752;
 const TEMPO_STREAM: u64 = 0x5345_5450;
+/// Nombre maximal de combinaisons des variantes des groupes cités par les `when` d'un groupe.
+pub const MAX_WHEN_COMBINATIONS: usize = 1024;
 
 const DEFAULT_GROUP: &str = "main";
 
@@ -221,6 +235,14 @@ pub struct SessionVariant {
     /// s'il en déclare un, passe devant.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub percussion_density: Option<u8>,
+    /// Condition de tirage : `{ groupe = ["nom", …] }`, la variante n'est tirable que si chaque
+    /// groupe cité (qui précède dans l'ordre d'apparition) a retenu, tiré ou imposé, l'un des
+    /// noms listés. Une variante imposée par l'hôte l'emporte même hors de sa condition.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub when: BTreeMap<String, Vec<String>>,
+    /// Sens de la clave de la session : remplace `[clave].direction` (exige `[clave]`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub clave: Option<ClaveDirection>,
 }
 
 impl Default for SessionVariant {
@@ -245,6 +267,8 @@ impl Default for SessionVariant {
             intensity: None,
             density: None,
             percussion_density: None,
+            when: BTreeMap::new(),
+            clave: None,
         }
     }
 }
@@ -299,6 +323,9 @@ impl SessionVariant {
         if self.percussion_density.is_some() {
             claim("percussion_density", "percussion_density".into());
         }
+        if self.clave.is_some() {
+            claim("clave", "clave".into());
+        }
         claims
     }
 }
@@ -307,6 +334,11 @@ impl SessionVariant {
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct ProfileSession {
+    /// Groupes que l'hôte peut proposer à l'utilisateur et imposer (`ForceSessionVariantNamed`).
+    /// Le moteur ne s'en sert que pour valider (groupes existants, variantes nommées de façon
+    /// unique) ; c'est une donnée publiée pour l'hôte.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub exposed: Vec<String>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub variants: Vec<SessionVariant>,
     /// Arcs que les variantes nomment (même schéma que `[arc]`).
@@ -350,6 +382,7 @@ pub struct SessionDraw {
     accompaniment: Option<AccompanimentParams>,
     odin: BTreeMap<TrackId, OdinTrackSpec>,
     arc: Option<String>,
+    clave: Option<ClaveDirection>,
     base: Option<SessionBase>,
 }
 
@@ -400,6 +433,13 @@ impl SessionDraw {
     #[must_use]
     pub fn arc_name(&self) -> Option<&str> {
         self.arc.as_deref()
+    }
+
+    /// Sens de la clave imposé par la variante tirée : remplace `[clave].direction` pour la
+    /// session.
+    #[must_use]
+    pub const fn clave(&self) -> Option<ClaveDirection> {
+        self.clave
     }
 
     /// Spécification Odin tirée pour `track`, si une variante la remplace.
@@ -516,8 +556,9 @@ impl ProfileSession {
     }
 
     /// Comme [`Self::draw`], avec des variantes imposées `(groupe, indice)` : le groupe garde la
-    /// variante imposée au lieu de tirer. Les flux de tirage sont dérivés du groupe : imposer
-    /// une variante ne déplace aucun autre tirage (tempo de plage compris).
+    /// variante imposée au lieu de tirer, même hors de son `when`. Les flux de tirage sont
+    /// dérivés du groupe : imposer une variante ne déplace aucun autre tirage (tempo de plage
+    /// compris), sauf ceux des groupes dont le `when` cite le groupe imposé.
     #[must_use]
     pub fn draw_forced(
         &self,
@@ -536,6 +577,7 @@ impl ProfileSession {
             accompaniment: None,
             odin: BTreeMap::new(),
             arc: None,
+            clave: None,
             base: None,
         };
         let (mut intensity, mut density) = (None, None);
@@ -545,6 +587,7 @@ impl ProfileSession {
             Vec<TagWeight>,
             Vec<TagWeight>,
         ) = Default::default();
+        let mut retained: HashMap<&str, usize> = HashMap::new();
         for (group_index, group) in self.groups().into_iter().enumerate() {
             let members: Vec<(usize, &SessionVariant)> = self
                 .variants
@@ -552,19 +595,30 @@ impl ProfileSession {
                 .enumerate()
                 .filter(|(_, variant)| variant.group == group)
                 .collect();
-            let weights: Vec<u32> = members.iter().map(|(_, variant)| variant.weight).collect();
+            // Tirables : celles dont le `when` est satisfait par les groupes déjà retenus. Un
+            // profil validé en garde au moins une ; sans `when`, ce sont toutes les variantes.
+            let drawable: Vec<(usize, &SessionVariant)> = members
+                .iter()
+                .copied()
+                .filter(|(_, variant)| self.permits(variant, &retained))
+                .collect();
+            let pool = if drawable.is_empty() { &members } else { &drawable };
+            let weights: Vec<u32> = pool.iter().map(|(_, variant)| variant.weight).collect();
             let picked = pick(&weights, mix(mix(seed, GROUP_STREAM), group_index as u64));
+            // Une variante imposée l'emporte, même hors de sa condition.
             let (index, variant) = forced
                 .iter()
                 .rev()
                 .find(|(name, _)| name == group)
                 .and_then(|(_, index)| members.iter().copied().find(|(i, _)| i == index))
-                .unwrap_or(members[picked]);
+                .unwrap_or(pool[picked]);
+            retained.insert(group, index);
             draw.drawn.push(DrawnVariant {
                 group: group.to_owned(),
                 index,
                 name: variant.name.clone(),
             });
+            draw.clave = variant.clave.or(draw.clave);
             if let Some(tempo) = variant.bpm {
                 draw.tempo = Some(match tempo {
                     SessionTempo::Fixed(bpm) => bpm,
@@ -749,6 +803,11 @@ impl ProfileSession {
                 format!("{field}.percussion_density"),
                 "niveau de densité dans 0..2 requis",
             )?;
+            require(
+                variant.clave.is_none() || profile.clave.is_some(),
+                format!("{field}.clave"),
+                "section [clave] requise",
+            )?;
             for (name, value) in [("intensity", variant.intensity), ("density", variant.density)] {
                 require(
                     value.is_none_or(|value| value.is_finite() && (0.0..=2.0).contains(&value)),
@@ -768,6 +827,145 @@ impl ProfileSession {
                         format!("{field}.{name}"),
                         format!("déjà réglé par le groupe « {other} » : un champ, un seul groupe"),
                     ));
+                }
+            }
+        }
+        self.validate_exposed()?;
+        self.validate_when()?;
+        Ok(())
+    }
+
+    /// Vrai si `variant` est tirable : chaque groupe cité par son `when` a retenu l'un des noms
+    /// listés (`retained` : groupe → indice de la variante retenue).
+    fn permits(&self, variant: &SessionVariant, retained: &HashMap<&str, usize>) -> bool {
+        variant.when.iter().all(|(group, names)| {
+            retained
+                .get(group.as_str())
+                .is_some_and(|&index| names.contains(&self.variants[index].name))
+        })
+    }
+
+    /// `exposed` : groupes existants, sans doublon, dont chaque variante a un nom non vide et
+    /// unique dans le groupe.
+    fn validate_exposed(&self) -> Result<(), ProfileError> {
+        let groups = self.groups();
+        let mut seen = HashSet::new();
+        for (e, group) in self.exposed.iter().enumerate() {
+            let field = format!("session.exposed[{e}]");
+            require(
+                groups.contains(&group.as_str()),
+                &field,
+                "groupe inconnu dans session.variants",
+            )?;
+            require(seen.insert(group.as_str()), &field, "groupe déjà exposé")?;
+            let mut names = HashSet::new();
+            for (v, variant) in self.variants.iter().enumerate().filter(|(_, v)| v.group == *group)
+            {
+                let name = format!("session.variants[{v}].name");
+                if variant.name.is_empty() {
+                    return Err(ProfileError::new(
+                        name,
+                        format!("nom requis : le groupe « {group} » est exposé ({field})"),
+                    ));
+                }
+                if !names.insert(variant.name.as_str()) {
+                    return Err(ProfileError::new(
+                        name,
+                        format!(
+                            "nom « {} » déjà pris dans le groupe exposé « {group} » ({field})",
+                            variant.name
+                        ),
+                    ));
+                }
+            }
+        }
+        Ok(())
+    }
+
+    /// `when` : groupes cités qui précèdent, noms existants, et, pour chaque combinaison des
+    /// variantes des groupes cités par un groupe (une imposition peut atteindre chacune), au
+    /// moins une variante du groupe reste tirable.
+    fn validate_when(&self) -> Result<(), ProfileError> {
+        let groups = self.groups();
+        let rank = |group: &str| groups.iter().position(|g| *g == group);
+        for (v, variant) in self.variants.iter().enumerate() {
+            let own = rank(&variant.group);
+            for (cited, names) in &variant.when {
+                let field = format!("session.variants[{v}].when.{cited}");
+                let Some(cited_rank) = rank(cited) else {
+                    return Err(ProfileError::new(field, "groupe inconnu dans session.variants"));
+                };
+                require(
+                    Some(cited_rank) < own,
+                    &field,
+                    "le groupe cité doit précéder celui de la variante dans l'ordre d'apparition",
+                )?;
+                require(!names.is_empty(), &field, "au moins un nom requis")?;
+                for name in names {
+                    if !self.variants.iter().any(|w| w.group == *cited && w.name == *name) {
+                        return Err(ProfileError::new(
+                            field,
+                            format!("aucune variante « {name} » dans le groupe « {cited} »"),
+                        ));
+                    }
+                }
+            }
+        }
+        for group in &groups {
+            let members: Vec<usize> =
+                (0..self.variants.len()).filter(|&i| self.variants[i].group == *group).collect();
+            let cited: BTreeSet<&str> = members
+                .iter()
+                .flat_map(|&i| self.variants[i].when.keys().map(String::as_str))
+                .collect();
+            let Some(&first) = members.iter().find(|&&i| !self.variants[i].when.is_empty()) else {
+                continue;
+            };
+            let field = format!("session.variants[{first}].when");
+            let pools: Vec<Vec<usize>> = cited
+                .iter()
+                .map(|c| {
+                    (0..self.variants.len()).filter(|&i| self.variants[i].group == *c).collect()
+                })
+                .collect();
+            let combinations = pools.iter().try_fold(1_usize, |n, pool| n.checked_mul(pool.len()));
+            require(
+                combinations.is_some_and(|n| n <= MAX_WHEN_COMBINATIONS),
+                &field,
+                "trop de combinaisons des groupes cités (au plus 1024 par groupe)",
+            )?;
+            let mut counter = vec![0_usize; pools.len()];
+            loop {
+                let retained: HashMap<&str, usize> = cited
+                    .iter()
+                    .zip(&pools)
+                    .zip(&counter)
+                    .map(|((name, pool), &at)| (*name, pool[at]))
+                    .collect();
+                if !members.iter().any(|&i| self.permits(&self.variants[i], &retained)) {
+                    let state: Vec<String> = cited
+                        .iter()
+                        .map(|c| format!("{c} = {}", self.variants[retained[c]].name))
+                        .collect();
+                    return Err(ProfileError::new(
+                        field,
+                        format!(
+                            "aucune variante tirable du groupe « {group} » quand {}",
+                            state.join(", ")
+                        ),
+                    ));
+                }
+                let mut digit = 0;
+                while digit < counter.len() {
+                    counter[digit] += 1;
+                    if counter[digit] < pools[digit].len() {
+                        break;
+                    }
+                    counter[digit] = 0;
+                    digit += 1;
+                }
+                if digit == counter.len() {
+                    break;
                 }
             }
         }
