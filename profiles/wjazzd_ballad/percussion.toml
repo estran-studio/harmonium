@@ -32,7 +32,7 @@ track = "PercussionLow"
 [[voices]]
 name = "pedal"
 note = 44
-velocity = 58
+velocity = 74
 track = "PercussionHigh"
 
 [[voices]]
@@ -62,7 +62,7 @@ track = "PercussionHigh"
 [[voices]]
 name = "tom"
 note = 43
-velocity = 41
+velocity = 70
 track = "PercussionHigh"
 
 [[patterns]]
