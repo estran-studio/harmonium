@@ -306,6 +306,8 @@ fn parse_variant_command(tokens: &[&str]) -> Result<EngineCommand> {
         ["redraw", keep @ ..] => Ok(EngineCommand::RedrawSessionVariants {
             keep_groups: keep.iter().map(|group| (*group).to_owned()).collect(),
         }),
+        // `next` est réservé : `variant next kit` (nom manquant) est une erreur, pas le groupe « next ».
+        ["next", ..] => Err(anyhow!("Usage: variant next <groupe> <nom>")),
         [group, variant] => Ok(match variant.parse::<usize>() {
             Ok(index) => EngineCommand::ForceSessionVariant { group: (*group).to_owned(), index },
             Err(_) => EngineCommand::ForceSessionVariantNamed {
