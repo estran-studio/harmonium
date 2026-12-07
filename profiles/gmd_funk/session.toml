@@ -122,21 +122,25 @@ group = "kit"
 name = "electronique"
 instruments = { percussion_bank = 128, percussion_program = 24 }
 
+# Famille de voicings du comping. Q2 (021) : triades serrées et structure supérieure (tierce et septième ensemble 0,47 et
+# 0,42 contre 0,99 pour la coquille et 0,74 pour les notes guides) ; drop 2 gardé ; coquille et notes guides retirées. Voir
+# `specs/021-sous-styles/q1-corrections.md`, section Q2.
 [[variants]]
 group = "voicing"
-name = "notes_guides"
-weight = 3
-voicing = "guide_tones"
+name = "triades"
+weight = 4
+voicing = "close_triad"
 
 [[variants]]
 group = "voicing"
-name = "shell"
-weight = 2
-voicing = "shell"
+name = "structure_superieure"
+weight = 3
+voicing = "upper_structure"
 
 [[variants]]
 group = "voicing"
 name = "drop_2"
+weight = 1
 voicing = "drop2"
 
 [[variants]]
