@@ -1,5 +1,5 @@
-//! R2-styles : l'habillage par graine des neuf profils `gmd_*` (rock, pop, hip-hop, soul, reggae, disco, afrobeat, funk,
-//! New Orleans), observé dans le flux de `MeasureSnapshot` (principe VI) : « New seed » doit changer le tempo, la tonalité,
+//! R2-styles : l'habillage par graine des dix profils `gmd_*` (rock, pop, hip-hop, soul, reggae, disco, afrobeat, funk,
+//! New Orleans, country), observé dans le flux de `MeasureSnapshot` (principe VI) : « New seed » doit changer le tempo, la tonalité,
 //! les instruments, le kit et la famille de voicings, dans les bornes du style, et l'hôte garde la main.
 use std::collections::BTreeSet;
 
@@ -12,7 +12,7 @@ use rand_chacha::ChaCha8Rng;
 
 type TestResult<T = ()> = Result<T, Box<dyn std::error::Error>>;
 
-const IDS: [&str; 9] = [
+const IDS: [&str; 10] = [
     "gmd_rock",
     "gmd_pop",
     "gmd_hiphop",
@@ -22,6 +22,7 @@ const IDS: [&str; 9] = [
     "gmd_afrobeat",
     "gmd_funk",
     "gmd_neworleans_funk_secondline",
+    "gmd_country",
 ];
 /// Rapport de swing de la source : droit seulement (Q0, phase 020, a retiré le swing léger du GMD).
 const SWINGS: [f32; 1] = [0.5];

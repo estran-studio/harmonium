@@ -1,0 +1,323 @@
+# Habillage par graine de `gmd_country` (A2) : un tirage par groupe, les groupes se combinent (151200 habillages possibles). GÉNÉRÉ par
+# `specs/021-sous-styles/n1/generer.py`.
+#
+# Groupe `sous_style` (celui à exposer à l'hôte après la fusion de 021, avec `exposed = ["sous_style"]` ; ici variantes ordinaires
+# nommées, base `main`) : tempo (centiles 10 et 90 des tempos nominaux des styles Band-in-a-Box du groupe) et étiquettes de basse,
+# de comping et de batterie. Les autres groupes sont indépendants (manque connu : un kit « power » peut tomber sur une ballade ;
+# le couplage `when` de 021/M1 les rendra conditionnels).
+#
+# Mesuré : les plages de tempo, les poids de `sous_style` (parts de pièces de la banque, relevées pour les petits groupes).
+# Règles de métier : tonalités courantes du country à la guitare, programmes (GeneralUser GS, banque 0, tous vérifiés dans le `phdr` :
+# 25 acier, 27 claire, 0 piano, 3 honky-tonk, 105 banjo ; basses 32, 33, 34 ; kits 0 standard, 8 room, 40 balais, 16 power),
+# kits, voicings, registre, énergie, arcs. Aucune zone Odin. Le tempo de l'hôte (`SetBpm`), son swing et son `[fixed_tonality]`
+# gagnent sur la variante.
+
+[[variants]]
+group = "sous_style"
+name = "contemporary"
+weight = 6
+bpm = [90.0, 140.0]
+comping = [{ tag = "contemporary" }]
+percussion = [{ tag = "contemporary" }]
+bass = [{ tag = "contemporary" }]
+
+[[variants]]
+group = "sous_style"
+name = "two_step"
+weight = 2
+bpm = [100.0, 165.0]
+comping = [{ tag = "two_step" }]
+percussion = [{ tag = "two_step" }]
+bass = [{ tag = "two_step" }]
+
+[[variants]]
+group = "sous_style"
+name = "ballad"
+weight = 2
+bpm = [70.0, 120.0]
+comping = [{ tag = "ballad" }]
+percussion = [{ tag = "ballad" }]
+bass = [{ tag = "ballad" }]
+
+[[variants]]
+group = "sous_style"
+name = "bluegrass"
+weight = 1
+bpm = [85.0, 165.0]
+comping = [{ tag = "bluegrass" }]
+percussion = [{ tag = "bluegrass" }]
+bass = [{ tag = "bluegrass" }]
+
+[[variants]]
+group = "sous_style"
+name = "train_beat"
+weight = 1
+bpm = [110.0, 135.0]
+comping = [{ tag = "train_beat" }]
+percussion = [{ tag = "train_beat" }]
+bass = [{ tag = "train_beat" }]
+
+[[variants]]
+group = "tonalite"
+name = "sol_ionian"
+weight = 3
+tonality = { key = 7, mode = "ionian" }
+
+[[variants]]
+group = "tonalite"
+name = "do_ionian"
+weight = 3
+tonality = { key = 0, mode = "ionian" }
+
+[[variants]]
+group = "tonalite"
+name = "re_ionian"
+weight = 3
+tonality = { key = 2, mode = "ionian" }
+
+[[variants]]
+group = "tonalite"
+name = "la_ionian"
+weight = 3
+tonality = { key = 9, mode = "ionian" }
+
+[[variants]]
+group = "tonalite"
+name = "mi_ionian"
+weight = 2
+tonality = { key = 4, mode = "ionian" }
+
+[[variants]]
+group = "tonalite"
+name = "fa_ionian"
+weight = 1
+tonality = { key = 5, mode = "ionian" }
+
+[[variants]]
+group = "tonalite"
+name = "sib_ionian"
+weight = 1
+tonality = { key = 10, mode = "ionian" }
+
+[[variants]]
+group = "comping"
+name = "acier"
+weight = 4
+instruments = { chords_program = 25 }
+
+[[variants]]
+group = "comping"
+name = "claire"
+weight = 3
+instruments = { chords_program = 27 }
+
+[[variants]]
+group = "comping"
+name = "piano"
+weight = 2
+instruments = { chords_program = 0 }
+
+[[variants]]
+group = "comping"
+name = "honky_tonk"
+weight = 1
+instruments = { chords_program = 3 }
+
+[[variants]]
+group = "comping"
+name = "banjo"
+weight = 1
+instruments = { chords_program = 105 }
+
+[[variants]]
+group = "basse"
+name = "acoustique"
+weight = 3
+instruments = { bass_program = 32 }
+
+[[variants]]
+group = "basse"
+name = "doigts"
+weight = 3
+instruments = { bass_program = 33 }
+
+[[variants]]
+group = "basse"
+name = "mediator"
+weight = 2
+instruments = { bass_program = 34 }
+
+[[variants]]
+group = "kit"
+name = "standard"
+weight = 3
+instruments = { percussion_bank = 128, percussion_program = 0 }
+
+[[variants]]
+group = "kit"
+name = "room"
+weight = 2
+instruments = { percussion_bank = 128, percussion_program = 8 }
+
+[[variants]]
+group = "kit"
+name = "balais"
+weight = 2
+instruments = { percussion_bank = 128, percussion_program = 40 }
+
+[[variants]]
+group = "kit"
+name = "power"
+weight = 1
+instruments = { percussion_bank = 128, percussion_program = 16 }
+
+[[variants]]
+group = "voicing"
+name = "triades_serrees"
+weight = 5
+voicing = "close_triad"
+
+[[variants]]
+group = "voicing"
+name = "triades_fixes"
+weight = 2
+voicing = "fixed_triad"
+
+[[variants]]
+group = "voicing"
+name = "ouvert"
+weight = 1
+voicing = "open"
+
+[[variants]]
+group = "registre"
+name = "normal"
+weight = 4
+
+[[variants]]
+group = "registre"
+name = "haut"
+register_octaves = { Chords = 1 }
+
+[[variants]]
+group = "energie"
+name = "doux"
+intensity = 0.85
+density = 0.85
+
+[[variants]]
+group = "energie"
+name = "normal"
+weight = 2
+
+[[variants]]
+group = "energie"
+name = "fort"
+intensity = 1.15
+density = 1.1
+
+[[variants]]
+group = "arc"
+name = "defaut"
+weight = 3
+
+[[variants]]
+group = "arc"
+name = "orchestre"
+weight = 2
+arc = "orchestre"
+
+[[variants]]
+group = "arc"
+name = "direct"
+arc = "direct"
+
+[[variants]]
+group = "arc"
+name = "montee"
+arc = "montee"
+
+[arcs.orchestre]
+repeat_from = 1
+
+[[arcs.orchestre.stages]]
+choruses = 1
+variants = [
+  { weight = 1, intensity = 0.65, density = 0.9, percussion_density = 0, instruments = { chords_program = 25 } },
+]
+
+[[arcs.orchestre.stages]]
+choruses = 2
+variants = [
+  { weight = 2, intensity = 1.0, percussion_density = 1 },
+  { weight = 1, intensity = 1.1, density = 1.1, percussion_density = 2 },
+]
+
+[[arcs.orchestre.stages]]
+choruses = 1
+variants = [
+  { intensity = 1.35, density = 1.3, percussion_density = 2, instruments = { chords_program = 27, percussion_bank = 128, percussion_program = 8 }, breaks = [{ start = -2, bars = 2, chance = 0.5, tracks = ["Chords", "Bass"], keep_steps = [0] }] },
+]
+
+[[arcs.orchestre.fall]]
+intensity = 0.5
+density = 0.5
+percussion_density = 0
+instruments = { chords_program = 25 }
+breaks = [{ start = -2, bars = 2, tracks = ["Chords", "Bass"], keep_steps = [0] }]
+
+[arcs.direct]
+repeat_from = 1
+
+[[arcs.direct.stages]]
+choruses = 2
+variants = [
+  { weight = 2, intensity = 0.9, percussion_density = 1 },
+  { weight = 1, intensity = 1.0, percussion_density = 1 },
+]
+
+[[arcs.direct.stages]]
+choruses = 1
+variants = [
+  { intensity = 1.25, density = 1.25, percussion_density = 2, breaks = [{ start = -1, bars = 1, chance = 0.5, tracks = ["Chords", "Bass"] }] },
+]
+
+[[arcs.direct.fall]]
+intensity = 0.8
+density = 0.7
+percussion_density = 1
+breaks = [{ start = -1, bars = 1, tracks = ["Chords", "Bass"], keep_steps = [0] }]
+
+[arcs.montee]
+repeat_from = 1
+
+[[arcs.montee.stages]]
+choruses = 1
+variants = [
+  { intensity = 0.55, density = 0.8, percussion_density = 0 },
+]
+
+[[arcs.montee.stages]]
+choruses = 1
+variants = [
+  { intensity = 0.8, density = 1.0, percussion_density = 1 },
+]
+
+[[arcs.montee.stages]]
+choruses = 1
+variants = [
+  { intensity = 1.0, density = 1.1, percussion_density = 1 },
+]
+
+[[arcs.montee.stages]]
+choruses = 1
+variants = [
+  { intensity = 1.3, density = 1.3, percussion_density = 2, instruments = { chords_program = 27, percussion_bank = 128, percussion_program = 8 } },
+]
+
+[[arcs.montee.fall]]
+intensity = 0.45
+density = 0.5
+percussion_density = 0
+instruments = { chords_program = 25 }
+breaks = [{ start = -2, bars = 2, tracks = ["Chords", "Bass"], keep_steps = [0] }]
