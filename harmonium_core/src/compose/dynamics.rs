@@ -242,6 +242,17 @@ impl StyleDynamics {
         ] {
             curve.validate(name, min, max)?;
         }
+        // Monter l'énergie n'adoucit aucune piste : une courbe de vélocité ne décroît pas.
+        for (name, curve) in [
+            ("melody_velocity", &self.melody_velocity),
+            ("chords_velocity", &self.chords_velocity),
+            ("bass_velocity", &self.bass_velocity),
+            ("percussion_velocity", &self.percussion_velocity),
+        ] {
+            if curve.0.windows(2).any(|p| p[1][1] < p[0][1]) {
+                return Err(format!("{name}: vélocité non décroissante avec l'intensité requise"));
+            }
+        }
         if self.color.is_empty() {
             return Err("color: palette vide".into());
         }

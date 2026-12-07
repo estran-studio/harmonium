@@ -20,6 +20,7 @@ use super::{
     mode::Mode,
     percussion::{
         PercussionPattern, PercussionPatternPlan, draw_percussion_humanize, percussion_notes,
+        percussion_notes_with_extra,
     },
     phrase::{Clave, Slot, Window},
     plan::{BarRole, ImposedRole, TunePlan},
@@ -35,7 +36,7 @@ use crate::{
         rewrite::{GrammarStyle, SteedmanGrammar},
     },
     ornaments::BarContext,
-    params::MusicalParams,
+    params::{MusicalParams, NEUTRAL_PERCUSSION_DENSITY},
     theory::{
         PitchClass,
         chord::Chord,
@@ -1514,6 +1515,147 @@ impl TuneGenerator {
         }
     }
 
+    /// Niveau de batterie imposé par l'arc ou la session, décalé du réglage de l'hôte : le niveau
+    /// neutre de l'hôte laisse celui de l'arc, un cran de plus ou de moins le déplace d'autant
+    /// (borné à `0..=2`). Sans ce décalage, le cadran de l'hôte ne s'entendrait pas pendant les
+    /// chorus qui fixent leur niveau.
+    fn shifted_percussion_level(&self, arc_level: u8) -> u8 {
+        let host = i16::from(self.musical_params.percussion_density);
+        let shifted = i16::from(arc_level) + host - i16::from(NEUTRAL_PERCUSSION_DENSITY);
+        shifted.clamp(0, 2) as u8
+    }
+
+    /// Notes de percussion (grave, aiguë) de la mesure au niveau `density`, **distinctes** de
+    /// celles du niveau inférieur : quand un niveau rendrait la mesure à l'identique (ses coups
+    /// en plus sont probabilistes et le tirage de la mesure les laisse tomber), le coup
+    /// probabiliste le plus probable du pattern sonne. Un changement de cran de l'hôte
+    /// s'entend ainsi à la mesure recomposée, sur tous les profils.
+    fn audible_percussion_bar(
+        &self,
+        tune: &ActiveTune,
+        position: &TunePosition,
+        steps: usize,
+        arc: Option<&ArcBar<'_>>,
+        density: u8,
+        active: [bool; 2],
+    ) -> (Vec<TimelineNote>, Vec<TimelineNote>) {
+        // Seules les voix qui sonnent comptent pour décider que deux niveaux se confondent.
+        let heard = |(low, high): (Vec<TimelineNote>, Vec<TimelineNote>)| {
+            (if active[0] { low } else { Vec::new() }, if active[1] { high } else { Vec::new() })
+        };
+        let plain = self.percussion_bar(tune, position, steps, arc, density, false);
+        if density == 0 {
+            return plain;
+        }
+        let below = self.audible_percussion_bar(tune, position, steps, arc, density - 1, active);
+        if heard(plain.clone()) != heard(below) {
+            return plain;
+        }
+        self.percussion_bar(tune, position, steps, arc, density, true)
+    }
+
+    /// Notes de percussion (grave, aiguë) de la mesure au niveau `density` : phrase de la table,
+    /// relance, puis pattern de l'arc ou du plan. `with_extra` : voir `percussion_notes_with_extra`.
+    fn percussion_bar(
+        &self,
+        tune: &ActiveTune,
+        position: &TunePosition,
+        steps: usize,
+        arc: Option<&ArcBar<'_>>,
+        density: u8,
+        with_extra: bool,
+    ) -> (Vec<TimelineNote>, Vec<TimelineNote>) {
+        let slot = self.profile.form.unique_offset(position.part.0) + position.bar_in_part - 1;
+        let humanize = &tune.percussion_humanize[slot];
+        let is_cadence = self.profile.form.phrase_end(
+            position.part.0,
+            position.bar_in_part - 1,
+            tune.plan.bar_role(self.performed_bar(position)).role,
+        );
+        let table = &self.tuning.profile.percussion;
+        let render = if with_extra { percussion_notes_with_extra } else { percussion_notes };
+        let tags = arc.map_or(&[][..], ArcBar::percussion_tags);
+        let form = &self.profile.form;
+        // Phrases de batterie de la passe de la partie et relance de fin de phrase : tirées
+        // sans état depuis la graine d'accompagnement (la mesure se rejoue après un seek).
+        let performed = self.performed_bar(position);
+        let (window, rank, part) = phrasing_frame(
+            form,
+            self.profile.clave.as_ref(),
+            tune.accompaniment_seed,
+            performed,
+            PERCUSSION_PHRASES,
+        );
+        let tiling = if table.is_phrased() {
+            table.phrase_tiling(window, &form.parts[part].name, density, tags)
+        } else {
+            Vec::new()
+        };
+        let has_fills = table.has_fills(density);
+        // Une relance de la forme (fin de phrase du profil) mesure la distance à la fin de
+        // phrase précédente ; elle ne sert qu'aux mesures hors des phrases de la table.
+        let form_phrase_end = |end: usize| {
+            form.phrase_end(part, end, tune.plan.bar_role(performed - rank + end).role)
+        };
+        let fill = has_fills
+            .then(|| {
+                table.fill_covering(window, rank, density, tags, &tiling, |end| {
+                    form_phrase_end(end).then(|| {
+                        let start =
+                            (0..end).rev().find(|&e| form_phrase_end(e)).map_or(0, |e| e + 1);
+                        end + 1 - start
+                    })
+                })
+            })
+            .flatten();
+        // Une mesure de cadence garde son pattern ; ailleurs la phrase de la table, puis
+        // l'arc (patterns de ses tags), puis le choix ordinaire. Une banque de relances
+        // remplace le pattern de cadence de la densité.
+        let cadence_pattern = is_cadence && !has_fills;
+        let replaced = cadence_pattern && table.has_cadence_pattern(density);
+        let phrased = tiling
+            .get(rank)
+            .copied()
+            .flatten()
+            .filter(|_| !replaced)
+            .map(|slot| table.phrase_pattern(slot));
+        let tagged = arc.filter(|_| !replaced && phrased.is_none()).and_then(|arc| {
+            table.tagged_pattern(
+                &form.parts[position.part.0].name,
+                density,
+                arc.percussion_tags(),
+                arc.percussion_seed(position.part.0, density.min(2)),
+            )
+        });
+        let pattern = phrased.or(tagged).unwrap_or_else(|| {
+            tune.percussion_plan.pattern(
+                table,
+                position.part.0,
+                position.tour,
+                density,
+                cadence_pattern,
+            )
+        });
+        let chance = chance_seed(tune.accompaniment_seed, performed as u64);
+        let (mut percussion_low_notes, mut percussion_high_notes) =
+            render(table, pattern, steps, humanize, chance);
+        if let Some((fill, bar)) = fill {
+            // La relance reprend le pattern à son pas de départ (première mesure) ou le
+            // remplace (mesures suivantes).
+            let from = if bar == 0 { fill.start_step } else { 0 };
+            let overlay = PercussionPattern::new(density, fill.bars[bar].hits.clone());
+            let (low, high) = render(table, &overlay, steps, humanize, chance);
+            for (notes, played) in
+                [(&mut percussion_low_notes, low), (&mut percussion_high_notes, high)]
+            {
+                notes.retain(|note| note.start_step < from);
+                notes.extend(played);
+                notes.sort_by_key(|note| note.start_step);
+            }
+        }
+        (percussion_low_notes, percussion_high_notes)
+    }
+
     fn fill_percussion(
         &mut self,
         tune: &ActiveTune,
@@ -1525,100 +1667,23 @@ impl TuneGenerator {
         let percussion_low_active = self.track_active(TrackId::PercussionLow, position);
         let percussion_high_active = self.track_active(TrackId::PercussionHigh, position);
         if percussion_low_active || percussion_high_active {
-            let slot = self.profile.form.unique_offset(position.part.0) + position.bar_in_part - 1;
-            let humanize = &tune.percussion_humanize[slot];
-            let is_cadence = self.profile.form.phrase_end(
-                position.part.0,
-                position.bar_in_part - 1,
-                tune.plan.bar_role(self.performed_bar(position)).role,
+            let density = arc
+                .and_then(ArcBar::percussion_level)
+                .map(|level| self.shifted_percussion_level(level))
+                .unwrap_or_else(|| {
+                    self.percussion_density(
+                        self.arc_intensity(position.tune_index, arc),
+                        self.arc_density(arc),
+                    )
+                });
+            let (percussion_low_notes, percussion_high_notes) = self.audible_percussion_bar(
+                tune,
+                position,
+                measure.steps,
+                arc,
+                density,
+                [percussion_low_active, percussion_high_active],
             );
-            let table = &self.tuning.profile.percussion;
-            let density = arc.and_then(ArcBar::percussion_level).unwrap_or_else(|| {
-                self.percussion_density(
-                    self.arc_intensity(position.tune_index, arc),
-                    self.arc_density(arc),
-                )
-            });
-            let tags = arc.map_or(&[][..], ArcBar::percussion_tags);
-            let form = &self.profile.form;
-            // Phrases de batterie de la passe de la partie et relance de fin de phrase : tirées
-            // sans état depuis la graine d'accompagnement (la mesure se rejoue après un seek).
-            let performed = self.performed_bar(position);
-            let (window, rank, part) = phrasing_frame(
-                form,
-                self.profile.clave.as_ref(),
-                tune.accompaniment_seed,
-                performed,
-                PERCUSSION_PHRASES,
-            );
-            let tiling = if table.is_phrased() {
-                table.phrase_tiling(window, &form.parts[part].name, density, tags)
-            } else {
-                Vec::new()
-            };
-            let has_fills = table.has_fills(density);
-            // Une relance de la forme (fin de phrase du profil) mesure la distance à la fin de
-            // phrase précédente ; elle ne sert qu'aux mesures hors des phrases de la table.
-            let form_phrase_end = |end: usize| {
-                form.phrase_end(part, end, tune.plan.bar_role(performed - rank + end).role)
-            };
-            let fill = has_fills
-                .then(|| {
-                    table.fill_covering(window, rank, density, tags, &tiling, |end| {
-                        form_phrase_end(end).then(|| {
-                            let start =
-                                (0..end).rev().find(|&e| form_phrase_end(e)).map_or(0, |e| e + 1);
-                            end + 1 - start
-                        })
-                    })
-                })
-                .flatten();
-            // Une mesure de cadence garde son pattern ; ailleurs la phrase de la table, puis
-            // l'arc (patterns de ses tags), puis le choix ordinaire. Une banque de relances
-            // remplace le pattern de cadence de la densité.
-            let cadence_pattern = is_cadence && !has_fills;
-            let replaced = cadence_pattern && table.has_cadence_pattern(density);
-            let phrased = tiling
-                .get(rank)
-                .copied()
-                .flatten()
-                .filter(|_| !replaced)
-                .map(|slot| table.phrase_pattern(slot));
-            let tagged = arc.filter(|_| !replaced && phrased.is_none()).and_then(|arc| {
-                table.tagged_pattern(
-                    &form.parts[position.part.0].name,
-                    density,
-                    arc.percussion_tags(),
-                    arc.percussion_seed(position.part.0, density.min(2)),
-                )
-            });
-            let pattern = phrased.or(tagged).unwrap_or_else(|| {
-                tune.percussion_plan.pattern(
-                    table,
-                    position.part.0,
-                    position.tour,
-                    density,
-                    cadence_pattern,
-                )
-            });
-            let chance = chance_seed(tune.accompaniment_seed, performed as u64);
-            let (mut percussion_low_notes, mut percussion_high_notes) =
-                percussion_notes(table, pattern, measure.steps, humanize, chance);
-            if let Some((fill, bar)) = fill {
-                // La relance reprend le pattern à son pas de départ (première mesure) ou le
-                // remplace (mesures suivantes).
-                let from = if bar == 0 { fill.start_step } else { 0 };
-                let overlay = PercussionPattern::new(density, fill.bars[bar].hits.clone());
-                let (low, high) =
-                    percussion_notes(table, &overlay, measure.steps, humanize, chance);
-                for (notes, played) in
-                    [(&mut percussion_low_notes, low), (&mut percussion_high_notes, high)]
-                {
-                    notes.retain(|note| note.start_step < from);
-                    notes.extend(played);
-                    notes.sort_by_key(|note| note.start_step);
-                }
-            }
             if percussion_low_active {
                 for mut note in percussion_low_notes {
                     note.id = self.alloc_note_id();

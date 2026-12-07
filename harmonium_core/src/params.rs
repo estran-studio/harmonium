@@ -396,8 +396,11 @@ pub struct MusicalParams {
 const fn default_master_volume() -> f32 {
     1.0
 }
+/// Niveau de batterie de l'hôte qui laisse intact celui du profil, de l'arc et de la session ;
+/// valeur par défaut de [`MusicalParams::percussion_density`].
+pub const NEUTRAL_PERCUSSION_DENSITY: u8 = 1;
 const fn default_percussion_density() -> u8 {
-    1
+    NEUTRAL_PERCUSSION_DENSITY
 }
 /// Swing par défaut : droit (0.5). Partagé par `MusicalParams` et
 /// `MeasureSnapshot` (serde `default`), d'où sa visibilité `pub`.
