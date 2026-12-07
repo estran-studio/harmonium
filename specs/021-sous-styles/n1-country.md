@@ -1,6 +1,6 @@
 # N1 — Profil `gmd_country` (phase 021)
 
-**Statut** : livré sur la branche `feat/021-country` (moteur) et `wquintal/021-n1-country` (labo), non fusionné. Profil neuf : aucun `TUNING_VERSION`.
+**Statut** : livré sur la branche `feat/021-country` (moteur) et `wquintal/021-n1-country` (labo), fusionné dans `feat/021-sous-styles` par I1 (`TUNING_VERSION` 37 de la phase ; `exposed` et `when` ajoutés, voir « Après la fusion de 021 » et `i1-integration.md`).
 **Rien n'a été écouté** (aucun studio, aucun son) : William écoute avant de déclarer le style fini (liens plus bas).
 Tout ce qui est « mesuré » vient d'une exécution de cette tâche sur la banque du labo (`main` du labo au 2026-12-06, banque L2/L3 : échelle corrigée par paires de styles).
 
@@ -92,7 +92,7 @@ Plus grands écarts restants : comping — tierce présente (1,00 contre 0,50–
 Itérations (avant correction de l'échelle par `main`, mêmes réglages relatifs) : première version 1,31, puis voicings serrés, fenêtre de basse 29..43, 10 gabarits de basse et 12 motifs de comping par sous-style, accents étirés : 1,29. Sur la banque corrigée : 1,09.
 **Sous-styles** : la distance de chaque sous-style à son groupe de la banque n'est pas mesurée ici (le CLI de `main` n'a pas `--force-variant`). Les cinq références `country_<groupe>_straight.json` portent `profile` et `engine_variants` : après la fusion de 021/M1, `make styles-distance STYLES_DIST_ONLY="country_contemporary_straight country_classic_straight country_ballad_straight country_bluegrass_straight country_boom_chick_straight"` les compare (échec signalé, code 3, avec un binaire sans `--force-variant`, vérifié).
 
-## Après la fusion de 021 (M1)
+## Après la fusion de 021 (M1) — les deux premiers points sont faits par I1 (le banjo est aussi couplé), le troisième reste ouvert
 
 - Exposer le groupe **`sous_style`** : `[session] exposed = ["sous_style"]` dans `session.toml` (variantes ordinaires aujourd'hui, noms : `contemporary`, `two_step`, `ballad`, `bluegrass`, `train_beat`). Libellés training : `styles.gmd_country.variants.sous_style.<nom>`.
 - Rendre les groupes `kit`, `energie` (et éventuellement `comping`) **conditionnels** à `sous_style` (`when`) : balais seulement pour `ballad` et `two_step`, power pour `contemporary`, banjo pour `bluegrass`, énergie haute interdite pour `ballad`. Aujourd'hui les groupes sont indépendants.

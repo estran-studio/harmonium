@@ -44,8 +44,11 @@ air que l'hôte ne peut pas choisir (`t1-usage-training.md` § 2, lignes ✗ et 
 - **D6 — Côté training** (hors dépôt, constitution 4.5.0) : sélecteur « Variante » qui lit `session.exposed`,
   libellés `styles.<id>.variants.<groupe>.<nom>` ; la table iReal → profil devient iReal → (profil, sous-style,
   clave). Demande rédigée dans `training-demande.md` et spec côté `harmonium_training`.
-- **D7 — `TUNING_VERSION` 36** pour la phase (35 est pris par E16 sur `main` ; les réservations 35–38 de la
-  vague 2 de 020 sont caduques et à refaire).
+- **D7 — `TUNING_VERSION` 37** pour la phase (35 est pris par E16 sur `main` ; les réservations 35–38 de la
+  vague 2 de 020 sont caduques et à refaire). Décision d'intégration (I1, 2026-12-06) : P1 avait pris 36 et Q1 37 ;
+  aucune version 36 n'ayant été publiée, la phase ne fait qu'**une seule rupture, 37** (sous-styles de `gmd_afrocuban`,
+  profil `gmd_country`, corrections de données Q1 et Q2). Les comptes rendus `p1-afrocubain.md` et `q1-corrections.md`
+  parlent encore de 36 pour P1 : lire 37.
 
 ## Pilote `gmd_afrocuban`
 
@@ -72,7 +75,7 @@ telle dans le README du profil (principe VII).
 | **L1** | Labo : références afro-cubaines par sous-style (GMD songo et afrocuban, corpus du web étiquetés cha-cha, mambo, bolero, son), mesures comparables à `references/styles/afrocuban.json` | — |
 | **L2** | Labo : banque de référence par style agrandie et classée (sources du web, étiquettes croisées), manifestes, mesures S1 rejouées | — |
 | **L3** | Labo : distance généré ↔ banque par style (les 13 styles d'E1), base avant 021, rejouée après L2 | — |
-| **P1** | Profil pilote `gmd_afrocuban` sur M1 et L1, `TUNING_VERSION` 36, dumps et goldens | M1, L1 |
+| **P1** | Profil pilote `gmd_afrocuban` sur M1 et L1, `TUNING_VERSION` 37 (cf. D7), dumps et goldens | M1, L1 |
 | **T1** | Demande training et spec côté `harmonium_training` (sélecteur, table iReal) | M1, P1 |
 
 ## Acceptation

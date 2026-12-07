@@ -32,10 +32,12 @@ Provenance chiffrée : `harmonium_lab/references/styles/country-*.json`, `refere
 
 ## Sous-styles (groupe `sous_style`)
 
-Chaque variante règle `bpm` (plage tirée par la graine), les étiquettes de **basse**, de **comping** et de **batterie** ; les autres groupes (tonalité,
-instruments, kit, voicing, registre, énergie, arc) sont indépendants (manque connu : un kit « power » peut tomber sur une ballade ; le `when`
-de 021/M1 les rendra conditionnels). Ce sont des variantes ordinaires (base `main`, sans `exposed`) : **le groupe à exposer à l'hôte après
-la fusion de 021 est `sous_style`** (`[session] exposed = ["sous_style"]`).
+Chaque variante règle `bpm` (plage tirée par la graine), les étiquettes de **basse**, de **comping** et de **batterie**. `sous_style` est le seul
+groupe **exposé** à l'hôte (`exposed = ["sous_style"]` : sélecteur « Variante » de training, imposable par `ForceSessionVariantNamed`). Trois groupes en
+dépendent par `when` (021/M1, règles de métier : aucune mesure ne dit quel kit va avec quelle ballade ; `WHEN` de `n1/generer.py`) : le kit `power`
+seulement avec `contemporary`, `balais` seulement avec `two_step` et `ballad`, le comping `banjo` seulement avec `two_step`, `bluegrass` et
+`train_beat`, l'énergie `fort` jamais avec `ballad`. Tonalité, basse, voicing, registre et arc restent indépendants. Une variante imposée par l'hôte
+l'emporte sur sa condition. Le tempo est porté par `sous_style` (pas de groupe `tempo` séparé).
 
 | Variante | Groupe de la banque (feel droit) | Styles / pièces de basse | Tempo (p10–p90 nominal ; plage de la variante) | Poids | Ce qui la distingue (mesuré) |
 |---|---|---|---|---|---|
@@ -183,7 +185,7 @@ Entre graines : le sous-style, la tonalité, le comping, la basse, le kit, le vo
 - **Vélocités** : la banque est séquencée (vélocités de style, dispersion des pièces entre elles) ; l'écart des vélocités à la moyenne du motif est étiré (×1,9 basse, ×1,7 comping) comme Q0 pour tenir un écart-type par graine plausible (règle de métier).
 - La basse joue la fondamentale au premier temps (72–78 % mesuré dans la banque) ; pas de note d'approche ; pas de basse sur la quinte au premier temps.
 - Mesures sans grosse caisse : 20 % des mesures de `contemporary`, 16 % de `two_step` et de `ballad` (mesuré dans la banque) ; **à écouter**.
-- Groupes de session indépendants (manque connu d'A7, résolu par `when` de 021/M1) : un kit « power » avec une ballade, des balais avec le train beat ; un comping au banjo avec un autre sous-style que `bluegrass`.
+- Groupes de session : `kit`, `energie` et le banjo sont couplés à `sous_style` par `when` (règles de métier) ; tonalité, basse, voicing, registre et arc restent indépendants (un banjo au piano fixe, une basse au médiator sous une ballade : possibles).
 - Le bluegrass réel se joue souvent sans batterie (règle de métier ; 37 pièces sur 52 de la banque ont une piste de batterie) : la variante joue la batterie légère des styles qui en ont une ; une variante sans batterie demanderait de pouvoir taire les pistes de percussion par variante.
 - Mixage non calé ; `fills_none_weight`, poids du GMD dans `ballad` (20 %) et du sous-style (parts de pièces) : valeurs de service.
 
