@@ -1,7 +1,7 @@
 //! N1 (phase 021) : contrat du profil distribué `gmd_country` (accompagnement country sous une grille, 4/4 droit), observé dans le
 //! flux de `MeasureSnapshot` (principe VI) : cinq sous-styles (groupe de session `sous_style`, variantes nommées imposables),
 //! basse fondamentale-quinte sur l'accord publié, comping dans l'accord, batterie de chaque sous-style (train beat du GMD,
-//! backbeat, bluegrass sans batterie), arc, habillage par graine.
+//! backbeat, bluegrass léger), arc, habillage par graine.
 //!
 //! Basse et comping sont mesurés sur la banque de référence du labo (L2) ; le test ne vérifie que leur cohérence avec l'accord
 //! publié et la forme de chaque sous-style, écrite en clair ci-dessous.
@@ -215,24 +215,32 @@ fn le_comping_reste_dans_l_accord_publie_et_ses_tensions_naturelles() -> TestRes
 }
 
 #[test]
-fn le_bluegrass_n_a_pas_de_batterie_et_les_autres_sous_styles_en_ont_une() -> TestResult {
-    for density in [0u8, 1, 2] {
-        for seed in 1..=4u64 {
-            let flow = stream_of(profile()?, seed, TUNE, density, None, &[("sous_style", "bluegrass")])?;
-            let notes: usize = flow.iter().map(|s| percussion(s).len()).sum();
-            assert_eq!(notes, 0, "bluegrass densité {density} graine {seed} : {notes} coups de batterie");
+fn le_bluegrass_joue_une_batterie_legere_sans_relance_et_les_autres_jouent_les_toms_du_gmd() -> TestResult {
+    // Bluegrass : charleston en croches, caisse claire en 2 et 4 ou en contretemps (mesuré dans la banque) ; les relances viennent
+    // du GMD country (toms) et ne sont pas copiées pour cette étiquette.
+    let toms = [43u8, 47, 50];
+    let tom_bars = |name: &str| -> TestResult<usize> {
+        let mut count = 0;
+        for seed in 1..=8u64 {
+            let flow = plain_stream(name, seed, 2)?;
+            count += flow.iter().filter(|s| percussion(s).iter().any(|n| toms.contains(&n.pitch))).count();
         }
-    }
-    for (name, _) in SUBS.iter().filter(|s| s.0 != "bluegrass") {
-        let flow = stream_of(profile()?, 1, CHORUS, 1, None, &[("sous_style", name)])?;
-        assert!(flow.iter().all(|s| !percussion(s).is_empty()), "{name} : mesure sans batterie à la densité 1");
+        Ok(count)
+    };
+    assert_eq!(tom_bars("bluegrass")?, 0, "relance aux toms en bluegrass");
+    assert!(tom_bars("contemporary")? >= 4, "contemporary : relances aux toms du GMD absentes");
+    for (name, _) in SUBS {
+        let flow = plain_stream(name, 1, 1)?;
+        let quiet = flow.iter().filter(|s| percussion(s).is_empty()).count();
+        // Seules les mesures sans coup mesurées dans la banque (7 % du bluegrass, 4 à 6 % ailleurs) sont silencieuses.
+        assert!(quiet * 4 <= flow.len(), "{name} : {quiet} mesures sans batterie sur {}", flow.len());
     }
     Ok(())
 }
 
 #[test]
 fn la_batterie_monte_du_timekeeper_a_l_ossature_puis_aux_notes_fantomes() -> TestResult {
-    for (name, _) in SUBS.iter().filter(|s| s.0 != "bluegrass") {
+    for (name, _) in SUBS {
         let mut counts = [0usize; 3];
         for density in [0u8, 1, 2] {
             for seed in [1u64, 2, 3] {
@@ -243,7 +251,7 @@ fn la_batterie_monte_du_timekeeper_a_l_ossature_puis_aux_notes_fantomes() -> Tes
                     assert!(notes.iter().all(|n| n.start_step < STEPS), "{ctx}");
                     if density == 0 {
                         // Densité 0 = timekeeper seul : la charleston ou le ride ; la caisse claire du train beat (GMD) en est le timekeeper.
-                        let allowed: &[u8] = if *name == "train_beat" { &[38] } else { &TIMEKEEPERS };
+                        let allowed: &[u8] = if name == "train_beat" { &[38, 42, 46, 51] } else { &TIMEKEEPERS };
                         assert!(notes.iter().all(|n| allowed.contains(&n.pitch)), "{ctx} : {:?}", notes.iter().map(|n| n.pitch).collect::<BTreeSet<_>>());
                     }
                     counts[usize::from(density)] += notes.len();

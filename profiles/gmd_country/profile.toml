@@ -1368,18 +1368,18 @@ percussion_program = 0
 rate_scale = 0.0
 
 # Mise en place (A6, Q0) : décalages par voix de la batterie = médianes du GMD country (ms au tempo par défaut) ; basse sur la
-# grosse caisse, accords sur la moyenne caisse claire et charleston, pas par pas ; `jitter` des voix = √3 × écart-type mesuré
-# (plafonné à 0,1), basse et accords 0,02 pas ; vélocités bornées à 32..118 comme Q0.
+# grosse caisse, accords sur la moyenne caisse claire et charleston, pas par pas ; `jitter` des voix 0,06 pas au plus (Q0, intra-fichier)
+# ; basse et accords 0,02 pas ; vélocités bornées à 32..118 comme Q0.
 [performance.tracks.PercussionLow]
 voices = [
-  { note = 36, on_beat = -0.126, jitter = 0.1 },
+  { note = 36, on_beat = -0.126, jitter = 0.06 },
 ]
 [performance.tracks.PercussionHigh]
 voices = [
-  { note = 38, on_beat = -0.135, off_beat = -0.098, jitter = 0.1 },
-  { note = 42, on_beat = -0.101, off_beat = -0.16, jitter = 0.1 },
-  { note = 44, on_beat = -0.2, jitter = 0.1 },
-  { note = 51, on_beat = -0.143, jitter = 0.1 },
+  { note = 38, on_beat = -0.135, off_beat = -0.098, jitter = 0.06 },
+  { note = 42, on_beat = -0.101, off_beat = -0.16, jitter = 0.06 },
+  { note = 44, on_beat = -0.2, jitter = 0.06 },
+  { note = 51, on_beat = -0.143, jitter = 0.06 },
 ]
 [performance.tracks.Bass]
 offsets = [-0.126, -0.126, -0.126, -0.126, -0.126, -0.126, -0.126, -0.126, -0.126, -0.126, -0.126, -0.126, -0.126, -0.126, -0.126, -0.126]

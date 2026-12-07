@@ -54,7 +54,7 @@ SUBS: list[dict[str, Any]] = [
     {"name": "ballad", "group": "ballad:straight", "weight": 2, "bpm": (70.0, 120.0),
      "label": "ballade country (« Country Ballad » droite)"},
     {"name": "bluegrass", "group": "bluegrass:straight", "weight": 1, "bpm": (85.0, 165.0),
-     "label": "bluegrass droit (sans batterie : la banque n'en mesure aucune)"},
+     "label": "bluegrass droit (batterie légère : caisse claire en 2 et 4 ou en contretemps)"},
     {"name": "train_beat", "group": "boom_chick:straight", "weight": 1, "bpm": (110.0, 135.0),
      "label": "train beat et boom-chick (GMD `country` 114 BPM ; styles « Boom Chick » de la banque)"},
 ]
@@ -203,15 +203,32 @@ def bank_drum_patterns(sub: dict[str, Any], motifs: dict[str, Any], stats: dict[
     """Patterns de batterie d'un sous-style depuis les mesures de la banque (une mesure = grosse caisse, caisse claire,
     charleston, ride) : trois niveaux de densité (0 timekeeper, 1 + grosse caisse et caisse claire, 2 + charleston ouverte
     à la fréquence mesurée par pas). Retourne des patterns au format de `gmd_batterie.build`."""
-    if sub["name"] == "bluegrass":
-        return []
     rows = [m for m in motifs[sub["group"]]["drums"] if m["share"] >= MIN_SHARE]
+    if sub["name"] == "bluegrass":
+        # Les 13 styles bluegrass ne partagent presque aucune mesure de batterie complète (les mesures d'un pattern de grosse caisse,
+        # caisse claire et charleston ne dépassent pas 2,7 %) : les motifs sont ceux des couples grosse caisse / caisse claire de `S1`
+        # (vus dans ≥ 2 pièces, part ≥ 3 %), sur une charleston en croches (figure de pulsation la plus fréquente du groupe : 37 %) ;
+        # la mesure sans aucun coup du groupe (7 %) est gardée telle quelle.
+        rows = []
+        for ks in stats[sub["group"]]["sources"]["groove2groove"]["drums"]["kick_snare_patterns"]:
+            if ks["grid"].startswith("4/4 droit") and ks["share"] >= 0.03:
+                kick, snare = ks["pattern"].split("/")
+                rows.append({"pattern": f"K{kick}|S{snare}|H{'x.x.x.x.x.x.x.x.' if snare.strip('.') or kick.strip('.') else '.' * 16}|R{'.' * 16}",
+                             "share": ks["share"], "vel": {"snare": 1.0}})
     by_step = stats[sub["group"]]["sources"]["groove2groove"]["drums"]["step_probability_by_role"]["4/4 droit (16 pas)"]
     open_prob = by_step["hat_open"]
     patterns = []
     for m in rows:
         parts = parse_drum_key(m["pattern"])
         keeper_role, keeper = ("hat_closed", parts["H"]) if parts["H"] else (("ride", parts["R"]) if parts["R"] else (None, []))
+        if keeper_role is None and not (parts["K"] or parts["S"]):
+            # La mesure sans aucun coup (mesurée dans le groupe) : un silence à chaque niveau.
+            for density in (0, 1, 2):
+                patterns.append({"density": density, "weight": max(1, round(m["share"] * 1000)), "tag": sub["name"], "hits": [],
+                                 "sources": [f"{sub['group']} : mesure sans coup"], "bank": True})
+            continue
+        if sum(len(v) for v in parts.values()) < 4:
+            continue  # mesure presque vide (moins de quatre attaques tous rôles confondus) : pas un pattern de batterie
         if keeper_role is None:
             continue  # pas de timekeeper : le pattern ne se compose pas sur trois niveaux (écarté, dit dans le README)
         vel = m["vel"]
@@ -293,10 +310,6 @@ def drum_data(lab: Path, motifs: dict[str, Any], stats: dict[str, Any]) -> dict[
     patterns += gmd_file_patterns(slow.measures, "ballad", "hat_closed", "GMD country, fichier à 78 BPM (backbeat lent, 47 mesures)", 4, G)
     for s in SUBS:
         patterns += bank_drum_patterns(s, motifs, stats)
-    # Bluegrass : sans batterie (aucune mesure de grosse caisse ni de timekeeper dans les 13 styles). Un pattern vide par
-    # densité (le profil exige les trois).
-    for density in (0, 1, 2):
-        patterns.append({"density": density, "weight": 1, "tag": "bluegrass", "hits": [], "sources": ["bluegrass : aucun coup mesuré (styles sans batterie)"], "bank": True})
 
     # Poids des patterns du GMD : une part fixe du poids de leur étiquette (valeur de service ; les poids de la banque sont des
     # parts de mesures, ceux du GMD des effectifs de deux fichiers, non comparables) : `train_beat` 60 % (le GMD est la source
@@ -509,6 +522,9 @@ def _squash(lines: list[str]) -> list[str]:
 def performance_toml(timing: dict[int, dict[str, float]], notes: set[int]) -> str:
     """Micro-timing (A6) : voix de la batterie (médianes du GMD country, en fraction de pas au tempo par défaut) et, comme Q0, basse sur
     la grosse caisse et accords sur la moyenne caisse claire / charleston, pas par pas."""
+    # Q0 : `jitter` de la batterie = √3 × écart-type INTRA-fichier du GMD (0,03 à 0,05 pas : 0,06 au plus) ; l'écart mesuré sur les deux fichiers
+    # mêle deux batteurs (0,1, plafond d'A6) et n'est pas la dispersion d'un batteur.
+    timing = {note: {**t, "jitter": min(t.get("jitter", 0.06), 0.06)} for note, t in timing.items()}
     voices = H.voices_toml(timing, notes, True)
     kick = timing.get(36, {"on_beat": 0.0, "off_beat": 0.0})
     snare = timing.get(38, {"on_beat": 0.0, "off_beat": 0.0})
@@ -523,8 +539,8 @@ def performance_toml(timing: dict[int, dict[str, float]], notes: set[int]) -> st
 
     return "\n".join([
         "# Mise en place (A6, Q0) : décalages par voix de la batterie = médianes du GMD country (ms au tempo par défaut) ; basse sur la",
-        "# grosse caisse, accords sur la moyenne caisse claire et charleston, pas par pas ; `jitter` des voix = √3 × écart-type mesuré",
-        "# (plafonné à 0,1), basse et accords 0,02 pas ; vélocités bornées à 32..118 comme Q0.",
+        "# grosse caisse, accords sur la moyenne caisse claire et charleston, pas par pas ; `jitter` des voix 0,06 pas au plus (Q0, intra-fichier)",
+        "# ; basse et accords 0,02 pas ; vélocités bornées à 32..118 comme Q0.",
         voices,
         "[performance.tracks.Bass]", f"offsets = {offs([kick])}", "jitter = 0.02", "velocity_min = 32", "velocity_max = 118",
         "[performance.tracks.Chords]", f"offsets = {offs([snare, hat])}", "jitter = 0.02", "velocity_min = 32", "velocity_max = 118", ""])
@@ -723,13 +739,13 @@ def percussion_header(data: dict[str, Any]) -> str:
         "#  - `ballad` (une part) : GMD `country`, fichier à 78 BPM (47 mesures, un autre batteur) : grosse caisse sur le 1, backbeat à la caisse claire",
         "#    sur 2 et 4 avec notes fantômes, charleston fermée sur les contretemps ;",
         "#  - `contemporary`, `two_step`, `ballad`, `train_beat` : motifs d'une mesure (grosse caisse, caisse claire ou cross-stick, charleston ou ride) mesurés",
-        "#    dans les styles Band-in-a-Box du groupe (Groove2Groove ; poids = part des mesures du groupe ; vus dans ≥ 2 styles ; les motifs sans timekeeper sont écartés),",
+        "#    dans les styles Band-in-a-Box du groupe (Groove2Groove ; poids = part des mesures du groupe ; vus dans ≥ 2 styles ; les motifs sans timekeeper ou de moins de quatre attaques sont écartés),",
         "#    sur trois niveaux : 0 timekeeper, 1 + grosse caisse et caisse claire, 2 + charleston ouverte à la fréquence mesurée par pas (`probability`) ;",
-        "#  - `bluegrass` : aucun coup (les 13 styles bluegrass droits de la banque n'ont ni grosse caisse ni timekeeper) : un pattern vide par niveau.",
+        "#  - `bluegrass` : couples grosse caisse / caisse claire mesurés (part ≥ 3 %) sur une charleston en croches, et la mesure sans coup (7 %) ; batterie légère.",
         "# Les vélocités des patterns de la banque sont celles des voix (`delta_velocity` 0) : la banque est séquencée (vélocités de style), non mesurable en nuances.",
         "# `[[phrases]]` : groove tenu quatre mesures par pattern et alternance des deux premiers (règles de métier : la banque ne donne pas de suites de mesures).",
         f"# `[[fills]]` : relances du GMD country ({st['n_fill_files']} fichiers `fill`, 2 batteurs), groupées par longueur et pas de départ, seuil de L2 relâché à 2 fichiers par groupe",
-        "# (trois groupes), recopiées pour chaque étiquette de sous-style sauf `bluegrass` (sans batterie) ; `fills_none_weight` : valeur de service.",
+        "# (trois groupes), recopiées pour chaque étiquette de sous-style sauf `bluegrass` (batterie légère, sans relance) ; `fills_none_weight` : valeur de service.",
     ])
 
 
