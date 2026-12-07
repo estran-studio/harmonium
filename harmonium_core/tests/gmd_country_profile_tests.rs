@@ -177,23 +177,11 @@ fn chaque_sous_style_impose_publie_sa_variante_et_joue_dans_sa_plage_de_tempo() 
 
 /// Variantes interdites par sous-style (couplage `when` du groupe), règles de métier de `n1/generer.py` : kit, énergie, comping.
 const FORBIDDEN: [(&str, [(&str, &[&str]); 3]); 5] = [
-    (
-        "contemporary",
-        [("kit", &["balais"]), ("energie", &[]), ("comping", &["banjo"])],
-    ),
+    ("contemporary", [("kit", &["balais"]), ("energie", &[]), ("comping", &["banjo"])]),
     ("two_step", [("kit", &["power"]), ("energie", &[]), ("comping", &[])]),
-    (
-        "ballad",
-        [("kit", &["power"]), ("energie", &["fort"]), ("comping", &["banjo"])],
-    ),
-    (
-        "bluegrass",
-        [("kit", &["balais", "power"]), ("energie", &[]), ("comping", &[])],
-    ),
-    (
-        "train_beat",
-        [("kit", &["balais", "power"]), ("energie", &[]), ("comping", &[])],
-    ),
+    ("ballad", [("kit", &["power"]), ("energie", &["fort"]), ("comping", &["banjo"])]),
+    ("bluegrass", [("kit", &["balais", "power"]), ("energie", &[]), ("comping", &[])]),
+    ("train_beat", [("kit", &["balais", "power"]), ("energie", &[]), ("comping", &[])]),
 ];
 
 #[test]
