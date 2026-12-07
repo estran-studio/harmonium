@@ -268,4 +268,7 @@ Conclusion : en partie un effet de fenêtre et de médiane sur une distribution 
 
 ## Vérifications exécutées (Q2)
 
-À compléter.
+- `cargo test --workspace -q --no-fail-fast` : **1110 tests passés, 0 échec** (tip `71eafbc`). Une première exécution avait quatre cibles en échec (six tests) : elles codaient en dur les fenêtres de basse et les familles de voicings d'avant Q2 (`gmd_styles_profile_tests` : fenêtre du rock 31..42 ; `gmd_latin_brazilian_bossa_profile_tests` : fenêtre 31..=42, fondamentale à l'octave au temps 3 jusqu'à 54, plus de famille garantie sans fondamentale ; `gmd_latin_brazilian_samba_profile_tests` : fenêtre 32..=43, quartes à tensions naturelles, seule la famille sans fondamentale l'évite ; `gmd_funk_neworleans_profile_tests` : drop 2, triades, structure supérieure et quartes peuvent jouer la fondamentale), corrigées dans les tests ; et `seek_to_bar_64_under_50ms` (65 ms contre 50, sur `reel_quebecois` : machine chargée, load average 25–40) a passé à l'exécution suivante.
+- `cargo test -p harmonium --features odin` : 166 passés. `cargo test -p harmonium_bevy` : 13 passés. `cargo check -p harmonium_studio` : sans erreur.
+- `harmonium_determinism/scripts/run.sh` : natif = wasm, 195 / 195 identiques. `cargo +nightly fmt --all --check` : propre.
+- Profils non visés : `gmd_pop`, `gmd_reggae`, `gmd_afrocuban` et les trads inchangés dans cette étape (aucun de leurs fichiers n'est modifié).
