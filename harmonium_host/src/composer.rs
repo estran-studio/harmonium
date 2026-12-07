@@ -634,6 +634,14 @@ impl MusicComposer {
         self.musical_params.swing_explicit = true;
     }
 
+    /// Rend le swing au profil (`ClearSwing`) : la courbe selon le tempo, ou le rapport de la
+    /// variante de session ou du profil, décident de nouveau à la prochaine mesure générée
+    /// (l'appelant invalide l'avenir, comme pour `set_swing_ratio`).
+    pub fn clear_swing(&mut self) {
+        let default_ratio = self.generator.tuning.profile.meter.default_swing_ratio;
+        self.musical_params.clear_swing(default_ratio);
+    }
+
     /// Applique les défauts du profil actif.
     fn apply_profile_defaults(&mut self) {
         let profile = &self.generator.tuning.profile;
@@ -659,6 +667,8 @@ impl MusicComposer {
         let mut tuning = self.generator.tuning.clone();
         tuning.profile = profile;
         self.set_tuning(tuning);
+        // Un nouveau profil repart de la densité par défaut, comme de son tempo et de son swing.
+        self.musical_params.reset_rhythm_density();
         self.invalidate_future();
         Ok(())
     }
@@ -677,9 +687,10 @@ impl MusicComposer {
         self.musical_params.set_intensity(intensity);
     }
 
-    /// Densité de texture appliquée par les courbes du profil.
+    /// Densité de texture (0..1) appliquée par les courbes `density_*` du profil, audible après
+    /// `invalidate_future`.
     pub fn set_rhythm_density(&mut self, density: f32) {
-        self.musical_params.rhythm_density = density.clamp(0.0, 1.0);
+        self.musical_params.set_rhythm_density(density);
     }
 
     pub fn enable_rhythm(&mut self, e: bool) {

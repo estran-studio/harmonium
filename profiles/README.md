@@ -771,6 +771,14 @@ copie sa référence, tire un motif d'une mesure ou conserve la tranche finale.
 rythmiques mélodiques ne transforment pas la basse : écrire ses variantes
 dans la banque pondérée. Aucun deuxième moteur de variation mélodique.
 
+Densité de texture : `SetDensity(0..=1)` (REPL `set density`) pose `rhythm_density`, lue par
+`density_chords`, `density_percussion` et `density_tracks`, sans mode émotions ni écriture de
+l'intensité ; audible à la mesure recomposée suivante, rendue à 0,5 par `SetStyleProfile` et
+`Reset`. Sur les 32 profils distribués (une graine, 24 mesures), `SetDensity(1)` ne donne
+jamais moins d'attaques de comping, de basse ou de percussion que `SetDensity(0)` ; elle ne
+change rien sur `gmd_funk`, `gmd_jazz_waltz` et `wjazzd_ballad` (courbes plates, aucun seuil de piste).
+Contrat : `harmonium_host/tests/density_swing_commands_tests.rs`.
+
 Émotions : arrangement et seuils `density_tracks` gardent le contrôle de
 la piste ; `bass_velocity` et `[performance.tracks.Bass]` s'appliquent aux
 notes publiées. La densité ne retire pas d'attaques du riff écrit, et l'arousal
@@ -1890,7 +1898,11 @@ points = [[150.0, 0.7021], [299.3089, 0.5934]]
   du tempo : seek, export MIDI et plan partagé le reproduisent.
 - **Priorité de l'hôte** : `SetSwing` (REPL, `--swing`, API `MusicComposer::set_swing_ratio`)
   pose `MusicalParams::swing_explicit` : le rapport demandé s'applique à **toutes** les pistes et
-  **la courbe est ignorée**, jusqu'à `reset` ou au chargement d'un profil. Sans commande directe,
+  **la courbe est ignorée**, jusqu'à `ClearSwing` (REPL : `swing clear`), `reset` ou au
+  chargement d'un profil. `ClearSwing` rend le rapport par défaut du profil et retire la commande
+  directe : la courbe (ou le swing de la variante de session) décide de nouveau à la mesure
+  recomposée suivante, sans `Seek` ; les mesures sont celles d'une séance qui n'a jamais reçu
+  `SetSwing`, à graine égale. Sans commande directe,
   l'écart entre le rapport demandé (`MusicalParams::swing_ratio`) et `meter.default_swing_ratio`
   décale toutes les courbes (un dosage tiré par graine, A2, passe par là). Un seul point d'entrée :
   `SwingByTempo::resolve`, appelé par `TuneGenerator::swing_for`.
@@ -2074,7 +2086,7 @@ sont ceux de la variante. Côté hôte : `TuneGenerator::session()` et `MusicCom
 |---|---|---|
 | tempo | celui de la variante (base de la courbe `tempo`) | `SetBpm` / `ScoreCommand::Tempo` : exactement la valeur de l'hôte, sur chaque mesure ; la rampe de set et la variante n'y touchent plus. `SetAudibleTempo` passe encore par-dessus au rendu |
 | tonalité et mode | ceux de la variante, au premier air | `[fixed_tonality]` du profil de l'hôte (donc une grille utilisateur transposée par lui) : la variante est **ignorée**, même si son mode n'est pas atteignable |
-| swing | celui de la variante | `SetSwing` (`MusicalParams::set_swing_ratio`, `swing_explicit`) jusqu'au prochain profil ou `Reset` |
+| swing | celui de la variante | `SetSwing` (`MusicalParams::set_swing_ratio`, `swing_explicit`) jusqu'à `ClearSwing`, au prochain profil ou `Reset` |
 | programmes, voicings, registre, tags, arc, intensité, densité, Odin | ceux de la variante | aucune commande : un hôte qui ne veut pas d'une variante installe un profil sans `[session]` |
 
 **Programmes jusqu'au rendu.** Le playhead n'émet rien de plus : le playback copie

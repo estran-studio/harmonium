@@ -393,6 +393,10 @@ impl LiveHost {
                 self.composer.set_swing_ratio(ratio);
                 self.invalidate_future()
             }
+            EngineCommand::ClearSwing => {
+                self.composer.clear_swing();
+                self.invalidate_future()
+            }
             EngineCommand::EnableRhythm(enabled) => {
                 self.composer.enable_rhythm(enabled);
                 self.invalidate_future()
@@ -419,6 +423,10 @@ impl LiveHost {
             }
             EngineCommand::SetIntensity(intensity) => {
                 self.composer.set_intensity(intensity);
+                self.invalidate_future()
+            }
+            EngineCommand::SetDensity(density) => {
+                self.composer.set_rhythm_density(density);
                 self.invalidate_future()
             }
             EngineCommand::Reset => {

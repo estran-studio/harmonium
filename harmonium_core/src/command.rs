@@ -102,6 +102,11 @@ pub enum EngineCommand {
     /// Swing des croches (0,5 = droit, 0,75 = très marqué ; borné), audible à la mesure suivante.
     SetSwing(f32),
 
+    /// Rend le swing au profil : la courbe selon le tempo (A6) ou le rapport de la variante de
+    /// session, au lieu du rapport imposé par `SetSwing`. Audible à la mesure suivante, sans
+    /// `Seek` ; sans `SetSwing` préalable, ne change rien.
+    ClearSwing,
+
     /// Tempo audible : saut à la prochaine pulsation (`ramp_pulses == 0`) ou rampe linéaire sur
     /// `ramp_pulses` pulsations. Prime sur le tempo des mesures jusqu'à `ClearAudibleTempo`.
     SetAudibleTempo { bpm: f32, ramp_pulses: u8 },
@@ -118,6 +123,13 @@ pub enum EngineCommand {
 
     /// Énergie du style (`0..=1`), audible à la mesure suivante.
     SetIntensity(f32),
+
+    /// Densité de texture (`0..=1`) lue par les courbes `density_*` du profil : allège ou
+    /// fournit toutes les pistes qu'elles pilotent (comping, basse, batterie). Audible à la
+    /// mesure suivante, sans passer en mode émotions ni toucher à l'intensité ; une valeur
+    /// hors plage est bornée, une valeur non finie revient au point neutre (0,5). Rendue au
+    /// défaut (0,5) par `SetStyleProfile` et `Reset`.
+    SetDensity(f32),
 
     /// Impose la variante `index` (de `[[session.variants]]` du profil) au groupe `group`,
     /// quelle que soit la graine ; les autres groupes gardent leur tirage. Rejoue depuis la

@@ -157,6 +157,15 @@ fn parse_set_command(tokens: &[&str]) -> Result<EngineCommand> {
             Ok(EngineCommand::SetSeed(seed))
         }
 
+        "density" => {
+            let density: f32 =
+                value.parse().map_err(|_| anyhow!("Densité invalide: {value} (attendu 0..1)"))?;
+            if !density.is_finite() || !(0.0..=1.0).contains(&density) {
+                return Err(anyhow!("Densité invalide: {value} (attendu 0..1)"));
+            }
+            Ok(EngineCommand::SetDensity(density))
+        }
+
         "lookahead" => {
             let bars =
                 value.parse::<usize>().map_err(|_| anyhow!("Invalid lookahead: {}", value))?;
@@ -344,10 +353,14 @@ pub fn parse_percussion_value(raw: &str) -> Result<PercussionOpt> {
 }
 
 /// Parse `swing <ratio>`: a finite positive number. The host bounds it to
-/// `SWING_MIN..=SWING_MAX`; the REPL tells the user when it did.
+/// `SWING_MIN..=SWING_MAX`; the REPL tells the user when it did. `swing clear` rend le swing
+/// au profil (`ClearSwing`).
 fn parse_swing_command(tokens: &[&str]) -> Result<EngineCommand> {
+    if tokens == ["clear"] {
+        return Ok(EngineCommand::ClearSwing);
+    }
     if tokens.len() != 1 {
-        return Err(anyhow!("Usage: swing <0.5-0.75>"));
+        return Err(anyhow!("Usage: swing <0.5-0.75> | swing clear"));
     }
     let ratio: f32 =
         tokens[0].parse().map_err(|_| anyhow!("Invalid swing ratio: {}", tokens[0]))?;
@@ -429,6 +442,23 @@ mod tests {
     fn test_parse_swing_keeps_out_of_range_for_the_host_to_bound() {
         assert_eq!(parse_command("swing 0.9").ok(), Some(EngineCommand::SetSwing(0.9)));
         assert_eq!(parse_command("swing 0.1").ok(), Some(EngineCommand::SetSwing(0.1)));
+    }
+
+    #[test]
+    fn test_parse_swing_clear_rend_le_swing_au_profil() {
+        assert_eq!(parse_command("swing clear").ok(), Some(EngineCommand::ClearSwing));
+        assert!(parse_command("swing clear 0.6").is_err());
+    }
+
+    #[test]
+    fn test_parse_set_density() {
+        assert_eq!(parse_command("set density 0.7").ok(), Some(EngineCommand::SetDensity(0.7)));
+        assert_eq!(parse_command("set density 0").ok(), Some(EngineCommand::SetDensity(0.0)));
+        assert!(parse_command("set density").is_err());
+        assert!(parse_command("set density 1.5").is_err());
+        assert!(parse_command("set density -0.1").is_err());
+        assert!(parse_command("set density NaN").is_err());
+        assert!(parse_command("set density dense").is_err());
     }
 
     #[test]
