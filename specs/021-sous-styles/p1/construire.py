@@ -96,6 +96,21 @@ BASS = {
 }
 
 
+BASS_HEADER = """# Sous-styles (021, P1) : gabarits de basse par étiquette (`son` : les quatre de 019 ci-dessus ; `cha_cha`, `bolero`, `mambo`,
+# `songo` : motifs x/. les plus vus dans les sources de L1, poids = part de mesures, vélocité = moyenne mesurée). Écrits par
+# `specs/021-sous-styles/p1/construire.py`. Un gabarit à `pickup` joue l'anticipation du pas 14 (basse de l'accord suivant).
+"""
+COMPING_HEADER = """  # Sous-styles (021, P1), indices 12 et suivants : trois motifs par niveau (`<sous_style>_sparse`, `_medium`, `_dense`), motifs x/.
+  # les plus vus dans les sources de L1 (Groove2Groove, archives MIDI), vélocité de base = moyenne mesurée ; `direction` :
+  # arpège du bolero (métier) ; coups probabilistes = notes fantômes (métier).
+"""
+PERCUSSION_HEADER = """# Sous-styles (021, P1) : patterns et phrases de `cha_cha`, `bolero`, `mambo`, `songo`, indices 36 et suivants. Kit : probabilité par
+# pas (médiane des sources directes de L1 ; `songo` : GMD 2, Groove2Groove 1), seuils par densité = réglages de service ; percussion
+# latine : figures de L1 (Groove2Groove, GMD) par niveau d'étiquette, deux versions A et B par pattern (la phrase alterne). Écrit
+# par `specs/021-sous-styles/p1/construire.py` ; aucune clave dans ces sous-styles (L1 : aucune détectée).
+"""
+
+
 def bass_template(sub: str, weight: int, pattern: str, cycle: list[str], pickup: bool, vel: int) -> str:
     """`pickup` : le pas 14 est joué comme relance de la basse de l'accord suivant (`bar_end`), sinon attaque ordinaire."""
     hits = steps(pattern)
@@ -650,7 +665,7 @@ def main() -> None:
     text = re.sub(r'(\[\[accompaniment\.bass\.templates\]\]\nweight = \d+\n)(?!tag = )', r'\1tag = "son"\n', text)
     profile.write_text(text, encoding="utf-8")
     # 2. gabarits de basse des sous-styles (avant les notes de passage)
-    templates = "\n".join(bass_template(sub, *row) for sub, rows in BASS.items() for row in rows)
+    templates = BASS_HEADER + "\n".join(bass_template(sub, *row) for sub, rows in BASS.items() for row in rows)
     splice(profile, "basse", templates, before=r"^# Approche d'un changement d'accord")
     # 3. motifs de comping : dans le tableau `comping = [ … ]`
     motifs, index = [], FIRST_MOTIF
@@ -665,13 +680,13 @@ def main() -> None:
             for _, rel, weight, at in COMPING_PHRASES:
                 ids = [base + i for i in rel]
                 phrases.append(f'[[accompaniment.chords.phrases]]\ntag = "{sub}_{level}"\nweight = {weight}\nat = "{at}"\nmotifs = {ids}\n')
-    splice(profile, "motifs", "\n".join(motifs), closing=r"(^comping = \[\n(?:(?!^\]$).*\n)*)")
+    splice(profile, "motifs", COMPING_HEADER + "\n".join(motifs), closing=r"(^comping = \[\n(?:(?!^\]$).*\n)*)")
     splice(profile, "phrases", "\n".join(phrases), before=r"^\[instruments\]")
     splice(profile, "spread", SPREAD, before=r"^\[instruments\]")
 
     # 4. percussion
     perc = PROFIL / "percussion.toml"
-    splice(perc, "patterns", percussion_block(args.refs), at_end=True)
+    splice(perc, "patterns", PERCUSSION_HEADER + percussion_block(args.refs), at_end=True)
     text = perc.read_text(encoding="utf-8")
     extra = [f"{s}_{lv}" for s in SUBS for lv in ("medium", "dense")]
     text = re.sub(r'(\[\[fills\]\]\ndensity = \d\ntag = "(medium|dense)"\n)(?:tags = .*\n)?',

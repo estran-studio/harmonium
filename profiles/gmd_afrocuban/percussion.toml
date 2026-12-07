@@ -2477,6 +2477,10 @@ start_step = 13
 bars = [{ hits = [{ step = 13, voice = "kick", probability = 0.17, delta_velocity = 6 }, { step = 13, voice = "tom_high", probability = 0.44, delta_velocity = 13 }, { step = 14, voice = "snare", probability = 0.28, delta_velocity = 10 }, { step = 14, voice = "tom_low", probability = 0.17, delta_velocity = 3 }] }]
 
 # p1:début patterns
+# Sous-styles (021, P1) : patterns et phrases de `cha_cha`, `bolero`, `mambo`, `songo`, indices 36 et suivants. Kit : probabilité par
+# pas (médiane des sources directes de L1 ; `songo` : GMD 2, Groove2Groove 1), seuils par densité = réglages de service ; percussion
+# latine : figures de L1 (Groove2Groove, GMD) par niveau d'étiquette, deux versions A et B par pattern (la phrase alterne). Écrit
+# par `specs/021-sous-styles/p1/construire.py` ; aucune clave dans ces sous-styles (L1 : aucune détectée).
 [[voices]]
 name = "hat_open"
 note = 46

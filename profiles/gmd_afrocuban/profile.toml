@@ -163,6 +163,9 @@ rhythm = [{ step = 0, duration = 5, velocity = 84 }, { step = 6, duration = 2, v
 cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }]
 
 # p1:début basse
+# Sous-styles (021, P1) : gabarits de basse par étiquette (`son` : les quatre de 019 ci-dessus ; `cha_cha`, `bolero`, `mambo`,
+# `songo` : motifs x/. les plus vus dans les sources de L1, poids = part de mesures, vélocité = moyenne mesurée). Écrits par
+# `specs/021-sous-styles/p1/construire.py`. Un gabarit à `pickup` joue l'anticipation du pas 14 (basse de l'accord suivant).
 [[accompaniment.bass.templates]]
 weight = 5
 tag = "cha_cha"
@@ -318,6 +321,9 @@ comping = [
   { tag = "dense", hits = [{ step = 2, duration = 2, velocity = 66 }, { step = 4, duration = 2, velocity = 70 }, { step = 6, duration = 1, velocity = 56, probability = 0.6 }, { step = 8, duration = 2, velocity = 68 }, { step = 10, duration = 1, velocity = 44, probability = 0.5 }, { step = 14, duration = 2, velocity = 98, anticipate = true }] },
   { tag = "dense", hits = [{ step = 0, duration = 1, velocity = 32, probability = 0.6 }, { step = 2, duration = 2, velocity = 68 }, { step = 4, duration = 2, velocity = 70 }, { step = 7, duration = 1, velocity = 32, probability = 0.5 }, { step = 8, duration = 2, velocity = 66 }, { step = 12, duration = 1, velocity = 34, probability = 0.5 }, { step = 14, duration = 2, velocity = 98, anticipate = true }] },
 # p1:début motifs
+  # Sous-styles (021, P1), indices 12 et suivants : trois motifs par niveau (`<sous_style>_sparse`, `_medium`, `_dense`), motifs x/.
+  # les plus vus dans les sources de L1 (Groove2Groove, archives MIDI), vélocité de base = moyenne mesurée ; `direction` :
+  # arpège du bolero (métier) ; coups probabilistes = notes fantômes (métier).
   { tag = "cha_cha_sparse", hits = [{ step = 0, duration = 3, velocity = 66 }, { step = 4, duration = 3, velocity = 62 }, { step = 8, duration = 3, velocity = 62 }, { step = 12, duration = 3, velocity = 62 }] },
   { tag = "cha_cha_sparse", hits = [{ step = 0, duration = 6, velocity = 60 }, { step = 8, duration = 6, velocity = 60 }] },
   { tag = "cha_cha_sparse", hits = [{ step = 6, duration = 2, velocity = 64 }, { step = 10, duration = 2, velocity = 60 }, { step = 12, duration = 2, velocity = 60 }] },
