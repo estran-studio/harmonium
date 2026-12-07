@@ -152,8 +152,8 @@ tie_priority = ["I", "V", "IV"]
 # - approche du temps 4 avant un changement à la barre : aucune 59,9 %, chromatique 21,6 % (IC 17 à 26 %), diatonique
 #   18,5 % (IC 11 à 29 %), 1 205 événements, 22 solos : poids de `passing` ci-dessous.
 [accompaniment.bass]
-low = 34
-high = 45
+low = 31
+high = 42
 walk_low = 28
 walk_high = 53
 
@@ -173,7 +173,7 @@ rhythm = [
   { step = 6, duration = 2, velocity = 75 },
   { step = 8, duration = 6, velocity = 87 },
 ]
-cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root", octave = 1 }]
 pickup = { when = "bar_end", lead = 2, duration = 2, velocity = 80 }
 
 [[accompaniment.bass.templates]]
@@ -184,7 +184,7 @@ rhythm = [
   { step = 6, duration = 2, velocity = 75 },
   { step = 8, duration = 6, velocity = 87 },
 ]
-cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root", octave = 1 }]
 pickup = { when = "bar_end", degree = "fifth", lead = 2, duration = 2, velocity = 80 }
 
 [[accompaniment.bass.templates]]
@@ -195,7 +195,7 @@ rhythm = [
   { step = 6, duration = 2, velocity = 75 },
   { step = 8, duration = 6, velocity = 87 },
 ]
-cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root", octave = 1 }]
 
 # 2. Deux temps : fondamentale puis quinte (`fifth_if_held` : la basse de l'accord si l'accord change au temps 3), tenues
 #    de trois noires (WJazzD LATIN : mesures
