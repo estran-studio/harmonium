@@ -159,7 +159,7 @@ propriétaire pour les sources NC.
 
 **Mesures du labo** (`make styles-distance`, 16 graines × 48 mesures, voir `specs/021-sous-styles/p1-afrocubain.md`) : chaque
 sous-style est plus proche de sa référence que de celle du `son`, sauf `mambo` (mêmes données restreintes à Groove2Groove : oui) ;
-le profil sans imposition reste à 1,47 de `afrocuban.json` (1,48 avant P1).
+le profil sans imposition passe de 1,53 à 1,40 de `afrocuban.json` (labo `8853b14`).
 
 ## Mixage mesuré
 
@@ -224,9 +224,9 @@ les deux sens ; figures de percussion et gabarits de basse de chaque sous-style 
 - **Sous-styles (P1) : aucune écoute.** Le propriétaire écoute dans le studio avant de déclarer le pilote fini ; un rythme écrit de
   mémoire de métier (cloche, balais, cuivres) peut être faux. Le mixage de 019 vaut pour les cinq sous-styles, il n'a pas été
   réglé par sous-style.
-- **Le `mambo` ne passe pas le critère moyen du labo** (1,65 à sa référence contre 1,40 à celle du `son`) : sa référence mêle
+- **Le `mambo` ne passe pas le critère moyen du labo** (1,73 à sa référence contre 1,54 à celle du `son`) : sa référence mêle
   trois sources (G2G, LMD, archives MIDI) dont deux séquencées et saturées, que le profil ne peut approcher sans copier leurs
-  vélocités ; sur Groove2Groove seul (la source commune à tous les sous-styles) il passe (1,31 contre 1,40).
+  vélocités ; sur Groove2Groove seul (la source commune à tous les sous-styles) il passe (1,45 contre 1,54).
 - **Arpège du bolero** : un coup de comping ne joue qu'un accord ; l'arpège est un étalement de quelques dizaines de ms des notes
   de l'accord (`spread`), pas une ligne de notes séparées.
 - **Clave** : seul le `son` la joue ; imposer une clave à un autre sous-style ne change rien (aucune phrase de ces sous-styles ne

@@ -54,8 +54,9 @@ l'existant** (l'instruction : « défaut proche de l'existant ») ; ses tempos s
 
 ## Mesure du labo
 
-Worktree `~/orca/workspaces/harmonium_lab/p1-mesure` (branche `wquintal/021-p1-mesure`, labo à `c883f8f`, venv Python 3.12 via
-`uv` : `requires-python >= 3.11`, le `python3` du poste est 3.10). Moteur `feat/021-sous-styles`, binaire release :
+Worktree `~/orca/workspaces/harmonium_lab/p1-mesure` (branche `wquintal/021-p1-mesure`, **rebasée sur le `main` du labo `8853b14`** : références
+remesurées et échelle par paires de styles corrigée, L3 ; venv Python 3.12 via `uv` : `requires-python >= 3.11`, le `python3` du poste
+est 3.10). Moteur `feat/021-sous-styles`, binaire release :
 
 ```sh
 make styles-distance ENGINE_DIR=<worktree moteur> ENGINE_BIN=<worktree moteur>/target/release/harmonium-cli \
@@ -63,8 +64,8 @@ make styles-distance ENGINE_DIR=<worktree moteur> ENGINE_BIN=<worktree moteur>/t
   STYLES_DIST_ONLY="afrocuban afrocuban_son afrocuban_cha_cha afrocuban_bolero afrocuban_mambo afrocuban_songo"
 ```
 
-16 graines × 48 mesures par sous-style (variante imposée par `--force-variant sous_style=<nom>`), grille par défaut du profil ;
-échelles tirées des 13 références de profil (1,0 = écart typique entre deux styles de la banque).
+16 graines × 48 mesures par sous-style (variante imposée par `--force-variant sous_style=<nom>`), grille par défaut du profil ; 1,0 =
+écart typique entre deux styles de la banque (échelle corrigée de L3). Toutes les valeurs ci-dessous sont de cette passe finale.
 
 ### Critère du plan : sous-style généré plus proche de sa référence que de celle du `son`
 
@@ -72,52 +73,52 @@ Cellule : distance à **sa** référence / distance à la référence du `son` ;
 
 | sous-style généré | basse | comping | batterie | mise en place, tempo, swing | **moyenne** |
 |---|---|---|---|---|---|
-| `bolero` | ✗ 1,35 / 1,11 | ✗ 1,43 / 1,29 | ✓ 2,06 / 2,35 | ✓ 0,93 / 1,95 | **✓ 1,44 / 1,68** |
-| `cha_cha` | ✗ 1,11 / 0,87 | ✓ 1,17 / 1,18 | ✓ 2,02 / 2,26 | ✓ 0,73 / 1,20 | **✓ 1,26 / 1,38** |
-| `mambo` | ✗ 1,43 / 0,81 | ✗ 1,58 / 1,21 | ✓ 2,10 / 2,21 | ✗ 1,47 / 1,37 | **✗ 1,65 / 1,40** |
-| `songo` | ✗ 0,85 / 0,80 | ✓ 1,12 / 1,14 | ✓ 1,85 / 2,55 | ✓ 1,38 / 1,46 | **✓ 1,30 / 1,49** |
+| `bolero` | ✗ 1,51 / 1,40 | ✗ 1,56 / 1,39 | ✓ 2,11 / 2,33 | ✓ 0,83 / 1,59 | **✓ 1,50 / 1,68** |
+| `cha_cha` | ✗ 1,32 / 1,18 | ✗ 1,31 / 1,30 | ✓ 2,08 / 2,31 | ✓ 0,62 / 1,02 | **✓ 1,33 / 1,45** |
+| `mambo` | ✗ 1,61 / 1,13 | ✗ 1,73 / 1,38 | ✓ 2,13 / 2,22 | ✗ 1,45 / 1,44 | **✗ 1,73 / 1,54** |
+| `songo` | ✗ 1,16 / 1,15 | ✓ 1,30 / 1,36 | ✓ 1,98 / 2,78 | ✓ 1,12 / 1,20 | **✓ 1,39 / 1,62** |
 
 **Trois sous-styles sur quatre passent le critère moyen (`bolero`, `cha_cha`, `songo`) ; le `mambo` non.** Matrice complète (moyenne des
 couches mesurées ; en gras : la référence la plus proche de la ligne) :
 
 | généré \ référence | `bolero` | `cha_cha` | `mambo` | `son` | `songo` |
 |---|---|---|---|---|---|
-| `bolero` | **1,44** | 1,48 | 1,85 | 1,68 | 1,51 |
-| `cha_cha` | 1,64 | **1,26** | 1,63 | 1,38 | 1,38 |
-| `mambo` | 1,74 | 1,44 | 1,65 | 1,40 | **1,40** |
-| `son` | 1,81 | 1,61 | 1,66 | 1,56 | **1,50** |
-| `songo` | 1,76 | 1,53 | 1,78 | 1,49 | **1,30** |
-| défaut (sans variante) | 1,61 | 1,36 | 1,56 | 1,40 | **1,32** |
+| `bolero` | **1,50** | 1,56 | 1,87 | 1,68 | 1,58 |
+| `cha_cha` | 1,69 | **1,33** | 1,68 | 1,45 | 1,45 |
+| `mambo` | 1,83 | 1,55 | 1,73 | 1,54 | **1,48** |
+| `son` | 1,91 | 1,68 | 1,72 | 1,67 | **1,63** |
+| `songo` | 1,84 | 1,64 | 1,84 | 1,62 | **1,39** |
+| défaut (sans variante) | 1,69 | **1,44** | 1,62 | 1,52 | 1,44 |
 
 **Pourquoi le `mambo` ne passe pas, et pourquoi les couches basse et comping échouent pour presque tous.** La distance d'une couche à un
-style est la **moyenne sur ses sources admises**. La référence du `son` n'a pour sources directes que Groove2Groove (propre,
-quantifié) ; celles du `mambo` en ont trois (Groove2Groove, LMD, archives MIDI), dont deux séquencées et saturées (vélocité
-moyenne du comping 85–89 contre 61 chez G2G, étendue de la basse 38 à 48 demi-tons contre 17, 6,7 notes de basse par mesure contre 3,6 dans les
-archives, répétition rythmique plus faible). Aucune donnée de profil ne les rapproche toutes ensemble : à 1,41 en basse, le mambo est à 0,7 de
-Groove2Groove et à 1,8–2,0 de LMD et des archives. En **restreignant les références à Groove2Groove, la source commune** à tous les
-sous-styles, le critère passe pour quatre sous-styles sur quatre sauf `songo` (égalité, 1,49 contre 1,49, sans le GMD qui porte sa batterie) :
+style est la **moyenne sur ses sources admises**. La référence du `son` n'a pour source directe admise que Groove2Groove (propre,
+quantifié) pour la basse et le comping ; celle du `mambo` en a trois (Groove2Groove, LMD, archives MIDI), dont deux séquencées et saturées
+(vélocité moyenne du comping 85–89 contre 61 chez G2G, étendue de la basse 38 à 48 demi-tons contre 17, 6,7 notes de basse par mesure
+contre 3,6 dans les archives, répétition rythmique plus faible, notes détachées 24–37 % contre 3 %). Aucune donnée de profil ne les
+rapproche toutes ensemble. En **restreignant les références à Groove2Groove, la source commune** à tous les sous-styles, le critère
+passe pour les quatre :
 
 | généré | sa référence (G2G seul) | référence du `son` (G2G seul) |
 |---|---|---|
-| `cha_cha` | **1,21** | 1,38 |
-| `bolero` | **1,19** | 1,68 |
-| `mambo` | **1,31** | 1,40 |
-| `songo` (G2G seul : égalité ; avec le GMD, voir ci-dessus : 1,30 contre 1,49) | 1,49 | 1,49 |
+| `cha_cha` | **1,27** | 1,45 |
+| `bolero` | **1,34** | 1,68 |
+| `mambo` | **1,45** | 1,54 |
+| `songo` | **1,58** | 1,62 |
 
 (Calcul : mêmes accumulateurs et échelles que `make styles-distance`, références réduites à la source `groove2groove`, par un
 script jetable, hors dépôt.) **Je n'ai pas poussé le mambo plus loin** : pour passer le critère moyen il faudrait copier les
 vélocités et le jeu de LMD et des archives, que L1 déclare non comparables (principe VII, honnêteté de la mesure). C'est à
 William (ou à L3) de dire si le critère doit se calculer sur la source commune.
 
-Les distances absolues restent hautes (1,2 à 1,7) : tierce et septième ensemble du comping (0,8 contre 0,1–0,2 mesuré),
-vélocité et variance des vélocités, micro-timing du comping, hauteur de basse sur 10 demi-tons : réglages du profil entier, pas du
-sous-style (listés par le rapport du labo, « Les plus grands écarts »), **hors périmètre de P1**.
+Les distances absolues restent hautes (1,3 à 1,7) : tierce et septième ensemble du comping (0,8 contre 0,1–0,2 mesuré),
+vélocité et variance des vélocités, micro-timing du comping, étendue de la basse : réglages du profil entier, pas du sous-style
+(listés par le rapport du labo, « Les plus grands écarts »), **hors périmètre de P1**.
 
 ### Le profil sans imposition ne se dégrade pas
 
-Distance à `afrocuban.json` (S1), grille par défaut, 16 graines × 48 mesures, même binaire, profil de `2d3acad` (avant les données
-de P1) contre profil de P1 : **1,48 → 1,47** (basse 1,60 → 1,64 ; comping 1,40 → 1,39 ; batterie 1,95 → 1,89 ; mise en place
-0,99 → 0,95), grille utilisateur de training 1,46 → 1,40 : dans la limite de +0,05.
+Distance à `afrocuban.json`, grille par défaut, 16 graines × 48 mesures, **même binaire, même labo**, profil de `2d3acad` (avant les
+données de P1, passé par `--profiles-dir`) contre profil de P1 : **1,53 → 1,40** (basse 1,43 → 1,38 ; comping 1,45 → 1,32 ;
+batterie 2,16 → 2,05 ; mise en place 1,09 → 0,85) ; grille utilisateur de training 1,51 → 1,35. Aucune dégradation (limite : +0,05).
 
 ## Limites
 
@@ -162,5 +163,6 @@ le **songo** (batterie en cascara), le **cha-cha** (güiro, cloche en noires), e
 - `cargo test --workspace -q --no-fail-fast` : tout passe sauf (avant correction) la référence D2 et le contrat de B3, mis à jour (voir
   ci-dessus) ; `cargo test -p harmonium_core --test gmd_afrocuban_profile_tests` (16) et `--test gmd_afrocuban_sous_styles_tests` (8) verts ;
   `cargo +nightly fmt --all --check` ; clippy : aucun avertissement nouveau (ceux des tests existants sont inchangés).
-- Résultats de `cargo test -p harmonium --features odin`, `cargo test -p harmonium_bevy`, `cargo check -p harmonium_studio`,
-  `harmonium_determinism/scripts/run.sh` : voir la fin de ce fichier.
+- `cargo test -p harmonium --features odin`, `cargo test -p harmonium_bevy`, `cargo check -p harmonium_studio` : verts.
+- `harmonium_determinism/scripts/run.sh` : **natif = wasm, 195 / 195 fichiers identiques** (`WASM_BINDGEN` = le CLI 0.2.108 du cache
+  de wasm-pack : le CLI n'est pas dans le `PATH` de ce poste).
