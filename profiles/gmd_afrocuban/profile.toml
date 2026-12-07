@@ -16,6 +16,13 @@
 # mesures tirées par la graine, relatives à la tonique (D4 : aucune réharmonisation). Aucune mélodie. Tout sonne avec
 # GeneralUser GS (piano, guitare nylon, piano électrique ; basse acoustique, aux doigts, fretless ; kits 0, 8, 16, 32) :
 # aucun preset Odin. `session.toml` : habillage par graine.
+#
+# Sous-styles (phase 021, P1) : `son` (l'existant ci-dessus), `cha_cha`, `bolero`, `mambo`, `songo`, groupes de session
+# exposés `sous_style` et `clave` (`session.toml`). Leurs banques (basse, comping, batterie) sont étiquetées par sous-style et
+# écrites par `specs/021-sous-styles/p1/construire.py` entre les marqueurs `# p1:début` / `# p1:fin` : motifs x/. de basse et
+# de comping, tempos et probabilités par pas du kit MESURÉS par le labo (`harmonium_lab references/styles/afrocuban_<sous_style>.json` :
+# Groove2Groove/Band-in-a-Box, IEMP, LMD, archives MIDI, GMD `latin/brazilian-songo`) ; cloche, balais, cuivres, arpège,
+# énergie : règles de métier.
 [files]
 cells = "cells.toml"
 percussion = "percussion.toml"
@@ -29,10 +36,11 @@ session = "session.toml"
 id = "gmd_afrocuban"
 name = "Afro-cubain droit : clave son et montuno (GMD afrocuban)"
 tradition = "Groove MIDI Dataset v1.0.0, style afrocuban droit (1 fichier, 98 mesures, 1 batteur) et afrocuban/rhumba (1 fichier droit, 103 mesures ; 18 fills) : kit électronique Roland TD-11 ; basse : Weimar Jazz Database v2.1, rhythmfeel = LATIN (23 solos, jazz sur rythme latin). Clave, montuno, tumbao et percussions latines : idiomes traditionnels écrits en règles de métier."
-tags = ["afrocubain", "clave", "montuno", "accompagnement", "grille"]
+tags = ["afrocubain", "clave", "montuno", "accompagnement", "grille", "sous-styles", "cha-cha", "bolero", "mambo", "songo"]
 corpus = """\
 Gillick, Roberts, Engel, Eck, Bamman, Learning to Groove with Inverse Sequence Transformations, ICML 2019 ; Groove MIDI Dataset v1.0.0, Google LLC, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Probabilités par pas, vélocités relatives, micro-timing et queues de relance du kit, agrégés, jamais un enregistrement ; le GMD ne contient aucune percussion latine. \
 Contains information from the Weimar Jazz Database (Jazzomat Research Project, HfM Weimar), which is made available here under the Open Database License (ODbL); individual contents under the Database Contents License (DbCL 1.0). Registre et approches avant un changement d'accord seulement (rhythmfeel = LATIN : 23 solos, 1639 mesures, hard bop sur rythme latin, pas du salsa) ; aucune note de solo copiée, aucun tumbao mesuré. \
+Sous-styles cha_cha, bolero, mambo, songo (phase 021, harmonium_lab references/styles/afrocuban-sous-styles.md) : tempos, motifs x/. de basse et de comping, probabilités par pas du kit, agrégés, jamais un enregistrement, depuis Groove2Groove (Cífka, Şimşekli, Richard, Groove2Groove: One-Shot Music Style Transfer with Supervision from Synthetic Data, IEEE/ACM TASLP 2020 ; sorties Band-in-a-Box, Zenodo 3958000, CC BY-NC 4.0), les MIDI d'amateurs de LMD (Raffel, CC BY 4.0) et d'archives en ligne (statistiques seules), le GMD `latin/brazilian-songo` (batterie, CC BY 4.0) et IEMP Cuban Son & Salsa (Poole, Tarsitani, Clayton, 2019, CC BY-NC-ND 4.0, statistiques seules) ; le statut des agrégats issus de sources NC relève du propriétaire. \
 Clave son, montuno, tumbao, congas, cloche, bongos, timbales, shaker, maracas, güiro, grilles par défaut et mixage : règles de métier (idiomes traditionnels, aucune source ouverte) ; leur statut juridique relève du propriétaire. Mesures et manifestes : harmonium_lab references/gmd-afrocuban/, references/wjazzd-latin/, references/l2-ingestion.md."""
 
 [meter]
