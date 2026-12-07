@@ -44,12 +44,13 @@ pulses_per_bar = 4
 # Feel droit en 16 pas : le fichier droit du GMD afrocuban est en doubles croches égales (rapport de swing 0,5). Les
 # deux fichiers ternaires du style (178 mesures) ne sont pas rabattus sur cette grille.
 default_swing_ratio = 0.5
-# Tempos mesurés dans la source (GMD, médiane de chaque fichier) : afrocuban droit 105, rhumba 110 ; les deux fichiers
-# ternaires du style 105 et 128. Bornes = ces extrêmes, pas élargies (WJazzD LATIN a un autre ordre de grandeur :
-# médiane 152,7 ; sa classe 120-180 est « juste », mais c'est du jazz).
+# Tempo (BPM en noires, convention du moteur) : bornes = plages des sous-styles de `session.toml` (harmonium_lab
+# references/styles/afrocuban-sous-styles.md § 6) : bolero 80–110, songo 105–130, cha-cha 112–135, son 105–170, mambo
+# 120–145 et 175–200. Le GMD ne joue ce style qu'à 105–128 (exercices de batterie au métronome, 3 fichiers) ; les sources
+# de sous-style (Groove2Groove, IEMP, archives MIDI) vont de 91 à 235. Défaut : 105, le tempo médian du groupe droit du GMD.
 default_bpm = 105.0
-min_bpm = 105.0
-max_bpm = 128.0
+min_bpm = 80.0
+max_bpm = 200.0
 
 # Clave son de deux mesures, sens tiré une fois par air : 3-2 (mesure « trois » puis « deux ») ou 2-3.
 [clave]
@@ -129,16 +130,19 @@ walk_high = 53
 # stop-time qui ne garde que le pas 0.
 [[accompaniment.bass.templates]]
 weight = 3
+tag = "son"
 rhythm = [{ step = 0, duration = 3, velocity = 82 }, { step = 6, duration = 4, velocity = 96 }, { step = 12, duration = 2, velocity = 100 }]
 cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }]
 pickup = { lead = 2, duration = 2, velocity = 102, when = "bar_end" }
 [[accompaniment.bass.templates]]
 weight = 2
+tag = "son"
 rhythm = [{ step = 0, duration = 3, velocity = 80 }, { step = 6, duration = 4, velocity = 94 }, { step = 12, duration = 2, velocity = 100 }]
 cycle = [{ degree = "root" }, { degree = "root" }, { degree = "fifth" }]
 pickup = { lead = 2, duration = 2, velocity = 100, when = "bar_end" }
 [[accompaniment.bass.templates]]
 weight = 2
+tag = "son"
 rhythm = [{ step = 0, duration = 2, velocity = 80 }, { step = 6, duration = 2, velocity = 98 }, { step = 8, duration = 2, velocity = 64 }, { step = 12, duration = 2, velocity = 100 }]
 cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "root" }]
 pickup = { lead = 2, duration = 2, velocity = 102, when = "bar_end" }
@@ -146,8 +150,125 @@ pickup = { lead = 2, duration = 2, velocity = 102, when = "bar_end" }
 # note de passage peut approcher le changement.
 [[accompaniment.bass.templates]]
 weight = 2
+tag = "son"
 rhythm = [{ step = 0, duration = 5, velocity = 84 }, { step = 6, duration = 2, velocity = 92 }, { step = 8, duration = 3, velocity = 86 }]
 cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }]
+
+# p1:début basse
+[[accompaniment.bass.templates]]
+weight = 5
+tag = "cha_cha"
+rhythm = [{ step = 0, duration = 5, velocity = 84 }, { step = 6, duration = 2, velocity = 78 }, { step = 8, duration = 5, velocity = 84 }, { step = 14, duration = 2, velocity = 78 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }]
+[[accompaniment.bass.templates]]
+weight = 4
+tag = "cha_cha"
+rhythm = [{ step = 0, duration = 3, velocity = 84 }, { step = 4, duration = 2, velocity = 82 }, { step = 6, duration = 5, velocity = 78 }, { step = 12, duration = 2, velocity = 82 }, { step = 14, duration = 2, velocity = 78 }]
+cycle = [{ degree = "root" }, { degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }]
+[[accompaniment.bass.templates]]
+weight = 3
+tag = "cha_cha"
+rhythm = [{ step = 0, duration = 5, velocity = 86 }, { step = 6, duration = 2, velocity = 80 }, { step = 8, duration = 3, velocity = 86 }, { step = 12, duration = 3, velocity = 84 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }]
+[[accompaniment.bass.templates]]
+weight = 2
+tag = "cha_cha"
+rhythm = [{ step = 0, duration = 5, velocity = 84 }, { step = 6, duration = 2, velocity = 78 }, { step = 8, duration = 3, velocity = 84 }, { step = 12, duration = 2, velocity = 82 }, { step = 14, duration = 2, velocity = 78 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }, { degree = "root" }]
+[[accompaniment.bass.templates]]
+weight = 1
+tag = "cha_cha"
+rhythm = [{ step = 6, duration = 5, velocity = 78 }, { step = 12, duration = 2, velocity = 82 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }]
+pickup = { lead = 2, duration = 2, velocity = 86, when = "bar_end" }
+[[accompaniment.bass.templates]]
+weight = 7
+tag = "bolero"
+rhythm = [{ step = 0, duration = 5, velocity = 77 }, { step = 6, duration = 2, velocity = 71 }, { step = 8, duration = 3, velocity = 77 }, { step = 12, duration = 3, velocity = 75 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }]
+[[accompaniment.bass.templates]]
+weight = 3
+tag = "bolero"
+rhythm = [{ step = 0, duration = 5, velocity = 77 }, { step = 6, duration = 2, velocity = 71 }, { step = 8, duration = 5, velocity = 77 }, { step = 14, duration = 2, velocity = 71 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }]
+[[accompaniment.bass.templates]]
+weight = 2
+tag = "bolero"
+rhythm = [{ step = 0, duration = 5, velocity = 77 }, { step = 6, duration = 2, velocity = 71 }, { step = 8, duration = 3, velocity = 77 }, { step = 12, duration = 2, velocity = 75 }, { step = 14, duration = 2, velocity = 71 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }, { degree = "root" }]
+[[accompaniment.bass.templates]]
+weight = 1
+tag = "bolero"
+rhythm = [{ step = 0, duration = 5, velocity = 76 }]
+cycle = [{ degree = "root" }]
+[[accompaniment.bass.templates]]
+weight = 3
+tag = "mambo"
+rhythm = [{ step = 0, duration = 5, velocity = 92 }, { step = 8, duration = 3, velocity = 92 }, { step = 12, duration = 3, velocity = 90 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }]
+[[accompaniment.bass.templates]]
+weight = 2
+tag = "mambo"
+rhythm = [{ step = 3, duration = 3, velocity = 88 }, { step = 6, duration = 4, velocity = 88 }, { step = 11, duration = 3, velocity = 88 }]
+cycle = [{ degree = "root" }, { degree = "root" }, { degree = "fifth" }, { degree = "root" }]
+pickup = { lead = 2, duration = 2, velocity = 96, when = "bar_end" }
+[[accompaniment.bass.templates]]
+weight = 2
+tag = "mambo"
+rhythm = [{ step = 0, duration = 5, velocity = 92 }, { step = 6, duration = 2, velocity = 86 }, { step = 8, duration = 3, velocity = 92 }, { step = 12, duration = 3, velocity = 90 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }]
+[[accompaniment.bass.templates]]
+weight = 2
+tag = "mambo"
+rhythm = [{ step = 0, duration = 5, velocity = 92 }, { step = 6, duration = 5, velocity = 86 }, { step = 12, duration = 3, velocity = 90 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }]
+[[accompaniment.bass.templates]]
+weight = 1
+tag = "mambo"
+rhythm = [{ step = 3, duration = 3, velocity = 88 }, { step = 6, duration = 5, velocity = 88 }, { step = 12, duration = 2, velocity = 92 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "root" }]
+pickup = { lead = 2, duration = 2, velocity = 96, when = "bar_end" }
+[[accompaniment.bass.templates]]
+weight = 2
+tag = "mambo"
+rhythm = [{ step = 0, duration = 3, velocity = 96 }, { step = 3, duration = 3, velocity = 90 }, { step = 6, duration = 2, velocity = 90 }, { step = 8, duration = 3, velocity = 96 }, { step = 11, duration = 3, velocity = 90 }]
+cycle = [{ degree = "root" }, { degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "root" }, { degree = "fifth" }]
+pickup = { lead = 2, duration = 2, velocity = 98, when = "bar_end" }
+[[accompaniment.bass.templates]]
+weight = 1
+tag = "mambo"
+rhythm = [{ step = 0, duration = 2, velocity = 94 }, { step = 2, duration = 2, velocity = 88 }, { step = 4, duration = 2, velocity = 92 }, { step = 6, duration = 2, velocity = 88 }, { step = 8, duration = 2, velocity = 94 }, { step = 10, duration = 2, velocity = 88 }, { step = 12, duration = 2, velocity = 92 }, { step = 14, duration = 2, velocity = 88 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "root" }, { degree = "fifth" }, { degree = "root" }]
+[[accompaniment.bass.templates]]
+weight = 4
+tag = "songo"
+rhythm = [{ step = 6, duration = 3, velocity = 84 }, { step = 10, duration = 2, velocity = 84 }, { step = 12, duration = 2, velocity = 88 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "root" }]
+pickup = { lead = 2, duration = 2, velocity = 92, when = "bar_end" }
+[[accompaniment.bass.templates]]
+weight = 3
+tag = "songo"
+rhythm = [{ step = 0, duration = 5, velocity = 90 }, { step = 6, duration = 3, velocity = 84 }, { step = 10, duration = 2, velocity = 84 }, { step = 12, duration = 2, velocity = 88 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "root" }, { degree = "fifth" }]
+pickup = { lead = 2, duration = 2, velocity = 92, when = "bar_end" }
+[[accompaniment.bass.templates]]
+weight = 2
+tag = "songo"
+rhythm = [{ step = 3, duration = 1, velocity = 82 }, { step = 4, duration = 3, velocity = 86 }, { step = 7, duration = 3, velocity = 82 }, { step = 11, duration = 3, velocity = 82 }]
+cycle = [{ degree = "root" }, { degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }]
+pickup = { lead = 2, duration = 2, velocity = 90, when = "bar_end" }
+[[accompaniment.bass.templates]]
+weight = 2
+tag = "songo"
+rhythm = [{ step = 2, duration = 3, velocity = 84 }, { step = 6, duration = 5, velocity = 84 }, { step = 12, duration = 3, velocity = 88 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }]
+[[accompaniment.bass.templates]]
+weight = 1
+tag = "songo"
+rhythm = [{ step = 3, duration = 3, velocity = 82 }, { step = 7, duration = 3, velocity = 82 }, { step = 11, duration = 3, velocity = 82 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "root" }]
+pickup = { lead = 2, duration = 2, velocity = 90, when = "bar_end" }
+# p1:fin basse
 
 # Approche d'un changement d'accord à la barre : WJazzD LATIN, 1 205 événements, 22 solos : aucune 60 % [51–66],
 # chromatique 22 % [17–26], diatonique 19 % [11–29]. Poids 60 / 22 / 19 (somme 101, normalisée par le moteur).
@@ -188,6 +309,44 @@ comping = [
   { tag = "dense", hits = [{ step = 0, duration = 2, velocity = 70 }, { step = 3, duration = 1, velocity = 32, probability = 0.6 }, { step = 6, duration = 2, velocity = 91 }, { step = 8, duration = 2, velocity = 58 }, { step = 11, duration = 1, velocity = 32, probability = 0.5 }, { step = 12, duration = 2, velocity = 70 }, { step = 14, duration = 2, velocity = 90, anticipate = true }] },
   { tag = "dense", hits = [{ step = 2, duration = 2, velocity = 66 }, { step = 4, duration = 2, velocity = 70 }, { step = 6, duration = 1, velocity = 56, probability = 0.6 }, { step = 8, duration = 2, velocity = 68 }, { step = 10, duration = 1, velocity = 44, probability = 0.5 }, { step = 14, duration = 2, velocity = 98, anticipate = true }] },
   { tag = "dense", hits = [{ step = 0, duration = 1, velocity = 32, probability = 0.6 }, { step = 2, duration = 2, velocity = 68 }, { step = 4, duration = 2, velocity = 70 }, { step = 7, duration = 1, velocity = 32, probability = 0.5 }, { step = 8, duration = 2, velocity = 66 }, { step = 12, duration = 1, velocity = 34, probability = 0.5 }, { step = 14, duration = 2, velocity = 98, anticipate = true }] },
+# p1:début motifs
+  { tag = "cha_cha_sparse", hits = [{ step = 0, duration = 3, velocity = 66 }, { step = 4, duration = 3, velocity = 62 }, { step = 8, duration = 3, velocity = 62 }, { step = 12, duration = 3, velocity = 62 }] },
+  { tag = "cha_cha_sparse", hits = [{ step = 0, duration = 6, velocity = 60 }, { step = 8, duration = 6, velocity = 60 }] },
+  { tag = "cha_cha_sparse", hits = [{ step = 6, duration = 2, velocity = 64 }, { step = 10, duration = 2, velocity = 60 }, { step = 12, duration = 2, velocity = 60 }] },
+  { tag = "cha_cha_medium", hits = [{ step = 0, duration = 2, velocity = 70 }, { step = 4, duration = 2, velocity = 66 }, { step = 8, duration = 2, velocity = 68 }, { step = 10, duration = 2, velocity = 66 }, { step = 12, duration = 2, velocity = 66 }] },
+  { tag = "cha_cha_medium", hits = [{ step = 0, duration = 2, velocity = 64 }, { step = 2, duration = 2, velocity = 64 }, { step = 6, duration = 2, velocity = 70 }, { step = 8, duration = 2, velocity = 64 }, { step = 10, duration = 2, velocity = 64 }, { step = 14, duration = 2, velocity = 64, anticipate = true }] },
+  { tag = "cha_cha_medium", hits = [{ step = 0, duration = 2, velocity = 70 }, { step = 4, duration = 2, velocity = 66 }, { step = 6, duration = 2, velocity = 66 }, { step = 8, duration = 2, velocity = 66 }, { step = 12, duration = 2, velocity = 66 }] },
+  { tag = "cha_cha_dense", hits = [{ step = 0, duration = 2, velocity = 72 }, { step = 2, duration = 2, velocity = 68 }, { step = 6, duration = 2, velocity = 74 }, { step = 8, duration = 2, velocity = 68 }, { step = 10, duration = 2, velocity = 68 }, { step = 12, duration = 2, velocity = 68 }, { step = 14, duration = 2, velocity = 68, anticipate = true }] },
+  { tag = "cha_cha_dense", hits = [{ step = 0, duration = 2, velocity = 72 }, { step = 4, duration = 2, velocity = 68 }, { step = 6, duration = 2, velocity = 74 }, { step = 8, duration = 2, velocity = 68 }, { step = 10, duration = 2, velocity = 68 }, { step = 12, duration = 2, velocity = 68 }, { step = 14, duration = 2, velocity = 68, anticipate = true }] },
+  { tag = "cha_cha_dense", hits = [{ step = 0, duration = 2, velocity = 70 }, { step = 2, duration = 2, velocity = 42, probability = 0.6 }, { step = 6, duration = 2, velocity = 70 }, { step = 8, duration = 2, velocity = 66 }, { step = 10, duration = 2, velocity = 66 }, { step = 12, duration = 2, velocity = 66 }] },
+  { tag = "bolero_sparse", hits = [{ step = 0, duration = 4, velocity = 58, direction = "down" }, { step = 4, duration = 4, velocity = 54, direction = "down" }, { step = 8, duration = 4, velocity = 54, direction = "down" }, { step = 12, duration = 4, velocity = 54, direction = "down" }] },
+  { tag = "bolero_sparse", hits = [{ step = 0, duration = 12, velocity = 54, direction = "down" }] },
+  { tag = "bolero_sparse", hits = [{ step = 0, duration = 4, velocity = 58, direction = "down" }, { step = 6, duration = 2, velocity = 54, direction = "up" }, { step = 8, duration = 4, velocity = 54, direction = "down" }] },
+  { tag = "bolero_medium", hits = [{ step = 0, duration = 2, velocity = 60, direction = "down" }, { step = 2, duration = 2, velocity = 56, direction = "up" }, { step = 4, duration = 2, velocity = 56, direction = "down" }, { step = 6, duration = 2, velocity = 56, direction = "up" }, { step = 8, duration = 2, velocity = 58, direction = "down" }, { step = 10, duration = 2, velocity = 56, direction = "up" }, { step = 12, duration = 2, velocity = 56, direction = "down" }, { step = 14, duration = 2, velocity = 56, direction = "up", anticipate = true }] },
+  { tag = "bolero_medium", hits = [{ step = 0, duration = 2, velocity = 60, direction = "down" }, { step = 2, duration = 2, velocity = 56, direction = "up" }, { step = 4, duration = 2, velocity = 56, direction = "down" }, { step = 8, duration = 2, velocity = 56, direction = "down" }, { step = 10, duration = 2, velocity = 56, direction = "up" }, { step = 12, duration = 2, velocity = 56, direction = "down" }, { step = 14, duration = 2, velocity = 56, direction = "up", anticipate = true }] },
+  { tag = "bolero_medium", hits = [{ step = 2, duration = 4, velocity = 54, direction = "up" }, { step = 6, duration = 4, velocity = 54, direction = "up" }, { step = 10, duration = 4, velocity = 54, direction = "up" }, { step = 14, duration = 2, velocity = 54, direction = "up", anticipate = true }] },
+  { tag = "bolero_dense", hits = [{ step = 0, duration = 2, velocity = 64, direction = "down" }, { step = 2, duration = 2, velocity = 60, direction = "up" }, { step = 4, duration = 2, velocity = 60, direction = "down" }, { step = 6, duration = 2, velocity = 63, direction = "up" }, { step = 8, duration = 2, velocity = 60, direction = "down" }, { step = 10, duration = 2, velocity = 60, direction = "up" }, { step = 12, duration = 2, velocity = 60, direction = "down" }, { step = 14, duration = 2, velocity = 64, direction = "up", anticipate = true }] },
+  { tag = "bolero_dense", hits = [{ step = 0, duration = 2, velocity = 62, direction = "down" }, { step = 2, duration = 2, velocity = 58, direction = "up" }, { step = 4, duration = 2, velocity = 58, direction = "down" }, { step = 6, duration = 2, velocity = 58, direction = "up" }, { step = 10, duration = 2, velocity = 58, direction = "up" }, { step = 12, duration = 2, velocity = 58, direction = "down" }, { step = 14, duration = 2, velocity = 58, direction = "up", anticipate = true }] },
+  { tag = "bolero_dense", hits = [{ step = 0, duration = 2, velocity = 62, direction = "down" }, { step = 2, duration = 2, velocity = 58, direction = "up" }, { step = 4, duration = 2, velocity = 58, direction = "down" }, { step = 6, duration = 2, velocity = 34, direction = "up", probability = 0.6 }, { step = 8, duration = 2, velocity = 60, direction = "down" }, { step = 10, duration = 2, velocity = 58, direction = "up" }, { step = 12, duration = 2, velocity = 58, direction = "down" }, { step = 14, duration = 2, velocity = 58, direction = "up", anticipate = true }] },
+  { tag = "mambo_sparse", hits = [{ step = 2, duration = 2, velocity = 58 }, { step = 6, duration = 2, velocity = 62 }, { step = 8, duration = 2, velocity = 58 }, { step = 12, duration = 2, velocity = 58 }] },
+  { tag = "mambo_sparse", hits = [{ step = 2, duration = 2, velocity = 58 }, { step = 6, duration = 2, velocity = 62 }, { step = 8, duration = 2, velocity = 58 }] },
+  { tag = "mambo_sparse", hits = [{ step = 0, duration = 3, velocity = 56 }, { step = 8, duration = 3, velocity = 56 }, { step = 12, duration = 3, velocity = 56 }] },
+  { tag = "mambo_medium", hits = [{ step = 0, duration = 2, velocity = 66 }, { step = 4, duration = 2, velocity = 62 }, { step = 8, duration = 2, velocity = 62 }, { step = 10, duration = 2, velocity = 62 }, { step = 12, duration = 2, velocity = 62 }, { step = 14, duration = 2, velocity = 66, anticipate = true }] },
+  { tag = "mambo_medium", hits = [{ step = 2, duration = 2, velocity = 62 }, { step = 6, duration = 2, velocity = 66 }, { step = 8, duration = 2, velocity = 62 }, { step = 12, duration = 2, velocity = 62 }] },
+  { tag = "mambo_medium", hits = [{ step = 0, duration = 2, velocity = 64 }, { step = 4, duration = 2, velocity = 60 }, { step = 8, duration = 2, velocity = 60 }, { step = 12, duration = 2, velocity = 60 }, { step = 14, duration = 2, velocity = 60, anticipate = true }] },
+  { tag = "mambo_dense", hits = [{ step = 0, duration = 2, velocity = 66 }, { step = 2, duration = 2, velocity = 66 }, { step = 4, duration = 2, velocity = 66 }, { step = 6, duration = 2, velocity = 70 }, { step = 8, duration = 2, velocity = 66 }, { step = 10, duration = 2, velocity = 66 }, { step = 12, duration = 2, velocity = 66 }, { step = 14, duration = 2, velocity = 72, anticipate = true }] },
+  { tag = "mambo_dense", hits = [{ step = 1, duration = 1, velocity = 38, probability = 0.6 }, { step = 2, duration = 1, velocity = 62 }, { step = 3, duration = 1, velocity = 38, probability = 0.6 }, { step = 5, duration = 1, velocity = 38, probability = 0.6 }, { step = 7, duration = 1, velocity = 68 }, { step = 9, duration = 1, velocity = 38, probability = 0.6 }, { step = 10, duration = 1, velocity = 62 }, { step = 11, duration = 1, velocity = 38, probability = 0.6 }, { step = 13, duration = 1, velocity = 38, probability = 0.6 }, { step = 15, duration = 1, velocity = 68 }] },
+  { tag = "mambo_dense", hits = [{ step = 0, duration = 2, velocity = 68 }, { step = 2, duration = 2, velocity = 64 }, { step = 4, duration = 2, velocity = 64 }, { step = 6, duration = 2, velocity = 68 }, { step = 10, duration = 2, velocity = 64 }, { step = 12, duration = 2, velocity = 64 }, { step = 14, duration = 2, velocity = 64, anticipate = true }] },
+  { tag = "songo_sparse", hits = [{ step = 2, duration = 2, velocity = 64 }, { step = 6, duration = 2, velocity = 68 }, { step = 10, duration = 2, velocity = 64 }, { step = 14, duration = 2, velocity = 64, anticipate = true }] },
+  { tag = "songo_sparse", hits = [{ step = 2, duration = 3, velocity = 62 }, { step = 8, duration = 3, velocity = 62 }, { step = 14, duration = 2, velocity = 62, anticipate = true }] },
+  { tag = "songo_sparse", hits = [{ step = 2, duration = 2, velocity = 62 }, { step = 6, duration = 2, velocity = 66 }, { step = 14, duration = 2, velocity = 62, anticipate = true }] },
+  { tag = "songo_medium", hits = [{ step = 2, duration = 2, velocity = 67 }, { step = 4, duration = 2, velocity = 67 }, { step = 6, duration = 2, velocity = 71 }, { step = 10, duration = 2, velocity = 67 }, { step = 14, duration = 2, velocity = 71, anticipate = true }] },
+  { tag = "songo_medium", hits = [{ step = 2, duration = 2, velocity = 68 }, { step = 4, duration = 2, velocity = 66 }, { step = 8, duration = 2, velocity = 66 }, { step = 10, duration = 2, velocity = 66 }, { step = 14, duration = 2, velocity = 70, anticipate = true }] },
+  { tag = "songo_medium", hits = [{ step = 2, duration = 2, velocity = 66 }, { step = 6, duration = 2, velocity = 70 }, { step = 10, duration = 2, velocity = 66 }, { step = 12, duration = 2, velocity = 66 }, { step = 14, duration = 2, velocity = 66, anticipate = true }] },
+  { tag = "songo_dense", hits = [{ step = 2, duration = 2, velocity = 68 }, { step = 4, duration = 2, velocity = 68 }, { step = 6, duration = 2, velocity = 72 }, { step = 10, duration = 2, velocity = 68 }, { step = 12, duration = 2, velocity = 68 }, { step = 14, duration = 2, velocity = 72, anticipate = true }] },
+  { tag = "songo_dense", hits = [{ step = 1, duration = 1, velocity = 38, probability = 0.6 }, { step = 3, duration = 1, velocity = 38, probability = 0.6 }, { step = 4, duration = 1, velocity = 70 }, { step = 5, duration = 1, velocity = 62 }, { step = 7, duration = 1, velocity = 38, probability = 0.6 }, { step = 9, duration = 1, velocity = 38, probability = 0.6 }, { step = 10, duration = 1, velocity = 70 }, { step = 11, duration = 1, velocity = 38, probability = 0.6 }, { step = 14, duration = 1, velocity = 70, anticipate = true }] },
+  { tag = "songo_dense", hits = [{ step = 0, duration = 2, velocity = 68 }, { step = 2, duration = 2, velocity = 68 }, { step = 4, duration = 2, velocity = 68 }, { step = 6, duration = 2, velocity = 72 }, { step = 10, duration = 2, velocity = 68 }, { step = 12, duration = 2, velocity = 68 }, { step = 14, duration = 2, velocity = 72, anticipate = true }] },
+# p1:fin motifs
 ]
 
 [[accompaniment.chords.phrases]]
@@ -483,6 +642,458 @@ weight = 1
 at = "part_end"
 clave = "two"
 motifs = [11, 8]
+
+# p1:début phrases
+[[accompaniment.chords.phrases]]
+tag = "cha_cha_sparse"
+weight = 2
+at = "any"
+motifs = [12, 13]
+
+[[accompaniment.chords.phrases]]
+tag = "cha_cha_sparse"
+weight = 2
+at = "any"
+motifs = [13, 12]
+
+[[accompaniment.chords.phrases]]
+tag = "cha_cha_sparse"
+weight = 1
+at = "any"
+motifs = [14, 12]
+
+[[accompaniment.chords.phrases]]
+tag = "cha_cha_sparse"
+weight = 2
+at = "any"
+motifs = [12, 13, 14, 13]
+
+[[accompaniment.chords.phrases]]
+tag = "cha_cha_sparse"
+weight = 1
+at = "part_end"
+motifs = [13, 14]
+
+[[accompaniment.chords.phrases]]
+tag = "cha_cha_sparse"
+weight = 1
+at = "part_end"
+motifs = [14, 12]
+
+[[accompaniment.chords.phrases]]
+tag = "cha_cha_medium"
+weight = 2
+at = "any"
+motifs = [15, 16]
+
+[[accompaniment.chords.phrases]]
+tag = "cha_cha_medium"
+weight = 2
+at = "any"
+motifs = [16, 15]
+
+[[accompaniment.chords.phrases]]
+tag = "cha_cha_medium"
+weight = 1
+at = "any"
+motifs = [17, 15]
+
+[[accompaniment.chords.phrases]]
+tag = "cha_cha_medium"
+weight = 2
+at = "any"
+motifs = [15, 16, 17, 16]
+
+[[accompaniment.chords.phrases]]
+tag = "cha_cha_medium"
+weight = 1
+at = "part_end"
+motifs = [16, 17]
+
+[[accompaniment.chords.phrases]]
+tag = "cha_cha_medium"
+weight = 1
+at = "part_end"
+motifs = [17, 15]
+
+[[accompaniment.chords.phrases]]
+tag = "cha_cha_dense"
+weight = 2
+at = "any"
+motifs = [18, 19]
+
+[[accompaniment.chords.phrases]]
+tag = "cha_cha_dense"
+weight = 2
+at = "any"
+motifs = [19, 18]
+
+[[accompaniment.chords.phrases]]
+tag = "cha_cha_dense"
+weight = 1
+at = "any"
+motifs = [20, 18]
+
+[[accompaniment.chords.phrases]]
+tag = "cha_cha_dense"
+weight = 2
+at = "any"
+motifs = [18, 19, 20, 19]
+
+[[accompaniment.chords.phrases]]
+tag = "cha_cha_dense"
+weight = 1
+at = "part_end"
+motifs = [19, 20]
+
+[[accompaniment.chords.phrases]]
+tag = "cha_cha_dense"
+weight = 1
+at = "part_end"
+motifs = [20, 18]
+
+[[accompaniment.chords.phrases]]
+tag = "bolero_sparse"
+weight = 2
+at = "any"
+motifs = [21, 22]
+
+[[accompaniment.chords.phrases]]
+tag = "bolero_sparse"
+weight = 2
+at = "any"
+motifs = [22, 21]
+
+[[accompaniment.chords.phrases]]
+tag = "bolero_sparse"
+weight = 1
+at = "any"
+motifs = [23, 21]
+
+[[accompaniment.chords.phrases]]
+tag = "bolero_sparse"
+weight = 2
+at = "any"
+motifs = [21, 22, 23, 22]
+
+[[accompaniment.chords.phrases]]
+tag = "bolero_sparse"
+weight = 1
+at = "part_end"
+motifs = [22, 23]
+
+[[accompaniment.chords.phrases]]
+tag = "bolero_sparse"
+weight = 1
+at = "part_end"
+motifs = [23, 21]
+
+[[accompaniment.chords.phrases]]
+tag = "bolero_medium"
+weight = 2
+at = "any"
+motifs = [24, 25]
+
+[[accompaniment.chords.phrases]]
+tag = "bolero_medium"
+weight = 2
+at = "any"
+motifs = [25, 24]
+
+[[accompaniment.chords.phrases]]
+tag = "bolero_medium"
+weight = 1
+at = "any"
+motifs = [26, 24]
+
+[[accompaniment.chords.phrases]]
+tag = "bolero_medium"
+weight = 2
+at = "any"
+motifs = [24, 25, 26, 25]
+
+[[accompaniment.chords.phrases]]
+tag = "bolero_medium"
+weight = 1
+at = "part_end"
+motifs = [25, 26]
+
+[[accompaniment.chords.phrases]]
+tag = "bolero_medium"
+weight = 1
+at = "part_end"
+motifs = [26, 24]
+
+[[accompaniment.chords.phrases]]
+tag = "bolero_dense"
+weight = 2
+at = "any"
+motifs = [27, 28]
+
+[[accompaniment.chords.phrases]]
+tag = "bolero_dense"
+weight = 2
+at = "any"
+motifs = [28, 27]
+
+[[accompaniment.chords.phrases]]
+tag = "bolero_dense"
+weight = 1
+at = "any"
+motifs = [29, 27]
+
+[[accompaniment.chords.phrases]]
+tag = "bolero_dense"
+weight = 2
+at = "any"
+motifs = [27, 28, 29, 28]
+
+[[accompaniment.chords.phrases]]
+tag = "bolero_dense"
+weight = 1
+at = "part_end"
+motifs = [28, 29]
+
+[[accompaniment.chords.phrases]]
+tag = "bolero_dense"
+weight = 1
+at = "part_end"
+motifs = [29, 27]
+
+[[accompaniment.chords.phrases]]
+tag = "mambo_sparse"
+weight = 2
+at = "any"
+motifs = [30, 31]
+
+[[accompaniment.chords.phrases]]
+tag = "mambo_sparse"
+weight = 2
+at = "any"
+motifs = [31, 30]
+
+[[accompaniment.chords.phrases]]
+tag = "mambo_sparse"
+weight = 1
+at = "any"
+motifs = [32, 30]
+
+[[accompaniment.chords.phrases]]
+tag = "mambo_sparse"
+weight = 2
+at = "any"
+motifs = [30, 31, 32, 31]
+
+[[accompaniment.chords.phrases]]
+tag = "mambo_sparse"
+weight = 1
+at = "part_end"
+motifs = [31, 32]
+
+[[accompaniment.chords.phrases]]
+tag = "mambo_sparse"
+weight = 1
+at = "part_end"
+motifs = [32, 30]
+
+[[accompaniment.chords.phrases]]
+tag = "mambo_medium"
+weight = 2
+at = "any"
+motifs = [33, 34]
+
+[[accompaniment.chords.phrases]]
+tag = "mambo_medium"
+weight = 2
+at = "any"
+motifs = [34, 33]
+
+[[accompaniment.chords.phrases]]
+tag = "mambo_medium"
+weight = 1
+at = "any"
+motifs = [35, 33]
+
+[[accompaniment.chords.phrases]]
+tag = "mambo_medium"
+weight = 2
+at = "any"
+motifs = [33, 34, 35, 34]
+
+[[accompaniment.chords.phrases]]
+tag = "mambo_medium"
+weight = 1
+at = "part_end"
+motifs = [34, 35]
+
+[[accompaniment.chords.phrases]]
+tag = "mambo_medium"
+weight = 1
+at = "part_end"
+motifs = [35, 33]
+
+[[accompaniment.chords.phrases]]
+tag = "mambo_dense"
+weight = 2
+at = "any"
+motifs = [36, 37]
+
+[[accompaniment.chords.phrases]]
+tag = "mambo_dense"
+weight = 2
+at = "any"
+motifs = [37, 36]
+
+[[accompaniment.chords.phrases]]
+tag = "mambo_dense"
+weight = 1
+at = "any"
+motifs = [38, 36]
+
+[[accompaniment.chords.phrases]]
+tag = "mambo_dense"
+weight = 2
+at = "any"
+motifs = [36, 37, 38, 37]
+
+[[accompaniment.chords.phrases]]
+tag = "mambo_dense"
+weight = 1
+at = "part_end"
+motifs = [37, 38]
+
+[[accompaniment.chords.phrases]]
+tag = "mambo_dense"
+weight = 1
+at = "part_end"
+motifs = [38, 36]
+
+[[accompaniment.chords.phrases]]
+tag = "songo_sparse"
+weight = 2
+at = "any"
+motifs = [39, 40]
+
+[[accompaniment.chords.phrases]]
+tag = "songo_sparse"
+weight = 2
+at = "any"
+motifs = [40, 39]
+
+[[accompaniment.chords.phrases]]
+tag = "songo_sparse"
+weight = 1
+at = "any"
+motifs = [41, 39]
+
+[[accompaniment.chords.phrases]]
+tag = "songo_sparse"
+weight = 2
+at = "any"
+motifs = [39, 40, 41, 40]
+
+[[accompaniment.chords.phrases]]
+tag = "songo_sparse"
+weight = 1
+at = "part_end"
+motifs = [40, 41]
+
+[[accompaniment.chords.phrases]]
+tag = "songo_sparse"
+weight = 1
+at = "part_end"
+motifs = [41, 39]
+
+[[accompaniment.chords.phrases]]
+tag = "songo_medium"
+weight = 2
+at = "any"
+motifs = [42, 43]
+
+[[accompaniment.chords.phrases]]
+tag = "songo_medium"
+weight = 2
+at = "any"
+motifs = [43, 42]
+
+[[accompaniment.chords.phrases]]
+tag = "songo_medium"
+weight = 1
+at = "any"
+motifs = [44, 42]
+
+[[accompaniment.chords.phrases]]
+tag = "songo_medium"
+weight = 2
+at = "any"
+motifs = [42, 43, 44, 43]
+
+[[accompaniment.chords.phrases]]
+tag = "songo_medium"
+weight = 1
+at = "part_end"
+motifs = [43, 44]
+
+[[accompaniment.chords.phrases]]
+tag = "songo_medium"
+weight = 1
+at = "part_end"
+motifs = [44, 42]
+
+[[accompaniment.chords.phrases]]
+tag = "songo_dense"
+weight = 2
+at = "any"
+motifs = [45, 46]
+
+[[accompaniment.chords.phrases]]
+tag = "songo_dense"
+weight = 2
+at = "any"
+motifs = [46, 45]
+
+[[accompaniment.chords.phrases]]
+tag = "songo_dense"
+weight = 1
+at = "any"
+motifs = [47, 45]
+
+[[accompaniment.chords.phrases]]
+tag = "songo_dense"
+weight = 2
+at = "any"
+motifs = [45, 46, 47, 46]
+
+[[accompaniment.chords.phrases]]
+tag = "songo_dense"
+weight = 1
+at = "part_end"
+motifs = [46, 47]
+
+[[accompaniment.chords.phrases]]
+tag = "songo_dense"
+weight = 1
+at = "part_end"
+motifs = [47, 45]
+# p1:fin phrases
+
+# p1:début spread
+# Arpège du bolero : les accords « descendent » sur les temps et « montent » sur les croches, quelques dizaines de
+# millisecondes entre les notes (G2G, comping du bolero : écart type de la mise en place 21,7 ms contre 3,7 ms joué plaqué ;
+# l'écart choisi est une règle de métier, aucune mesure d'arpège). Seuls les coups de comping qui déclarent une
+# direction sont étalés (les motifs du bolero) ; les autres restent plaqués, comme avant.
+[accompaniment.chords.spread]
+down_gap_ms = 16.0
+up_gap_ms = 12.0
+up_note_count = 3
+gap_jitter = 0.3
+anchor = 0.0
+tempo_exponent = 0.0
+ref_bpm = 127.0
+max_spread_ratio = 0.4
+velocity_slope = 4
+velocity_jitter = 4
+# p1:fin spread
 
 [instruments]
 melody_program = 0
