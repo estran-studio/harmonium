@@ -100,5 +100,6 @@ Observable :
 | L1 | lancée (2026-12-06) |
 | L2 | lancée (2026-12-06) |
 | L3 | lancée (2026-12-06) |
-| P1 | en attente de M1 et L1 |
+| P1 | livrée sur `feat/021-sous-styles` (2026-12-06), `TUNING_VERSION` 36 ; compte rendu `p1-afrocubain.md` ; écoute de William en attente |
+| Q1 | livrée sur `feat/021-q1-corrections`, `TUNING_VERSION` 37, compte rendu `q1-corrections.md` |
 | T1 | en attente de M1 et P1 |

@@ -41,6 +41,10 @@ premier air non (`specs/019-bibliotheque-accompagnements/s0-graine-accompagnemen
 publie l'accord joué (qualité, notes de l'accord, gammes si le profil les demande) comme une
 mesure de forme, au lieu de la seule tonique sans qualité ; sans piste `Chords`, le contexte de la
 tonique reste. Les notes ne changent pas.
+`TUNING_VERSION = 36` (021, P1) : `gmd_afrocuban` joue cinq sous-styles (`son`, `cha_cha`, `bolero`,
+`mambo`, `songo`) et une clave imposable, groupes de session exposés (`session.exposed`) et couplés
+par `when` ; les notes des autres profils ne changent pas
+(`specs/021-sous-styles/p1-afrocubain.md`).
 
 ## Modules
 

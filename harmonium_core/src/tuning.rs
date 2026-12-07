@@ -10,7 +10,10 @@ use crate::{
     style_profile::StyleProfile,
 };
 
-/// Version du contrat : 35 (E16) publie l'accord réellement joué par une mesure d'intro (vamp) ou
+/// Version du contrat : 36 (021, P1) donne au profil `gmd_afrocuban` des sous-styles (son, cha-cha,
+/// bolero, mambo, songo : tempo, kit, énergie, arc, banques de basse, de comping et de batterie
+/// couplés au sous-style par `when`) et une clave imposable ; les autres profils gardent leurs
+/// notes. 35 (E16) publie l'accord réellement joué par une mesure d'intro (vamp) ou
 /// de clôture qui joue la piste `Chords` (qualité, notes de l'accord, gammes) au lieu de la seule
 /// tonique ; les notes ne changent pas. 34 (020, Q0) retire le swing léger du rock et du hip-hop,
 /// accentue comping et basse des 13 accompagnements prioritaires, tient les grooves
@@ -30,7 +33,7 @@ use crate::{
 /// probabilistes. S0 (26) tire la graine d'accompagnement une fois par air après la mélodie ;
 /// R1 (25) intègre P1/P2 aux profils `nt_desert`, `isaac_basement`, `isaac_burning` et
 /// `isaac_downpour`.
-pub const TUNING_VERSION: u32 = 35;
+pub const TUNING_VERSION: u32 = 36;
 
 /// Paramètres de réalisation de la mélodie du profil.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]

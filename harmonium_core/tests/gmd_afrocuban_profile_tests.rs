@@ -7,6 +7,10 @@
 //! latines du kit sur leurs pistes, le tempo des trois variantes mesurées dans la source, l'arc de cinq
 //! chorus (exposition, deux chorus de corps, sommet, retombée) et l'habillage de la graine.
 //!
+//! Depuis la phase 021 (P1) le profil joue cinq sous-styles ; ce contrat est celui de `son`, l'existant de 019, que
+//! chaque flux de ce fichier impose (`sous_style = son`). Les autres sous-styles et la clave imposable sont dans
+//! `gmd_afrocuban_sous_styles_tests.rs`.
+//!
 //! Le profil est lu depuis son dossier (`profiles/gmd_afrocuban`) : un seul test vérifie que la copie
 //! distribuée dans le binaire est la même.
 use std::collections::{BTreeMap, BTreeSet};
@@ -97,6 +101,7 @@ fn stream(seed: u64, bars: usize, intensity: f32, density: u8) -> TestResult<Vec
         ..Default::default()
     };
     let mut g = TuneGenerator::new(params, TuningParams { profile: p });
+    g.force_session_variant_named("sous_style", "son")?;
     let mut rng = ChaCha8Rng::seed_from_u64(seed);
     Ok((1..=bars)
         .map(|bar| MeasureSnapshot::from_measure(&g.generate_measure(bar, &mut rng)))
@@ -354,26 +359,27 @@ fn le_comping_et_la_batterie_jouent_du_meme_cote_que_la_clave() -> TestResult {
 #[test]
 fn le_tempo_reste_dans_la_plage_mesuree_de_la_source_et_de_chaque_variante() -> TestResult {
     let p = profile()?;
-    assert_eq!((p.meter.min_bpm, p.meter.default_bpm, p.meter.max_bpm), (105.0, 105.0, 128.0));
-    let by_name = BTreeMap::from([("droit_105", 105.0), ("rhumba_110", 110.0), ("vif_128", 128.0)]);
+    // Bornes du profil : les plages des cinq sous-styles (bolero 80 à mambo 200) ; celle du `son` : 105 à 170.
+    assert_eq!((p.meter.min_bpm, p.meter.default_bpm, p.meter.max_bpm), (80.0, 105.0, 200.0));
+    let by_name = BTreeMap::from([("son_pose", (105.0, 128.0)), ("son_anime", (129.0, 170.0))]);
     let mut seen = BTreeSet::new();
     for seed in 1..=16u64 {
         for intensity in [0.0f32, 0.5, 1.0] {
             let flow = stream(seed, BARS, intensity, 1)?;
             let name = drawn(&flow[0], "tempo");
-            let bpm = *by_name.get(name.as_str()).ok_or_else(|| format!("variante {name}"))?;
+            let (low, high) = *by_name.get(name.as_str()).ok_or_else(|| format!("variante {name}"))?;
             for s in &flow {
                 assert!(
-                    (bpm - 4.0..=bpm + 4.0).contains(&s.tempo),
+                    (low - 4.0..=high + 4.0).contains(&s.tempo),
                     "graine {seed} intensité {intensity} : {name}, tempo {}",
                     s.tempo
                 );
-                assert!((bpm - 4.0..=bpm + 4.0).contains(&s.composition_bpm));
+                assert!((low - 4.0..=high + 4.0).contains(&s.composition_bpm));
             }
             seen.insert(name);
         }
     }
-    assert_eq!(seen.len(), 3, "les trois tempos mesurés sortent sur 16 graines : {seen:?}");
+    assert_eq!(seen.len(), 2, "les deux modes de tempo du son sortent sur 16 graines : {seen:?}");
     Ok(())
 }
 
@@ -729,7 +735,7 @@ fn l_habillage_de_la_graine_change_au_moins_huit_fois_sur_seize_graines() -> Tes
         let programs = chorus(&flow, 2)[0].instruments.ok_or("programmes publiés")?;
         first.instruments.ok_or("programmes publiés dès la première mesure")?;
         rows.push((first.tempo, key_of(first)?, programs, first.session.clone()));
-        assert_eq!(first.session.len(), 9, "un tirage par groupe : {:?}", first.session);
+        assert_eq!(first.session.len(), 11, "un tirage par groupe : {:?}", first.session);
     }
     // Grappes de tempo de 8 BPM (le premier membre ouvre la grappe).
     let mut tempos: Vec<f32> = rows.iter().map(|r| r.0).collect();
