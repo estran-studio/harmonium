@@ -153,9 +153,7 @@ Programmes General MIDI (0-based) de GeneralUser GS, banque 0, kits de la banque
 
 ## Arc
 
-`arc.toml` (valeurs de service) : exposition douce (batterie au timekeeper, niveau 0, le plus souvent), corps (niveau 1, une variante plus forte au niveau 2 avec un break d'une mesure), sommet (niveau 2, stop-time sur
-deux mesures), retombée au dernier chorus (niveau 0, stop-time). **L'arc ne nomme aucune étiquette** de comping, de batterie ni de basse : celles du sous-style (session) régissent toute la session ; il règle l'intensité, la densité et
-`percussion_density`.
+`arc.toml` (valeurs de service) : exposition douce, corps à l'intensité du profil (une variante plus forte avec un break d'une mesure), sommet (stop-time sur deux mesures), retombée au dernier chorus (stop-time). **L'arc ne nomme aucune étiquette** de comping, de batterie ni de basse : celles du sous-style (session) régissent toute la session ; il règle l'intensité, la densité, les breaks et la retombée. **Il ne fixe jamais `percussion_density`** (ni les arcs nommés de `session.toml`) : une variante d'arc qui le fixe remplace le niveau de batterie demandé par l'hôte et rend inopérant le cadran Batterie (`SetPercussionDensity`, constaté par training : 9,8 attaques par mesure aux trois crans). Le niveau (0 timekeeper, 1 ossature, 2 notes fantômes et charleston ouverte) vient du cadran, modulé par `intensity` et `density` ; test : `le_cadran_batterie_de_l_hote_change_le_nombre_d_attaques_sous_chaque_arc_et_sous_style`.
 
 ## Mixage
 

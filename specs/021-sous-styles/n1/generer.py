@@ -579,38 +579,39 @@ def arc_toml() -> str:
     return """\
 # Arc de gmd_country sur plusieurs chorus (A3) : valeurs de service, aucune mesure de corpus (la banque donne des motifs d'une
 # mesure, pas la forme d'un morceau). L'arc ne nomme NI étiquette de comping, NI de batterie, NI de basse : la variante de session
-# `sous_style` les règle pour toute la session (une étiquette d'arc passerait devant). Il règle l'intensité, la densité, le niveau
-# de densité de la batterie (0 timekeeper, 1 ossature, 2 notes fantômes et charleston ouverte), les breaks et la retombée.
-#   1      exposition : doux, batterie au timekeeper (niveau 0) le plus souvent ;
-#   2-3    corps : intensité du profil, niveau 1 ; une variante plus forte (niveau 2, break d'une mesure avant le chorus suivant) ;
-#   4      retombée (`fall`, nombre de chorus connu) : doux, niveau 0, stop-time sur les deux dernières mesures ;
-# au-delà : le sommet (plus fort, niveau 2), puis le corps et le sommet en boucle.
+# `sous_style` les règle pour toute la session (une étiquette d'arc passerait devant). Il règle l'intensité, la densité, les breaks
+# et la retombée. Il ne fixe PAS `percussion_density` : une variante d'arc qui le fixe remplace le niveau de batterie demandé par
+# l'hôte (`SetPercussionDensity`), le cadran Batterie n'aurait plus d'effet ; le niveau vient donc de l'hôte, modulé par
+# `intensity` et `density`.
+#   1      exposition : doux ;
+#   2-3    corps : intensité du profil ; une variante plus forte (break d'une mesure avant le chorus suivant) ;
+#   4      retombée (`fall`, nombre de chorus connu) : doux, stop-time sur les deux dernières mesures ;
+# au-delà : le sommet (plus fort), puis le corps et le sommet en boucle.
 repeat_from = 1
 
 [[stages]]
 choruses = 1
 variants = [
-  { weight = 3, intensity = 0.7, density = 0.9, percussion_density = 0 },
-  { weight = 1, intensity = 0.8, density = 1.0, percussion_density = 1 },
+  { weight = 3, intensity = 0.7, density = 0.9 },
+  { weight = 1, intensity = 0.8, density = 1.0 },
 ]
 
 [[stages]]
 choruses = 2
 variants = [
-  { weight = 2, intensity = 1.0, percussion_density = 1 },
-  { weight = 1, intensity = 1.15, density = 1.1, percussion_density = 2, breaks = [{ start = -1, bars = 1, chance = 0.5, tracks = ["Chords", "Bass"] }] },
+  { weight = 2, intensity = 1.0 },
+  { weight = 1, intensity = 1.15, density = 1.1, breaks = [{ start = -1, bars = 1, chance = 0.5, tracks = ["Chords", "Bass"] }] },
 ]
 
 [[stages]]
 choruses = 1
 variants = [
-  { intensity = 1.3, density = 1.3, percussion_density = 2, breaks = [{ start = -2, bars = 2, chance = 0.5, tracks = ["Chords", "Bass"], keep_steps = [0] }] },
+  { intensity = 1.3, density = 1.3, breaks = [{ start = -2, bars = 2, chance = 0.5, tracks = ["Chords", "Bass"], keep_steps = [0] }] },
 ]
 
 [[fall]]
 intensity = 0.5
 density = 0.5
-percussion_density = 0
 breaks = [{ start = -2, bars = 2, tracks = ["Chords", "Bass"], keep_steps = [0] }]
 """
 
@@ -666,26 +667,25 @@ repeat_from = 1
 [[arcs.orchestre.stages]]
 choruses = 1
 variants = [
-  { weight = 1, intensity = 0.65, density = 0.9, percussion_density = 0, instruments = { chords_program = 25 } },
+  { weight = 1, intensity = 0.65, density = 0.9, instruments = { chords_program = 25 } },
 ]
 
 [[arcs.orchestre.stages]]
 choruses = 2
 variants = [
-  { weight = 2, intensity = 1.0, percussion_density = 1 },
-  { weight = 1, intensity = 1.1, density = 1.1, percussion_density = 2 },
+  { weight = 2, intensity = 1.0 },
+  { weight = 1, intensity = 1.1, density = 1.1 },
 ]
 
 [[arcs.orchestre.stages]]
 choruses = 1
 variants = [
-  { intensity = 1.35, density = 1.3, percussion_density = 2, instruments = { chords_program = 27, percussion_bank = 128, percussion_program = 8 }, breaks = [{ start = -2, bars = 2, chance = 0.5, tracks = ["Chords", "Bass"], keep_steps = [0] }] },
+  { intensity = 1.35, density = 1.3, instruments = { chords_program = 27, percussion_bank = 128, percussion_program = 8 }, breaks = [{ start = -2, bars = 2, chance = 0.5, tracks = ["Chords", "Bass"], keep_steps = [0] }] },
 ]
 
 [[arcs.orchestre.fall]]
 intensity = 0.5
 density = 0.5
-percussion_density = 0
 instruments = { chords_program = 25 }
 breaks = [{ start = -2, bars = 2, tracks = ["Chords", "Bass"], keep_steps = [0] }]
 
@@ -695,20 +695,19 @@ repeat_from = 1
 [[arcs.direct.stages]]
 choruses = 2
 variants = [
-  { weight = 2, intensity = 0.9, percussion_density = 1 },
-  { weight = 1, intensity = 1.0, percussion_density = 1 },
+  { weight = 2, intensity = 0.9 },
+  { weight = 1, intensity = 1.0 },
 ]
 
 [[arcs.direct.stages]]
 choruses = 1
 variants = [
-  { intensity = 1.25, density = 1.25, percussion_density = 2, breaks = [{ start = -1, bars = 1, chance = 0.5, tracks = ["Chords", "Bass"] }] },
+  { intensity = 1.25, density = 1.25, breaks = [{ start = -1, bars = 1, chance = 0.5, tracks = ["Chords", "Bass"] }] },
 ]
 
 [[arcs.direct.fall]]
 intensity = 0.8
 density = 0.7
-percussion_density = 1
 breaks = [{ start = -1, bars = 1, tracks = ["Chords", "Bass"], keep_steps = [0] }]
 
 [arcs.montee]
@@ -717,31 +716,30 @@ repeat_from = 1
 [[arcs.montee.stages]]
 choruses = 1
 variants = [
-  { intensity = 0.55, density = 0.8, percussion_density = 0 },
+  { intensity = 0.55, density = 0.8 },
 ]
 
 [[arcs.montee.stages]]
 choruses = 1
 variants = [
-  { intensity = 0.8, density = 1.0, percussion_density = 1 },
+  { intensity = 0.8, density = 1.0 },
 ]
 
 [[arcs.montee.stages]]
 choruses = 1
 variants = [
-  { intensity = 1.0, density = 1.1, percussion_density = 1 },
+  { intensity = 1.0, density = 1.1 },
 ]
 
 [[arcs.montee.stages]]
 choruses = 1
 variants = [
-  { intensity = 1.3, density = 1.3, percussion_density = 2, instruments = { chords_program = 27, percussion_bank = 128, percussion_program = 8 } },
+  { intensity = 1.3, density = 1.3, instruments = { chords_program = 27, percussion_bank = 128, percussion_program = 8 } },
 ]
 
 [[arcs.montee.fall]]
 intensity = 0.45
 density = 0.5
-percussion_density = 0
 instruments = { chords_program = 25 }
 breaks = [{ start = -2, bars = 2, tracks = ["Chords", "Bass"], keep_steps = [0] }]
 """)

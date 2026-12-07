@@ -231,6 +231,39 @@ fn une_variante_imposee_par_l_hote_l_emporte_sur_la_condition_du_sous_style() ->
 }
 
 #[test]
+fn le_cadran_batterie_de_l_hote_change_le_nombre_d_attaques_sous_chaque_arc_et_sous_style()
+-> TestResult {
+    // Aucune variante d'arc ni de session ne fixe `percussion_density` : elle passerait devant le cadran de l'hôte.
+    for (name, _) in SUBS {
+        for arc in ["defaut", "orchestre", "direct", "montee"] {
+            let attacks = |density: u8| -> TestResult<usize> {
+                let mut total = 0;
+                for seed in 1..=4u64 {
+                    let flow = stream_of(
+                        profile()?,
+                        seed,
+                        16,
+                        density,
+                        None,
+                        &[("sous_style", name), ("arc", arc)],
+                    )?;
+                    total += flow.iter().map(|s| percussion(s).len()).sum::<usize>();
+                }
+                Ok(total)
+            };
+            let (a0, a1, a2) = (attacks(0)?, attacks(1)?, attacks(2)?);
+            // `montee` ouvre sur une intensité de 0,55 qui peut ramener le cran 1 au niveau 0 (ballade) : croissance large.
+            let strict = arc != "montee";
+            assert!(
+                a0 < a2 && a0 <= a1 && a1 <= a2 && (!strict || (a0 < a1 && a1 < a2)),
+                "{name}/{arc} : attaques de batterie {a0}, {a1}, {a2} aux crans 0, 1, 2 : le cadran doit les faire croître"
+            );
+        }
+    }
+    Ok(())
+}
+
+#[test]
 fn la_basse_joue_la_fondamentale_et_la_quinte_de_l_accord_publie_sur_son_premier_temps()
 -> TestResult {
     for (name, _) in SUBS {
