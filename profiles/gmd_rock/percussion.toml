@@ -78,6 +78,12 @@ note = 47
 velocity = 92
 track = "PercussionHigh"
 
+[[voices]]
+name = "crash"
+note = 49
+velocity = 85
+track = "PercussionHigh"
+
 # 0 : ride:quarters_plus, ride:eighths
 [[patterns]]
 density = 0
@@ -100,6 +106,12 @@ density = 1
 tag = "ride"
 weight = 403
 hits = [
+  { step = 0, voice = "crash", probability = 0.17 },
+  { step = 4, voice = "crash", probability = 0.08 },
+  { step = 8, voice = "crash", probability = 0.06 },
+  { step = 10, voice = "crash", probability = 0.05 },
+  { step = 12, voice = "crash", probability = 0.06 },
+  { step = 14, voice = "crash", probability = 0.07 },
   { step = 6, voice = "snare", delta_velocity = -24, probability = 0.05 },
   { step = 0, voice = "kick", delta_velocity = 19, probability = 0.084 },
   { step = 0, voice = "pedal", delta_velocity = 21 },
@@ -130,6 +142,12 @@ density = 2
 tag = "ride"
 weight = 403
 hits = [
+  { step = 0, voice = "crash", probability = 0.17 },
+  { step = 4, voice = "crash", probability = 0.08 },
+  { step = 8, voice = "crash", probability = 0.06 },
+  { step = 10, voice = "crash", probability = 0.05 },
+  { step = 12, voice = "crash", probability = 0.06 },
+  { step = 14, voice = "crash", probability = 0.07 },
   { step = 0, voice = "kick", delta_velocity = 19, probability = 0.29 },
   { step = 0, voice = "pedal", delta_velocity = 21 },
   { step = 0, voice = "ride", delta_velocity = 2 },
@@ -169,6 +187,12 @@ density = 1
 tag = "ride"
 weight = 218
 hits = [
+  { step = 0, voice = "crash", probability = 0.17 },
+  { step = 4, voice = "crash", probability = 0.08 },
+  { step = 8, voice = "crash", probability = 0.06 },
+  { step = 10, voice = "crash", probability = 0.05 },
+  { step = 12, voice = "crash", probability = 0.06 },
+  { step = 14, voice = "crash", probability = 0.07 },
   { step = 6, voice = "snare", delta_velocity = -24, probability = 0.05 },
   { step = 0, voice = "kick", delta_velocity = 10 },
   { step = 0, voice = "ride", delta_velocity = 29 },
@@ -195,6 +219,12 @@ density = 2
 tag = "ride"
 weight = 218
 hits = [
+  { step = 0, voice = "crash", probability = 0.17 },
+  { step = 4, voice = "crash", probability = 0.08 },
+  { step = 8, voice = "crash", probability = 0.06 },
+  { step = 10, voice = "crash", probability = 0.05 },
+  { step = 12, voice = "crash", probability = 0.06 },
+  { step = 14, voice = "crash", probability = 0.07 },
   { step = 6, voice = "snare", delta_velocity = -24, probability = 0.05 },
   { step = 0, voice = "kick", delta_velocity = 10 },
   { step = 0, voice = "ride", delta_velocity = 29 },
@@ -250,6 +280,12 @@ density = 1
 tag = "hat"
 weight = 144
 hits = [
+  { step = 0, voice = "crash", probability = 0.17 },
+  { step = 4, voice = "crash", probability = 0.08 },
+  { step = 8, voice = "crash", probability = 0.06 },
+  { step = 10, voice = "crash", probability = 0.05 },
+  { step = 12, voice = "crash", probability = 0.06 },
+  { step = 14, voice = "crash", probability = 0.07 },
   { step = 6, voice = "snare", delta_velocity = -24, probability = 0.05 },
   { step = 0, voice = "kick", delta_velocity = 3 },
   { step = 0, voice = "hat", delta_velocity = 23 },
@@ -273,6 +309,12 @@ density = 2
 tag = "hat"
 weight = 144
 hits = [
+  { step = 0, voice = "crash", probability = 0.17 },
+  { step = 4, voice = "crash", probability = 0.08 },
+  { step = 8, voice = "crash", probability = 0.06 },
+  { step = 10, voice = "crash", probability = 0.05 },
+  { step = 12, voice = "crash", probability = 0.06 },
+  { step = 14, voice = "crash", probability = 0.07 },
   { step = 0, voice = "kick", delta_velocity = 3 },
   { step = 0, voice = "hat", delta_velocity = 23 },
   { step = 1, voice = "snare", delta_velocity = -64, probability = 0.15 },
@@ -312,6 +354,12 @@ density = 1
 tag = "hat"
 weight = 141
 hits = [
+  { step = 0, voice = "crash", probability = 0.17 },
+  { step = 4, voice = "crash", probability = 0.08 },
+  { step = 8, voice = "crash", probability = 0.06 },
+  { step = 10, voice = "crash", probability = 0.05 },
+  { step = 12, voice = "crash", probability = 0.06 },
+  { step = 14, voice = "crash", probability = 0.07 },
   { step = 6, voice = "snare", delta_velocity = -24, probability = 0.05 },
   { step = 0, voice = "kick", delta_velocity = 17 },
   { step = 0, voice = "hat", delta_velocity = 27 },
@@ -338,6 +386,12 @@ density = 2
 tag = "hat"
 weight = 141
 hits = [
+  { step = 0, voice = "crash", probability = 0.17 },
+  { step = 4, voice = "crash", probability = 0.08 },
+  { step = 8, voice = "crash", probability = 0.06 },
+  { step = 10, voice = "crash", probability = 0.05 },
+  { step = 12, voice = "crash", probability = 0.06 },
+  { step = 14, voice = "crash", probability = 0.07 },
   { step = 6, voice = "snare", delta_velocity = -24, probability = 0.05 },
   { step = 0, voice = "kick", delta_velocity = 17 },
   { step = 0, voice = "hat", delta_velocity = 27 },
@@ -399,6 +453,12 @@ density = 1
 tag = "hat"
 weight = 102
 hits = [
+  { step = 0, voice = "crash", probability = 0.17 },
+  { step = 4, voice = "crash", probability = 0.08 },
+  { step = 8, voice = "crash", probability = 0.06 },
+  { step = 10, voice = "crash", probability = 0.05 },
+  { step = 12, voice = "crash", probability = 0.06 },
+  { step = 14, voice = "crash", probability = 0.07 },
   { step = 6, voice = "snare", delta_velocity = -24, probability = 0.05 },
   { step = 0, voice = "kick", delta_velocity = -26 },
   { step = 0, voice = "hat", delta_velocity = 15 },
@@ -433,6 +493,12 @@ density = 2
 tag = "hat"
 weight = 102
 hits = [
+  { step = 0, voice = "crash", probability = 0.17 },
+  { step = 4, voice = "crash", probability = 0.08 },
+  { step = 8, voice = "crash", probability = 0.06 },
+  { step = 10, voice = "crash", probability = 0.05 },
+  { step = 12, voice = "crash", probability = 0.06 },
+  { step = 14, voice = "crash", probability = 0.07 },
   { step = 6, voice = "snare", delta_velocity = -24, probability = 0.05 },
   { step = 0, voice = "kick", delta_velocity = -26 },
   { step = 0, voice = "hat", delta_velocity = 15 },
@@ -483,6 +549,12 @@ density = 1
 tag = "hat"
 weight = 50
 hits = [
+  { step = 0, voice = "crash", probability = 0.17 },
+  { step = 4, voice = "crash", probability = 0.08 },
+  { step = 8, voice = "crash", probability = 0.06 },
+  { step = 10, voice = "crash", probability = 0.05 },
+  { step = 12, voice = "crash", probability = 0.06 },
+  { step = 14, voice = "crash", probability = 0.07 },
   { step = 6, voice = "snare", delta_velocity = -24, probability = 0.05 },
   { step = 0, voice = "kick", delta_velocity = 25 },
   { step = 0, voice = "hat", delta_velocity = 40 },
@@ -506,6 +578,12 @@ density = 2
 tag = "hat"
 weight = 50
 hits = [
+  { step = 0, voice = "crash", probability = 0.17 },
+  { step = 4, voice = "crash", probability = 0.08 },
+  { step = 8, voice = "crash", probability = 0.06 },
+  { step = 10, voice = "crash", probability = 0.05 },
+  { step = 12, voice = "crash", probability = 0.06 },
+  { step = 14, voice = "crash", probability = 0.07 },
   { step = 0, voice = "kick", delta_velocity = 25 },
   { step = 0, voice = "hat", delta_velocity = 40 },
   { step = 0, voice = "snare", delta_velocity = -74, probability = 0.12 },
@@ -545,6 +623,12 @@ density = 1
 tag = "open"
 weight = 42
 hits = [
+  { step = 0, voice = "crash", probability = 0.17 },
+  { step = 4, voice = "crash", probability = 0.08 },
+  { step = 8, voice = "crash", probability = 0.06 },
+  { step = 10, voice = "crash", probability = 0.05 },
+  { step = 12, voice = "crash", probability = 0.06 },
+  { step = 14, voice = "crash", probability = 0.07 },
   { step = 6, voice = "snare", delta_velocity = -24, probability = 0.05 },
   { step = 0, voice = "kick", delta_velocity = 27, probability = 0.185 },
   { step = 0, voice = "open", delta_velocity = 51 },
@@ -566,6 +650,12 @@ density = 2
 tag = "open"
 weight = 42
 hits = [
+  { step = 0, voice = "crash", probability = 0.17 },
+  { step = 4, voice = "crash", probability = 0.08 },
+  { step = 8, voice = "crash", probability = 0.06 },
+  { step = 10, voice = "crash", probability = 0.05 },
+  { step = 12, voice = "crash", probability = 0.06 },
+  { step = 14, voice = "crash", probability = 0.07 },
   { step = 6, voice = "snare", delta_velocity = -24, probability = 0.05 },
   { step = 0, voice = "kick", delta_velocity = 27, probability = 0.43 },
   { step = 0, voice = "open", delta_velocity = 51 },
@@ -597,6 +687,12 @@ density = 1
 tag = "ride"
 weight = 41
 hits = [
+  { step = 0, voice = "crash", probability = 0.17 },
+  { step = 4, voice = "crash", probability = 0.08 },
+  { step = 8, voice = "crash", probability = 0.06 },
+  { step = 10, voice = "crash", probability = 0.05 },
+  { step = 12, voice = "crash", probability = 0.06 },
+  { step = 14, voice = "crash", probability = 0.07 },
   { step = 0, voice = "kick", delta_velocity = 27 },
   { step = 0, voice = "ride", delta_velocity = 35 },
   { step = 1, voice = "kick", delta_velocity = -68, probability = 0.073 },
@@ -622,6 +718,12 @@ density = 2
 tag = "ride"
 weight = 41
 hits = [
+  { step = 0, voice = "crash", probability = 0.17 },
+  { step = 4, voice = "crash", probability = 0.08 },
+  { step = 8, voice = "crash", probability = 0.06 },
+  { step = 10, voice = "crash", probability = 0.05 },
+  { step = 12, voice = "crash", probability = 0.06 },
+  { step = 14, voice = "crash", probability = 0.07 },
   { step = 0, voice = "kick", delta_velocity = 27 },
   { step = 0, voice = "ride", delta_velocity = 35 },
   { step = 1, voice = "kick", delta_velocity = -68, probability = 0.27 },

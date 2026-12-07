@@ -325,7 +325,7 @@ low = 52
 high = 76
 # Tension de couleur tirée par graine parmi celles que la qualité permet, dérive de registre bornée à
 # six demi-tons autour du centre (règles de métier : aucune mesure de corpus).
-color = { none_weight = 2, published_weight = 2, ninth_weight = 3, eleventh_weight = 1, thirteenth_weight = 3 }
+color = { none_weight = 8, published_weight = 2, ninth_weight = 3, eleventh_weight = 1, thirteenth_weight = 3 }
 register_drift = { step = 2, max = 6 }
 patterns = [{ hits = [{ step = 0, direction = "block", duration = 8, velocity = 62 }, { step = 8, direction = "block", duration = 8, velocity = 62 }] }]
 comping = [

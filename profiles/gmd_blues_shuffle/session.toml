@@ -152,27 +152,26 @@ group = "kit"
 name = "balais"
 instruments = { percussion_bank = 128, percussion_program = 40 }
 
+# Famille de voicings du comping. Q2 (021) : triades serrées, structure supérieure et notes guides ; coquille, drop 2 et
+# sans fondamentale retirés (tierce et septième ensemble 0,98 pour la coquille, étendue 14 demi-tons pour drop 2). Voir
+# `specs/021-sous-styles/q1-corrections.md`, section Q2.
+[[variants]]
+group = "voicing"
+name = "triades"
+weight = 5
+voicing = "close_triad"
+
+[[variants]]
+group = "voicing"
+name = "structure_superieure"
+weight = 3
+voicing = "upper_structure"
+
 [[variants]]
 group = "voicing"
 name = "notes_guides"
-weight = 3
+weight = 1
 voicing = "guide_tones"
-
-[[variants]]
-group = "voicing"
-name = "shell"
-weight = 2
-voicing = "shell"
-
-[[variants]]
-group = "voicing"
-name = "drop_2"
-voicing = "drop2"
-
-[[variants]]
-group = "voicing"
-name = "rootless"
-voicing = "rootless"
 
 [[variants]]
 group = "registre"

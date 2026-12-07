@@ -128,17 +128,13 @@ name = "balais"
 weight = 1
 instruments = { percussion_bank = 128, percussion_program = 40 }
 
-# Famille de voicings du comping.
-[[variants]]
-group = "voicing"
-name = "notes_guides"
-weight = 2
-voicing = "guide_tones"
-
+# Famille de voicings du comping. Q2 (021) : structure supérieure, quartes, triades serrées, drop 2 et sans fondamentale ;
+# les notes guides et la coquille (tierce et septième ensemble dans toutes les attaques) sont retirées. Voir
+# `specs/021-sous-styles/q1-corrections.md`, section Q2.
 [[variants]]
 group = "voicing"
 name = "drop_2"
-weight = 1
+weight = 2
 voicing = "drop2"
 
 [[variants]]
@@ -149,9 +145,21 @@ voicing = "rootless"
 
 [[variants]]
 group = "voicing"
-name = "shell"
+name = "structure_superieure"
+weight = 3
+voicing = "upper_structure"
+
+[[variants]]
+group = "voicing"
+name = "quartes"
+weight = 2
+voicing = "fourths"
+
+[[variants]]
+group = "voicing"
+name = "triades"
 weight = 1
-voicing = "shell"
+voicing = "close_triad"
 
 # Registre du comping : une octave plus bas une fois sur trois.
 [[variants]]

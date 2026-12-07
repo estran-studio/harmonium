@@ -23,7 +23,7 @@ fills_none_weight = 46
 [[voices]]
 name = "kick"
 note = 36
-velocity = 86
+velocity = 61
 track = "PercussionLow"
 
 [[voices]]
@@ -59,13 +59,13 @@ track = "PercussionHigh"
 [[voices]]
 name = "tom_high"
 note = 50
-velocity = 48
+velocity = 79
 track = "PercussionHigh"
 
 [[voices]]
 name = "tom_low"
 note = 43
-velocity = 60
+velocity = 91
 track = "PercussionHigh"
 
 [[voices]]

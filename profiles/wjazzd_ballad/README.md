@@ -114,3 +114,20 @@ Compte rendu, mesures avant / après et limites : `specs/020-qualite-des-styles/
 - **Mise en place** : basse et accords sans décalage systématique (la batterie n'a aucun décalage par voix ; le retard de +0,2 pas du piano est retiré : aucun instrument ne dérive de la grille plus que la batterie) ; `jitter` 0,02 pas.
 
 <!-- q0:fin -->
+
+## Corrections Q1 (phase 021, `TUNING_VERSION` 37)
+
+Compte rendu, sources et mesures avant / après : `specs/021-sous-styles/q1-corrections.md`. Données seulement.
+
+- **Vélocité des toms et de la charleston pédale** : voix `tom` 41 → 70 et `pedal` 58 → 74 de `percussion.toml`. Mesuré par le labo : toms 44 → 73, pédale 53 → 68 ; cibles LMD (seule source de la couche) 102 et 86, donc **moitié de l'écart** : LMD est séquencé, ses vélocités sont celles d'un fichier et non d'un batteur. Écart à la banque : toms 4,0 → 2,8, pédale 2,9 → 1,6 ; distance de la batterie 2,40 → 2,27.
+
+<!-- q1:fin -->
+
+## Corrections Q2 (phase 021, `TUNING_VERSION` 37)
+
+Compte rendu, sources et tableaux avant / après (banque agrandie) : `specs/021-sous-styles/q1-corrections.md`, section Q2. Données seulement.
+
+- **Voicings du comping** : groupe `voicing` : structure supérieure 6, quartes 3, triades serrées 2, sans fondamentale 1 (avant : drop 2 3, spread 3, sans fondamentale 2, structure supérieure 1) ; `chords.color.none_weight` 2 → 8. Tierce + septième 0,80 → 0,57 (cible 0,19), fondamentale 0,77 → 0,39 (0,53), étendue 15 → 11 (7). Distance du comping 1,64 → 1,52. La tension reste à 0,49 (0,16) : les quartes et les structures supérieures en portent.
+- **Durée médiane de la basse (2,0 temps contre 0,31–0,73)** : **non touchée**. Distribution bimodale (noires et blanches en nombre égal par graine) sur un chorus et demi (l'exposition à deux temps est 32 mesures sur 48) ; aucune des quatre sources n'est une contrebasse de ballade ; le deux-temps de l'exposition et de la retombée est un choix de métier du profil. Voir le compte rendu.
+
+<!-- q2:fin -->

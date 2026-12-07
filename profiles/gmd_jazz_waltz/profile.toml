@@ -176,7 +176,7 @@ default_pattern = 0
 voicing = "rootless"
 low = 52
 high = 78
-color = { none_weight = 3, published_weight = 2, ninth_weight = 3, eleventh_weight = 1, thirteenth_weight = 2 }
+color = { none_weight = 8, published_weight = 2, ninth_weight = 3, eleventh_weight = 1, thirteenth_weight = 2 }
 register_drift = { step = 2, max = 5 }
 patterns = [{ hits = [{ step = 4, direction = "block", duration = 3, velocity = 62 }, { step = 8, direction = "block", duration = 4, velocity = 56 }] }]
 comping = [
