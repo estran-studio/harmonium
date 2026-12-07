@@ -138,4 +138,10 @@ Les profils changent de notes à graine égale (tirage de la graine d'accompagne
 
 ## Vérifications exécutées
 
-À compléter par la section suivante (résultat de chaque commande de la liste d'acceptation).
+- `cargo test --workspace -q --no-fail-fast` : 1108 tests passés, 2 échecs à la première exécution, corrigés : (1) `gmd_latin_brazilian_bossa_profile_tests` exigeait une anticipation sur **toutes** les mesures du bossa : le test attend désormais 15 à 45 % de mesures anticipées (fondamentale ou quinte de la basse suivante), et une approche sans cible n'est plus une erreur (seul changement de code, un fichier de test) ; (2) `check_cells::wrong_cell_length_exits_1_with_readable_error` : disque plein de la machine (`No space left on device`), repassé seul, 4 tests passés. Le golden `profile_d2_main.json` est régénéré (`HARMONIUM_UPDATE_GOLDENS=1 cargo test -p harmonium-cli profile_d2_main_note_reference`) ; seule l'étiquette `TUNING_VERSION:37` change.
+- `cargo test -p harmonium --features odin` : 166 tests passés.
+- `cargo test -p harmonium_bevy` : 13 tests passés.
+- `cargo check -p harmonium_studio` : sans erreur.
+- `harmonium_determinism/scripts/run.sh` (CLI `wasm-bindgen` 0.2.108 du cache de `wasm-pack`) : natif = wasm, 195 / 195 fichiers identiques.
+- `cargo +nightly fmt --all --check` : propre. `cargo clippy -p harmonium_core --tests` : aucun avertissement sur les lignes modifiées.
+- Distance : voir les tableaux ; le labo n'est pas modifié (worktree `q1-mesure` sans commit, `target/q1-distance*` hors dépôt).

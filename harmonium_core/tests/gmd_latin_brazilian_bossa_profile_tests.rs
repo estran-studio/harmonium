@@ -346,7 +346,7 @@ fn la_basse_arrive_sur_la_basse_publiee_a_chaque_changement_dans_la_fenetre_du_p
 #[test]
 fn la_basse_joue_fondamentale_quinte_anticipation_de_la_mesure_suivante_ou_approche() -> TestResult
 {
-    let (mut pickups, mut bars_with_pickup, mut approaches, mut fifths) = (0, 0, 0, 0);
+    let (mut pickups, mut bars, mut bars_with_pickup, mut approaches, mut fifths) = (0, 0, 0, 0, 0);
     for seed in SEEDS {
         let flow = air(seed)?;
         for (index, s) in flow.iter().enumerate() {
@@ -363,23 +363,24 @@ fn la_basse_joue_fondamentale_quinte_anticipation_de_la_mesure_suivante_ou_appro
                     fifths += 1;
                     continue;
                 }
-                // Anticipation (`pickup`, `when = "bar_end"`) : au pas 14, la basse de l'accord de la mesure suivante.
+                // Anticipation (`pickup`, `when = "bar_end"`) : au pas 14, la fondamentale ou la quinte de la
+                // basse de l'accord de la mesure suivante.
                 if note.start_step == 14 {
                     let target =
                         next_bar.ok_or("mesure suivante")?.chord_changes[0].context.bass_pc;
-                    if note.pitch % 12 == target {
+                    if note.pitch % 12 == target || note.pitch % 12 == (target + 7) % 12 {
                         pickups += 1;
                         continue;
                     }
                 }
                 // Sinon une approche : à un ou deux demi-tons de la note de basse suivante (de la mesure
-                // suivante pour la dernière).
+                // suivante pour la dernière) ; sans mesure suivante jouée (break, fin de l'air), rien à vérifier.
                 let next = bass.get(rank + 1).map(|n| n.pitch).or_else(|| {
                     next_bar.and_then(|n| {
                         track(n, BASS).iter().map(|b| (b.start_step, b.pitch)).min().map(|b| b.1)
                     })
                 });
-                let next = next.ok_or("cible d'approche")?;
+                let Some(next) = next else { continue };
                 assert!(
                     (1..=2).contains(&note.pitch.abs_diff(next)),
                     "graine {seed} mesure {} pas {} : {} n'est ni fondamentale, ni quinte, ni anticipation, ni approche de {next}",
@@ -389,22 +390,26 @@ fn la_basse_joue_fondamentale_quinte_anticipation_de_la_mesure_suivante_ou_appro
                 );
                 approaches += 1;
             }
-            // Hors break et hors dernière mesure de l'air, la mesure se termine par l'anticipation.
+            // Hors break et hors dernière mesure de l'air, une mesure sur quatre environ se termine par
+            // l'anticipation (Q1, 021 : 28 % des gabarits ; avant, toutes) ; les autres par l'approche ou
+            // la note du gabarit.
             if !may_be_broken(s) && next_bar.is_some() && !bass.is_empty() {
-                bars_with_pickup += 1;
+                bars += 1;
                 let target = next_bar.ok_or("mesure suivante")?.chord_changes[0].context.bass_pc;
-                assert!(
-                    bass.iter().any(|n| n.start_step == 14 && n.pitch % 12 == target),
-                    "graine {seed} mesure {} : pas d'anticipation de la basse suivante au pas 14",
-                    s.index
-                );
+                if bass.iter().any(|n| {
+                    n.start_step == 14
+                        && (n.pitch % 12 == target || n.pitch % 12 == (target + 7) % 12)
+                }) {
+                    bars_with_pickup += 1;
+                }
             }
         }
     }
     assert!(
-        pickups >= bars_with_pickup / 2 && bars_with_pickup > 200,
-        "{pickups} anticipations pour {bars_with_pickup} mesures"
+        bars > 200 && (15..=45).contains(&(100 * bars_with_pickup / bars)),
+        "{bars_with_pickup} mesures anticipées sur {bars} : attendu 28 % environ"
     );
+    assert!(pickups > 0, "aucune anticipation de la basse suivante");
     assert!(approaches > 0, "aucune approche sur {} graines", SEEDS.len());
     assert!(fifths > 100, "{fifths} quintes seulement : la basse est fondamentale-quinte");
     Ok(())
