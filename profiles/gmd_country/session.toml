@@ -174,20 +174,20 @@ instruments = { percussion_bank = 128, percussion_program = 16 }
 [[variants]]
 group = "voicing"
 name = "triades_serrees"
-weight = 3
+weight = 5
 voicing = "close_triad"
 
 [[variants]]
 group = "voicing"
-name = "ouvert"
-weight = 3
-voicing = "open"
+name = "triades_fixes"
+weight = 2
+voicing = "fixed_triad"
 
 [[variants]]
 group = "voicing"
-name = "drop_2"
+name = "ouvert"
 weight = 1
-voicing = "drop2"
+voicing = "open"
 
 [[variants]]
 group = "registre"

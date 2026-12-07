@@ -60,16 +60,33 @@ SUBS: list[dict[str, Any]] = [
 ]
 MIN_BPM, DEFAULT_BPM, MAX_BPM = 70.0, 115.0, 165.0
 
+# Coups probabilistes de la batterie : fréquence par pas minimale (comme `gmd_batterie.PROB_FLOORS`) et niveau de rendu relatif d'un
+# coup fantôme (règle de métier : la banque est séquencée, ses vélocités ne donnent pas de nuances).
+GHOST_FLOOR = {1: 0.25, 2: 0.08}
+GHOST_REL = {"kick": 0.75, "snare": 0.45, "sidestick": 0.7}
+
+# Accents : l'écart de la vélocité de chaque pas à la moyenne de son motif est multiplié par ce facteur (règle de Q0 : écart-type
+# par graine ≥ 12 pour les accords et ≥ 10 pour la basse ; la banque donne des moyennes par pas, dont l'écart-type est de 5 à 6, la
+# dispersion mesurée venant des pièces entre elles). Le niveau moyen de chaque motif est conservé.
+STRETCH = {"comp": 1.7, "bass": 1.9}
+
+
+def stretch(values: list[int], k: float, lo: int, hi: int) -> list[int]:
+    mean = sum(values) / len(values)
+    return [max(lo, min(hi, round(mean + k * (v - mean)))) for v in values]
+
+
 # Nombre de motifs gardés par sous-style et par couche, part minimale d'un motif.
-TOP_BASS, TOP_COMP, TOP_DRUM = 6, 7, 6
-MIN_SHARE = 0.02
+TOP_BASS, TOP_COMP, TOP_DRUM = 10, 12, 6
+MIN_SHARE = 0.008
 
 # --- Règles de métier (non mesurées) --------------------------------------------------------------------------------
 KEYS = [("sol", 7, 3), ("do", 0, 3), ("re", 2, 3), ("la", 9, 3), ("mi", 4, 2), ("fa", 5, 1), ("sib", 10, 1)]
 COMPING = [("acier", 25, 4), ("claire", 27, 3), ("piano", 0, 2), ("honky_tonk", 3, 1), ("banjo", 105, 1)]
 BASSES = [("acoustique", 32, 3), ("doigts", 33, 3), ("mediator", 34, 2)]
 KITS = [("standard", 0, 3), ("room", 8, 2), ("balais", 40, 2), ("power", 16, 1)]
-VOICINGS = [("triades_serrees", "close_triad", 3), ("ouvert", "open", 3), ("drop_2", "drop2", 1)]
+# Étendue médiane d'un voicing mesurée : 4 à 8 demi-tons (G2G 5, LMD 8) : la triade serrée domine ; `open` (quatre sons) reste rare.
+VOICINGS = [("triades_serrees", "close_triad", 5), ("triades_fixes", "fixed_triad", 2), ("ouvert", "open", 1)]
 GRIDS = {
     "A": [
         (3, "0 5 0 7 0 5 7 0", "I IV I V I IV V I (couplet country à huit mesures)"),
@@ -125,7 +142,9 @@ def bass_templates(sub: dict[str, Any], motifs: dict[str, Any]) -> tuple[list[di
         for i, (step, v) in enumerate(steps):
             gap = (steps[i + 1][0] if i + 1 < len(steps) else 16) - step
             dur = max(1, min(gap, round(v["dur_steps"] or 1)))
-            rhythm.append({"step": step, "duration": dur, "velocity": max(40, min(120, round(v["vel"] or 80)))})
+            rhythm.append({"step": step, "duration": dur, "velocity": round(v["vel"] or 80)})
+        for h, v in zip(rhythm, stretch([h["velocity"] for h in rhythm], STRETCH["bass"], 40, 120)):
+            h["velocity"] = v
         later = [fifth_share(v) for s, v in steps if s != 0]
         f = sum(later) / len(later) if later else 0.0
         weight = max(2, round(m["share"] * 100))
@@ -146,7 +165,9 @@ def comp_motifs(sub: dict[str, Any], motifs: dict[str, Any]) -> list[dict[str, A
         hits = []
         for s, v in sorted(m["steps"].items(), key=lambda kv: int(kv[0])):
             step = int(s)
-            hits.append({"step": step, "duration": max(1, round(v["dur_steps"] or 1)), "velocity": max(30, min(110, round(v["vel"] or 64)))})
+            hits.append({"step": step, "duration": max(1, round(v["dur_steps"] or 1)), "velocity": round(v["vel"] or 64)})
+        for h, v in zip(hits, stretch([h["velocity"] for h in hits], STRETCH["comp"], 30, 110)):
+            h["velocity"] = v
         for i, h in enumerate(hits):
             nxt = hits[i + 1]["step"] if i + 1 < len(hits) else 16
             h["duration"] = min(h["duration"], nxt - h["step"])
@@ -185,7 +206,8 @@ def bank_drum_patterns(sub: dict[str, Any], motifs: dict[str, Any], stats: dict[
     if sub["name"] == "bluegrass":
         return []
     rows = [m for m in motifs[sub["group"]]["drums"] if m["share"] >= MIN_SHARE]
-    open_prob = stats[sub["group"]]["sources"]["groove2groove"]["drums"]["step_probability_by_role"]["4/4 droit (16 pas)"]["hat_open"]
+    by_step = stats[sub["group"]]["sources"]["groove2groove"]["drums"]["step_probability_by_role"]["4/4 droit (16 pas)"]
+    open_prob = by_step["hat_open"]
     patterns = []
     for m in rows:
         parts = parse_drum_key(m["pattern"])
@@ -201,6 +223,15 @@ def bank_drum_patterns(sub: dict[str, Any], motifs: dict[str, Any], stats: dict[
             if density >= 1:
                 hits += [{"step": s, "role": "kick", "note": 36, "rel": 1.0} for s in parts["K"]]
                 hits += [{"step": s, "role": snare_role, "note": 37 if snare_role == "sidestick" else 38, "rel": 1.0} for s in parts["S"]]
+            if density >= 1:
+                # Coups probabilistes (A6) : un pas absent du pattern où la grosse caisse, la caisse claire ou le cross-stick du groupe joue
+                # avec une fréquence mesurée (par pas, sur toutes les mesures du groupe) d'au moins `GHOST_FLOOR[density]`.
+                taken = {(h["step"], h["role"]) for h in hits}
+                for role, voice_note in (("kick", 36), ("snare", 38), ("sidestick", 37)):
+                    for step, p in enumerate(by_step.get(role, [])):
+                        if p >= GHOST_FLOOR[density] and (step, role) not in taken and not (role == "kick" and step in parts["K"]) \
+                                and not (role in ("snare", "sidestick") and step in parts["S"]):
+                            hits.append({"step": step, "role": role, "note": voice_note, "rel": GHOST_REL[role], "p": round(float(p), 2)})
             if density == 2 and keeper_role == "hat_closed":
                 for s, p in enumerate(open_prob):
                     if p >= 0.06 and s not in parts["K"] and s % 2 == 0:
@@ -382,8 +413,8 @@ def profile_toml(ctx: dict[str, Any]) -> str:
     out += ["# Basse : un gabarit par motif mesuré de chaque sous-style (rythme : pas, durée et vélocité moyens du motif dans la banque),",
             "# en deux variantes : fondamentale seule, et alternance fondamentale-quinte (`cycle`), dont les poids suivent la part de quinte",
             "# mesurée aux pas autres que le premier (voir README, table « Basse »). Les étiquettes (`tag`) sont celles des sous-styles :",
-            "# la variante de session les nomme (`session.toml`). Fenêtre 28..39 (registre mesuré : médiane 34 à 36, p5 28, p95 43).",
-            "[accompaniment.bass]", "low = 28", "high = 40", "motifs = []", ""]
+            "# la variante de session les nomme (`session.toml`). Fenêtre 29..43 (registre mesuré : médiane 34 à 36, p5 28-29, p95 41-43).",
+            "[accompaniment.bass]", "low = 29", "high = 43", "motifs = []", ""]
     for tpl in ctx["bass"]:
         out.append(f"# {tpl['tag']} : {tpl['pattern']} ({tpl['variant']})")
         out.append("[[accompaniment.bass.templates]]")
@@ -402,6 +433,7 @@ def profile_toml(ctx: dict[str, Any]) -> str:
         out.append(f"  # {i} {c['tag']} : {c['pattern']}")
         out.append(f'  {{ weight = {c["weight"]}, tag = "{c["tag"]}", hits = [{hits}] }},')
     out.append("]")
+    out += ["", STRUM]
     for ph in ctx["comp_phrases"]:
         out += ["", "[[accompaniment.chords.phrases]]", f"weight = {ph['weight']}", f'tag = "{ph["tag"]}"']
         if ph["at"] != "any":
@@ -413,6 +445,20 @@ def profile_toml(ctx: dict[str, Any]) -> str:
     out.append(MIX)
     return "\n".join(_squash(out)).rstrip("\n") + "\n"
 
+
+STRUM = """\
+# Égrenage (strum) de la guitare, ancré sur la première corde (Q0, `anchor = 0`) ; valeurs de service (la banque, séquencée, n'en mesure aucune).
+[accompaniment.chords.spread]
+down_gap_ms = 7.0
+up_gap_ms = 5.0
+up_note_count = 3
+gap_jitter = 0.3
+anchor = 0.0
+tempo_exponent = 0.0
+ref_bpm = 120.0
+max_spread_ratio = 0.4
+velocity_slope = 4
+velocity_jitter = 4"""
 
 MIX = """\
 # Mixage : niveaux de `gmd_pop` (calés hors ligne sur −26 / −25 / −25,5 LUFS par piste en solo) ; aucun recalage propre au

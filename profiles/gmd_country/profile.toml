@@ -197,10 +197,10 @@ tie_priority = ["I", "V", "IV"]
 # Basse : un gabarit par motif mesuré de chaque sous-style (rythme : pas, durée et vélocité moyens du motif dans la banque),
 # en deux variantes : fondamentale seule, et alternance fondamentale-quinte (`cycle`), dont les poids suivent la part de quinte
 # mesurée aux pas autres que le premier (voir README, table « Basse »). Les étiquettes (`tag`) sont celles des sous-styles :
-# la variante de session les nomme (`session.toml`). Fenêtre 28..39 (registre mesuré : médiane 34 à 36, p5 28, p95 43).
+# la variante de session les nomme (`session.toml`). Fenêtre 29..43 (registre mesuré : médiane 34 à 36, p5 28-29, p95 41-43).
 [accompaniment.bass]
-low = 28
-high = 40
+low = 29
+high = 43
 motifs = []
 
 # contemporary : x.....x.x.....x. (root)
@@ -208,7 +208,7 @@ motifs = []
 weight = 10
 tag = "contemporary"
 bars = 1
-rhythm = [{ step = 0, duration = 5, velocity = 92 }, { step = 6, duration = 1, velocity = 82 }, { step = 8, duration = 5, velocity = 90 }, { step = 14, duration = 2, velocity = 80 }]
+rhythm = [{ step = 0, duration = 5, velocity = 97 }, { step = 6, duration = 1, velocity = 78 }, { step = 8, duration = 5, velocity = 94 }, { step = 14, duration = 2, velocity = 75 }]
 cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }]
 
 # contemporary : x.....x.x.....x. (alt)
@@ -216,7 +216,7 @@ cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree
 weight = 5
 tag = "contemporary"
 bars = 1
-rhythm = [{ step = 0, duration = 5, velocity = 92 }, { step = 6, duration = 1, velocity = 82 }, { step = 8, duration = 5, velocity = 90 }, { step = 14, duration = 2, velocity = 80 }]
+rhythm = [{ step = 0, duration = 5, velocity = 97 }, { step = 6, duration = 1, velocity = 78 }, { step = 8, duration = 5, velocity = 94 }, { step = 14, duration = 2, velocity = 75 }]
 cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }]
 
 # contemporary : x.x.x.x.x.x.x.x. (root)
@@ -224,7 +224,7 @@ cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degre
 weight = 9
 tag = "contemporary"
 bars = 1
-rhythm = [{ step = 0, duration = 2, velocity = 86 }, { step = 2, duration = 2, velocity = 80 }, { step = 4, duration = 2, velocity = 90 }, { step = 6, duration = 2, velocity = 79 }, { step = 8, duration = 2, velocity = 86 }, { step = 10, duration = 2, velocity = 79 }, { step = 12, duration = 2, velocity = 89 }, { step = 14, duration = 2, velocity = 81 }]
+rhythm = [{ step = 0, duration = 2, velocity = 88 }, { step = 2, duration = 2, velocity = 77 }, { step = 4, duration = 2, velocity = 96 }, { step = 6, duration = 2, velocity = 75 }, { step = 8, duration = 2, velocity = 88 }, { step = 10, duration = 2, velocity = 75 }, { step = 12, duration = 2, velocity = 94 }, { step = 14, duration = 2, velocity = 79 }]
 cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }]
 
 # contemporary : x.x.x.x.x.x.x.x. (alt)
@@ -232,7 +232,7 @@ cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree
 weight = 3
 tag = "contemporary"
 bars = 1
-rhythm = [{ step = 0, duration = 2, velocity = 86 }, { step = 2, duration = 2, velocity = 80 }, { step = 4, duration = 2, velocity = 90 }, { step = 6, duration = 2, velocity = 79 }, { step = 8, duration = 2, velocity = 86 }, { step = 10, duration = 2, velocity = 79 }, { step = 12, duration = 2, velocity = 89 }, { step = 14, duration = 2, velocity = 81 }]
+rhythm = [{ step = 0, duration = 2, velocity = 88 }, { step = 2, duration = 2, velocity = 77 }, { step = 4, duration = 2, velocity = 96 }, { step = 6, duration = 2, velocity = 75 }, { step = 8, duration = 2, velocity = 88 }, { step = 10, duration = 2, velocity = 75 }, { step = 12, duration = 2, velocity = 94 }, { step = 14, duration = 2, velocity = 79 }]
 cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }]
 
 # contemporary : x.......x....... (root)
@@ -240,7 +240,7 @@ cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degre
 weight = 5
 tag = "contemporary"
 bars = 1
-rhythm = [{ step = 0, duration = 6, velocity = 89 }, { step = 8, duration = 6, velocity = 85 }]
+rhythm = [{ step = 0, duration = 6, velocity = 91 }, { step = 8, duration = 6, velocity = 83 }]
 cycle = [{ degree = "root" }, { degree = "root" }]
 
 # contemporary : x.......x....... (alt)
@@ -248,7 +248,7 @@ cycle = [{ degree = "root" }, { degree = "root" }]
 weight = 2
 tag = "contemporary"
 bars = 1
-rhythm = [{ step = 0, duration = 6, velocity = 89 }, { step = 8, duration = 6, velocity = 85 }]
+rhythm = [{ step = 0, duration = 6, velocity = 91 }, { step = 8, duration = 6, velocity = 83 }]
 cycle = [{ degree = "root" }, { degree = "fifth" }]
 
 # contemporary : x............... (root)
@@ -264,7 +264,7 @@ cycle = [{ degree = "root" }]
 weight = 2
 tag = "contemporary"
 bars = 1
-rhythm = [{ step = 0, duration = 5, velocity = 88 }, { step = 6, duration = 1, velocity = 78 }, { step = 8, duration = 7, velocity = 84 }]
+rhythm = [{ step = 0, duration = 5, velocity = 92 }, { step = 6, duration = 1, velocity = 73 }, { step = 8, duration = 7, velocity = 85 }]
 cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }]
 
 # contemporary : x.....x.x....... (alt)
@@ -272,7 +272,7 @@ cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }]
 weight = 1
 tag = "contemporary"
 bars = 1
-rhythm = [{ step = 0, duration = 5, velocity = 88 }, { step = 6, duration = 1, velocity = 78 }, { step = 8, duration = 7, velocity = 84 }]
+rhythm = [{ step = 0, duration = 5, velocity = 92 }, { step = 6, duration = 1, velocity = 73 }, { step = 8, duration = 7, velocity = 85 }]
 cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }]
 
 # contemporary : x...x...x...x... (root)
@@ -280,15 +280,63 @@ cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }]
 weight = 3
 tag = "contemporary"
 bars = 1
-rhythm = [{ step = 0, duration = 3, velocity = 81 }, { step = 4, duration = 3, velocity = 79 }, { step = 8, duration = 3, velocity = 80 }, { step = 12, duration = 3, velocity = 79 }]
+rhythm = [{ step = 0, duration = 3, velocity = 82 }, { step = 4, duration = 3, velocity = 78 }, { step = 8, duration = 3, velocity = 80 }, { step = 12, duration = 3, velocity = 78 }]
 cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }]
+
+# contemporary : x.......x.....x. (root)
+[[accompaniment.bass.templates]]
+weight = 2
+tag = "contemporary"
+bars = 1
+rhythm = [{ step = 0, duration = 6, velocity = 95 }, { step = 8, duration = 5, velocity = 93 }, { step = 14, duration = 2, velocity = 74 }]
+cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }]
+
+# contemporary : x.......x.....x. (alt)
+[[accompaniment.bass.templates]]
+weight = 1
+tag = "contemporary"
+bars = 1
+rhythm = [{ step = 0, duration = 6, velocity = 95 }, { step = 8, duration = 5, velocity = 93 }, { step = 14, duration = 2, velocity = 74 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }]
+
+# contemporary : x.....x......... (root)
+[[accompaniment.bass.templates]]
+weight = 3
+tag = "contemporary"
+bars = 1
+rhythm = [{ step = 0, duration = 5, velocity = 85 }, { step = 6, duration = 8, velocity = 77 }]
+cycle = [{ degree = "root" }, { degree = "root" }]
+
+# contemporary : x.......x.x..... (root)
+[[accompaniment.bass.templates]]
+weight = 2
+tag = "contemporary"
+bars = 1
+rhythm = [{ step = 0, duration = 8, velocity = 93 }, { step = 8, duration = 1, velocity = 86 }, { step = 10, duration = 5, velocity = 80 }]
+cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }]
+
+# contemporary : x.....x.x...x... (root)
+[[accompaniment.bass.templates]]
+weight = 1
+tag = "contemporary"
+bars = 1
+rhythm = [{ step = 0, duration = 5, velocity = 90 }, { step = 6, duration = 1, velocity = 79 }, { step = 8, duration = 4, velocity = 85 }, { step = 12, duration = 3, velocity = 88 }]
+cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }]
+
+# contemporary : x.....x.x...x... (alt)
+[[accompaniment.bass.templates]]
+weight = 1
+tag = "contemporary"
+bars = 1
+rhythm = [{ step = 0, duration = 5, velocity = 90 }, { step = 6, duration = 1, velocity = 79 }, { step = 8, duration = 4, velocity = 85 }, { step = 12, duration = 3, velocity = 88 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }]
 
 # two_step : x...x...x...x... (root)
 [[accompaniment.bass.templates]]
 weight = 5
 tag = "two_step"
 bars = 1
-rhythm = [{ step = 0, duration = 3, velocity = 81 }, { step = 4, duration = 3, velocity = 73 }, { step = 8, duration = 3, velocity = 80 }, { step = 12, duration = 3, velocity = 79 }]
+rhythm = [{ step = 0, duration = 3, velocity = 83 }, { step = 4, duration = 3, velocity = 68 }, { step = 8, duration = 3, velocity = 82 }, { step = 12, duration = 3, velocity = 80 }]
 cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }]
 
 # two_step : x...x...x...x... (alt)
@@ -296,7 +344,7 @@ cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree
 weight = 18
 tag = "two_step"
 bars = 1
-rhythm = [{ step = 0, duration = 3, velocity = 81 }, { step = 4, duration = 3, velocity = 73 }, { step = 8, duration = 3, velocity = 80 }, { step = 12, duration = 3, velocity = 79 }]
+rhythm = [{ step = 0, duration = 3, velocity = 83 }, { step = 4, duration = 3, velocity = 68 }, { step = 8, duration = 3, velocity = 82 }, { step = 12, duration = 3, velocity = 80 }]
 cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }]
 
 # two_step : x.......x....... (root)
@@ -320,7 +368,7 @@ cycle = [{ degree = "root" }, { degree = "fifth" }]
 weight = 8
 tag = "two_step"
 bars = 1
-rhythm = [{ step = 0, duration = 5, velocity = 88 }, { step = 6, duration = 2, velocity = 80 }, { step = 8, duration = 5, velocity = 86 }, { step = 14, duration = 2, velocity = 79 }]
+rhythm = [{ step = 0, duration = 5, velocity = 92 }, { step = 6, duration = 2, velocity = 77 }, { step = 8, duration = 5, velocity = 88 }, { step = 14, duration = 2, velocity = 75 }]
 cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }]
 
 # two_step : x.....x.x.....x. (alt)
@@ -328,7 +376,7 @@ cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree
 weight = 6
 tag = "two_step"
 bars = 1
-rhythm = [{ step = 0, duration = 5, velocity = 88 }, { step = 6, duration = 2, velocity = 80 }, { step = 8, duration = 5, velocity = 86 }, { step = 14, duration = 2, velocity = 79 }]
+rhythm = [{ step = 0, duration = 5, velocity = 92 }, { step = 6, duration = 2, velocity = 77 }, { step = 8, duration = 5, velocity = 88 }, { step = 14, duration = 2, velocity = 75 }]
 cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }]
 
 # two_step : x.....x.x....... (root)
@@ -336,7 +384,7 @@ cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degre
 weight = 4
 tag = "two_step"
 bars = 1
-rhythm = [{ step = 0, duration = 5, velocity = 84 }, { step = 6, duration = 1, velocity = 74 }, { step = 8, duration = 6, velocity = 83 }]
+rhythm = [{ step = 0, duration = 5, velocity = 87 }, { step = 6, duration = 1, velocity = 68 }, { step = 8, duration = 6, velocity = 85 }]
 cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }]
 
 # two_step : x.....x.x....... (alt)
@@ -344,7 +392,7 @@ cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }]
 weight = 1
 tag = "two_step"
 bars = 1
-rhythm = [{ step = 0, duration = 5, velocity = 84 }, { step = 6, duration = 1, velocity = 74 }, { step = 8, duration = 6, velocity = 83 }]
+rhythm = [{ step = 0, duration = 5, velocity = 87 }, { step = 6, duration = 1, velocity = 68 }, { step = 8, duration = 6, velocity = 85 }]
 cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }]
 
 # two_step : x............... (root)
@@ -360,7 +408,7 @@ cycle = [{ degree = "root" }]
 weight = 2
 tag = "two_step"
 bars = 1
-rhythm = [{ step = 0, duration = 6, velocity = 86 }, { step = 8, duration = 5, velocity = 82 }, { step = 14, duration = 2, velocity = 77 }]
+rhythm = [{ step = 0, duration = 6, velocity = 90 }, { step = 8, duration = 5, velocity = 82 }, { step = 14, duration = 2, velocity = 73 }]
 cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }]
 
 # two_step : x.......x.....x. (alt)
@@ -368,15 +416,79 @@ cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }]
 weight = 2
 tag = "two_step"
 bars = 1
-rhythm = [{ step = 0, duration = 6, velocity = 86 }, { step = 8, duration = 5, velocity = 82 }, { step = 14, duration = 2, velocity = 77 }]
+rhythm = [{ step = 0, duration = 6, velocity = 90 }, { step = 8, duration = 5, velocity = 82 }, { step = 14, duration = 2, velocity = 73 }]
 cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }]
+
+# two_step : x...x...x...x.x. (root)
+[[accompaniment.bass.templates]]
+weight = 2
+tag = "two_step"
+bars = 1
+rhythm = [{ step = 0, duration = 3, velocity = 82 }, { step = 4, duration = 3, velocity = 71 }, { step = 8, duration = 3, velocity = 77 }, { step = 12, duration = 2, velocity = 75 }, { step = 14, duration = 2, velocity = 73 }]
+cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }]
+
+# two_step : x...x...x...x.x. (alt)
+[[accompaniment.bass.templates]]
+weight = 2
+tag = "two_step"
+bars = 1
+rhythm = [{ step = 0, duration = 3, velocity = 82 }, { step = 4, duration = 3, velocity = 71 }, { step = 8, duration = 3, velocity = 77 }, { step = 12, duration = 2, velocity = 75 }, { step = 14, duration = 2, velocity = 73 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }, { degree = "root" }]
+
+# two_step : x.....x.x...x... (root)
+[[accompaniment.bass.templates]]
+weight = 2
+tag = "two_step"
+bars = 1
+rhythm = [{ step = 0, duration = 5, velocity = 75 }, { step = 6, duration = 1, velocity = 65 }, { step = 8, duration = 3, velocity = 75 }, { step = 12, duration = 3, velocity = 71 }]
+cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }]
+
+# two_step : x.....x.x...x... (alt)
+[[accompaniment.bass.templates]]
+weight = 1
+tag = "two_step"
+bars = 1
+rhythm = [{ step = 0, duration = 5, velocity = 75 }, { step = 6, duration = 1, velocity = 65 }, { step = 8, duration = 3, velocity = 75 }, { step = 12, duration = 3, velocity = 71 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }]
+
+# two_step : x.......x...x... (root)
+[[accompaniment.bass.templates]]
+weight = 2
+tag = "two_step"
+bars = 1
+rhythm = [{ step = 0, duration = 6, velocity = 77 }, { step = 8, duration = 3, velocity = 82 }, { step = 12, duration = 3, velocity = 79 }]
+cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }]
+
+# two_step : x.......x...x... (alt)
+[[accompaniment.bass.templates]]
+weight = 1
+tag = "two_step"
+bars = 1
+rhythm = [{ step = 0, duration = 6, velocity = 77 }, { step = 8, duration = 3, velocity = 82 }, { step = 12, duration = 3, velocity = 79 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }]
+
+# two_step : x.x.x.x.x.x.x.x. (root)
+[[accompaniment.bass.templates]]
+weight = 1
+tag = "two_step"
+bars = 1
+rhythm = [{ step = 0, duration = 2, velocity = 92 }, { step = 2, duration = 2, velocity = 67 }, { step = 4, duration = 2, velocity = 98 }, { step = 6, duration = 2, velocity = 71 }, { step = 8, duration = 2, velocity = 96 }, { step = 10, duration = 2, velocity = 62 }, { step = 12, duration = 2, velocity = 111 }, { step = 14, duration = 2, velocity = 71 }]
+cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }]
+
+# two_step : x.x.x.x.x.x.x.x. (alt)
+[[accompaniment.bass.templates]]
+weight = 1
+tag = "two_step"
+bars = 1
+rhythm = [{ step = 0, duration = 2, velocity = 92 }, { step = 2, duration = 2, velocity = 67 }, { step = 4, duration = 2, velocity = 98 }, { step = 6, duration = 2, velocity = 71 }, { step = 8, duration = 2, velocity = 96 }, { step = 10, duration = 2, velocity = 62 }, { step = 12, duration = 2, velocity = 111 }, { step = 14, duration = 2, velocity = 71 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }]
 
 # ballad : x.......x....... (root)
 [[accompaniment.bass.templates]]
 weight = 12
 tag = "ballad"
 bars = 1
-rhythm = [{ step = 0, duration = 7, velocity = 79 }, { step = 8, duration = 7, velocity = 76 }]
+rhythm = [{ step = 0, duration = 7, velocity = 80 }, { step = 8, duration = 7, velocity = 75 }]
 cycle = [{ degree = "root" }, { degree = "root" }]
 
 # ballad : x.......x....... (alt)
@@ -384,7 +496,7 @@ cycle = [{ degree = "root" }, { degree = "root" }]
 weight = 7
 tag = "ballad"
 bars = 1
-rhythm = [{ step = 0, duration = 7, velocity = 79 }, { step = 8, duration = 7, velocity = 76 }]
+rhythm = [{ step = 0, duration = 7, velocity = 80 }, { step = 8, duration = 7, velocity = 75 }]
 cycle = [{ degree = "root" }, { degree = "fifth" }]
 
 # ballad : x.....x.x.....x. (root)
@@ -392,7 +504,7 @@ cycle = [{ degree = "root" }, { degree = "fifth" }]
 weight = 10
 tag = "ballad"
 bars = 1
-rhythm = [{ step = 0, duration = 5, velocity = 82 }, { step = 6, duration = 2, velocity = 78 }, { step = 8, duration = 5, velocity = 81 }, { step = 14, duration = 2, velocity = 73 }]
+rhythm = [{ step = 0, duration = 5, velocity = 85 }, { step = 6, duration = 2, velocity = 78 }, { step = 8, duration = 5, velocity = 83 }, { step = 14, duration = 2, velocity = 68 }]
 cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }]
 
 # ballad : x.....x.x.....x. (alt)
@@ -400,7 +512,7 @@ cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree
 weight = 3
 tag = "ballad"
 bars = 1
-rhythm = [{ step = 0, duration = 5, velocity = 82 }, { step = 6, duration = 2, velocity = 78 }, { step = 8, duration = 5, velocity = 81 }, { step = 14, duration = 2, velocity = 73 }]
+rhythm = [{ step = 0, duration = 5, velocity = 85 }, { step = 6, duration = 2, velocity = 78 }, { step = 8, duration = 5, velocity = 83 }, { step = 14, duration = 2, velocity = 68 }]
 cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }]
 
 # ballad : x............... (root)
@@ -416,7 +528,7 @@ cycle = [{ degree = "root" }]
 weight = 5
 tag = "ballad"
 bars = 1
-rhythm = [{ step = 0, duration = 5, velocity = 81 }, { step = 6, duration = 1, velocity = 75 }, { step = 8, duration = 7, velocity = 79 }]
+rhythm = [{ step = 0, duration = 5, velocity = 83 }, { step = 6, duration = 1, velocity = 72 }, { step = 8, duration = 7, velocity = 80 }]
 cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }]
 
 # ballad : x.....x.x....... (alt)
@@ -424,7 +536,7 @@ cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }]
 weight = 1
 tag = "ballad"
 bars = 1
-rhythm = [{ step = 0, duration = 5, velocity = 81 }, { step = 6, duration = 1, velocity = 75 }, { step = 8, duration = 7, velocity = 79 }]
+rhythm = [{ step = 0, duration = 5, velocity = 83 }, { step = 6, duration = 1, velocity = 72 }, { step = 8, duration = 7, velocity = 80 }]
 cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }]
 
 # ballad : x.............x. (root)
@@ -432,7 +544,7 @@ cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }]
 weight = 2
 tag = "ballad"
 bars = 1
-rhythm = [{ step = 0, duration = 12, velocity = 81 }, { step = 14, duration = 2, velocity = 75 }]
+rhythm = [{ step = 0, duration = 12, velocity = 84 }, { step = 14, duration = 2, velocity = 72 }]
 cycle = [{ degree = "root" }, { degree = "root" }]
 
 # ballad : x.............x. (alt)
@@ -440,7 +552,7 @@ cycle = [{ degree = "root" }, { degree = "root" }]
 weight = 3
 tag = "ballad"
 bars = 1
-rhythm = [{ step = 0, duration = 12, velocity = 81 }, { step = 14, duration = 2, velocity = 75 }]
+rhythm = [{ step = 0, duration = 12, velocity = 84 }, { step = 14, duration = 2, velocity = 72 }]
 cycle = [{ degree = "root" }, { degree = "fifth" }]
 
 # ballad : x.....x......... (root)
@@ -451,12 +563,60 @@ bars = 1
 rhythm = [{ step = 0, duration = 6, velocity = 77 }, { step = 6, duration = 8, velocity = 76 }]
 cycle = [{ degree = "root" }, { degree = "root" }]
 
+# ballad : x.......x.....x. (root)
+[[accompaniment.bass.templates]]
+weight = 3
+tag = "ballad"
+bars = 1
+rhythm = [{ step = 0, duration = 7, velocity = 80 }, { step = 8, duration = 5, velocity = 78 }, { step = 14, duration = 2, velocity = 72 }]
+cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }]
+
+# ballad : x.......x.....x. (alt)
+[[accompaniment.bass.templates]]
+weight = 1
+tag = "ballad"
+bars = 1
+rhythm = [{ step = 0, duration = 7, velocity = 80 }, { step = 8, duration = 5, velocity = 78 }, { step = 14, duration = 2, velocity = 72 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }]
+
+# ballad : x.......x.x..... (root)
+[[accompaniment.bass.templates]]
+weight = 3
+tag = "ballad"
+bars = 1
+rhythm = [{ step = 0, duration = 7, velocity = 83 }, { step = 8, duration = 1, velocity = 76 }, { step = 10, duration = 5, velocity = 77 }]
+cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }]
+
+# ballad : x......xx.x..... (root)
+[[accompaniment.bass.templates]]
+weight = 2
+tag = "ballad"
+bars = 1
+rhythm = [{ step = 0, duration = 6, velocity = 82 }, { step = 7, duration = 1, velocity = 61 }, { step = 8, duration = 1, velocity = 74 }, { step = 10, duration = 5, velocity = 78 }]
+cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }]
+
+# ballad : x.....x.x...x... (root)
+[[accompaniment.bass.templates]]
+weight = 1
+tag = "ballad"
+bars = 1
+rhythm = [{ step = 0, duration = 5, velocity = 89 }, { step = 6, duration = 1, velocity = 77 }, { step = 8, duration = 4, velocity = 85 }, { step = 12, duration = 3, velocity = 81 }]
+cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }]
+
+# ballad : x.....x.x...x... (alt)
+[[accompaniment.bass.templates]]
+weight = 1
+tag = "ballad"
+bars = 1
+rhythm = [{ step = 0, duration = 5, velocity = 89 }, { step = 6, duration = 1, velocity = 77 }, { step = 8, duration = 4, velocity = 85 }, { step = 12, duration = 3, velocity = 81 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }]
+
 # bluegrass : x...x...x...x... (root)
 [[accompaniment.bass.templates]]
 weight = 10
 tag = "bluegrass"
 bars = 1
-rhythm = [{ step = 0, duration = 3, velocity = 76 }, { step = 4, duration = 3, velocity = 78 }, { step = 8, duration = 3, velocity = 77 }, { step = 12, duration = 3, velocity = 79 }]
+rhythm = [{ step = 0, duration = 3, velocity = 75 }, { step = 4, duration = 3, velocity = 78 }, { step = 8, duration = 3, velocity = 77 }, { step = 12, duration = 3, velocity = 80 }]
 cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }]
 
 # bluegrass : x...x...x...x... (alt)
@@ -464,7 +624,7 @@ cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree
 weight = 26
 tag = "bluegrass"
 bars = 1
-rhythm = [{ step = 0, duration = 3, velocity = 76 }, { step = 4, duration = 3, velocity = 78 }, { step = 8, duration = 3, velocity = 77 }, { step = 12, duration = 3, velocity = 79 }]
+rhythm = [{ step = 0, duration = 3, velocity = 75 }, { step = 4, duration = 3, velocity = 78 }, { step = 8, duration = 3, velocity = 77 }, { step = 12, duration = 3, velocity = 80 }]
 cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }]
 
 # bluegrass : x.......x....... (root)
@@ -472,7 +632,7 @@ cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degre
 weight = 1
 tag = "bluegrass"
 bars = 1
-rhythm = [{ step = 0, duration = 8, velocity = 78 }, { step = 8, duration = 7, velocity = 74 }]
+rhythm = [{ step = 0, duration = 8, velocity = 80 }, { step = 8, duration = 7, velocity = 72 }]
 cycle = [{ degree = "root" }, { degree = "root" }]
 
 # bluegrass : x.......x....... (alt)
@@ -480,7 +640,7 @@ cycle = [{ degree = "root" }, { degree = "root" }]
 weight = 6
 tag = "bluegrass"
 bars = 1
-rhythm = [{ step = 0, duration = 8, velocity = 78 }, { step = 8, duration = 7, velocity = 74 }]
+rhythm = [{ step = 0, duration = 8, velocity = 80 }, { step = 8, duration = 7, velocity = 72 }]
 cycle = [{ degree = "root" }, { degree = "fifth" }]
 
 # bluegrass : x...x...x...x.x. (root)
@@ -488,7 +648,7 @@ cycle = [{ degree = "root" }, { degree = "fifth" }]
 weight = 2
 tag = "bluegrass"
 bars = 1
-rhythm = [{ step = 0, duration = 3, velocity = 82 }, { step = 4, duration = 3, velocity = 81 }, { step = 8, duration = 3, velocity = 80 }, { step = 12, duration = 2, velocity = 81 }, { step = 14, duration = 2, velocity = 83 }]
+rhythm = [{ step = 0, duration = 3, velocity = 83 }, { step = 4, duration = 3, velocity = 81 }, { step = 8, duration = 3, velocity = 79 }, { step = 12, duration = 2, velocity = 81 }, { step = 14, duration = 2, velocity = 84 }]
 cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }]
 
 # bluegrass : x...x...x...x.x. (alt)
@@ -496,7 +656,7 @@ cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree
 weight = 4
 tag = "bluegrass"
 bars = 1
-rhythm = [{ step = 0, duration = 3, velocity = 82 }, { step = 4, duration = 3, velocity = 81 }, { step = 8, duration = 3, velocity = 80 }, { step = 12, duration = 2, velocity = 81 }, { step = 14, duration = 2, velocity = 83 }]
+rhythm = [{ step = 0, duration = 3, velocity = 83 }, { step = 4, duration = 3, velocity = 81 }, { step = 8, duration = 3, velocity = 79 }, { step = 12, duration = 2, velocity = 81 }, { step = 14, duration = 2, velocity = 84 }]
 cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }, { degree = "root" }]
 
 # bluegrass : x............... (root)
@@ -512,7 +672,7 @@ cycle = [{ degree = "root" }]
 weight = 2
 tag = "bluegrass"
 bars = 1
-rhythm = [{ step = 0, duration = 5, velocity = 81 }, { step = 6, duration = 2, velocity = 57 }, { step = 8, duration = 5, velocity = 70 }, { step = 14, duration = 2, velocity = 67 }]
+rhythm = [{ step = 0, duration = 5, velocity = 92 }, { step = 6, duration = 2, velocity = 46 }, { step = 8, duration = 5, velocity = 71 }, { step = 14, duration = 2, velocity = 65 }]
 cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }]
 
 # bluegrass : x.....x.x.....x. (alt)
@@ -520,15 +680,95 @@ cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree
 weight = 1
 tag = "bluegrass"
 bars = 1
-rhythm = [{ step = 0, duration = 5, velocity = 81 }, { step = 6, duration = 2, velocity = 57 }, { step = 8, duration = 5, velocity = 70 }, { step = 14, duration = 2, velocity = 67 }]
+rhythm = [{ step = 0, duration = 5, velocity = 92 }, { step = 6, duration = 2, velocity = 46 }, { step = 8, duration = 5, velocity = 71 }, { step = 14, duration = 2, velocity = 65 }]
 cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }]
+
+# bluegrass : x.......x.....x. (root)
+[[accompaniment.bass.templates]]
+weight = 1
+tag = "bluegrass"
+bars = 1
+rhythm = [{ step = 0, duration = 7, velocity = 89 }, { step = 8, duration = 5, velocity = 59 }, { step = 14, duration = 2, velocity = 62 }]
+cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }]
+
+# bluegrass : x.......x.....x. (alt)
+[[accompaniment.bass.templates]]
+weight = 1
+tag = "bluegrass"
+bars = 1
+rhythm = [{ step = 0, duration = 7, velocity = 89 }, { step = 8, duration = 5, velocity = 59 }, { step = 14, duration = 2, velocity = 62 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }]
+
+# bluegrass : x.....x.x...x... (root)
+[[accompaniment.bass.templates]]
+weight = 1
+tag = "bluegrass"
+bars = 1
+rhythm = [{ step = 0, duration = 5, velocity = 102 }, { step = 6, duration = 2, velocity = 41 }, { step = 8, duration = 3, velocity = 52 }, { step = 12, duration = 4, velocity = 81 }]
+cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }]
+
+# bluegrass : x.....x.x...x... (alt)
+[[accompaniment.bass.templates]]
+weight = 1
+tag = "bluegrass"
+bars = 1
+rhythm = [{ step = 0, duration = 5, velocity = 102 }, { step = 6, duration = 2, velocity = 41 }, { step = 8, duration = 3, velocity = 52 }, { step = 12, duration = 4, velocity = 81 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }]
+
+# bluegrass : x.....x.x...x.x. (root)
+[[accompaniment.bass.templates]]
+weight = 1
+tag = "bluegrass"
+bars = 1
+rhythm = [{ step = 0, duration = 5, velocity = 79 }, { step = 6, duration = 2, velocity = 77 }, { step = 8, duration = 3, velocity = 73 }, { step = 12, duration = 2, velocity = 75 }, { step = 14, duration = 2, velocity = 79 }]
+cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }]
+
+# bluegrass : x.....x.x...x.x. (alt)
+[[accompaniment.bass.templates]]
+weight = 1
+tag = "bluegrass"
+bars = 1
+rhythm = [{ step = 0, duration = 5, velocity = 79 }, { step = 6, duration = 2, velocity = 77 }, { step = 8, duration = 3, velocity = 73 }, { step = 12, duration = 2, velocity = 75 }, { step = 14, duration = 2, velocity = 79 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }, { degree = "root" }]
+
+# bluegrass : x.x.x.x.x.x.x.x. (root)
+[[accompaniment.bass.templates]]
+weight = 1
+tag = "bluegrass"
+bars = 1
+rhythm = [{ step = 0, duration = 2, velocity = 74 }, { step = 2, duration = 1, velocity = 59 }, { step = 4, duration = 2, velocity = 95 }, { step = 6, duration = 1, velocity = 95 }, { step = 8, duration = 2, velocity = 91 }, { step = 10, duration = 2, velocity = 86 }, { step = 12, duration = 2, velocity = 82 }, { step = 14, duration = 2, velocity = 90 }]
+cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }]
+
+# bluegrass : x.x.x.x.x.x.x.x. (alt)
+[[accompaniment.bass.templates]]
+weight = 1
+tag = "bluegrass"
+bars = 1
+rhythm = [{ step = 0, duration = 2, velocity = 74 }, { step = 2, duration = 1, velocity = 59 }, { step = 4, duration = 2, velocity = 95 }, { step = 6, duration = 1, velocity = 95 }, { step = 8, duration = 2, velocity = 91 }, { step = 10, duration = 2, velocity = 86 }, { step = 12, duration = 2, velocity = 82 }, { step = 14, duration = 2, velocity = 90 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }]
+
+# bluegrass : x...x...x.x.x.x. (root)
+[[accompaniment.bass.templates]]
+weight = 1
+tag = "bluegrass"
+bars = 1
+rhythm = [{ step = 0, duration = 4, velocity = 113 }, { step = 4, duration = 3, velocity = 100 }, { step = 8, duration = 2, velocity = 77 }, { step = 10, duration = 2, velocity = 69 }, { step = 12, duration = 2, velocity = 88 }, { step = 14, duration = 2, velocity = 90 }]
+cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }]
+
+# bluegrass : x...x...x.x.x.x. (alt)
+[[accompaniment.bass.templates]]
+weight = 1
+tag = "bluegrass"
+bars = 1
+rhythm = [{ step = 0, duration = 4, velocity = 113 }, { step = 4, duration = 3, velocity = 100 }, { step = 8, duration = 2, velocity = 77 }, { step = 10, duration = 2, velocity = 69 }, { step = 12, duration = 2, velocity = 88 }, { step = 14, duration = 2, velocity = 90 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }]
 
 # train_beat : x.....x.x.....x. (root)
 [[accompaniment.bass.templates]]
 weight = 19
 tag = "train_beat"
 bars = 1
-rhythm = [{ step = 0, duration = 5, velocity = 91 }, { step = 6, duration = 1, velocity = 84 }, { step = 8, duration = 6, velocity = 88 }, { step = 14, duration = 1, velocity = 87 }]
+rhythm = [{ step = 0, duration = 5, velocity = 94 }, { step = 6, duration = 1, velocity = 81 }, { step = 8, duration = 6, velocity = 88 }, { step = 14, duration = 1, velocity = 87 }]
 cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }]
 
 # train_beat : x.....x.x.....x. (alt)
@@ -536,7 +776,7 @@ cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree
 weight = 8
 tag = "train_beat"
 bars = 1
-rhythm = [{ step = 0, duration = 5, velocity = 91 }, { step = 6, duration = 1, velocity = 84 }, { step = 8, duration = 6, velocity = 88 }, { step = 14, duration = 1, velocity = 87 }]
+rhythm = [{ step = 0, duration = 5, velocity = 94 }, { step = 6, duration = 1, velocity = 81 }, { step = 8, duration = 6, velocity = 88 }, { step = 14, duration = 1, velocity = 87 }]
 cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }]
 
 # train_beat : x...x...x...x... (root)
@@ -544,7 +784,7 @@ cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degre
 weight = 4
 tag = "train_beat"
 bars = 1
-rhythm = [{ step = 0, duration = 3, velocity = 80 }, { step = 4, duration = 3, velocity = 79 }, { step = 8, duration = 3, velocity = 82 }, { step = 12, duration = 3, velocity = 77 }]
+rhythm = [{ step = 0, duration = 3, velocity = 80 }, { step = 4, duration = 3, velocity = 79 }, { step = 8, duration = 3, velocity = 84 }, { step = 12, duration = 3, velocity = 75 }]
 cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }]
 
 # train_beat : x...x...x...x... (alt)
@@ -552,7 +792,7 @@ cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree
 weight = 17
 tag = "train_beat"
 bars = 1
-rhythm = [{ step = 0, duration = 3, velocity = 80 }, { step = 4, duration = 3, velocity = 79 }, { step = 8, duration = 3, velocity = 82 }, { step = 12, duration = 3, velocity = 77 }]
+rhythm = [{ step = 0, duration = 3, velocity = 80 }, { step = 4, duration = 3, velocity = 79 }, { step = 8, duration = 3, velocity = 84 }, { step = 12, duration = 3, velocity = 75 }]
 cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }]
 
 # train_beat : x.......x.....x. (root)
@@ -560,7 +800,7 @@ cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degre
 weight = 3
 tag = "train_beat"
 bars = 1
-rhythm = [{ step = 0, duration = 6, velocity = 104 }, { step = 8, duration = 5, velocity = 81 }, { step = 14, duration = 2, velocity = 88 }]
+rhythm = [{ step = 0, duration = 6, velocity = 116 }, { step = 8, duration = 5, velocity = 72 }, { step = 14, duration = 2, velocity = 85 }]
 cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }]
 
 # train_beat : x.......x.....x. (alt)
@@ -568,7 +808,7 @@ cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }]
 weight = 8
 tag = "train_beat"
 bars = 1
-rhythm = [{ step = 0, duration = 6, velocity = 104 }, { step = 8, duration = 5, velocity = 81 }, { step = 14, duration = 2, velocity = 88 }]
+rhythm = [{ step = 0, duration = 6, velocity = 116 }, { step = 8, duration = 5, velocity = 72 }, { step = 14, duration = 2, velocity = 85 }]
 cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }]
 
 # train_beat : x.......x....... (root)
@@ -576,7 +816,7 @@ cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }]
 weight = 2
 tag = "train_beat"
 bars = 1
-rhythm = [{ step = 0, duration = 6, velocity = 98 }, { step = 8, duration = 6, velocity = 91 }]
+rhythm = [{ step = 0, duration = 6, velocity = 101 }, { step = 8, duration = 6, velocity = 88 }]
 cycle = [{ degree = "root" }, { degree = "root" }]
 
 # train_beat : x.......x....... (alt)
@@ -584,7 +824,7 @@ cycle = [{ degree = "root" }, { degree = "root" }]
 weight = 9
 tag = "train_beat"
 bars = 1
-rhythm = [{ step = 0, duration = 6, velocity = 98 }, { step = 8, duration = 6, velocity = 91 }]
+rhythm = [{ step = 0, duration = 6, velocity = 101 }, { step = 8, duration = 6, velocity = 88 }]
 cycle = [{ degree = "root" }, { degree = "fifth" }]
 
 # train_beat : x............... (root)
@@ -600,7 +840,7 @@ cycle = [{ degree = "root" }]
 weight = 2
 tag = "train_beat"
 bars = 1
-rhythm = [{ step = 0, duration = 6, velocity = 100 }, { step = 8, duration = 4, velocity = 86 }, { step = 12, duration = 4, velocity = 86 }]
+rhythm = [{ step = 0, duration = 6, velocity = 108 }, { step = 8, duration = 4, velocity = 82 }, { step = 12, duration = 4, velocity = 82 }]
 cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }]
 
 # train_beat : x.......x...x... (alt)
@@ -608,8 +848,40 @@ cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }]
 weight = 1
 tag = "train_beat"
 bars = 1
-rhythm = [{ step = 0, duration = 6, velocity = 100 }, { step = 8, duration = 4, velocity = 86 }, { step = 12, duration = 4, velocity = 86 }]
+rhythm = [{ step = 0, duration = 6, velocity = 108 }, { step = 8, duration = 4, velocity = 82 }, { step = 12, duration = 4, velocity = 82 }]
 cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }]
+
+# train_beat : x.....x.x....... (root)
+[[accompaniment.bass.templates]]
+weight = 3
+tag = "train_beat"
+bars = 1
+rhythm = [{ step = 0, duration = 5, velocity = 100 }, { step = 6, duration = 2, velocity = 79 }, { step = 8, duration = 6, velocity = 94 }]
+cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }]
+
+# train_beat : x.....x.x...x... (root)
+[[accompaniment.bass.templates]]
+weight = 2
+tag = "train_beat"
+bars = 1
+rhythm = [{ step = 0, duration = 5, velocity = 88 }, { step = 6, duration = 2, velocity = 87 }, { step = 8, duration = 4, velocity = 88 }, { step = 12, duration = 3, velocity = 87 }]
+cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }]
+
+# train_beat : x.....x.x...x... (alt)
+[[accompaniment.bass.templates]]
+weight = 1
+tag = "train_beat"
+bars = 1
+rhythm = [{ step = 0, duration = 5, velocity = 88 }, { step = 6, duration = 2, velocity = 87 }, { step = 8, duration = 4, velocity = 88 }, { step = 12, duration = 3, velocity = 87 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }]
+
+# train_beat : x...x...x.....x. (root)
+[[accompaniment.bass.templates]]
+weight = 2
+tag = "train_beat"
+bars = 1
+rhythm = [{ step = 0, duration = 3, velocity = 84 }, { step = 4, duration = 3, velocity = 88 }, { step = 8, duration = 5, velocity = 86 }, { step = 14, duration = 2, velocity = 88 }]
+cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }]
 
 # Comping : un motif par rythme mesuré de chaque sous-style (pas joués, durée médiane en pas et vélocité moyenne par pas).
 [accompaniment.chords]
@@ -624,66 +896,131 @@ high = 76
 patterns = [{ hits = [{ step = 0, duration = 8, velocity = 80 }, { step = 8, duration = 8, velocity = 70 }] }]
 comping = [
   # 0 contemporary : x.x.x.x.x.x.x.x.
-  { weight = 13, tag = "contemporary", hits = [{ step = 0, duration = 2, velocity = 68 }, { step = 2, duration = 2, velocity = 59 }, { step = 4, duration = 2, velocity = 68 }, { step = 6, duration = 2, velocity = 58 }, { step = 8, duration = 2, velocity = 66 }, { step = 10, duration = 2, velocity = 55 }, { step = 12, duration = 2, velocity = 69 }, { step = 14, duration = 2, velocity = 61 }] },
+  { weight = 13, tag = "contemporary", hits = [{ step = 0, duration = 2, velocity = 72 }, { step = 2, duration = 2, velocity = 56 }, { step = 4, duration = 2, velocity = 72 }, { step = 6, duration = 2, velocity = 54 }, { step = 8, duration = 2, velocity = 68 }, { step = 10, duration = 2, velocity = 49 }, { step = 12, duration = 2, velocity = 73 }, { step = 14, duration = 2, velocity = 60 }] },
   # 1 contemporary : x...x.x.x...x.x.
-  { weight = 5, tag = "contemporary", hits = [{ step = 0, duration = 4, velocity = 64 }, { step = 4, duration = 2, velocity = 68 }, { step = 6, duration = 2, velocity = 56 }, { step = 8, duration = 4, velocity = 62 }, { step = 12, duration = 2, velocity = 67 }, { step = 14, duration = 2, velocity = 58 }] },
+  { weight = 5, tag = "contemporary", hits = [{ step = 0, duration = 4, velocity = 65 }, { step = 4, duration = 2, velocity = 72 }, { step = 6, duration = 2, velocity = 51 }, { step = 8, duration = 4, velocity = 62 }, { step = 12, duration = 2, velocity = 70 }, { step = 14, duration = 2, velocity = 55 }] },
   # 2 contemporary : x...x.x...x.x.x.
-  { weight = 4, tag = "contemporary", hits = [{ step = 0, duration = 4, velocity = 60 }, { step = 4, duration = 2, velocity = 69 }, { step = 6, duration = 4, velocity = 66 }, { step = 10, duration = 2, velocity = 51 }, { step = 12, duration = 2, velocity = 65 }, { step = 14, duration = 2, velocity = 59 }] },
+  { weight = 4, tag = "contemporary", hits = [{ step = 0, duration = 4, velocity = 59 }, { step = 4, duration = 2, velocity = 74 }, { step = 6, duration = 4, velocity = 69 }, { step = 10, duration = 2, velocity = 44 }, { step = 12, duration = 2, velocity = 67 }, { step = 14, duration = 2, velocity = 57 }] },
   # 3 contemporary : x...............
   { weight = 4, tag = "contemporary", hits = [{ step = 0, duration = 9, velocity = 63 }] },
   # 4 contemporary : x...x...x...x...
-  { weight = 3, tag = "contemporary", hits = [{ step = 0, duration = 4, velocity = 59 }, { step = 4, duration = 3, velocity = 60 }, { step = 8, duration = 4, velocity = 60 }, { step = 12, duration = 3, velocity = 60 }] },
+  { weight = 3, tag = "contemporary", hits = [{ step = 0, duration = 4, velocity = 58 }, { step = 4, duration = 3, velocity = 60 }, { step = 8, duration = 4, velocity = 60 }, { step = 12, duration = 3, velocity = 60 }] },
   # 5 contemporary : x.x.x.x...x.x.x.
-  { weight = 3, tag = "contemporary", hits = [{ step = 0, duration = 2, velocity = 65 }, { step = 2, duration = 2, velocity = 54 }, { step = 4, duration = 2, velocity = 65 }, { step = 6, duration = 4, velocity = 67 }, { step = 10, duration = 2, velocity = 55 }, { step = 12, duration = 2, velocity = 66 }, { step = 14, duration = 2, velocity = 54 }] },
-  # 6 two_step : x.x.x.x.x.x.x.x.
-  { weight = 13, tag = "two_step", hits = [{ step = 0, duration = 2, velocity = 57 }, { step = 2, duration = 1, velocity = 56 }, { step = 4, duration = 2, velocity = 56 }, { step = 6, duration = 2, velocity = 55 }, { step = 8, duration = 2, velocity = 52 }, { step = 10, duration = 1, velocity = 58 }, { step = 12, duration = 2, velocity = 56 }, { step = 14, duration = 2, velocity = 54 }] },
-  # 7 two_step : x...x...x...x...
-  { weight = 6, tag = "two_step", hits = [{ step = 0, duration = 4, velocity = 52 }, { step = 4, duration = 4, velocity = 59 }, { step = 8, duration = 4, velocity = 53 }, { step = 12, duration = 3, velocity = 59 }] },
-  # 8 two_step : x...x.x.x...x.x.
-  { weight = 5, tag = "two_step", hits = [{ step = 0, duration = 4, velocity = 54 }, { step = 4, duration = 2, velocity = 61 }, { step = 6, duration = 2, velocity = 54 }, { step = 8, duration = 4, velocity = 54 }, { step = 12, duration = 2, velocity = 60 }, { step = 14, duration = 2, velocity = 54 }] },
-  # 9 two_step : x...............
+  { weight = 3, tag = "contemporary", hits = [{ step = 0, duration = 2, velocity = 68 }, { step = 2, duration = 2, velocity = 49 }, { step = 4, duration = 2, velocity = 68 }, { step = 6, duration = 4, velocity = 71 }, { step = 10, duration = 2, velocity = 51 }, { step = 12, duration = 2, velocity = 70 }, { step = 14, duration = 2, velocity = 49 }] },
+  # 6 contemporary : x.......x.......
+  { weight = 2, tag = "contemporary", hits = [{ step = 0, duration = 6, velocity = 63 }, { step = 8, duration = 6, velocity = 64 }] },
+  # 7 contemporary : x...x.x...x.x...
+  { weight = 2, tag = "contemporary", hits = [{ step = 0, duration = 4, velocity = 62 }, { step = 4, duration = 2, velocity = 82 }, { step = 6, duration = 4, velocity = 59 }, { step = 10, duration = 2, velocity = 38 }, { step = 12, duration = 3, velocity = 81 }] },
+  # 8 contemporary : x...x.x.x.x.x.x.
+  { weight = 2, tag = "contemporary", hits = [{ step = 0, duration = 4, velocity = 68 }, { step = 4, duration = 2, velocity = 72 }, { step = 6, duration = 2, velocity = 55 }, { step = 8, duration = 2, velocity = 55 }, { step = 10, duration = 2, velocity = 45 }, { step = 12, duration = 2, velocity = 67 }, { step = 14, duration = 2, velocity = 60 }] },
+  # 9 contemporary : x.xxx.xxx.xxx.xx
+  { weight = 2, tag = "contemporary", hits = [{ step = 0, duration = 2, velocity = 78 }, { step = 2, duration = 1, velocity = 46 }, { step = 3, duration = 1, velocity = 58 }, { step = 4, duration = 2, velocity = 61 }, { step = 6, duration = 1, velocity = 44 }, { step = 7, duration = 1, velocity = 46 }, { step = 8, duration = 2, velocity = 69 }, { step = 10, duration = 1, velocity = 46 }, { step = 11, duration = 1, velocity = 51 }, { step = 12, duration = 2, velocity = 61 }, { step = 14, duration = 1, velocity = 42 }, { step = 15, duration = 1, velocity = 44 }] },
+  # 10 contemporary : x.x...x.x.x...x.
+  { weight = 2, tag = "contemporary", hits = [{ step = 0, duration = 2, velocity = 66 }, { step = 2, duration = 2, velocity = 87 }, { step = 6, duration = 2, velocity = 73 }, { step = 8, duration = 2, velocity = 63 }, { step = 10, duration = 2, velocity = 77 }, { step = 14, duration = 2, velocity = 71 }] },
+  # 11 contemporary : x...x.x.....x.x.
+  { weight = 2, tag = "contemporary", hits = [{ step = 0, duration = 4, velocity = 59 }, { step = 4, duration = 2, velocity = 72 }, { step = 6, duration = 6, velocity = 57 }, { step = 12, duration = 2, velocity = 62 }, { step = 14, duration = 2, velocity = 48 }] },
+  # 12 two_step : x.x.x.x.x.x.x.x.
+  { weight = 13, tag = "two_step", hits = [{ step = 0, duration = 2, velocity = 58 }, { step = 2, duration = 1, velocity = 56 }, { step = 4, duration = 2, velocity = 56 }, { step = 6, duration = 2, velocity = 55 }, { step = 8, duration = 2, velocity = 50 }, { step = 10, duration = 1, velocity = 60 }, { step = 12, duration = 2, velocity = 56 }, { step = 14, duration = 2, velocity = 53 }] },
+  # 13 two_step : x...x...x...x...
+  { weight = 6, tag = "two_step", hits = [{ step = 0, duration = 4, velocity = 49 }, { step = 4, duration = 4, velocity = 61 }, { step = 8, duration = 4, velocity = 51 }, { step = 12, duration = 3, velocity = 61 }] },
+  # 14 two_step : x...x.x.x...x.x.
+  { weight = 5, tag = "two_step", hits = [{ step = 0, duration = 4, velocity = 52 }, { step = 4, duration = 2, velocity = 64 }, { step = 6, duration = 2, velocity = 52 }, { step = 8, duration = 4, velocity = 52 }, { step = 12, duration = 2, velocity = 63 }, { step = 14, duration = 2, velocity = 52 }] },
+  # 15 two_step : x...............
   { weight = 3, tag = "two_step", hits = [{ step = 0, duration = 9, velocity = 62 }] },
-  # 10 two_step : x...x.x...x.x.x.
-  { weight = 3, tag = "two_step", hits = [{ step = 0, duration = 4, velocity = 55 }, { step = 4, duration = 2, velocity = 58 }, { step = 6, duration = 4, velocity = 54 }, { step = 10, duration = 2, velocity = 47 }, { step = 12, duration = 2, velocity = 60 }, { step = 14, duration = 2, velocity = 53 }] },
-  # 11 two_step : x...x.x.x.x.x.x.
-  { weight = 3, tag = "two_step", hits = [{ step = 0, duration = 4, velocity = 60 }, { step = 4, duration = 2, velocity = 61 }, { step = 6, duration = 2, velocity = 53 }, { step = 8, duration = 2, velocity = 51 }, { step = 10, duration = 2, velocity = 45 }, { step = 12, duration = 2, velocity = 58 }, { step = 14, duration = 2, velocity = 58 }] },
-  # 12 two_step : x.......x.......
+  # 16 two_step : x...x.x...x.x.x.
+  { weight = 3, tag = "two_step", hits = [{ step = 0, duration = 4, velocity = 55 }, { step = 4, duration = 2, velocity = 60 }, { step = 6, duration = 4, velocity = 54 }, { step = 10, duration = 2, velocity = 42 }, { step = 12, duration = 2, velocity = 64 }, { step = 14, duration = 2, velocity = 52 }] },
+  # 17 two_step : x...x.x.x.x.x.x.
+  { weight = 3, tag = "two_step", hits = [{ step = 0, duration = 4, velocity = 63 }, { step = 4, duration = 2, velocity = 65 }, { step = 6, duration = 2, velocity = 52 }, { step = 8, duration = 2, velocity = 48 }, { step = 10, duration = 2, velocity = 38 }, { step = 12, duration = 2, velocity = 60 }, { step = 14, duration = 2, velocity = 60 }] },
+  # 18 two_step : x.......x.......
   { weight = 2, tag = "two_step", hits = [{ step = 0, duration = 6, velocity = 63 }, { step = 8, duration = 6, velocity = 64 }] },
-  # 13 ballad : x...............
+  # 19 two_step : x...x...x.x.x.x.
+  { weight = 2, tag = "two_step", hits = [{ step = 0, duration = 4, velocity = 49 }, { step = 4, duration = 3, velocity = 71 }, { step = 8, duration = 2, velocity = 45 }, { step = 10, duration = 2, velocity = 44 }, { step = 12, duration = 2, velocity = 71 }, { step = 14, duration = 2, velocity = 59 }] },
+  # 20 two_step : x...x...x...x.x.
+  { weight = 2, tag = "two_step", hits = [{ step = 0, duration = 4, velocity = 49 }, { step = 4, duration = 4, velocity = 68 }, { step = 8, duration = 4, velocity = 48 }, { step = 12, duration = 2, velocity = 65 }, { step = 14, duration = 2, velocity = 49 }] },
+  # 21 two_step : x.x.x...x.x.x...
+  { weight = 2, tag = "two_step", hits = [{ step = 0, duration = 2, velocity = 57 }, { step = 2, duration = 2, velocity = 57 }, { step = 4, duration = 2, velocity = 80 }, { step = 8, duration = 2, velocity = 52 }, { step = 10, duration = 2, velocity = 54 }, { step = 12, duration = 2, velocity = 81 }] },
+  # 22 two_step : x.x.x.x...x.x.x.
+  { weight = 2, tag = "two_step", hits = [{ step = 0, duration = 2, velocity = 63 }, { step = 2, duration = 2, velocity = 59 }, { step = 4, duration = 2, velocity = 73 }, { step = 6, duration = 4, velocity = 71 }, { step = 10, duration = 2, velocity = 53 }, { step = 12, duration = 2, velocity = 66 }, { step = 14, duration = 2, velocity = 58 }] },
+  # 23 two_step : x...x.x.x...x...
+  { weight = 2, tag = "two_step", hits = [{ step = 0, duration = 4, velocity = 49 }, { step = 4, duration = 2, velocity = 62 }, { step = 6, duration = 2, velocity = 50 }, { step = 8, duration = 4, velocity = 47 }, { step = 12, duration = 3, velocity = 64 }] },
+  # 24 ballad : x...............
   { weight = 8, tag = "ballad", hits = [{ step = 0, duration = 11, velocity = 62 }] },
-  # 14 ballad : x.x.x.x.x.x.x.x.
-  { weight = 6, tag = "ballad", hits = [{ step = 0, duration = 2, velocity = 67 }, { step = 2, duration = 2, velocity = 55 }, { step = 4, duration = 2, velocity = 62 }, { step = 6, duration = 2, velocity = 55 }, { step = 8, duration = 2, velocity = 63 }, { step = 10, duration = 2, velocity = 54 }, { step = 12, duration = 2, velocity = 63 }, { step = 14, duration = 2, velocity = 57 }] },
-  # 15 ballad : x.......x.......
-  { weight = 5, tag = "ballad", hits = [{ step = 0, duration = 7, velocity = 63 }, { step = 8, duration = 6, velocity = 61 }] },
-  # 16 ballad : x...x.x.x...x.x.
-  { weight = 3, tag = "ballad", hits = [{ step = 0, duration = 4, velocity = 68 }, { step = 4, duration = 2, velocity = 54 }, { step = 6, duration = 2, velocity = 62 }, { step = 8, duration = 4, velocity = 61 }, { step = 12, duration = 2, velocity = 56 }, { step = 14, duration = 2, velocity = 60 }] },
-  # 17 ballad : x.....x.........
-  { weight = 3, tag = "ballad", hits = [{ step = 0, duration = 6, velocity = 64 }, { step = 6, duration = 9, velocity = 60 }] },
-  # 18 ballad : x...x...x...x...
-  { weight = 2, tag = "ballad", hits = [{ step = 0, duration = 4, velocity = 58 }, { step = 4, duration = 4, velocity = 59 }, { step = 8, duration = 4, velocity = 58 }, { step = 12, duration = 4, velocity = 58 }] },
-  # 19 ballad : x...x.x.x.x.x.x.
-  { weight = 2, tag = "ballad", hits = [{ step = 0, duration = 4, velocity = 65 }, { step = 4, duration = 2, velocity = 57 }, { step = 6, duration = 2, velocity = 48 }, { step = 8, duration = 2, velocity = 45 }, { step = 10, duration = 2, velocity = 50 }, { step = 12, duration = 2, velocity = 53 }, { step = 14, duration = 2, velocity = 56 }] },
-  # 20 bluegrass : x...x...x...x...
-  { weight = 8, tag = "bluegrass", hits = [{ step = 0, duration = 4, velocity = 88 }, { step = 4, duration = 2, velocity = 83 }, { step = 8, duration = 4, velocity = 74 }, { step = 12, duration = 2, velocity = 78 }] },
-  # 21 bluegrass : ..x...x...x...x.
-  { weight = 5, tag = "bluegrass", hits = [{ step = 2, duration = 1, velocity = 61 }, { step = 6, duration = 1, velocity = 60 }, { step = 10, duration = 1, velocity = 58 }, { step = 14, duration = 1, velocity = 59 }] },
-  # 22 bluegrass : ..x...x...x..xxx
-  { weight = 4, tag = "bluegrass", hits = [{ step = 2, duration = 1, velocity = 58 }, { step = 6, duration = 1, velocity = 46 }, { step = 10, duration = 1, velocity = 67 }, { step = 13, duration = 1, velocity = 50 }, { step = 14, duration = 1, velocity = 46 }, { step = 15, duration = 1, velocity = 56 }] },
-  # 23 bluegrass : ..x..xxx..x..xxx
-  { weight = 3, tag = "bluegrass", hits = [{ step = 2, duration = 1, velocity = 55 }, { step = 5, duration = 1, velocity = 53 }, { step = 6, duration = 1, velocity = 46 }, { step = 7, duration = 1, velocity = 46 }, { step = 10, duration = 1, velocity = 65 }, { step = 13, duration = 1, velocity = 45 }, { step = 14, duration = 1, velocity = 60 }, { step = 15, duration = 1, velocity = 56 }] },
-  # 24 bluegrass : ..x...x...x..xx.
-  { weight = 3, tag = "bluegrass", hits = [{ step = 2, duration = 1, velocity = 62 }, { step = 6, duration = 1, velocity = 64 }, { step = 10, duration = 1, velocity = 58 }, { step = 13, duration = 1, velocity = 50 }, { step = 14, duration = 1, velocity = 52 }] },
-  # 25 bluegrass : x.x.x.xxx.xxx.xx
-  { weight = 3, tag = "bluegrass", hits = [{ step = 0, duration = 2, velocity = 51 }, { step = 2, duration = 2, velocity = 63 }, { step = 4, duration = 2, velocity = 60 }, { step = 6, duration = 1, velocity = 79 }, { step = 7, duration = 1, velocity = 53 }, { step = 8, duration = 2, velocity = 56 }, { step = 10, duration = 1, velocity = 67 }, { step = 11, duration = 1, velocity = 56 }, { step = 12, duration = 2, velocity = 81 }, { step = 14, duration = 1, velocity = 68 }, { step = 15, duration = 1, velocity = 48 }] },
-  # 26 bluegrass : x...............
+  # 25 ballad : x.x.x.x.x.x.x.x.
+  { weight = 6, tag = "ballad", hits = [{ step = 0, duration = 2, velocity = 72 }, { step = 2, duration = 2, velocity = 52 }, { step = 4, duration = 2, velocity = 64 }, { step = 6, duration = 2, velocity = 52 }, { step = 8, duration = 2, velocity = 65 }, { step = 10, duration = 2, velocity = 50 }, { step = 12, duration = 2, velocity = 65 }, { step = 14, duration = 2, velocity = 55 }] },
+  # 26 ballad : x.......x.......
+  { weight = 5, tag = "ballad", hits = [{ step = 0, duration = 7, velocity = 64 }, { step = 8, duration = 6, velocity = 60 }] },
+  # 27 ballad : x...x.x.x...x.x.
+  { weight = 3, tag = "ballad", hits = [{ step = 0, duration = 4, velocity = 73 }, { step = 4, duration = 2, velocity = 50 }, { step = 6, duration = 2, velocity = 63 }, { step = 8, duration = 4, velocity = 62 }, { step = 12, duration = 2, velocity = 53 }, { step = 14, duration = 2, velocity = 60 }] },
+  # 28 ballad : x.....x.........
+  { weight = 3, tag = "ballad", hits = [{ step = 0, duration = 6, velocity = 65 }, { step = 6, duration = 9, velocity = 59 }] },
+  # 29 ballad : x...x...x...x...
+  { weight = 2, tag = "ballad", hits = [{ step = 0, duration = 4, velocity = 58 }, { step = 4, duration = 4, velocity = 60 }, { step = 8, duration = 4, velocity = 58 }, { step = 12, duration = 4, velocity = 58 }] },
+  # 30 ballad : x...x.x.x.x.x.x.
+  { weight = 2, tag = "ballad", hits = [{ step = 0, duration = 4, velocity = 73 }, { step = 4, duration = 2, velocity = 60 }, { step = 6, duration = 2, velocity = 44 }, { step = 8, duration = 2, velocity = 39 }, { step = 10, duration = 2, velocity = 48 }, { step = 12, duration = 2, velocity = 53 }, { step = 14, duration = 2, velocity = 58 }] },
+  # 31 ballad : x...x.x...x.x.x.
+  { weight = 2, tag = "ballad", hits = [{ step = 0, duration = 4, velocity = 65 }, { step = 4, duration = 2, velocity = 62 }, { step = 6, duration = 4, velocity = 55 }, { step = 10, duration = 2, velocity = 35 }, { step = 12, duration = 2, velocity = 58 }, { step = 14, duration = 2, velocity = 41 }] },
+  # 32 ballad : x.x...x.x.x...x.
+  { weight = 2, tag = "ballad", hits = [{ step = 0, duration = 2, velocity = 62 }, { step = 2, duration = 3, velocity = 63 }, { step = 6, duration = 2, velocity = 53 }, { step = 8, duration = 2, velocity = 62 }, { step = 10, duration = 3, velocity = 62 }, { step = 14, duration = 2, velocity = 58 }] },
+  # 33 ballad : x.x.x.x...x.x.x.
+  { weight = 2, tag = "ballad", hits = [{ step = 0, duration = 2, velocity = 57 }, { step = 2, duration = 2, velocity = 45 }, { step = 4, duration = 2, velocity = 60 }, { step = 6, duration = 4, velocity = 52 }, { step = 10, duration = 2, velocity = 32 }, { step = 12, duration = 2, velocity = 60 }, { step = 14, duration = 2, velocity = 59 }] },
+  # 34 ballad : x...x..xx...x..x
+  { weight = 2, tag = "ballad", hits = [{ step = 0, duration = 4, velocity = 61 }, { step = 4, duration = 3, velocity = 82 }, { step = 7, duration = 1, velocity = 46 }, { step = 8, duration = 4, velocity = 63 }, { step = 12, duration = 3, velocity = 82 }, { step = 15, duration = 1, velocity = 46 }] },
+  # 35 ballad : x.......x.x.x.x.
+  { weight = 2, tag = "ballad", hits = [{ step = 0, duration = 8, velocity = 63 }, { step = 8, duration = 2, velocity = 51 }, { step = 10, duration = 2, velocity = 75 }, { step = 12, duration = 2, velocity = 78 }, { step = 14, duration = 2, velocity = 75 }] },
+  # 36 bluegrass : x...x...x...x...
+  { weight = 8, tag = "bluegrass", hits = [{ step = 0, duration = 4, velocity = 93 }, { step = 4, duration = 2, velocity = 85 }, { step = 8, duration = 4, velocity = 69 }, { step = 12, duration = 2, velocity = 76 }] },
+  # 37 bluegrass : ..x...x...x...x.
+  { weight = 5, tag = "bluegrass", hits = [{ step = 2, duration = 1, velocity = 62 }, { step = 6, duration = 1, velocity = 60 }, { step = 10, duration = 1, velocity = 57 }, { step = 14, duration = 1, velocity = 59 }] },
+  # 38 bluegrass : ..x...x...x..xxx
+  { weight = 4, tag = "bluegrass", hits = [{ step = 2, duration = 1, velocity = 61 }, { step = 6, duration = 1, velocity = 41 }, { step = 10, duration = 1, velocity = 76 }, { step = 13, duration = 1, velocity = 47 }, { step = 14, duration = 1, velocity = 41 }, { step = 15, duration = 1, velocity = 58 }] },
+  # 39 bluegrass : ..x..xxx..x..xxx
+  { weight = 3, tag = "bluegrass", hits = [{ step = 2, duration = 1, velocity = 56 }, { step = 5, duration = 1, velocity = 53 }, { step = 6, duration = 1, velocity = 41 }, { step = 7, duration = 1, velocity = 41 }, { step = 10, duration = 1, velocity = 73 }, { step = 13, duration = 1, velocity = 39 }, { step = 14, duration = 1, velocity = 65 }, { step = 15, duration = 1, velocity = 58 }] },
+  # 40 bluegrass : ..x...x...x..xx.
+  { weight = 3, tag = "bluegrass", hits = [{ step = 2, duration = 1, velocity = 65 }, { step = 6, duration = 1, velocity = 69 }, { step = 10, duration = 1, velocity = 59 }, { step = 13, duration = 1, velocity = 45 }, { step = 14, duration = 1, velocity = 48 }] },
+  # 41 bluegrass : x.x.x.xxx.xxx.xx
+  { weight = 3, tag = "bluegrass", hits = [{ step = 0, duration = 2, velocity = 43 }, { step = 2, duration = 2, velocity = 64 }, { step = 4, duration = 2, velocity = 59 }, { step = 6, duration = 1, velocity = 91 }, { step = 7, duration = 1, velocity = 47 }, { step = 8, duration = 2, velocity = 52 }, { step = 10, duration = 1, velocity = 70 }, { step = 11, duration = 1, velocity = 52 }, { step = 12, duration = 2, velocity = 94 }, { step = 14, duration = 1, velocity = 72 }, { step = 15, duration = 1, velocity = 38 }] },
+  # 42 bluegrass : x...............
   { weight = 3, tag = "bluegrass", hits = [{ step = 0, duration = 9, velocity = 72 }] },
-  # 27 train_beat : x...x...x...x...
-  { weight = 11, tag = "train_beat", hits = [{ step = 0, duration = 4, velocity = 66 }, { step = 4, duration = 4, velocity = 73 }, { step = 8, duration = 4, velocity = 66 }, { step = 12, duration = 4, velocity = 73 }] },
-  # 28 train_beat : x...x...x...x.x.
-  { weight = 7, tag = "train_beat", hits = [{ step = 0, duration = 4, velocity = 68 }, { step = 4, duration = 4, velocity = 75 }, { step = 8, duration = 4, velocity = 48 }, { step = 12, duration = 2, velocity = 76 }, { step = 14, duration = 2, velocity = 42 }] },
-  # 29 train_beat : x...............
+  # 43 bluegrass : x...x...x.x.x.x.
+  { weight = 2, tag = "bluegrass", hits = [{ step = 0, duration = 4, velocity = 70 }, { step = 4, duration = 4, velocity = 75 }, { step = 8, duration = 2, velocity = 63 }, { step = 10, duration = 2, velocity = 58 }, { step = 12, duration = 2, velocity = 70 }, { step = 14, duration = 2, velocity = 65 }] },
+  # 44 bluegrass : x.xxx.xxx.xxx.x.
+  { weight = 2, tag = "bluegrass", hits = [{ step = 0, duration = 2, velocity = 57 }, { step = 2, duration = 1, velocity = 56 }, { step = 3, duration = 1, velocity = 52 }, { step = 4, duration = 2, velocity = 79 }, { step = 6, duration = 1, velocity = 73 }, { step = 7, duration = 1, velocity = 56 }, { step = 8, duration = 2, velocity = 71 }, { step = 10, duration = 1, velocity = 79 }, { step = 11, duration = 1, velocity = 51 }, { step = 12, duration = 2, velocity = 78 }, { step = 14, duration = 2, velocity = 78 }] },
+  # 45 bluegrass : x.x.x.xxx.x.x.xx
+  { weight = 2, tag = "bluegrass", hits = [{ step = 0, duration = 2, velocity = 54 }, { step = 2, duration = 2, velocity = 66 }, { step = 4, duration = 2, velocity = 69 }, { step = 6, duration = 1, velocity = 91 }, { step = 7, duration = 1, velocity = 30 }, { step = 8, duration = 2, velocity = 52 }, { step = 10, duration = 2, velocity = 67 }, { step = 12, duration = 2, velocity = 69 }, { step = 14, duration = 1, velocity = 93 }, { step = 15, duration = 1, velocity = 30 }] },
+  # 46 bluegrass : x.......x.......
+  { weight = 2, tag = "bluegrass", hits = [{ step = 0, duration = 5, velocity = 74 }, { step = 8, duration = 5, velocity = 75 }] },
+  # 47 bluegrass : ..x..xx...x...x.
+  { weight = 2, tag = "bluegrass", hits = [{ step = 2, duration = 1, velocity = 59 }, { step = 5, duration = 1, velocity = 43 }, { step = 6, duration = 1, velocity = 47 }, { step = 10, duration = 1, velocity = 64 }, { step = 14, duration = 1, velocity = 60 }] },
+  # 48 train_beat : x...x...x...x...
+  { weight = 11, tag = "train_beat", hits = [{ step = 0, duration = 4, velocity = 64 }, { step = 4, duration = 4, velocity = 75 }, { step = 8, duration = 4, velocity = 64 }, { step = 12, duration = 4, velocity = 75 }] },
+  # 49 train_beat : x...x...x...x.x.
+  { weight = 7, tag = "train_beat", hits = [{ step = 0, duration = 4, velocity = 72 }, { step = 4, duration = 4, velocity = 84 }, { step = 8, duration = 4, velocity = 38 }, { step = 12, duration = 2, velocity = 86 }, { step = 14, duration = 2, velocity = 30 }] },
+  # 50 train_beat : x...............
   { weight = 3, tag = "train_beat", hits = [{ step = 0, duration = 8, velocity = 72 }] },
+  # 51 train_beat : x...x.......x...
+  { weight = 2, tag = "train_beat", hits = [{ step = 0, duration = 4, velocity = 72 }, { step = 4, duration = 2, velocity = 70 }, { step = 12, duration = 2, velocity = 75 }] },
+  # 52 train_beat : x.x.........x...
+  { weight = 2, tag = "train_beat", hits = [{ step = 0, duration = 2, velocity = 66 }, { step = 2, duration = 2, velocity = 72 }, { step = 12, duration = 2, velocity = 76 }] },
+  # 53 train_beat : ....x...x...x...
+  { weight = 2, tag = "train_beat", hits = [{ step = 4, duration = 2, velocity = 75 }, { step = 8, duration = 4, velocity = 70 }, { step = 12, duration = 2, velocity = 70 }] },
+  # 54 train_beat : x.......x.......
+  { weight = 2, tag = "train_beat", hits = [{ step = 0, duration = 6, velocity = 73 }, { step = 8, duration = 5, velocity = 77 }] },
+  # 55 train_beat : ....x.x.....x...
+  { weight = 2, tag = "train_beat", hits = [{ step = 4, duration = 2, velocity = 76 }, { step = 6, duration = 5, velocity = 77 }, { step = 12, duration = 2, velocity = 84 }] },
 ]
+
+# Égrenage (strum) de la guitare, ancré sur la première corde (Q0, `anchor = 0`) ; valeurs de service (la banque, séquencée, n'en mesure aucune).
+[accompaniment.chords.spread]
+down_gap_ms = 7.0
+up_gap_ms = 5.0
+up_note_count = 3
+gap_jitter = 0.3
+anchor = 0.0
+tempo_exponent = 0.0
+ref_bpm = 120.0
+max_spread_ratio = 0.4
+velocity_slope = 4
+velocity_jitter = 4
 
 [[accompaniment.chords.phrases]]
 weight = 13
@@ -716,6 +1053,36 @@ tag = "contemporary"
 motifs = [5, 5, 5, 5]
 
 [[accompaniment.chords.phrases]]
+weight = 2
+tag = "contemporary"
+motifs = [6, 6, 6, 6]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "contemporary"
+motifs = [7, 7, 7, 7]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "contemporary"
+motifs = [8, 8, 8, 8]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "contemporary"
+motifs = [9, 9, 9, 9]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "contemporary"
+motifs = [10, 10, 10, 10]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "contemporary"
+motifs = [11, 11, 11, 11]
+
+[[accompaniment.chords.phrases]]
 weight = 5
 tag = "contemporary"
 motifs = [0, 0, 1, 0]
@@ -729,166 +1096,266 @@ motifs = [0, 1]
 [[accompaniment.chords.phrases]]
 weight = 13
 tag = "two_step"
-motifs = [6, 6, 6, 6]
-
-[[accompaniment.chords.phrases]]
-weight = 6
-tag = "two_step"
-motifs = [7, 7, 7, 7]
-
-[[accompaniment.chords.phrases]]
-weight = 5
-tag = "two_step"
-motifs = [8, 8, 8, 8]
-
-[[accompaniment.chords.phrases]]
-weight = 3
-tag = "two_step"
-motifs = [9, 9, 9, 9]
-
-[[accompaniment.chords.phrases]]
-weight = 3
-tag = "two_step"
-motifs = [10, 10, 10, 10]
-
-[[accompaniment.chords.phrases]]
-weight = 3
-tag = "two_step"
-motifs = [11, 11, 11, 11]
-
-[[accompaniment.chords.phrases]]
-weight = 2
-tag = "two_step"
 motifs = [12, 12, 12, 12]
 
 [[accompaniment.chords.phrases]]
 weight = 6
 tag = "two_step"
-motifs = [6, 6, 7, 6]
+motifs = [13, 13, 13, 13]
+
+[[accompaniment.chords.phrases]]
+weight = 5
+tag = "two_step"
+motifs = [14, 14, 14, 14]
+
+[[accompaniment.chords.phrases]]
+weight = 3
+tag = "two_step"
+motifs = [15, 15, 15, 15]
+
+[[accompaniment.chords.phrases]]
+weight = 3
+tag = "two_step"
+motifs = [16, 16, 16, 16]
+
+[[accompaniment.chords.phrases]]
+weight = 3
+tag = "two_step"
+motifs = [17, 17, 17, 17]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "two_step"
+motifs = [18, 18, 18, 18]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "two_step"
+motifs = [19, 19, 19, 19]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "two_step"
+motifs = [20, 20, 20, 20]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "two_step"
+motifs = [21, 21, 21, 21]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "two_step"
+motifs = [22, 22, 22, 22]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "two_step"
+motifs = [23, 23, 23, 23]
+
+[[accompaniment.chords.phrases]]
+weight = 6
+tag = "two_step"
+motifs = [12, 12, 13, 12]
 
 [[accompaniment.chords.phrases]]
 weight = 13
 tag = "two_step"
 at = "part_end"
-motifs = [6, 7]
+motifs = [12, 13]
 
 [[accompaniment.chords.phrases]]
 weight = 8
 tag = "ballad"
-motifs = [13, 13, 13, 13]
+motifs = [24, 24, 24, 24]
 
 [[accompaniment.chords.phrases]]
 weight = 6
 tag = "ballad"
-motifs = [14, 14, 14, 14]
+motifs = [25, 25, 25, 25]
 
 [[accompaniment.chords.phrases]]
 weight = 5
 tag = "ballad"
-motifs = [15, 15, 15, 15]
+motifs = [26, 26, 26, 26]
 
 [[accompaniment.chords.phrases]]
 weight = 3
 tag = "ballad"
-motifs = [16, 16, 16, 16]
+motifs = [27, 27, 27, 27]
 
 [[accompaniment.chords.phrases]]
 weight = 3
 tag = "ballad"
-motifs = [17, 17, 17, 17]
+motifs = [28, 28, 28, 28]
 
 [[accompaniment.chords.phrases]]
 weight = 2
 tag = "ballad"
-motifs = [18, 18, 18, 18]
+motifs = [29, 29, 29, 29]
 
 [[accompaniment.chords.phrases]]
 weight = 2
 tag = "ballad"
-motifs = [19, 19, 19, 19]
+motifs = [30, 30, 30, 30]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "ballad"
+motifs = [31, 31, 31, 31]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "ballad"
+motifs = [32, 32, 32, 32]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "ballad"
+motifs = [33, 33, 33, 33]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "ballad"
+motifs = [34, 34, 34, 34]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "ballad"
+motifs = [35, 35, 35, 35]
 
 [[accompaniment.chords.phrases]]
 weight = 6
 tag = "ballad"
-motifs = [13, 13, 14, 13]
+motifs = [24, 24, 25, 24]
 
 [[accompaniment.chords.phrases]]
 weight = 8
 tag = "ballad"
 at = "part_end"
-motifs = [13, 14]
+motifs = [24, 25]
 
 [[accompaniment.chords.phrases]]
 weight = 8
 tag = "bluegrass"
-motifs = [20, 20, 20, 20]
+motifs = [36, 36, 36, 36]
 
 [[accompaniment.chords.phrases]]
 weight = 5
 tag = "bluegrass"
-motifs = [21, 21, 21, 21]
+motifs = [37, 37, 37, 37]
 
 [[accompaniment.chords.phrases]]
 weight = 4
 tag = "bluegrass"
-motifs = [22, 22, 22, 22]
+motifs = [38, 38, 38, 38]
 
 [[accompaniment.chords.phrases]]
 weight = 3
 tag = "bluegrass"
-motifs = [23, 23, 23, 23]
+motifs = [39, 39, 39, 39]
 
 [[accompaniment.chords.phrases]]
 weight = 3
 tag = "bluegrass"
-motifs = [24, 24, 24, 24]
+motifs = [40, 40, 40, 40]
 
 [[accompaniment.chords.phrases]]
 weight = 3
 tag = "bluegrass"
-motifs = [25, 25, 25, 25]
+motifs = [41, 41, 41, 41]
 
 [[accompaniment.chords.phrases]]
 weight = 3
 tag = "bluegrass"
-motifs = [26, 26, 26, 26]
+motifs = [42, 42, 42, 42]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "bluegrass"
+motifs = [43, 43, 43, 43]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "bluegrass"
+motifs = [44, 44, 44, 44]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "bluegrass"
+motifs = [45, 45, 45, 45]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "bluegrass"
+motifs = [46, 46, 46, 46]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "bluegrass"
+motifs = [47, 47, 47, 47]
 
 [[accompaniment.chords.phrases]]
 weight = 5
 tag = "bluegrass"
-motifs = [20, 20, 21, 20]
+motifs = [36, 36, 37, 36]
 
 [[accompaniment.chords.phrases]]
 weight = 8
 tag = "bluegrass"
 at = "part_end"
-motifs = [20, 21]
+motifs = [36, 37]
 
 [[accompaniment.chords.phrases]]
 weight = 11
 tag = "train_beat"
-motifs = [27, 27, 27, 27]
+motifs = [48, 48, 48, 48]
 
 [[accompaniment.chords.phrases]]
 weight = 7
 tag = "train_beat"
-motifs = [28, 28, 28, 28]
+motifs = [49, 49, 49, 49]
 
 [[accompaniment.chords.phrases]]
 weight = 3
 tag = "train_beat"
-motifs = [29, 29, 29, 29]
+motifs = [50, 50, 50, 50]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "train_beat"
+motifs = [51, 51, 51, 51]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "train_beat"
+motifs = [52, 52, 52, 52]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "train_beat"
+motifs = [53, 53, 53, 53]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "train_beat"
+motifs = [54, 54, 54, 54]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "train_beat"
+motifs = [55, 55, 55, 55]
 
 [[accompaniment.chords.phrases]]
 weight = 7
 tag = "train_beat"
-motifs = [27, 27, 28, 27]
+motifs = [48, 48, 49, 48]
 
 [[accompaniment.chords.phrases]]
 weight = 11
 tag = "train_beat"
 at = "part_end"
-motifs = [27, 28]
+motifs = [48, 49]
 
 [instruments]
 melody_program = 0

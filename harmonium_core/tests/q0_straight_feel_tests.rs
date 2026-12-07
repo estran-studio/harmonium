@@ -7,8 +7,8 @@ use harmonium_core::{
 use rand::SeedableRng;
 use rand_chacha::ChaCha8Rng;
 
-/// Profils `gmd_*` à croches droites : le rapport de swing de chaque mesure reste 0,5 sur toute la session.
-const STRAIGHT: [&str; 13] = [
+/// Profils `gmd_*` à croches droites (N1 : country) : le rapport de swing de chaque mesure reste 0,5 sur toute la session.
+const STRAIGHT: [&str; 14] = [
     "gmd_rock",
     "gmd_pop",
     "gmd_hiphop",
@@ -22,6 +22,7 @@ const STRAIGHT: [&str; 13] = [
     "gmd_latin_brazilian_samba",
     "gmd_latin_brazilian_baiao",
     "gmd_afrocuban",
+    "gmd_country",
 ];
 
 #[test]
