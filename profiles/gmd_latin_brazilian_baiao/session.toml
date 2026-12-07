@@ -101,25 +101,25 @@ group = "kit"
 name = "balais"
 instruments = { percussion_bank = 128, percussion_program = 40 }
 
+# Famille de voicings du comping. Q2 (021) : notes guides, coquille et triades serrées (étendue 6 à 9 demi-tons contre 3 dans
+# la seule référence, Groove2Groove, 4 pièces : confiance faible) ; drop 2 et spread (15 demi-tons) retirés.
 [[variants]]
 group = "voicing"
 name = "serre"
+weight = 1
 voicing = "close_triad"
 
 [[variants]]
 group = "voicing"
-name = "drop_2"
-voicing = "drop2"
-
-[[variants]]
-group = "voicing"
 name = "coquille"
+weight = 2
 voicing = "shell"
 
 [[variants]]
 group = "voicing"
-name = "ouvert"
-voicing = "open"
+name = "notes_guides"
+weight = 2
+voicing = "guide_tones"
 
 [[variants]]
 group = "registre"

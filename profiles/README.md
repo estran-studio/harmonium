@@ -48,11 +48,12 @@ porte la valeur fautive, la ligne celle de sa clé. Les champs de `ProfileError`
 | `gmd_neworleans_funk_secondline` (019, B7) | Groove MIDI Dataset v1.0.0, styles `neworleans/funk` (8 fichiers beat, 40 fills) et `neworleans/secondline` (3 fichiers) ; basse et comping par règles de métier | 4/4, 93 (82 à 124), droit | piano 0 (drop 2), tuba 58 (riffs), kit standard 128/0 | oui (patterns, phrases et relances du GMD) | non (pas de mélodie) |
 | `gmd_latin_brazilian_bossa` (019, B3) | Groove MIDI Dataset v1.0.0, style `latin/brazilian-bossa` (2 fichiers beat, 1 batteur, « trop peu ») ; basse : WJazzD `LATIN` (23 solos) ; comping et basse en règles de métier | 4/4, 127 (104 à 180, tiré par graine), droit | guitare nylon 24 (comping syncopé), basse acoustique 32 (fondamentale-quinte anticipée), kit jazz 128/32 ; habillage par graine (guitares, piano, basses, kits 0/8/32/40) | oui (cross-stick, charleston, ride ; sans relance : aucun fichier `fill`) | non (pas de mélodie) |
 | `gmd_latin_brazilian_samba` (019, B3) | GMD, style `latin/brazilian-samba` (5 fichiers beat, 1 batteur, « juste ») et `fill` de `latin/samba` ; basse : WJazzD `LATIN` pour le registre ; surdo, tamborim, agogô, chocalho, pandeiro : règles de métier | 4/4 (deux mesures de 2/4), 89 (85 à 120), droit | guitare nylon 24, basse acoustique 32 (deux appuis), kit standard 128/0 ; habillage par graine | oui (surdo = tom 43, voix latines GM, relances du GMD) | non (pas de mélodie) |
-| `gmd_afrocuban` (019, B3) | GMD, style `afrocuban` droit et `afrocuban/rhumba` (1 fichier chacun, « trop peu » par groupe) ; basse : WJazzD `LATIN` pour le registre ; **clave son 3-2 / 2-3, montuno, tumbao, congas, cloche : règles de métier** | 4/4, 105 (105 à 128), droit | piano 0 (montuno), basse acoustique 32 (tumbao), kit standard 128/0 ; habillage par graine | oui (claves, congas, cloche, timbales, shaker ; phrases alignées sur la clave) | non (pas de mélodie) |
+| `gmd_afrocuban` (019, B3) | GMD, style `afrocuban` droit et `afrocuban/rhumba` (1 fichier chacun, « trop peu » par groupe) ; basse : WJazzD `LATIN` pour le registre ; **clave son 3-2 / 2-3, montuno, tumbao, congas, cloche : règles de métier** ; **cinq sous-styles** (021, P1 : `son`, `cha_cha`, `bolero`, `mambo`, `songo`, groupes exposés `sous_style` et `clave`, mesures de L1) | 4/4, 105 (80 à 200 selon le sous-style), droit | piano 0 (montuno), basse acoustique 32 (tumbao), kit standard 128/0 ; habillage par graine | oui (claves, congas, cloche, timbales, shaker ; phrases alignées sur la clave) | non (pas de mélodie) |
 | `gmd_latin_brazilian_baiao` (019, B3) | GMD, style `latin/brazilian-baiao` (3 fichiers beat, 2 batteurs, « juste » ; 29 fills) ; zabumba, triangle, agogô : règles de métier | 4/4, 95 (95 à 110), droit | accordéon 21 (comping), basse aux doigts 33, kit standard 128/0 ; habillage par graine | oui (ride, charleston, caixa, triangle, relances du GMD) | non (pas de mélodie) |
 | `wjazzd_ballad` (019, B2) | WJazzD `BALLAD` (10 solos, 48,8 à 67,7 BPM : basse, tempo) ; batterie : GMD `jazz` lent (5 fichiers, 3 batteurs) ; swing : JTD (plateau, rien sous 102 BPM) ; comping, grilles, arc, habillage : règles de métier | 4/4, 58 (44–84), swing 0,72 | piano 0, guitare de jazz 26 ou orgue 16 ; contrebasse 32 (ou 35, 33) ; kit balais 128/40 ou jazz 128/32 (tirés par graine) | oui (ride mesuré ; balais et charleston : règles) | non (pas de mélodie) |
 | `gmd_jazz_waltz` (019, B5) | GMD `jazz` 3/4 (2 fichiers, 120 et 200 BPM, un batteur) ; swing : JTD (4/4 porté au 3/4) ; basse, comping, grilles, arc, habillage : règles de métier | 3/4 sur 12 pas, 160 (100–230), swing 0,70 | piano 0 (ou 4, 26, 16) ; contrebasse 32 (ou 33, 35) ; kit jazz 128/32 ou balais 128/40 | oui (ride mesuré ; relances : règles) | non (pas de mélodie) |
 | `gmd_blues_shuffle` (019, B6) | Groove MIDI Dataset v1.0.0, shuffles ternaires : `blues/shuffle` (2 fichiers), `rock/shuffle` (2), `funk/purdieshuffle` (1 + 26 relances) ; basse : WJazzD blues (registre, approches) ; boogie, comping et grilles : règles de métier | 4/4 sur 12 pas (ternaire), 125 (72 à 134), swing 0,664 | piano 0 (la session tire guitare, orgue), basse électrique 33 ou contrebasse 32 (riffs boogie), kit standard 128/0 | oui (patterns, phrases et relances du GMD) | non (pas de mélodie) |
+| `gmd_country` (021, N1) | batterie : Groove MIDI Dataset v1.0.0, style `country` (2 fichiers beat, 2 batteurs, « trop peu » ; 27 relances) ; basse, comping et patterns de batterie par sous-style : banque du labo `country_bluegrass` (Band-in-a-Box via Groove2Groove, 253 styles, CC BY-NC statistiques seules) ; grilles, instruments, arcs : règles de métier | 4/4, 115 (70 à 165, tiré par graine selon le sous-style), droit | guitare acier 25 (ou claire 27, piano 0, honky-tonk 3, banjo 105), basse acoustique 32 (ou 33, 34) alternée fondamentale-quinte, kit standard 128/0 (ou 8, 40, 16) ; cinq sous-styles `contemporary`, `two_step`, `ballad`, `bluegrass`, `train_beat` (groupe `sous_style`) | oui (patterns mesurés par sous-style, train beat du GMD, relances du GMD) | non (pas de mélodie) |
 
 Les « sept profils » cités plus bas désignent les sept premiers, réglés pendant les phases 009–012. Les trois
 derniers (phase 013, R1) sont construits par le même chemin — références du labo, `mine-cells`, formules de
@@ -65,6 +66,10 @@ Phase 019, B8 : sept profils d'accompagnement sous grille construits sur le Groo
 Phase 019, R1 : `nt_desert`, `isaac_basement`, `isaac_burning` et `isaac_downpour` embarquent des alternatives issues des propositions P1 (boucles générées, pédale à alternatives, gabarits de basse) et P2 (boucles, motifs et patterns extraits des transcriptions), avec leur provenance en commentaire TOML ; `TUNING_VERSION` 25. `isaac_cellar` est inchangé. Voir `specs/019-bibliotheque-accompagnements/r1-integration-p1-p2.md` et les README `nt_desert` et `isaac_basement`.
 Phase 019, B4 et B7 : `gmd_funk` et `gmd_neworleans_funk_secondline` sont des profils sous grille (`loop`, sans piste `Melody`) qui activent l'arc (A3), les phrases et les relances (A1) : batterie en patterns, phrases et relances tirés du Groove MIDI Dataset (`specs/019-bibliotheque-accompagnements/b47_batterie.py`), basse en riffs (WJazzD `FUNK` pour le registre et les approches de `gmd_funk`), comping en règles de métier, plusieurs boucles de grille par défaut tirées par la graine. Voir leur `README.md` (provenance, mesure → valeur, limites) et `specs/019-bibliotheque-accompagnements/b47-funk-neworleans.md`.
 Phase 019, B6 : `gmd_blues_shuffle` est le blues shuffle (12/8 écrit en 4/4 sur douze pas, A6) : batterie en patterns, phrases et relances tirés des fichiers ternaires du GMD (`blues/shuffle`, `rock/shuffle`, `funk/purdieshuffle` ; cinq fichiers, quatre batteurs), basse boogie fondamentale-quinte-sixte en croches ternaires et comping en règles de métier, cinq blues de douze mesures par défaut (forme commune, changement rapide, retournement, mineur, fin posée), habillage par graine (tempos 72 à 134, six tonalités, piano, guitares, orgues, basses, kits, voicings, arcs nommés). Profil neuf : aucun `TUNING_VERSION`. Voir son `README.md` et `specs/019-bibliotheque-accompagnements/b6-blues-shuffle.md`.
+
+Phase 021, N1 : `gmd_country` est un profil d'accompagnement country sous une grille (`loop`, sans piste `Melody`, feel droit à 16 pas) dont le groupe de session `sous_style` (variantes `contemporary`, `two_step`, `ballad`, `bluegrass`, `train_beat`) règle le tempo et les étiquettes de basse, de comping et de batterie ; basse (gabarits à alternance fondamentale-quinte), comping et patterns de batterie sont **mesurés** par sous-style dans la banque du labo (`specs/021-sous-styles/n1/generer.py`, `harmonium_lab/references/styles/country-*.json`), le train beat et les relances viennent du GMD `country`. Les feels ternaires du country relèvent d'un autre profil (décision D1). Profil neuf, publié avec `TUNING_VERSION` 37 (phase 021). Intégré au schéma 021 par I1 : `exposed = ["sous_style"]` ; kit (`power`, `balais`), banjo et énergie `fort` couplés au sous-style par `when` (règles de métier, `WHEN` du générateur). Voir son `README.md` et `specs/021-sous-styles/n1-country.md`.
+
+Phase 021, Q1 et Q2 (`TUNING_VERSION` 37, données seulement) : douze profils rapprochés des mesures du labo (vélocités de batterie par voix, basse du bossa, crash du rock, comping du reggae et de la soul, voicings, registre de la basse du rock, du bossa et du samba). Détail par profil : section « Corrections Q1/Q2 » de chaque README ; compte rendu `specs/021-sous-styles/q1-corrections.md`. Intégration de la phase (une seule rupture 37, distance avant/après) : `specs/021-sous-styles/i1-integration.md`.
 
 Phase 019, R2-styles (`TUNING_VERSION` 29) : les neuf profils `gmd_*` (rock, pop, hip-hop, soul, reggae, disco, afrobeat, funk, New Orleans) n'ont plus de `[fixed_tonality]` et portent un `session.toml` : une graine tire un tempo dans une sous-plage de la source (centiles des BPM du GMD), une tonalité courante du style, le programme des accords et de la basse, le kit, la famille de voicings (avec `chords.color` et `register_drift`), le registre, l'énergie et l'arc (`[arc]` ou un arc nommé qui change les instruments de chorus en chorus) ; hip-hop et rock tirent aussi un swing léger (0,59 et 0,60, rapports médians des fichiers `swing` du GMD). La batterie joue des coups probabilistes (`probability` = fréquence mesurée) et un micro-timing par voix mesuré dans le GMD (`performance.tracks.Percussion*.voices`). Les valeurs de métier (tonalités, instruments, kits, voicings) sont dites comme telles dans chaque README. Le tempo de l'hôte, son swing et son `[fixed_tonality]` (la grille de training) gagnent sur la variante. Compte rendu : `specs/019-bibliotheque-accompagnements/r2-styles.md` ; données : `specs/019-bibliotheque-accompagnements/r2-styles/habillage.py`.
 Phase 019, B3 : quatre profils latins sous grille (`loop`, sans `[fixed_tonality]` pour que la tonalité tirée par la session prime, sans piste `Melody`), tous à habillage par graine (`session.toml` : tempo, tonalité, comping, basse, kit, voicings, registre, énergie, arc nommé ; 28 à 33 variantes en 9 groupes), arc (A3), phrases et relances (A1) : `gmd_latin_brazilian_bossa`, `gmd_latin_brazilian_samba`, `gmd_afrocuban` (seul à `[clave]` : phrases de comping et de batterie alignées sur la clave son 3-2 / 2-3 tirée par air), `gmd_latin_brazilian_baiao`. Le Groove MIDI Dataset ne donne que la batterie d'un kit électronique (aucune percussion latine) : clave, montuno, tumbao, surdo, tamborim, triangle, comping et grilles sont des **règles de métier** dites comme telles dans chaque README ; la basse n'est calibrée sur WJazzD `LATIN` que pour le registre, le rythme harmonique et les approches. Scripts, preuves et comptes rendus : `specs/019-bibliotheque-accompagnements/b3/` ; mesures hors ligne : `mesures_latin.py`.
@@ -2065,6 +2070,8 @@ tirée). Bornes : 64 variantes, 16 groupes, 16 arcs nommés.
 | `comping`, `percussion` | 0..=8 `{ tag, weight }` | Tags de repli pour le comping (motifs et phrases) et la batterie (patterns, phrases, relances) : le chorus d'un arc qui déclare les siens passe devant |
 | `arc` | nom d'un arc de `[arcs]` | Remplace `[arc]` pour la session |
 | `intensity`, `density` | 0..=2 | Multiplicateurs de base de l'intensité et de la densité lues par `dynamics`, comme ceux de l'arc (intensité × densité de session × celles du chorus) ; ni le tempo ni la mélodie |
+| `clave` | `three_two`, `two_three`, `either` ; exige `[clave]` | Sens de la clave de la session (phase 021, plus bas) |
+| `when` | `{ groupe = ["nom", …] }`, groupes cités précédents | Condition de tirage de la variante (phase 021, plus bas) |
 
 **Orchestration par chorus.** `instruments = { … }` dans une variante de **l'arc** (étape ou
 `fall`) remplace les programmes à partir de la première mesure du chorus, par-dessus ceux de la
@@ -2111,6 +2118,83 @@ Fixture de contrat : `tests/fixtures/profiles/grille_habillage/` (blues de douze
 chorus, arc et phrases ; 23 variantes en neuf groupes, 3 456 habillages) ; tests :
 `harmonium_core/tests/session_variants_tests.rs`, `harmonium_host/tests/session_orchestration_tests.rs`.
 Compte rendu : [`specs/019-bibliotheque-accompagnements/a2-habillage.md`](../specs/019-bibliotheque-accompagnements/a2-habillage.md).
+
+### Sous-styles : groupes exposés, couplage et clave de variante (phase 021, M1)
+
+Un style iReal ou un choix de l'utilisateur désigne souvent une **variante** d'un style existant
+(« Son », « Cha-Cha-Chá », « Bolero », « Mambo »). Règle de découpe : un **nouveau profil** quand la
+variante change le mètre, les pas par mesure, la courbe de swing ou toutes les banques de motifs ;
+sinon un **sous-style**, c'est-à-dire une variante d'un groupe de session déclaré exposé. Trois
+champs, tous optionnels (un profil qui n'en déclare aucun donne les mêmes flux, dumps et rendus
+qu'avant) :
+
+```toml
+# session.toml
+exposed = ["sous_style", "clave"]     # groupes que l'hôte peut proposer et imposer
+
+[[variants]]
+group = "sous_style"
+name = "bolero"                       # nom obligatoire et unique dans un groupe exposé
+[[variants]]
+group = "sous_style"
+name = "mambo"
+
+[[variants]]                          # tirable seulement si sous_style a retenu « bolero »
+group = "tempo"
+name = "lent"
+when = { sous_style = ["bolero"] }
+bpm = [70.0, 90.0]
+[[variants]]
+group = "tempo"
+name = "vif"
+when = { sous_style = ["mambo"] }
+bpm = [160.0, 200.0]
+
+[[variants]]
+group = "clave"
+name = "deux_trois"
+clave = "two_three"                   # remplace [clave].direction pour la session
+```
+
+| Champ | Règle | Erreur (chemin) |
+|---|---|---|
+| `[session] exposed = ["groupe", …]` | chaque nom est un groupe de `[[variants]]`, sans doublon ; chaque variante d'un groupe exposé a un `name` non vide et unique dans le groupe. Public et sérialisé (`StyleProfile.session.exposed`) pour l'hôte : **le moteur ne lit rien d'autre** de cette liste (aucun nom de style ni de groupe dans l'algorithme) | `session.exposed[i]` (groupe inconnu ou doublon), `session.variants[v].name` (nom vide ou dupliqué) |
+| `when = { groupe = ["nom", …] }` (variante) | le groupe cité **précède** celui de la variante dans l'ordre d'apparition (tirage en un passage) ; liste non vide de noms existants dans ce groupe. Plusieurs groupes cités : **tous** doivent concorder (ET), les noms d'un groupe sont des alternatives (OU) | `session.variants[v].when.<groupe>` |
+| couverture | pour **toute combinaison** des variantes des groupes cités par un groupe (y compris celles qu'une imposition peut atteindre hors condition), au moins une variante du groupe est tirable ; le produit est borné à **1 024** combinaisons par groupe | `session.variants[v].when` (la première variante conditionnelle du groupe ; le message donne la combinaison) |
+| `clave = "three_two" \| "two_three" \| "either"` (variante) | exige `[clave]` dans le profil ; revendiqué comme tout champ (deux groupes ne la règlent pas, plusieurs variantes d'un même groupe oui) | `session.variants[v].clave` |
+
+**Tirage.** Les groupes se tirent dans l'ordre d'apparition. Pour un groupe, le moteur retient les
+variantes **tirables** (celles dont le `when` est satisfait par les variantes déjà retenues, tirées
+**ou imposées**) et tire parmi elles, poids conservés (somme en `u64`), sur le flux ChaCha8 du
+groupe : le flux est celui de la graine, sans tirage de RNG de plus. Sans `when`, toutes les
+variantes sont tirables et le tirage est identique, bit pour bit, à celui d'avant. Une variante
+**imposée** (`ForceSessionVariant*`) l'emporte toujours, même hors de sa condition ; les groupes qui
+en dépendent se retirent parmi leurs variantes tirables. Imposer une variante ne déplace aucun
+autre tirage, sauf ceux des groupes dont un `when` cite le groupe imposé.
+
+**Clave de variante.** La variante tirée (ou imposée) remplace `[clave].direction` pour toute la
+session, partout où la clave est lue : comping, batterie et cadre des phrases (`clave = "three" |
+"two"` d'une phrase). `either` d'une variante tire le sens par air comme `[clave] direction =
+"either"`. Aucun changement dans le callback audio.
+
+**Qui gagne.**
+
+| Réglage | Sans commande de l'hôte | Commande de l'hôte, qui l'emporte |
+|---|---|---|
+| variante d'un groupe | tirée parmi les variantes **tirables** (`when` satisfait par les groupes précédents) | `ForceSessionVariant` / `ForceSessionVariantNamed` : la variante imposée, même hors de sa condition ; `ClearSessionVariants` rend au tirage |
+| groupes dépendants d'un groupe imposé | tirés parmi leurs variantes tirables selon la variante imposée | imposés eux aussi : l'imposition de l'hôte l'emporte sur la condition |
+| sens de la clave | `clave` de la variante tirée, sinon `[clave].direction` | imposer la variante du groupe qui règle `clave` |
+| tempo, tonalité, swing | comme plus haut : la variante tirée règle (`bpm`, `tonality`, `swing`) | `SetBpm`, `[fixed_tonality]`, `SetSwing` l'emportent sur la variante, quel que soit son groupe |
+
+Côté hôte (D6, hors dépôt) : lire `StyleProfile.session.exposed` puis, pour chaque groupe exposé,
+les `name` de ses variantes (`session.variants` filtrées par `group`) ; libellés traduits côté hôte
+(`styles.<id>.variants.<groupe>.<nom>`) ; imposer par `ForceSessionVariantNamed { group, name }`.
+Un groupe exposé qui dépend d'un autre (`when`) reste imposable seul ; imposer le groupe cité
+d'abord garde la combinaison cohérente.
+
+Fixture de contrat : `tests/fixtures/profiles/grille_sous_styles/` (cinq groupes : `sous_style`,
+`tempo`, `energie`, `kit`, `clave`) ; tests : `harmonium_core/tests/sous_styles_tests.rs`. Compte
+rendu : [`specs/021-sous-styles/m1-moteur.md`](../specs/021-sous-styles/m1-moteur.md).
 
 ## Manques de schéma comblés (phase 019, A7)
 
@@ -2191,6 +2275,20 @@ aucun groupe à retirer, profil sans variantes, aucune mesure encore composée. 
 prochaines graines (comme `ForceSessionVariantNamed`) ; un tirage au hasard n'est pas imposé. Un nouveau changement
 à la même frontière part du tirage en vigueur (les changements se cumulent) ; un changement plus proche remplace
 ceux prévus plus loin. Compte rendu : `specs/019-bibliotheque-accompagnements/e19-variante-a-chaud.md`.
+
+**Changer une variante à chaud et `when`** (E19 × 021) : même modèle que `ForceSessionVariant*`. La variante nommée
+**l'emporte**, même hors de sa condition ; les groupes dont un `when` cite le groupe changé (de proche en proche)
+se **retirent** depuis la graine de session, parmi leurs variantes tirables, comme un rejeu depuis la mesure 1
+le ferait, sauf ceux déjà imposés par l'hôte (`ForceSessionVariant*`, `…AtBoundary`) qui gardent la leur ; tous
+les autres groupes gardent la variante en vigueur. Un groupe dont dépend (`when`) un groupe qui règle `bpm`,
+`tonality`, `arc` ou des zones `odin` est **refusé** comme ce dernier (le retirer déplacerait le tempo, la
+tonalité, l'arc ou les presets) : sur `gmd_afrocuban` et `gmd_country`, `sous_style` ne se change pas à chaud
+(`ForceSessionVariantNamed`, depuis la mesure 1), alors que `clave`, `kit`, `voicing`, `energie`… se changent.
+`RedrawSessionVariants` respecte les mêmes conditions : un groupe retiré ne prend qu'une variante que son `when`
+permet avec les variantes déjà retenues ce tirage-ci, un groupe cité par un groupe lié au tempo, à la tonalité,
+à l'arc ou à Odin reste en vigueur, et un groupe de `keep_groups` garde sa variante même si le retrait d'un groupe
+qu'il cite la rend hors condition (comme une variante imposée). La clave de variante (`clave = …`) se lit au
+moment de composer chaque mesure : un changement à chaud de ce groupe prend effet à la frontière de chorus.
 
 ## Difficulté de la mélodie (`[melody.difficulty]`, phase 019 E10)
 

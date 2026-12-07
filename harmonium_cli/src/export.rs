@@ -36,6 +36,7 @@ pub fn run(
     percussion: Option<PercussionOpt>,
     swing: Option<f32>,
     tours: Option<usize>,
+    force_variants: &[(String, String)],
     automation_path: Option<String>,
     record_wav: Option<String>,
     record_midi: Option<String>,
@@ -70,6 +71,13 @@ pub fn run(
             println!("[WARN] Swing hors plage (0.5–0.75), borné à {clamped:.2}");
         }
         composer.set_swing_ratio(clamped);
+    }
+    // Après le style (il remplace les variantes) et avant toute mesure : la session se tire
+    // une fois, avec les variantes imposées.
+    for (group, name) in force_variants {
+        composer
+            .force_session_variant_named(group, name)
+            .map_err(|e| anyhow::anyhow!("--force-variant {group}={name} : {e}"))?;
     }
     match percussion {
         Some(PercussionOpt::Density(fd)) => composer.set_percussion_density(fd),

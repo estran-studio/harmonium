@@ -1,27 +1,125 @@
-# Habillage par graine (A2) : un tirage par groupe, les groupes se combinent ; deux groupes ne règlent jamais le même
-# champ. Programmes GeneralUser GS vérifiés (banque 0 : 0 piano, 4 piano électrique Tine, 24 guitare nylon, 32
-# contrebasse, 33 basse aux doigts, 35 fretless, 61 cuivres ; kits de la banque 128 : 0 standard, 8 room, 16 power, 32
-# jazz, 40 balais).
-# Tempo : bornes MESURÉES du style (GMD afrocuban : 105 droit, 110 rhumba, 128 le plus rapide des deux fichiers
-# ternaires), pas de plage élargie : trois valeurs, deux séparées de plus de 8 BPM. Faible étendue : README.
+# Habillage par graine (A2) et sous-styles (phase 021, P1). Un tirage par groupe, les groupes se combinent ; deux groupes
+# ne règlent jamais le même champ. Programmes GeneralUser GS vérifiés (banque 0 : 0 piano, 4 piano électrique Tine, 24 guitare
+# nylon, 32 contrebasse, 33 basse aux doigts, 35 fretless, 61 cuivres ; kits de la banque 128 : 0 standard, 8 room, 16 power,
+# 32 jazz, 40 balais).
+#
+# Groupes exposés à l'hôte : `sous_style` (son, cha_cha, bolero, mambo, songo) et `clave` (trois_deux, deux_trois, au_hasard).
+# Le sous-style règle les étiquettes de comping, de batterie et de basse ; `tempo`, `kit`, `energie` et `arc` en dépendent
+# (`when`) : chacun garde, pour tout sous-style, au moins une variante tirable. Une variante imposée par l'hôte l'emporte même
+# hors de sa condition. Plages de tempo : harmonium_lab references/styles/afrocuban-sous-styles.md § 6 (BPM en noires ; le
+# comptage à la blanche donne la moitié). `son` majoritaire (poids 6 sur 10) : sans imposition le profil reste proche de
+# l'existant.
+
+exposed = ["sous_style", "clave"]
+
+[[variants]]
+group = "sous_style"
+name = "son"
+weight = 6
+comping = [{ tag = "sparse" }, { tag = "medium" }, { tag = "dense" }]
+percussion = [{ tag = "sparse" }, { tag = "medium" }, { tag = "dense" }]
+bass = [{ tag = "son" }]
+
+[[variants]]
+group = "sous_style"
+name = "cha_cha"
+weight = 1
+comping = [{ tag = "cha_cha_sparse" }, { tag = "cha_cha_medium" }, { tag = "cha_cha_dense" }]
+percussion = [{ tag = "cha_cha_sparse" }, { tag = "cha_cha_medium" }, { tag = "cha_cha_dense" }]
+bass = [{ tag = "cha_cha" }]
+
+[[variants]]
+group = "sous_style"
+name = "bolero"
+weight = 1
+comping = [{ tag = "bolero_sparse" }, { tag = "bolero_medium" }, { tag = "bolero_dense" }]
+percussion = [{ tag = "bolero_sparse" }, { tag = "bolero_medium" }, { tag = "bolero_dense" }]
+bass = [{ tag = "bolero" }]
+
+[[variants]]
+group = "sous_style"
+name = "mambo"
+weight = 1
+comping = [{ tag = "mambo_sparse" }, { tag = "mambo_medium" }, { tag = "mambo_dense" }]
+percussion = [{ tag = "mambo_sparse" }, { tag = "mambo_medium" }, { tag = "mambo_dense" }]
+bass = [{ tag = "mambo" }]
+
+[[variants]]
+group = "sous_style"
+name = "songo"
+weight = 1
+comping = [{ tag = "songo_sparse" }, { tag = "songo_medium" }, { tag = "songo_dense" }]
+percussion = [{ tag = "songo_sparse" }, { tag = "songo_medium" }, { tag = "songo_dense" }]
+bass = [{ tag = "songo" }]
+
+[[variants]]
+group = "clave"
+name = "trois_deux"
+weight = 1
+clave = "three_two"
+
+[[variants]]
+group = "clave"
+name = "deux_trois"
+weight = 1
+clave = "two_three"
+
+[[variants]]
+group = "clave"
+name = "au_hasard"
+weight = 2
+clave = "either"
+
+# Tempo : bornes de `meter.min_bpm..max_bpm` (80 à 200), une plage par sous-style (deux modes pour `son` et `mambo`).
 
 [[variants]]
 group = "tempo"
-name = "droit_105"
-weight = 1
-bpm = 105.0
+name = "son_pose"
+weight = 3
+when = { sous_style = ["son"] }
+bpm = [105.0, 128.0]
 
 [[variants]]
 group = "tempo"
-name = "rhumba_110"
-weight = 1
-bpm = 110.0
+name = "son_anime"
+weight = 2
+when = { sous_style = ["son"] }
+bpm = [129.0, 170.0]
 
 [[variants]]
 group = "tempo"
-name = "vif_128"
+name = "cha_cha"
 weight = 1
-bpm = 128.0
+when = { sous_style = ["cha_cha"] }
+bpm = [112.0, 135.0]
+
+[[variants]]
+group = "tempo"
+name = "bolero"
+weight = 1
+when = { sous_style = ["bolero"] }
+bpm = [80.0, 110.0]
+
+[[variants]]
+group = "tempo"
+name = "mambo_lent"
+weight = 3
+when = { sous_style = ["mambo"] }
+bpm = [120.0, 145.0]
+
+[[variants]]
+group = "tempo"
+name = "mambo_vif"
+weight = 2
+when = { sous_style = ["mambo"] }
+bpm = [175.0, 200.0]
+
+[[variants]]
+group = "tempo"
+name = "songo"
+weight = 1
+when = { sous_style = ["songo"] }
+bpm = [105.0, 130.0]
 
 [[variants]]
 group = "tonalite"
@@ -95,6 +193,9 @@ name = "basse_fretless"
 weight = 1
 instruments = { bass_program = 35 }
 
+# Kit : les balais (programme 40) ne se tirent que pour le bolero ; les kits qui ne conviennent pas à un sous-style
+# lui sont retirés (pas de power au bolero ni au cha-cha).
+
 [[variants]]
 group = "kit"
 name = "standard"
@@ -111,13 +212,22 @@ instruments = { percussion_bank = 128, percussion_program = 8 }
 group = "kit"
 name = "power"
 weight = 1
+when = { sous_style = ["son", "mambo", "songo"] }
 instruments = { percussion_bank = 128, percussion_program = 16 }
 
 [[variants]]
 group = "kit"
 name = "jazz"
 weight = 1
+when = { sous_style = ["son", "cha_cha", "bolero", "songo"] }
 instruments = { percussion_bank = 128, percussion_program = 32 }
+
+[[variants]]
+group = "kit"
+name = "balais"
+weight = 1
+when = { sous_style = ["bolero"] }
+instruments = { percussion_bank = 128, percussion_program = 40 }
 
 [[variants]]
 group = "voicing"
@@ -154,10 +264,21 @@ name = "grave"
 weight = 1
 register_octaves = { Chords = -1 }
 
+# Énergie : intensité basse au bolero, haute au mambo (règle de métier, aucune source ne mesure l'énergie).
+
+[[variants]]
+group = "energie"
+name = "tres_doux"
+weight = 1
+when = { sous_style = ["bolero"] }
+intensity = 0.7
+density = 0.75
+
 [[variants]]
 group = "energie"
 name = "doux"
 weight = 1
+when = { sous_style = ["son", "cha_cha", "bolero", "songo"] }
 intensity = 0.85
 density = 0.85
 
@@ -165,19 +286,69 @@ density = 0.85
 group = "energie"
 name = "soutenu"
 weight = 1
+when = { sous_style = ["son", "cha_cha", "mambo", "songo"] }
 intensity = 1.15
 density = 1.1
+
+[[variants]]
+group = "energie"
+name = "fort"
+weight = 1
+when = { sous_style = ["mambo"] }
+intensity = 1.3
+density = 1.2
+
+# Arc : l'arc par défaut (`arc.toml`) et « orchestre » pour le son ; un arc nommé par autre sous-style (étiquettes
+# propres, voir plus bas) ; « mambo_cuivres » joue les cuivres (programme 61) au sommet.
 
 [[variants]]
 group = "arc"
 name = "classique"
 weight = 1
+when = { sous_style = ["son"] }
 
 [[variants]]
 group = "arc"
 name = "orchestre"
 weight = 1
+when = { sous_style = ["son"] }
 arc = "orchestre"
+
+[[variants]]
+group = "arc"
+name = "cha_cha"
+weight = 1
+when = { sous_style = ["cha_cha"] }
+arc = "cha_cha"
+
+[[variants]]
+group = "arc"
+name = "bolero"
+weight = 1
+when = { sous_style = ["bolero"] }
+arc = "bolero"
+
+[[variants]]
+group = "arc"
+name = "mambo"
+weight = 2
+when = { sous_style = ["mambo"] }
+arc = "mambo"
+
+[[variants]]
+group = "arc"
+name = "mambo_cuivres"
+weight = 1
+when = { sous_style = ["mambo"] }
+arc = "mambo_cuivres"
+
+[[variants]]
+group = "arc"
+name = "songo"
+weight = 1
+when = { sous_style = ["songo"] }
+arc = "songo"
+
 
 # Arc « orchestre » : exposition aux balais (kit 40), sommet aux cuivres (comping 61) ; un chorus qui ne déclare pas de
 # programme rend ceux de la session. Mêmes étiquettes que l'arc par défaut.
@@ -210,4 +381,159 @@ intensity = 0.6
 density = 0.6
 comping = [{ tag = "sparse" }]
 percussion = [{ tag = "sparse" }]
+breaks = [{ start = -2, bars = 2, tracks = ["Chords", "Bass"], keep_steps = [0] }]
+
+
+[arcs.cha_cha]
+repeat_from = 1
+
+[[arcs.cha_cha.stages]]
+choruses = 1
+variants = [
+  { weight = 3, intensity = 0.65, density = 0.65, comping = [{ tag = "cha_cha_sparse" }], percussion = [{ tag = "cha_cha_sparse" }] },
+  { weight = 1, intensity = 0.75, density = 0.75, comping = [{ tag = "cha_cha_sparse", weight = 1 }, { tag = "cha_cha_medium", weight = 1 }], percussion = [{ tag = "cha_cha_sparse" }] },
+]
+
+[[arcs.cha_cha.stages]]
+choruses = 2
+variants = [
+  { weight = 2, comping = [{ tag = "cha_cha_medium" }], percussion = [{ tag = "cha_cha_medium" }], breaks = [{ start = 9, bars = 1, chance = 0.4, tracks = ["Chords"] }] },
+  { weight = 1, intensity = 1.1, density = 1.1, comping = [{ tag = "cha_cha_medium", weight = 1 }, { tag = "cha_cha_dense", weight = 1 }], percussion = [{ tag = "cha_cha_medium" }], breaks = [{ start = -1, bars = 1, chance = 0.5, tracks = ["Chords", "Bass"] }] },
+]
+
+[[arcs.cha_cha.stages]]
+choruses = 1
+variants = [
+  { intensity = 1.3, density = 1.25, comping = [{ tag = "cha_cha_dense" }], percussion = [{ tag = "cha_cha_dense" }], breaks = [{ start = -2, bars = 2, chance = 0.5, tracks = ["Chords", "Bass"], keep_steps = [0] }] },
+]
+
+[[arcs.cha_cha.fall]]
+intensity = 0.6
+density = 0.6
+comping = [{ tag = "cha_cha_sparse" }]
+percussion = [{ tag = "cha_cha_sparse" }]
+breaks = [{ start = -2, bars = 2, tracks = ["Chords", "Bass"], keep_steps = [0] }]
+
+
+[arcs.bolero]
+repeat_from = 1
+
+[[arcs.bolero.stages]]
+choruses = 1
+variants = [
+  { weight = 3, intensity = 0.55, density = 0.55, comping = [{ tag = "bolero_sparse" }], percussion = [{ tag = "bolero_sparse" }] },
+  { weight = 1, intensity = 0.64, density = 0.64, comping = [{ tag = "bolero_sparse", weight = 1 }, { tag = "bolero_medium", weight = 1 }], percussion = [{ tag = "bolero_sparse" }] },
+]
+
+[[arcs.bolero.stages]]
+choruses = 2
+variants = [
+  { weight = 2, comping = [{ tag = "bolero_medium" }], percussion = [{ tag = "bolero_medium" }], breaks = [{ start = 9, bars = 1, chance = 0.4, tracks = ["Chords"] }] },
+  { weight = 1, intensity = 0.94, density = 0.94, comping = [{ tag = "bolero_medium", weight = 1 }, { tag = "bolero_dense", weight = 1 }], percussion = [{ tag = "bolero_medium" }], breaks = [{ start = -1, bars = 1, chance = 0.5, tracks = ["Chords", "Bass"] }] },
+]
+
+[[arcs.bolero.stages]]
+choruses = 1
+variants = [
+  { intensity = 1.1, density = 1.06, comping = [{ tag = "bolero_dense" }], percussion = [{ tag = "bolero_dense" }], breaks = [{ start = -1, bars = 1, chance = 0.4, tracks = ["Chords"] }] },
+]
+
+[[arcs.bolero.fall]]
+intensity = 0.51
+density = 0.51
+comping = [{ tag = "bolero_sparse" }]
+percussion = [{ tag = "bolero_sparse" }]
+breaks = [{ start = -1, bars = 1, tracks = ["Chords"] }]
+
+
+[arcs.mambo]
+repeat_from = 1
+
+[[arcs.mambo.stages]]
+choruses = 1
+variants = [
+  { weight = 3, intensity = 0.72, density = 0.72, comping = [{ tag = "mambo_sparse" }], percussion = [{ tag = "mambo_sparse" }] },
+  { weight = 1, intensity = 0.83, density = 0.83, comping = [{ tag = "mambo_sparse", weight = 1 }, { tag = "mambo_medium", weight = 1 }], percussion = [{ tag = "mambo_sparse" }] },
+]
+
+[[arcs.mambo.stages]]
+choruses = 2
+variants = [
+  { weight = 2, comping = [{ tag = "mambo_medium" }], percussion = [{ tag = "mambo_medium" }], breaks = [{ start = 9, bars = 1, chance = 0.4, tracks = ["Chords"] }] },
+  { weight = 1, intensity = 1.21, density = 1.21, comping = [{ tag = "mambo_medium", weight = 1 }, { tag = "mambo_dense", weight = 1 }], percussion = [{ tag = "mambo_medium" }], breaks = [{ start = -1, bars = 1, chance = 0.5, tracks = ["Chords", "Bass"] }] },
+]
+
+[[arcs.mambo.stages]]
+choruses = 1
+variants = [
+  { intensity = 1.43, density = 1.38, comping = [{ tag = "mambo_dense" }], percussion = [{ tag = "mambo_dense" }], breaks = [{ start = -2, bars = 2, chance = 0.5, tracks = ["Chords", "Bass"], keep_steps = [0] }] },
+]
+
+[[arcs.mambo.fall]]
+intensity = 0.66
+density = 0.66
+comping = [{ tag = "mambo_sparse" }]
+percussion = [{ tag = "mambo_sparse" }]
+breaks = [{ start = -2, bars = 2, tracks = ["Chords", "Bass"], keep_steps = [0] }]
+
+
+[arcs.mambo_cuivres]
+repeat_from = 1
+
+[[arcs.mambo_cuivres.stages]]
+choruses = 1
+variants = [
+  { weight = 3, intensity = 0.72, density = 0.72, comping = [{ tag = "mambo_sparse" }], percussion = [{ tag = "mambo_sparse" }] },
+  { weight = 1, intensity = 0.83, density = 0.83, comping = [{ tag = "mambo_sparse", weight = 1 }, { tag = "mambo_medium", weight = 1 }], percussion = [{ tag = "mambo_sparse" }] },
+]
+
+[[arcs.mambo_cuivres.stages]]
+choruses = 2
+variants = [
+  { weight = 2, comping = [{ tag = "mambo_medium" }], percussion = [{ tag = "mambo_medium" }], breaks = [{ start = 9, bars = 1, chance = 0.4, tracks = ["Chords"] }] },
+  { weight = 1, intensity = 1.21, density = 1.21, comping = [{ tag = "mambo_medium", weight = 1 }, { tag = "mambo_dense", weight = 1 }], percussion = [{ tag = "mambo_medium" }], breaks = [{ start = -1, bars = 1, chance = 0.5, tracks = ["Chords", "Bass"] }] },
+]
+
+[[arcs.mambo_cuivres.stages]]
+choruses = 1
+variants = [
+  { intensity = 1.43, density = 1.38, instruments = { chords_program = 61 }, comping = [{ tag = "mambo_dense" }], percussion = [{ tag = "mambo_dense" }], breaks = [{ start = -2, bars = 2, chance = 0.5, tracks = ["Chords", "Bass"], keep_steps = [0] }] },
+]
+
+[[arcs.mambo_cuivres.fall]]
+intensity = 0.66
+density = 0.66
+comping = [{ tag = "mambo_sparse" }]
+percussion = [{ tag = "mambo_sparse" }]
+breaks = [{ start = -2, bars = 2, tracks = ["Chords", "Bass"], keep_steps = [0] }]
+
+
+[arcs.songo]
+repeat_from = 1
+
+[[arcs.songo.stages]]
+choruses = 1
+variants = [
+  { weight = 3, intensity = 0.68, density = 0.68, comping = [{ tag = "songo_sparse" }], percussion = [{ tag = "songo_sparse" }] },
+  { weight = 1, intensity = 0.79, density = 0.79, comping = [{ tag = "songo_sparse", weight = 1 }, { tag = "songo_medium", weight = 1 }], percussion = [{ tag = "songo_sparse" }] },
+]
+
+[[arcs.songo.stages]]
+choruses = 2
+variants = [
+  { weight = 2, comping = [{ tag = "songo_medium" }], percussion = [{ tag = "songo_medium" }], breaks = [{ start = 9, bars = 1, chance = 0.4, tracks = ["Chords"] }] },
+  { weight = 1, intensity = 1.16, density = 1.16, comping = [{ tag = "songo_medium", weight = 1 }, { tag = "songo_dense", weight = 1 }], percussion = [{ tag = "songo_medium" }], breaks = [{ start = -1, bars = 1, chance = 0.5, tracks = ["Chords", "Bass"] }] },
+]
+
+[[arcs.songo.stages]]
+choruses = 1
+variants = [
+  { intensity = 1.37, density = 1.31, comping = [{ tag = "songo_dense" }], percussion = [{ tag = "songo_dense" }], breaks = [{ start = -2, bars = 2, chance = 0.5, tracks = ["Chords", "Bass"], keep_steps = [0] }] },
+]
+
+[[arcs.songo.fall]]
+intensity = 0.63
+density = 0.63
+comping = [{ tag = "songo_sparse" }]
+percussion = [{ tag = "songo_sparse" }]
 breaks = [{ start = -2, bars = 2, tracks = ["Chords", "Bass"], keep_steps = [0] }]

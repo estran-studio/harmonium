@@ -460,7 +460,13 @@ impl TuneGenerator {
         let index = self.profile.session.resolve_named(group, name)?;
         let boundary = self.session_boundary_after(playhead_bar);
         let current = self.session_in_force(boundary)?;
-        let draw = self.profile.session.draw_with(&self.profile, &current, group, index)?;
+        let draw = self.profile.session.draw_with(
+            &self.profile,
+            &current,
+            group,
+            index,
+            &self.forced_variants,
+        )?;
         self.forced_variants.retain(|(held, _)| held != group);
         self.forced_variants.push((group.to_owned(), index));
         self.install_session_at(boundary, draw);
@@ -493,6 +499,14 @@ impl TuneGenerator {
     #[must_use]
     pub fn forced_session_variants(&self) -> &[(String, usize)] {
         &self.forced_variants
+    }
+
+    /// Clave de la session : `[clave]` du profil, dont le sens est celui de la variante tirée
+    /// quand elle en règle un. Sert au comping, à la batterie et aux phrases de la session.
+    fn session_clave(&self) -> Option<Clave> {
+        self.profile.clave.map(|clave| Clave {
+            direction: self.session().and_then(SessionDraw::clave).unwrap_or(clave.direction),
+        })
     }
 
     /// Variantes de session en vigueur à la dernière mesure composée ; `None` tant qu'aucune
@@ -905,7 +919,7 @@ impl TuneGenerator {
                 let (tiling, rank) = comping_tiling(
                     &self.profile.form,
                     &a.chords,
-                    self.profile.clave.as_ref(),
+                    self.session_clave().as_ref(),
                     tune.accompaniment_seed,
                     self.performed_bar(&position),
                     tags,
@@ -1740,7 +1754,7 @@ impl TuneGenerator {
         let performed = self.performed_bar(position);
         let (window, rank, part) = phrasing_frame(
             form,
-            self.profile.clave.as_ref(),
+            self.session_clave().as_ref(),
             tune.accompaniment_seed,
             performed,
             PERCUSSION_PHRASES,
@@ -2143,7 +2157,7 @@ impl TuneGenerator {
         let (tiling, rank) = comping_tiling(
             &self.profile.form,
             &harmony.chords,
-            self.profile.clave.as_ref(),
+            self.session_clave().as_ref(),
             tune.accompaniment_seed,
             bar_in_tour,
             tags,

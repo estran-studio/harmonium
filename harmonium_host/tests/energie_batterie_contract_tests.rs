@@ -1,4 +1,4 @@
-//! E18 : Énergie (`SetIntensity`) et Batterie (`SetPercussionDensity`) sur les 32 profils distribués.
+//! E18 : Énergie (`SetIntensity`) et Batterie (`SetPercussionDensity`) sur les 33 profils distribués.
 //!
 //! Contrat publié aux hôtes :
 //! - monter l'énergie ne baisse la vélocité d'aucune piste (accords, basse, batterie) ;
@@ -119,7 +119,7 @@ fn run(
 /// Un profil par fil : les mesures sont indépendantes (un hôte détaché chacune).
 fn per_style<T: Send>(work: impl Fn(&StyleProfile) -> T + Sync) -> Vec<(String, T)> {
     let styles = StyleProfile::distributed();
-    assert_eq!(styles.len(), 32, "les 32 profils distribués");
+    assert_eq!(styles.len(), 33, "les 33 profils distribués");
     let workers = std::thread::available_parallelism().map_or(4, usize::from);
     let next = AtomicUsize::new(0);
     let mut out: Vec<(usize, String, T)> = std::thread::scope(|scope| {

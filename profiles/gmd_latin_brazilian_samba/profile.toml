@@ -196,9 +196,9 @@ tie_priority = ["I", "V", "IV"]
 # - approche du temps 4 avant un changement à la barre (1205 événements, 22 solos) : aucune 59,9 %, chromatique
 #   21,6 %, diatonique 18,5 % : poids de `passing` ci-dessous.
 [accompaniment.bass]
-low = 35
-high = 46
-walk_low = 33
+low = 32
+high = 43
+walk_low = 30
 walk_high = 50
 
 # 1. Marcação : fondamentale puis quinte à chaque temps, notes courtes (surdo).

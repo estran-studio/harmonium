@@ -7,6 +7,10 @@ mesures tirées par la graine. Aucune piste `Melody`. Tout sonne avec GeneralUse
 128), sans Odin. `session.toml` habille chaque graine (tempo, tonalité, instruments, voicings, kit, registre, énergie,
 arc).
 
+**Depuis la phase 021 (P1), le profil joue cinq sous-styles** (`son`, `cha_cha`, `bolero`, `mambo`, `songo`), imposables par
+l'hôte, et une clave imposable : voir « Sous-styles » plus bas. Ce qui précède décrit le **`son`**, l'existant de 019 et de
+Q0 ; les autres sous-styles ont leurs propres banques.
+
 Le nom est celui de la source qui définit le style (principe VII) : le style `afrocuban` du Groove MIDI Dataset. Cette
 source ne contient **aucune percussion latine** (kit électronique Roland TD-11, dix batteurs au total, un ou deux pour
 ces fichiers) : ce que le profil dit de la **clave, du montuno, du tumbao, des congas, de la cloche** n'est mesuré dans
@@ -28,6 +32,7 @@ vérifié : il relève du propriétaire.
 | Relances : queue des fills | GMD `afrocuban/rhumba` : 18 fichiers `fill`, 1 batteur (« juste ») | CC BY 4.0 | idem |
 | Tempos | GMD `afrocuban` (3 fichiers : 105 droit, 105 et 128 ternaires) et `afrocuban/rhumba` (110) | CC BY 4.0 | idem |
 | Basse : registre, approche avant un changement | Weimar Jazz Database v2.1, `rhythmfeel = LATIN` : 27 solos, 23 avec mesures valides, 1 639 mesures, 40,0 min (« assez ») | ODbL 1.0 (contenus DbCL 1.0) | « Contains information from the Weimar Jazz Database (Jazzomat Research Project, HfM Weimar), which is made available here under the Open Database License (ODbL); individual contents under the Database Contents License (DbCL 1.0). » (ODbL §4.3) |
+| Sous-styles `cha_cha`, `bolero`, `mambo`, `songo` (021) : tempos, motifs x/. de basse et de comping, probabilités par pas du kit | Groove2Groove (sorties Band-in-a-Box, Zenodo 3958000 ; 4 à 60 pièces par sous-style), LMD et LMD clean, archives MIDI (MIDIMAN, MIDI Collection), GMD `latin/brazilian-songo` (5 fichiers, 449 mesures, 2 batteurs), IEMP (tempo et rythmes du son, statistiques seules) ; classement et mesures : `harmonium_lab references/styles/afrocuban-sous-styles.md` | CC BY-NC 4.0 (Groove2Groove), CC BY 4.0 (LMD compilation, GMD), droits des œuvres incertains (LMD, archives), CC BY-NC-ND 4.0 (IEMP, statistiques) | mention dans `[meta] corpus` ; agrégats seulement, **statut des sources NC à confirmer par le propriétaire** |
 | Clave, montuno, tumbao, congas, cloche, bongos, timbales, shaker, maracas, güiro, phrases alignées, grilles, arc, habillage, mixage | Règles de métier écrites pour ce profil | — | Idiomes traditionnels, aucune source ouverte ; statut juridique : propriétaire |
 
 Aucune note de solo, aucune ligne de basse, aucune mesure d'un enregistrement n'est copiée : seuls des agrégats
@@ -98,30 +103,63 @@ défaut, l'arc, l'habillage, le mixage.
   dernières mesures une fois sur deux), retombée (`sparse`, doux, stop-time sur le un des deux dernières mesures). Au-delà de cinq
   chorus : sommet puis corps et sommet en boucle.
 
-## Habillage par graine (`session.toml`, A2, D6)
+## Habillage par graine et sous-styles (`session.toml`, A2, D6, phase 021)
 
-Un tirage indépendant par groupe, neuf groupes, 29 variantes, 20 736 habillages possibles ; deux groupes ne règlent jamais le
-même champ.
+Un tirage par groupe, onze groupes ; deux groupes ne règlent jamais le même champ. Deux groupes sont **exposés** à l'hôte
+(`[session] exposed = ["sous_style", "clave"]`) ; quatre autres dépendent du sous-style (`when`) : chacun garde, pour tout
+sous-style, au moins une variante tirable (vérifié au chargement), et une variante imposée l'emporte même hors de sa
+condition.
 
-| Groupe | Variantes | Source |
-|---|---|---|
-| `tempo` | 105 (droit), 110 (rhumba), 128 | tempos mesurés des fichiers du style : pas de plage élargie |
-| `tonalite` | do, ré, fa, sol, la, si bémol (ionien) | métier ; **sans `[fixed_tonality]`** : la variante prime (`melody.key_modes` les contient) |
-| `comping` | piano 0, piano électrique 4, guitare nylon 24 | métier |
-| `basse` | contrebasse 32, aux doigts 33, fretless 35 | métier |
-| `kit` | standard 0, room 8, power 16, jazz 32 | métier (kits de GeneralUser GS, mêmes touches latines) |
-| `voicing` | `close_triad`, `drop2`, `rootless`, `open` | métier |
-| `registre` | normal (poids 2), grave (comping une octave plus bas) | métier |
-| `energie` | doux (×0,85), soutenu (×1,15 / ×1,1) | métier |
-| `arc` | classique (`arc.toml`) ou « orchestre » (arc nommé : exposition aux balais, kit 40 ; sommet aux cuivres, comping 61 ; retombée aux balais) | métier |
+| Groupe | Variantes | Dépend de `sous_style` | Source |
+|---|---|---|---|
+| `sous_style` (exposé) | `son` (poids 6), `cha_cha`, `bolero`, `mambo`, `songo` (poids 1) | — | L1 ; `son` majoritaire pour que le défaut reste proche de l'existant (60 % des graines) |
+| `clave` (exposé) | `trois_deux`, `deux_trois` (poids 1), `au_hasard` (poids 2 : le sens se tire par air, comme avant) | non | métier ; seul le `son` joue la clave, les autres sous-styles l'ignorent |
+| `tempo` | `son_pose` 105–128, `son_anime` 129–170 ; `cha_cha` 112–135 ; `bolero` 80–110 ; `mambo_lent` 120–145 (poids 3), `mambo_vif` 175–200 (poids 2) ; `songo` 105–130 | oui, une plage par sous-style | L1 § 6 (BPM en noires) |
+| `tonalite` | do, ré, fa, sol, la, si bémol (ionien) | non | métier ; **sans `[fixed_tonality]`** : la variante prime |
+| `comping` | piano 0, piano électrique 4, guitare nylon 24 | non | métier |
+| `basse` | contrebasse 32, aux doigts 33, fretless 35 | non | métier |
+| `kit` | standard 0, room 8 ; `power` 16 (son, mambo, songo) ; `jazz` 32 (son, cha_cha, bolero, songo) ; `balais` 40 (bolero) | oui | métier (kits de GeneralUser GS) |
+| `voicing` | `close_triad`, `drop2`, `rootless`, `open` | non | métier |
+| `registre` | normal (poids 2), grave (comping une octave plus bas) | non | métier |
+| `energie` | `tres_doux` ×0,7 (bolero) ; `doux` ×0,85 ; `soutenu` ×1,15 / ×1,1 ; `fort` ×1,3 / ×1,2 (mambo) | oui | métier |
+| `arc` | `classique` et `orchestre` (son) ; un arc nommé par autre sous-style ; `mambo_cuivres` (cuivres 61 au sommet) | oui | métier |
 
-**Étendue de tempo.** Les tempos mesurés dans la source n'ont pas l'étendue pour trois plages séparées de plus de 8 BPM : 105
-(droit) et 110 (rhumba) sont à 5 BPM, 128 est à 18 BPM du plus proche. Le profil garde les trois valeurs mesurées (deux
-grappes de tempo à ± 8 BPM sur 16 graines : 105 à 110 puis 128) et **n'élargit pas** : un salsa se joue souvent bien plus vite
-(160 et plus) ; aucune source ouverte ne le mesure ici, WJazzD LATIN (médiane 152,7 BPM) est du jazz.
+Le sous-style règle aussi les **étiquettes** de comping, de batterie et de basse (`comping`, `percussion`, `bass` de la
+variante) ; l'arc nomme celles de chaque chorus (`<sous_style>_sparse`, `_medium`, `_dense`), les mêmes trois niveaux que
+l'arc par défaut. Imposer un groupe exposé : `ForceSessionVariantNamed { group = "sous_style", name = "bolero" }`, dans le
+REPL `variant sous_style bolero`, à l'export `harmonium-cli --export … --force-variant sous_style=bolero` (répétable : `--force-variant clave=deux_trois`).
+
+**Étendue de tempo.** `meter.min_bpm..max_bpm` passe de 105–128 à **80–200** : les bornes sont les plages des sous-styles. Le
+GMD ne joue ce style qu'à 105–128 (exercices de batterie au métronome) ; les sources de sous-style vont de 91 à 235 BPM
+(`harmonium_lab references/styles/afrocuban-sous-styles.md` § 3 et 6, comptage en noires ; le comptage à la blanche donne la
+moitié). Le tempo suit l'arousal de ± 4 BPM comme avant, sans écrêtage aux bornes.
 
 **Limite connue.** Une boucle de grille ne dépend pas de la tonalité tirée : le mode (ionien) n'est qu'une étiquette, aucune
 boucle n'est mineure par le mode.
+
+## Sous-styles (phase 021, P1)
+
+Les valeurs viennent des mesures du labo (`harmonium_lab references/styles/afrocuban_<sous_style>.json`, tâche L1) ; ce qu'elles
+ne donnent pas est une règle de métier. `profile.toml` et `percussion.toml` portent les banques ; `specs/021-sous-styles/p1/construire.py`
+les écrit entre des marqueurs `# p1:début` / `# p1:fin` (à relancer, il est idempotent).
+
+| Sous-style | Basse (gabarits, motifs x/. mesurés) | Comping | Batterie (kit : probabilités par pas, médiane des sources) et percussion latine | Mesuré / métier |
+|---|---|---|---|---|
+| `son` | les quatre gabarits de 019 (tumbao anticipé, le un joué) | les douze motifs de 019 (montuno aligné sur la clave) | patterns de 019 (kits « afrocuban » et « rhumba » du GMD, clave son) | l'existant : L1 mesure un son plus rapide (136–212 BPM, humain) que 019 (105–128) et un tumbao sans le un ; contradiction entre G2G et IEMP (humain), donc **l'existant est gardé** |
+| `cha_cha` | `x.....x.x.....x.` 18 %, `x...x.x.....x.x.` 12 %, `x.....x.x...x...` 8–25 %, le un joué, pas d'anticipation (G2G, archives) | `x...x...x...x...`, `x...x...x.x.x...`, `x.x...x.x.x...x.`… (G2G : 11 %, 10 %, 8 %) ; vélocité 65 | güiro `x...x.x.x...x.x.` 79 %, cloche en noires, maracas `..xx..xx..xx..xx`, conga 4, 12, 14 ; kit : charleston et ride en croches, cross-stick sur les noires | motifs et kit mesurés (G2G, archives) ; sans clave (0 détection sur 78 pièces) |
+| `bolero` | `x.....x.x...x...` **38 %** (pas 0, 6, 8, 12 : le « et » de 2 est joué, ce n'est pas « 1 et 3 »), `x.....x.x.....x.` 17 % | arpégé : croches `x.x.x.x.x.x.x.x.` (15 %), vélocité 56 ; accords « descendants » sur les temps, « montants » sur les croches (`spread`) | bongo martillo `x.x...x.x.......`, maracas `..x.x..xx...x..x`, cloche clairsemée, ride 3,2 coups par mesure ; **balais** permis (kit 40) | motifs et kit mesurés ; balais, écart d'arpège (16 et 12 ms) et intensité basse : métier (aucun MIDI ne distingue les balais) |
+| `mambo` | `x.......x...x...` 15 %, `...x..x....x..x.` 10 % (tumbao syncopé, anticipé), `x.....x.x...x...` 10 %, `x..x..x.x..x..x.` (archives) | `x...x...x.x.x.x.` 8 %, `..x...x.x...x...` 5 %, `.xxx.x.x.xxx.x.x` 4 % ; hors temps 0,68 ; vélocité 61 | conga en croches, güiro `x..xx..xx..xx..x` 84 %, cloche variable (noires : 11 % seulement), timbale 10 et 14, bongo `x.x.....x.x.....` ; crash | motifs mesurés ; **cuivres au sommet** (`mambo_cuivres`) et énergie haute : métier ; la batterie de mambo n'est mesurée par aucune source (G2G : kit presque vide) |
+| `songo` | `......x...x.x.x.` 19 %, `x.....x...x.x.x.` 13 %, le un rare (0,28), anticipation 78 % | `..x.x.x...x...x.` 12 %, `..x...x...x...x.` 8 % ; hors temps 0,7 | **batterie GMD `latin/brazilian-songo` mesurée** (449 mesures, 2 batteurs) : grosse caisse pas 3, 6, 11, 14 (≈ 1,0), caisse claire en cascara (pas 3, 5, 7, 9, 11, 13), pédale sur les noires ; conga croches, cloche `x.......x.......`, güiro, timbale `......x...x.x.x.` | batterie GMD (« juste ») et basse G2G ; la caisse claire est en cascara sans balais |
+
+Le kit des sous-styles autres que `songo` vient de Groove2Groove (Band-in-a-Box, CC BY-NC 4.0), de LMD et des archives MIDI :
+**séquencés, quantifiés, vélocités de sources saturées**. Seules les probabilités par pas (médiane des sources directes admises
+par le labo, moyenne pondérée pour `songo` : GMD 2, G2G 1) servent, à des seuils par densité qui sont des réglages de service ;
+les vélocités restent celles du kit de 019. Statut juridique : agrégats seulement (principe VII), à confirmer par le
+propriétaire pour les sources NC.
+
+**Mesures du labo** (`make styles-distance`, 16 graines × 48 mesures, voir `specs/021-sous-styles/p1-afrocubain.md`) : chaque
+sous-style est plus proche de sa référence que de celle du `son`, sauf `mambo` (mêmes données restreintes à Groove2Groove : oui) ;
+le profil sans imposition passe de 1,53 à 1,40 de `afrocuban.json` (labo `8853b14`).
 
 ## Mixage mesuré
 
@@ -153,7 +191,14 @@ attaque anticipée) et dans la tessiture de la variante ; batterie dans le kit, 
 au corps et cowbell au sommet ; relances de fin de chorus sans toucher la clave ; feel droit ; arc (exposition et retombée plus
 légères que le sommet, stop-time) ; mêmes graine, même sortie, 16 comping, 16 batteries, 16 basses distincts sur 16 graines ;
 ≥ 8 habillages distincts ; arc « orchestre ». Mutations vérifiées, variété, distance au GMD, basse, habillages :
-`specs/019-bibliotheque-accompagnements/b3/gmd_afrocuban.md`.
+`specs/019-bibliotheque-accompagnements/b3/gmd_afrocuban.md`. Depuis P1, ce contrat est celui de `sous_style = son` (chaque
+flux l'impose) ; tempo 105–128 puis 129–170 (deux modes), onze groupes tirés.
+
+`harmonium_core/tests/gmd_afrocuban_sous_styles_tests.rs` (phase 021) : groupes exposés et noms des variantes ; chaque sous-style
+imposé sur 16 graines publie `session` et reste dans son tempo, ses kits, ses énergies et ses arcs ; **bolero imposé : tempo 80–110,
+jamais de kit power** ; sans imposition, `son` domine et les cinq sortent (64 graines) ; **clave imposée** (`trois_deux`,
+`deux_trois`) : claves et montunos du `son` du bon côté sur cinq chorus, 16 graines ; seul le `son` joue les claves, `au_hasard` tire
+les deux sens ; figures de percussion et gabarits de basse de chaque sous-style ; rejeu identique.
 
 ## Limites
 
@@ -176,6 +221,16 @@ légères que le sommet, stop-time) ; mêmes graine, même sortie, 16 comping, 1
   jouée, pour ne pas toucher la clave ; `fills_none_weight` (18) est un réglage.
 - **Variante de clave rumba** (troisième coup au pas 11) : non tirable, voir « Manques du schéma ».
 - **Mixage** : réglé au LUFS en solo, aucune écoute.
+- **Sous-styles (P1) : aucune écoute.** Le propriétaire écoute dans le studio avant de déclarer le pilote fini ; un rythme écrit de
+  mémoire de métier (cloche, balais, cuivres) peut être faux. Le mixage de 019 vaut pour les cinq sous-styles, il n'a pas été
+  réglé par sous-style.
+- **Le `mambo` ne passe pas le critère moyen du labo** (1,73 à sa référence contre 1,54 à celle du `son`) : sa référence mêle
+  trois sources (G2G, LMD, archives MIDI) dont deux séquencées et saturées, que le profil ne peut approcher sans copier leurs
+  vélocités ; sur Groove2Groove seul (la source commune à tous les sous-styles) il passe (1,45 contre 1,54).
+- **Arpège du bolero** : un coup de comping ne joue qu'un accord ; l'arpège est un étalement de quelques dizaines de ms des notes
+  de l'accord (`spread`), pas une ligne de notes séparées.
+- **Clave** : seul le `son` la joue ; imposer une clave à un autre sous-style ne change rien (aucune phrase de ces sous-styles ne
+  porte de côté de clave).
 
 ## Manques du schéma et du moteur (rien n'est contourné)
 

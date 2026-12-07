@@ -2443,6 +2443,7 @@ patterns = [35, 34]
 [[fills]]
 density = 1
 tag = "medium"
+tags = ["cha_cha_medium", "bolero_medium", "mambo_medium", "songo_medium"]
 weight = 18
 at = "part_end"
 start_step = 13
@@ -2451,6 +2452,7 @@ bars = [{ hits = [{ step = 13, voice = "kick", probability = 0.17, delta_velocit
 [[fills]]
 density = 1
 tag = "dense"
+tags = ["cha_cha_dense", "bolero_dense", "mambo_dense", "songo_dense"]
 weight = 18
 at = "part_end"
 start_step = 13
@@ -2459,6 +2461,7 @@ bars = [{ hits = [{ step = 13, voice = "kick", probability = 0.17, delta_velocit
 [[fills]]
 density = 2
 tag = "medium"
+tags = ["cha_cha_medium", "bolero_medium", "mambo_medium", "songo_medium"]
 weight = 18
 at = "part_end"
 start_step = 13
@@ -2467,7 +2470,4688 @@ bars = [{ hits = [{ step = 13, voice = "kick", probability = 0.17, delta_velocit
 [[fills]]
 density = 2
 tag = "dense"
+tags = ["cha_cha_dense", "bolero_dense", "mambo_dense", "songo_dense"]
 weight = 18
 at = "part_end"
 start_step = 13
 bars = [{ hits = [{ step = 13, voice = "kick", probability = 0.17, delta_velocity = 6 }, { step = 13, voice = "tom_high", probability = 0.44, delta_velocity = 13 }, { step = 14, voice = "snare", probability = 0.28, delta_velocity = 10 }, { step = 14, voice = "tom_low", probability = 0.17, delta_velocity = 3 }] }]
+
+# p1:début patterns
+# Sous-styles (021, P1) : patterns et phrases de `cha_cha`, `bolero`, `mambo`, `songo`, indices 36 et suivants. Kit : probabilité par
+# pas (médiane des sources directes de L1 ; `songo` : GMD 2, Groove2Groove 1), seuils par densité = réglages de service ; percussion
+# latine : figures de L1 (Groove2Groove, GMD) par niveau d'étiquette, deux versions A et B par pattern (la phrase alterne). Écrit
+# par `specs/021-sous-styles/p1/construire.py` ; aucune clave dans ces sous-styles (L1 : aucune détectée).
+[[voices]]
+name = "hat_open"
+note = 46
+velocity = 44
+track = "PercussionHigh"
+
+[[voices]]
+name = "crash"
+note = 49
+velocity = 52
+track = "PercussionHigh"
+
+# 36 : cha_cha, densité 0, sparse, mesure A.
+[[patterns]]
+density = 0
+tag = "cha_cha_sparse"
+weight = 1
+hits = [
+  { step = 0, voice = "cowbell", delta_velocity = -8 },
+  { step = 0, voice = "guiro_short" },
+  { step = 0, voice = "hat_closed", probability = 0.57 },
+  { step = 4, voice = "conga_mute" },
+  { step = 4, voice = "cowbell", delta_velocity = -8 },
+  { step = 4, voice = "guiro_short" },
+  { step = 4, voice = "hat_closed", probability = 0.59 },
+  { step = 4, voice = "sidestick", probability = 0.31 },
+  { step = 6, voice = "guiro_short" },
+  { step = 6, voice = "hat_closed", probability = 0.46 },
+  { step = 8, voice = "cowbell", delta_velocity = -8 },
+  { step = 8, voice = "guiro_short" },
+  { step = 8, voice = "hat_closed", probability = 0.53 },
+  { step = 12, voice = "conga_mute" },
+  { step = 12, voice = "cowbell", delta_velocity = -8 },
+  { step = 12, voice = "guiro_short" },
+  { step = 12, voice = "hat_closed", probability = 0.58 },
+  { step = 14, voice = "conga_open" },
+  { step = 14, voice = "guiro_short" },
+]
+
+# 37 : cha_cha, densité 0, sparse, mesure B.
+[[patterns]]
+density = 0
+tag = "cha_cha_sparse"
+weight = 1
+hits = [
+  { step = 0, voice = "cowbell", delta_velocity = -8 },
+  { step = 0, voice = "guiro_short" },
+  { step = 0, voice = "hat_closed", probability = 0.57 },
+  { step = 4, voice = "conga_mute" },
+  { step = 4, voice = "cowbell", delta_velocity = -8 },
+  { step = 4, voice = "guiro_short" },
+  { step = 4, voice = "hat_closed", probability = 0.59 },
+  { step = 4, voice = "sidestick", probability = 0.31 },
+  { step = 6, voice = "guiro_short" },
+  { step = 6, voice = "hat_closed", probability = 0.46 },
+  { step = 8, voice = "cowbell", delta_velocity = -8 },
+  { step = 8, voice = "guiro_short" },
+  { step = 8, voice = "hat_closed", probability = 0.53 },
+  { step = 12, voice = "conga_mute" },
+  { step = 12, voice = "cowbell", delta_velocity = -8 },
+  { step = 12, voice = "hat_closed", probability = 0.58 },
+  { step = 14, voice = "conga_open" },
+  { step = 14, voice = "guiro_short" },
+  { step = 14, voice = "guiro_short" },
+]
+
+# 38 : cha_cha, densité 0, medium, mesure A.
+[[patterns]]
+density = 0
+tag = "cha_cha_medium"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 0, voice = "cowbell", delta_velocity = -8 },
+  { step = 0, voice = "guiro_short" },
+  { step = 0, voice = "hat_closed", probability = 0.57 },
+  { step = 2, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 2, voice = "maracas", delta_velocity = -6 },
+  { step = 3, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "conga_mute" },
+  { step = 4, voice = "cowbell", delta_velocity = -8 },
+  { step = 4, voice = "guiro_short" },
+  { step = 4, voice = "hat_closed", probability = 0.59 },
+  { step = 4, voice = "sidestick", probability = 0.31 },
+  { step = 6, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 6, voice = "guiro_short" },
+  { step = 6, voice = "hat_closed", probability = 0.46 },
+  { step = 6, voice = "maracas", delta_velocity = -6 },
+  { step = 7, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 8, voice = "cowbell", delta_velocity = -8 },
+  { step = 8, voice = "guiro_short" },
+  { step = 8, voice = "hat_closed", probability = 0.53 },
+  { step = 10, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 10, voice = "maracas", delta_velocity = -6 },
+  { step = 11, voice = "maracas", delta_velocity = -6 },
+  { step = 12, voice = "conga_mute" },
+  { step = 12, voice = "cowbell", delta_velocity = -8 },
+  { step = 12, voice = "guiro_short" },
+  { step = 12, voice = "hat_closed", probability = 0.58 },
+  { step = 14, voice = "conga_open" },
+  { step = 14, voice = "guiro_short" },
+  { step = 14, voice = "maracas", delta_velocity = -6 },
+  { step = 15, voice = "maracas", delta_velocity = -6 },
+]
+
+# 39 : cha_cha, densité 0, medium, mesure B.
+[[patterns]]
+density = 0
+tag = "cha_cha_medium"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 0, voice = "cowbell", delta_velocity = -8 },
+  { step = 0, voice = "guiro_short" },
+  { step = 0, voice = "hat_closed", probability = 0.57 },
+  { step = 2, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 2, voice = "maracas", delta_velocity = -6 },
+  { step = 3, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "conga_mute" },
+  { step = 4, voice = "cowbell", delta_velocity = -8 },
+  { step = 4, voice = "guiro_short" },
+  { step = 4, voice = "hat_closed", probability = 0.59 },
+  { step = 4, voice = "sidestick", probability = 0.31 },
+  { step = 6, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 6, voice = "guiro_short" },
+  { step = 6, voice = "hat_closed", probability = 0.46 },
+  { step = 6, voice = "maracas", delta_velocity = -6 },
+  { step = 7, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 8, voice = "cowbell", delta_velocity = -8 },
+  { step = 8, voice = "guiro_short" },
+  { step = 8, voice = "hat_closed", probability = 0.53 },
+  { step = 10, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 10, voice = "maracas", delta_velocity = -6 },
+  { step = 11, voice = "maracas", delta_velocity = -6 },
+  { step = 12, voice = "conga_mute" },
+  { step = 12, voice = "cowbell", delta_velocity = -8 },
+  { step = 12, voice = "hat_closed", probability = 0.58 },
+  { step = 14, voice = "conga_open" },
+  { step = 14, voice = "guiro_short" },
+  { step = 14, voice = "guiro_short" },
+  { step = 14, voice = "maracas", delta_velocity = -6 },
+  { step = 15, voice = "maracas", delta_velocity = -6 },
+]
+
+# 40 : cha_cha, densité 0, dense, mesure A.
+[[patterns]]
+density = 0
+tag = "cha_cha_dense"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 0, voice = "conga_low" },
+  { step = 0, voice = "cowbell", delta_velocity = -8 },
+  { step = 0, voice = "guiro_short" },
+  { step = 0, voice = "hat_closed", probability = 0.57 },
+  { step = 2, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 2, voice = "maracas", delta_velocity = -6 },
+  { step = 3, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "conga_mute" },
+  { step = 4, voice = "cowbell", delta_velocity = -8 },
+  { step = 4, voice = "guiro_short" },
+  { step = 4, voice = "hat_closed", probability = 0.59 },
+  { step = 4, voice = "sidestick", probability = 0.31 },
+  { step = 6, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 6, voice = "bongo_lo" },
+  { step = 6, voice = "guiro_short" },
+  { step = 6, voice = "hat_closed", probability = 0.46 },
+  { step = 6, voice = "maracas", delta_velocity = -6 },
+  { step = 7, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 8, voice = "conga_low" },
+  { step = 8, voice = "cowbell", delta_velocity = -8 },
+  { step = 8, voice = "guiro_short" },
+  { step = 8, voice = "hat_closed", probability = 0.53 },
+  { step = 10, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 10, voice = "maracas", delta_velocity = -6 },
+  { step = 10, voice = "timbale_hi", probability = 0.5 },
+  { step = 11, voice = "maracas", delta_velocity = -6 },
+  { step = 12, voice = "conga_mute" },
+  { step = 12, voice = "cowbell", delta_velocity = -8 },
+  { step = 12, voice = "guiro_short" },
+  { step = 12, voice = "hat_closed", probability = 0.58 },
+  { step = 14, voice = "conga_open" },
+  { step = 14, voice = "guiro_short" },
+  { step = 14, voice = "maracas", delta_velocity = -6 },
+  { step = 14, voice = "timbale_hi", probability = 0.5 },
+  { step = 15, voice = "maracas", delta_velocity = -6 },
+]
+
+# 41 : cha_cha, densité 0, dense, mesure B.
+[[patterns]]
+density = 0
+tag = "cha_cha_dense"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 0, voice = "conga_low" },
+  { step = 0, voice = "cowbell", delta_velocity = -8 },
+  { step = 0, voice = "guiro_short" },
+  { step = 0, voice = "hat_closed", probability = 0.57 },
+  { step = 2, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 2, voice = "maracas", delta_velocity = -6 },
+  { step = 3, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "conga_mute" },
+  { step = 4, voice = "cowbell", delta_velocity = -8 },
+  { step = 4, voice = "guiro_short" },
+  { step = 4, voice = "hat_closed", probability = 0.59 },
+  { step = 4, voice = "sidestick", probability = 0.31 },
+  { step = 6, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 6, voice = "bongo_lo" },
+  { step = 6, voice = "guiro_short" },
+  { step = 6, voice = "hat_closed", probability = 0.46 },
+  { step = 6, voice = "maracas", delta_velocity = -6 },
+  { step = 7, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 8, voice = "conga_low" },
+  { step = 8, voice = "cowbell", delta_velocity = -8 },
+  { step = 8, voice = "guiro_short" },
+  { step = 8, voice = "hat_closed", probability = 0.53 },
+  { step = 10, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 10, voice = "maracas", delta_velocity = -6 },
+  { step = 10, voice = "timbale_hi", probability = 0.5 },
+  { step = 11, voice = "maracas", delta_velocity = -6 },
+  { step = 12, voice = "conga_mute" },
+  { step = 12, voice = "cowbell", delta_velocity = -8 },
+  { step = 12, voice = "hat_closed", probability = 0.58 },
+  { step = 14, voice = "conga_open" },
+  { step = 14, voice = "guiro_short" },
+  { step = 14, voice = "guiro_short" },
+  { step = 14, voice = "maracas", delta_velocity = -6 },
+  { step = 14, voice = "timbale_hi", probability = 0.5 },
+  { step = 15, voice = "maracas", delta_velocity = -6 },
+]
+
+# 42 : cha_cha, densité 1, sparse, mesure A.
+[[patterns]]
+density = 1
+tag = "cha_cha_sparse"
+weight = 1
+hits = [
+  { step = 0, voice = "cowbell", delta_velocity = -8 },
+  { step = 0, voice = "guiro_short" },
+  { step = 0, voice = "hat_closed", probability = 0.57 },
+  { step = 0, voice = "kick", probability = 0.32 },
+  { step = 0, voice = "sidestick", probability = 0.17 },
+  { step = 2, voice = "hat_closed", probability = 0.41 },
+  { step = 4, voice = "conga_mute" },
+  { step = 4, voice = "cowbell", delta_velocity = -8 },
+  { step = 4, voice = "guiro_short" },
+  { step = 4, voice = "hat_closed", probability = 0.59 },
+  { step = 4, voice = "sidestick", probability = 0.31 },
+  { step = 4, voice = "snare", probability = 0.28 },
+  { step = 6, voice = "guiro_short" },
+  { step = 6, voice = "hat_closed", probability = 0.46 },
+  { step = 6, voice = "kick", probability = 0.24 },
+  { step = 8, voice = "cowbell", delta_velocity = -8 },
+  { step = 8, voice = "guiro_short" },
+  { step = 8, voice = "hat_closed", probability = 0.53 },
+  { step = 8, voice = "hat_open", probability = 0.12 },
+  { step = 8, voice = "kick", probability = 0.21 },
+  { step = 8, voice = "sidestick", probability = 0.21 },
+  { step = 10, voice = "hat_closed", probability = 0.39 },
+  { step = 12, voice = "conga_mute" },
+  { step = 12, voice = "cowbell", delta_velocity = -8 },
+  { step = 12, voice = "guiro_short" },
+  { step = 12, voice = "hat_closed", probability = 0.58 },
+  { step = 12, voice = "sidestick", probability = 0.27 },
+  { step = 12, voice = "tom_low", probability = 0.11 },
+  { step = 14, voice = "conga_open" },
+  { step = 14, voice = "guiro_short" },
+  { step = 14, voice = "hat_closed", probability = 0.41 },
+]
+
+# 43 : cha_cha, densité 1, sparse, mesure B.
+[[patterns]]
+density = 1
+tag = "cha_cha_sparse"
+weight = 1
+hits = [
+  { step = 0, voice = "cowbell", delta_velocity = -8 },
+  { step = 0, voice = "guiro_short" },
+  { step = 0, voice = "hat_closed", probability = 0.57 },
+  { step = 0, voice = "kick", probability = 0.32 },
+  { step = 0, voice = "sidestick", probability = 0.17 },
+  { step = 2, voice = "hat_closed", probability = 0.41 },
+  { step = 4, voice = "conga_mute" },
+  { step = 4, voice = "cowbell", delta_velocity = -8 },
+  { step = 4, voice = "guiro_short" },
+  { step = 4, voice = "hat_closed", probability = 0.59 },
+  { step = 4, voice = "sidestick", probability = 0.31 },
+  { step = 4, voice = "snare", probability = 0.28 },
+  { step = 6, voice = "guiro_short" },
+  { step = 6, voice = "hat_closed", probability = 0.46 },
+  { step = 6, voice = "kick", probability = 0.24 },
+  { step = 8, voice = "cowbell", delta_velocity = -8 },
+  { step = 8, voice = "guiro_short" },
+  { step = 8, voice = "hat_closed", probability = 0.53 },
+  { step = 8, voice = "hat_open", probability = 0.12 },
+  { step = 8, voice = "kick", probability = 0.21 },
+  { step = 8, voice = "sidestick", probability = 0.21 },
+  { step = 10, voice = "hat_closed", probability = 0.39 },
+  { step = 12, voice = "conga_mute" },
+  { step = 12, voice = "cowbell", delta_velocity = -8 },
+  { step = 12, voice = "hat_closed", probability = 0.58 },
+  { step = 12, voice = "sidestick", probability = 0.27 },
+  { step = 12, voice = "tom_low", probability = 0.11 },
+  { step = 14, voice = "conga_open" },
+  { step = 14, voice = "guiro_short" },
+  { step = 14, voice = "guiro_short" },
+  { step = 14, voice = "hat_closed", probability = 0.41 },
+]
+
+# 44 : cha_cha, densité 1, medium, mesure A.
+[[patterns]]
+density = 1
+tag = "cha_cha_medium"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 0, voice = "cowbell", delta_velocity = -8 },
+  { step = 0, voice = "guiro_short" },
+  { step = 0, voice = "hat_closed", probability = 0.57 },
+  { step = 0, voice = "kick", probability = 0.32 },
+  { step = 0, voice = "sidestick", probability = 0.17 },
+  { step = 2, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 2, voice = "hat_closed", probability = 0.41 },
+  { step = 2, voice = "maracas", delta_velocity = -6 },
+  { step = 3, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "conga_mute" },
+  { step = 4, voice = "cowbell", delta_velocity = -8 },
+  { step = 4, voice = "guiro_short" },
+  { step = 4, voice = "hat_closed", probability = 0.59 },
+  { step = 4, voice = "sidestick", probability = 0.31 },
+  { step = 4, voice = "snare", probability = 0.28 },
+  { step = 6, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 6, voice = "guiro_short" },
+  { step = 6, voice = "hat_closed", probability = 0.46 },
+  { step = 6, voice = "kick", probability = 0.24 },
+  { step = 6, voice = "maracas", delta_velocity = -6 },
+  { step = 7, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 8, voice = "cowbell", delta_velocity = -8 },
+  { step = 8, voice = "guiro_short" },
+  { step = 8, voice = "hat_closed", probability = 0.53 },
+  { step = 8, voice = "hat_open", probability = 0.12 },
+  { step = 8, voice = "kick", probability = 0.21 },
+  { step = 8, voice = "sidestick", probability = 0.21 },
+  { step = 10, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 10, voice = "hat_closed", probability = 0.39 },
+  { step = 10, voice = "maracas", delta_velocity = -6 },
+  { step = 11, voice = "maracas", delta_velocity = -6 },
+  { step = 12, voice = "conga_mute" },
+  { step = 12, voice = "cowbell", delta_velocity = -8 },
+  { step = 12, voice = "guiro_short" },
+  { step = 12, voice = "hat_closed", probability = 0.58 },
+  { step = 12, voice = "sidestick", probability = 0.27 },
+  { step = 12, voice = "tom_low", probability = 0.11 },
+  { step = 14, voice = "conga_open" },
+  { step = 14, voice = "guiro_short" },
+  { step = 14, voice = "hat_closed", probability = 0.41 },
+  { step = 14, voice = "maracas", delta_velocity = -6 },
+  { step = 15, voice = "maracas", delta_velocity = -6 },
+]
+
+# 45 : cha_cha, densité 1, medium, mesure B.
+[[patterns]]
+density = 1
+tag = "cha_cha_medium"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 0, voice = "cowbell", delta_velocity = -8 },
+  { step = 0, voice = "guiro_short" },
+  { step = 0, voice = "hat_closed", probability = 0.57 },
+  { step = 0, voice = "kick", probability = 0.32 },
+  { step = 0, voice = "sidestick", probability = 0.17 },
+  { step = 2, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 2, voice = "hat_closed", probability = 0.41 },
+  { step = 2, voice = "maracas", delta_velocity = -6 },
+  { step = 3, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "conga_mute" },
+  { step = 4, voice = "cowbell", delta_velocity = -8 },
+  { step = 4, voice = "guiro_short" },
+  { step = 4, voice = "hat_closed", probability = 0.59 },
+  { step = 4, voice = "sidestick", probability = 0.31 },
+  { step = 4, voice = "snare", probability = 0.28 },
+  { step = 6, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 6, voice = "guiro_short" },
+  { step = 6, voice = "hat_closed", probability = 0.46 },
+  { step = 6, voice = "kick", probability = 0.24 },
+  { step = 6, voice = "maracas", delta_velocity = -6 },
+  { step = 7, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 8, voice = "cowbell", delta_velocity = -8 },
+  { step = 8, voice = "guiro_short" },
+  { step = 8, voice = "hat_closed", probability = 0.53 },
+  { step = 8, voice = "hat_open", probability = 0.12 },
+  { step = 8, voice = "kick", probability = 0.21 },
+  { step = 8, voice = "sidestick", probability = 0.21 },
+  { step = 10, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 10, voice = "hat_closed", probability = 0.39 },
+  { step = 10, voice = "maracas", delta_velocity = -6 },
+  { step = 11, voice = "maracas", delta_velocity = -6 },
+  { step = 12, voice = "conga_mute" },
+  { step = 12, voice = "cowbell", delta_velocity = -8 },
+  { step = 12, voice = "hat_closed", probability = 0.58 },
+  { step = 12, voice = "sidestick", probability = 0.27 },
+  { step = 12, voice = "tom_low", probability = 0.11 },
+  { step = 14, voice = "conga_open" },
+  { step = 14, voice = "guiro_short" },
+  { step = 14, voice = "guiro_short" },
+  { step = 14, voice = "hat_closed", probability = 0.41 },
+  { step = 14, voice = "maracas", delta_velocity = -6 },
+  { step = 15, voice = "maracas", delta_velocity = -6 },
+]
+
+# 46 : cha_cha, densité 1, dense, mesure A.
+[[patterns]]
+density = 1
+tag = "cha_cha_dense"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 0, voice = "conga_low" },
+  { step = 0, voice = "cowbell", delta_velocity = -8 },
+  { step = 0, voice = "guiro_short" },
+  { step = 0, voice = "hat_closed", probability = 0.57 },
+  { step = 0, voice = "kick", probability = 0.32 },
+  { step = 0, voice = "sidestick", probability = 0.17 },
+  { step = 2, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 2, voice = "hat_closed", probability = 0.41 },
+  { step = 2, voice = "maracas", delta_velocity = -6 },
+  { step = 3, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "conga_mute" },
+  { step = 4, voice = "cowbell", delta_velocity = -8 },
+  { step = 4, voice = "guiro_short" },
+  { step = 4, voice = "hat_closed", probability = 0.59 },
+  { step = 4, voice = "sidestick", probability = 0.31 },
+  { step = 4, voice = "snare", probability = 0.28 },
+  { step = 6, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 6, voice = "bongo_lo" },
+  { step = 6, voice = "guiro_short" },
+  { step = 6, voice = "hat_closed", probability = 0.46 },
+  { step = 6, voice = "kick", probability = 0.24 },
+  { step = 6, voice = "maracas", delta_velocity = -6 },
+  { step = 7, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 8, voice = "conga_low" },
+  { step = 8, voice = "cowbell", delta_velocity = -8 },
+  { step = 8, voice = "guiro_short" },
+  { step = 8, voice = "hat_closed", probability = 0.53 },
+  { step = 8, voice = "hat_open", probability = 0.12 },
+  { step = 8, voice = "kick", probability = 0.21 },
+  { step = 8, voice = "sidestick", probability = 0.21 },
+  { step = 10, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 10, voice = "hat_closed", probability = 0.39 },
+  { step = 10, voice = "maracas", delta_velocity = -6 },
+  { step = 10, voice = "timbale_hi", probability = 0.5 },
+  { step = 11, voice = "maracas", delta_velocity = -6 },
+  { step = 12, voice = "conga_mute" },
+  { step = 12, voice = "cowbell", delta_velocity = -8 },
+  { step = 12, voice = "guiro_short" },
+  { step = 12, voice = "hat_closed", probability = 0.58 },
+  { step = 12, voice = "sidestick", probability = 0.27 },
+  { step = 12, voice = "tom_low", probability = 0.11 },
+  { step = 14, voice = "conga_open" },
+  { step = 14, voice = "guiro_short" },
+  { step = 14, voice = "hat_closed", probability = 0.41 },
+  { step = 14, voice = "maracas", delta_velocity = -6 },
+  { step = 14, voice = "timbale_hi", probability = 0.5 },
+  { step = 15, voice = "maracas", delta_velocity = -6 },
+]
+
+# 47 : cha_cha, densité 1, dense, mesure B.
+[[patterns]]
+density = 1
+tag = "cha_cha_dense"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 0, voice = "conga_low" },
+  { step = 0, voice = "cowbell", delta_velocity = -8 },
+  { step = 0, voice = "guiro_short" },
+  { step = 0, voice = "hat_closed", probability = 0.57 },
+  { step = 0, voice = "kick", probability = 0.32 },
+  { step = 0, voice = "sidestick", probability = 0.17 },
+  { step = 2, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 2, voice = "hat_closed", probability = 0.41 },
+  { step = 2, voice = "maracas", delta_velocity = -6 },
+  { step = 3, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "conga_mute" },
+  { step = 4, voice = "cowbell", delta_velocity = -8 },
+  { step = 4, voice = "guiro_short" },
+  { step = 4, voice = "hat_closed", probability = 0.59 },
+  { step = 4, voice = "sidestick", probability = 0.31 },
+  { step = 4, voice = "snare", probability = 0.28 },
+  { step = 6, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 6, voice = "bongo_lo" },
+  { step = 6, voice = "guiro_short" },
+  { step = 6, voice = "hat_closed", probability = 0.46 },
+  { step = 6, voice = "kick", probability = 0.24 },
+  { step = 6, voice = "maracas", delta_velocity = -6 },
+  { step = 7, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 8, voice = "conga_low" },
+  { step = 8, voice = "cowbell", delta_velocity = -8 },
+  { step = 8, voice = "guiro_short" },
+  { step = 8, voice = "hat_closed", probability = 0.53 },
+  { step = 8, voice = "hat_open", probability = 0.12 },
+  { step = 8, voice = "kick", probability = 0.21 },
+  { step = 8, voice = "sidestick", probability = 0.21 },
+  { step = 10, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 10, voice = "hat_closed", probability = 0.39 },
+  { step = 10, voice = "maracas", delta_velocity = -6 },
+  { step = 10, voice = "timbale_hi", probability = 0.5 },
+  { step = 11, voice = "maracas", delta_velocity = -6 },
+  { step = 12, voice = "conga_mute" },
+  { step = 12, voice = "cowbell", delta_velocity = -8 },
+  { step = 12, voice = "hat_closed", probability = 0.58 },
+  { step = 12, voice = "sidestick", probability = 0.27 },
+  { step = 12, voice = "tom_low", probability = 0.11 },
+  { step = 14, voice = "conga_open" },
+  { step = 14, voice = "guiro_short" },
+  { step = 14, voice = "guiro_short" },
+  { step = 14, voice = "hat_closed", probability = 0.41 },
+  { step = 14, voice = "maracas", delta_velocity = -6 },
+  { step = 14, voice = "timbale_hi", probability = 0.5 },
+  { step = 15, voice = "maracas", delta_velocity = -6 },
+]
+
+# 48 : cha_cha, densité 2, sparse, mesure A.
+[[patterns]]
+density = 2
+tag = "cha_cha_sparse"
+weight = 1
+hits = [
+  { step = 0, voice = "cowbell", delta_velocity = -8 },
+  { step = 0, voice = "guiro_short" },
+  { step = 0, voice = "hat_closed", probability = 0.57 },
+  { step = 0, voice = "kick", probability = 0.32 },
+  { step = 0, voice = "ride", probability = 0.12 },
+  { step = 0, voice = "sidestick", probability = 0.17 },
+  { step = 2, voice = "hat_closed", probability = 0.41 },
+  { step = 4, voice = "conga_mute" },
+  { step = 4, voice = "cowbell", delta_velocity = -8 },
+  { step = 4, voice = "guiro_short" },
+  { step = 4, voice = "hat_closed", probability = 0.59 },
+  { step = 4, voice = "sidestick", probability = 0.31 },
+  { step = 4, voice = "snare", probability = 0.28 },
+  { step = 6, voice = "guiro_short" },
+  { step = 6, voice = "hat_closed", probability = 0.46 },
+  { step = 6, voice = "kick", probability = 0.24 },
+  { step = 8, voice = "cowbell", delta_velocity = -8 },
+  { step = 8, voice = "guiro_short" },
+  { step = 8, voice = "hat_closed", probability = 0.53 },
+  { step = 8, voice = "hat_open", probability = 0.12 },
+  { step = 8, voice = "kick", probability = 0.21 },
+  { step = 8, voice = "sidestick", probability = 0.21 },
+  { step = 10, voice = "hat_closed", probability = 0.39 },
+  { step = 10, voice = "tom_high", probability = 0.08 },
+  { step = 12, voice = "conga_mute" },
+  { step = 12, voice = "cowbell", delta_velocity = -8 },
+  { step = 12, voice = "guiro_short" },
+  { step = 12, voice = "hat_closed", probability = 0.58 },
+  { step = 12, voice = "sidestick", probability = 0.27 },
+  { step = 12, voice = "snare", probability = 0.21 },
+  { step = 12, voice = "tom_low", probability = 0.11 },
+  { step = 14, voice = "conga_open" },
+  { step = 14, voice = "guiro_short" },
+  { step = 14, voice = "hat_closed", probability = 0.41 },
+  { step = 14, voice = "hat_open", probability = 0.08 },
+  { step = 14, voice = "kick", probability = 0.18 },
+  { step = 14, voice = "snare", probability = 0.18 },
+]
+
+# 49 : cha_cha, densité 2, sparse, mesure B.
+[[patterns]]
+density = 2
+tag = "cha_cha_sparse"
+weight = 1
+hits = [
+  { step = 0, voice = "cowbell", delta_velocity = -8 },
+  { step = 0, voice = "guiro_short" },
+  { step = 0, voice = "hat_closed", probability = 0.57 },
+  { step = 0, voice = "kick", probability = 0.32 },
+  { step = 0, voice = "ride", probability = 0.12 },
+  { step = 0, voice = "sidestick", probability = 0.17 },
+  { step = 2, voice = "hat_closed", probability = 0.41 },
+  { step = 4, voice = "conga_mute" },
+  { step = 4, voice = "cowbell", delta_velocity = -8 },
+  { step = 4, voice = "guiro_short" },
+  { step = 4, voice = "hat_closed", probability = 0.59 },
+  { step = 4, voice = "sidestick", probability = 0.31 },
+  { step = 4, voice = "snare", probability = 0.28 },
+  { step = 6, voice = "guiro_short" },
+  { step = 6, voice = "hat_closed", probability = 0.46 },
+  { step = 6, voice = "kick", probability = 0.24 },
+  { step = 8, voice = "cowbell", delta_velocity = -8 },
+  { step = 8, voice = "guiro_short" },
+  { step = 8, voice = "hat_closed", probability = 0.53 },
+  { step = 8, voice = "hat_open", probability = 0.12 },
+  { step = 8, voice = "kick", probability = 0.21 },
+  { step = 8, voice = "sidestick", probability = 0.21 },
+  { step = 10, voice = "hat_closed", probability = 0.39 },
+  { step = 10, voice = "tom_high", probability = 0.08 },
+  { step = 12, voice = "conga_mute" },
+  { step = 12, voice = "cowbell", delta_velocity = -8 },
+  { step = 12, voice = "hat_closed", probability = 0.58 },
+  { step = 12, voice = "sidestick", probability = 0.27 },
+  { step = 12, voice = "snare", probability = 0.21 },
+  { step = 12, voice = "tom_low", probability = 0.11 },
+  { step = 14, voice = "conga_open" },
+  { step = 14, voice = "guiro_short" },
+  { step = 14, voice = "guiro_short" },
+  { step = 14, voice = "hat_closed", probability = 0.41 },
+  { step = 14, voice = "hat_open", probability = 0.08 },
+  { step = 14, voice = "kick", probability = 0.18 },
+  { step = 14, voice = "snare", probability = 0.18 },
+]
+
+# 50 : cha_cha, densité 2, medium, mesure A.
+[[patterns]]
+density = 2
+tag = "cha_cha_medium"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 0, voice = "cowbell", delta_velocity = -8 },
+  { step = 0, voice = "guiro_short" },
+  { step = 0, voice = "hat_closed", probability = 0.57 },
+  { step = 0, voice = "kick", probability = 0.32 },
+  { step = 0, voice = "ride", probability = 0.12 },
+  { step = 0, voice = "sidestick", probability = 0.17 },
+  { step = 2, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 2, voice = "hat_closed", probability = 0.41 },
+  { step = 2, voice = "maracas", delta_velocity = -6 },
+  { step = 3, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "conga_mute" },
+  { step = 4, voice = "cowbell", delta_velocity = -8 },
+  { step = 4, voice = "guiro_short" },
+  { step = 4, voice = "hat_closed", probability = 0.59 },
+  { step = 4, voice = "sidestick", probability = 0.31 },
+  { step = 4, voice = "snare", probability = 0.28 },
+  { step = 6, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 6, voice = "guiro_short" },
+  { step = 6, voice = "hat_closed", probability = 0.46 },
+  { step = 6, voice = "kick", probability = 0.24 },
+  { step = 6, voice = "maracas", delta_velocity = -6 },
+  { step = 7, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 8, voice = "cowbell", delta_velocity = -8 },
+  { step = 8, voice = "guiro_short" },
+  { step = 8, voice = "hat_closed", probability = 0.53 },
+  { step = 8, voice = "hat_open", probability = 0.12 },
+  { step = 8, voice = "kick", probability = 0.21 },
+  { step = 8, voice = "sidestick", probability = 0.21 },
+  { step = 10, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 10, voice = "hat_closed", probability = 0.39 },
+  { step = 10, voice = "maracas", delta_velocity = -6 },
+  { step = 10, voice = "tom_high", probability = 0.08 },
+  { step = 11, voice = "maracas", delta_velocity = -6 },
+  { step = 12, voice = "conga_mute" },
+  { step = 12, voice = "cowbell", delta_velocity = -8 },
+  { step = 12, voice = "guiro_short" },
+  { step = 12, voice = "hat_closed", probability = 0.58 },
+  { step = 12, voice = "sidestick", probability = 0.27 },
+  { step = 12, voice = "snare", probability = 0.21 },
+  { step = 12, voice = "tom_low", probability = 0.11 },
+  { step = 14, voice = "conga_open" },
+  { step = 14, voice = "guiro_short" },
+  { step = 14, voice = "hat_closed", probability = 0.41 },
+  { step = 14, voice = "hat_open", probability = 0.08 },
+  { step = 14, voice = "kick", probability = 0.18 },
+  { step = 14, voice = "maracas", delta_velocity = -6 },
+  { step = 14, voice = "snare", probability = 0.18 },
+  { step = 15, voice = "maracas", delta_velocity = -6 },
+]
+
+# 51 : cha_cha, densité 2, medium, mesure B.
+[[patterns]]
+density = 2
+tag = "cha_cha_medium"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 0, voice = "cowbell", delta_velocity = -8 },
+  { step = 0, voice = "guiro_short" },
+  { step = 0, voice = "hat_closed", probability = 0.57 },
+  { step = 0, voice = "kick", probability = 0.32 },
+  { step = 0, voice = "ride", probability = 0.12 },
+  { step = 0, voice = "sidestick", probability = 0.17 },
+  { step = 2, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 2, voice = "hat_closed", probability = 0.41 },
+  { step = 2, voice = "maracas", delta_velocity = -6 },
+  { step = 3, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "conga_mute" },
+  { step = 4, voice = "cowbell", delta_velocity = -8 },
+  { step = 4, voice = "guiro_short" },
+  { step = 4, voice = "hat_closed", probability = 0.59 },
+  { step = 4, voice = "sidestick", probability = 0.31 },
+  { step = 4, voice = "snare", probability = 0.28 },
+  { step = 6, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 6, voice = "guiro_short" },
+  { step = 6, voice = "hat_closed", probability = 0.46 },
+  { step = 6, voice = "kick", probability = 0.24 },
+  { step = 6, voice = "maracas", delta_velocity = -6 },
+  { step = 7, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 8, voice = "cowbell", delta_velocity = -8 },
+  { step = 8, voice = "guiro_short" },
+  { step = 8, voice = "hat_closed", probability = 0.53 },
+  { step = 8, voice = "hat_open", probability = 0.12 },
+  { step = 8, voice = "kick", probability = 0.21 },
+  { step = 8, voice = "sidestick", probability = 0.21 },
+  { step = 10, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 10, voice = "hat_closed", probability = 0.39 },
+  { step = 10, voice = "maracas", delta_velocity = -6 },
+  { step = 10, voice = "tom_high", probability = 0.08 },
+  { step = 11, voice = "maracas", delta_velocity = -6 },
+  { step = 12, voice = "conga_mute" },
+  { step = 12, voice = "cowbell", delta_velocity = -8 },
+  { step = 12, voice = "hat_closed", probability = 0.58 },
+  { step = 12, voice = "sidestick", probability = 0.27 },
+  { step = 12, voice = "snare", probability = 0.21 },
+  { step = 12, voice = "tom_low", probability = 0.11 },
+  { step = 14, voice = "conga_open" },
+  { step = 14, voice = "guiro_short" },
+  { step = 14, voice = "guiro_short" },
+  { step = 14, voice = "hat_closed", probability = 0.41 },
+  { step = 14, voice = "hat_open", probability = 0.08 },
+  { step = 14, voice = "kick", probability = 0.18 },
+  { step = 14, voice = "maracas", delta_velocity = -6 },
+  { step = 14, voice = "snare", probability = 0.18 },
+  { step = 15, voice = "maracas", delta_velocity = -6 },
+]
+
+# 52 : cha_cha, densité 2, dense, mesure A.
+[[patterns]]
+density = 2
+tag = "cha_cha_dense"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 0, voice = "conga_low" },
+  { step = 0, voice = "cowbell", delta_velocity = -8 },
+  { step = 0, voice = "guiro_short" },
+  { step = 0, voice = "hat_closed", probability = 0.57 },
+  { step = 0, voice = "kick", probability = 0.32 },
+  { step = 0, voice = "ride", probability = 0.12 },
+  { step = 0, voice = "sidestick", probability = 0.17 },
+  { step = 2, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 2, voice = "hat_closed", probability = 0.41 },
+  { step = 2, voice = "maracas", delta_velocity = -6 },
+  { step = 3, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "conga_mute" },
+  { step = 4, voice = "cowbell", delta_velocity = -8 },
+  { step = 4, voice = "guiro_short" },
+  { step = 4, voice = "hat_closed", probability = 0.59 },
+  { step = 4, voice = "sidestick", probability = 0.31 },
+  { step = 4, voice = "snare", probability = 0.28 },
+  { step = 6, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 6, voice = "bongo_lo" },
+  { step = 6, voice = "guiro_short" },
+  { step = 6, voice = "hat_closed", probability = 0.46 },
+  { step = 6, voice = "kick", probability = 0.24 },
+  { step = 6, voice = "maracas", delta_velocity = -6 },
+  { step = 7, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 8, voice = "conga_low" },
+  { step = 8, voice = "cowbell", delta_velocity = -8 },
+  { step = 8, voice = "guiro_short" },
+  { step = 8, voice = "hat_closed", probability = 0.53 },
+  { step = 8, voice = "hat_open", probability = 0.12 },
+  { step = 8, voice = "kick", probability = 0.21 },
+  { step = 8, voice = "sidestick", probability = 0.21 },
+  { step = 10, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 10, voice = "hat_closed", probability = 0.39 },
+  { step = 10, voice = "maracas", delta_velocity = -6 },
+  { step = 10, voice = "timbale_hi", probability = 0.5 },
+  { step = 10, voice = "tom_high", probability = 0.08 },
+  { step = 11, voice = "maracas", delta_velocity = -6 },
+  { step = 12, voice = "conga_mute" },
+  { step = 12, voice = "cowbell", delta_velocity = -8 },
+  { step = 12, voice = "guiro_short" },
+  { step = 12, voice = "hat_closed", probability = 0.58 },
+  { step = 12, voice = "sidestick", probability = 0.27 },
+  { step = 12, voice = "snare", probability = 0.21 },
+  { step = 12, voice = "tom_low", probability = 0.11 },
+  { step = 14, voice = "conga_open" },
+  { step = 14, voice = "guiro_short" },
+  { step = 14, voice = "hat_closed", probability = 0.41 },
+  { step = 14, voice = "hat_open", probability = 0.08 },
+  { step = 14, voice = "kick", probability = 0.18 },
+  { step = 14, voice = "maracas", delta_velocity = -6 },
+  { step = 14, voice = "snare", probability = 0.18 },
+  { step = 14, voice = "timbale_hi", probability = 0.5 },
+  { step = 15, voice = "maracas", delta_velocity = -6 },
+]
+
+# 53 : cha_cha, densité 2, dense, mesure B.
+[[patterns]]
+density = 2
+tag = "cha_cha_dense"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 0, voice = "conga_low" },
+  { step = 0, voice = "cowbell", delta_velocity = -8 },
+  { step = 0, voice = "guiro_short" },
+  { step = 0, voice = "hat_closed", probability = 0.57 },
+  { step = 0, voice = "kick", probability = 0.32 },
+  { step = 0, voice = "ride", probability = 0.12 },
+  { step = 0, voice = "sidestick", probability = 0.17 },
+  { step = 2, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 2, voice = "hat_closed", probability = 0.41 },
+  { step = 2, voice = "maracas", delta_velocity = -6 },
+  { step = 3, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "conga_mute" },
+  { step = 4, voice = "cowbell", delta_velocity = -8 },
+  { step = 4, voice = "guiro_short" },
+  { step = 4, voice = "hat_closed", probability = 0.59 },
+  { step = 4, voice = "sidestick", probability = 0.31 },
+  { step = 4, voice = "snare", probability = 0.28 },
+  { step = 6, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 6, voice = "bongo_lo" },
+  { step = 6, voice = "guiro_short" },
+  { step = 6, voice = "hat_closed", probability = 0.46 },
+  { step = 6, voice = "kick", probability = 0.24 },
+  { step = 6, voice = "maracas", delta_velocity = -6 },
+  { step = 7, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 8, voice = "conga_low" },
+  { step = 8, voice = "cowbell", delta_velocity = -8 },
+  { step = 8, voice = "guiro_short" },
+  { step = 8, voice = "hat_closed", probability = 0.53 },
+  { step = 8, voice = "hat_open", probability = 0.12 },
+  { step = 8, voice = "kick", probability = 0.21 },
+  { step = 8, voice = "sidestick", probability = 0.21 },
+  { step = 10, voice = "bongo_hi", delta_velocity = -6 },
+  { step = 10, voice = "hat_closed", probability = 0.39 },
+  { step = 10, voice = "maracas", delta_velocity = -6 },
+  { step = 10, voice = "timbale_hi", probability = 0.5 },
+  { step = 10, voice = "tom_high", probability = 0.08 },
+  { step = 11, voice = "maracas", delta_velocity = -6 },
+  { step = 12, voice = "conga_mute" },
+  { step = 12, voice = "cowbell", delta_velocity = -8 },
+  { step = 12, voice = "hat_closed", probability = 0.58 },
+  { step = 12, voice = "sidestick", probability = 0.27 },
+  { step = 12, voice = "snare", probability = 0.21 },
+  { step = 12, voice = "tom_low", probability = 0.11 },
+  { step = 14, voice = "conga_open" },
+  { step = 14, voice = "guiro_short" },
+  { step = 14, voice = "guiro_short" },
+  { step = 14, voice = "hat_closed", probability = 0.41 },
+  { step = 14, voice = "hat_open", probability = 0.08 },
+  { step = 14, voice = "kick", probability = 0.18 },
+  { step = 14, voice = "maracas", delta_velocity = -6 },
+  { step = 14, voice = "snare", probability = 0.18 },
+  { step = 14, voice = "timbale_hi", probability = 0.5 },
+  { step = 15, voice = "maracas", delta_velocity = -6 },
+]
+
+# 54 : bolero, densité 0, sparse, mesure A.
+[[patterns]]
+density = 0
+tag = "bolero_sparse"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 0, voice = "kick", probability = 0.52 },
+  { step = 2, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 2, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "maracas", delta_velocity = -6 },
+  { step = 6, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 7, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 8, voice = "kick", probability = 0.49 },
+  { step = 8, voice = "maracas", delta_velocity = -6 },
+  { step = 12, voice = "maracas", delta_velocity = -6 },
+  { step = 15, voice = "maracas", delta_velocity = -6 },
+]
+
+# 55 : bolero, densité 0, sparse, mesure B.
+[[patterns]]
+density = 0
+tag = "bolero_sparse"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 0, voice = "kick", probability = 0.52 },
+  { step = 2, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 2, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "maracas", delta_velocity = -6 },
+  { step = 6, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 7, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 8, voice = "kick", probability = 0.49 },
+  { step = 8, voice = "maracas", delta_velocity = -6 },
+  { step = 13, voice = "maracas", delta_velocity = -6 },
+  { step = 15, voice = "maracas", delta_velocity = -6 },
+]
+
+# 56 : bolero, densité 0, medium, mesure A.
+[[patterns]]
+density = 0
+tag = "bolero_medium"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 0, voice = "kick", probability = 0.52 },
+  { step = 2, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 2, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "conga_mute", delta_velocity = -4 },
+  { step = 4, voice = "cowbell", delta_velocity = -14 },
+  { step = 4, voice = "maracas", delta_velocity = -6 },
+  { step = 6, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 7, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 8, voice = "kick", probability = 0.49 },
+  { step = 8, voice = "maracas", delta_velocity = -6 },
+  { step = 10, voice = "conga_mute", delta_velocity = -4 },
+  { step = 10, voice = "cowbell", delta_velocity = -14 },
+  { step = 12, voice = "conga_open", delta_velocity = -6 },
+  { step = 12, voice = "maracas", delta_velocity = -6 },
+  { step = 14, voice = "conga_open", delta_velocity = -6 },
+  { step = 15, voice = "maracas", delta_velocity = -6 },
+]
+
+# 57 : bolero, densité 0, medium, mesure B.
+[[patterns]]
+density = 0
+tag = "bolero_medium"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 0, voice = "kick", probability = 0.52 },
+  { step = 2, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 2, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "conga_mute", delta_velocity = -4 },
+  { step = 4, voice = "cowbell", delta_velocity = -14 },
+  { step = 4, voice = "maracas", delta_velocity = -6 },
+  { step = 6, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 7, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 8, voice = "kick", probability = 0.49 },
+  { step = 8, voice = "maracas", delta_velocity = -6 },
+  { step = 10, voice = "conga_mute", delta_velocity = -4 },
+  { step = 10, voice = "cowbell", delta_velocity = -14 },
+  { step = 12, voice = "conga_open", delta_velocity = -6 },
+  { step = 13, voice = "maracas", delta_velocity = -6 },
+  { step = 14, voice = "conga_open", delta_velocity = -6 },
+  { step = 15, voice = "maracas", delta_velocity = -6 },
+]
+
+# 58 : bolero, densité 0, dense, mesure A.
+[[patterns]]
+density = 0
+tag = "bolero_dense"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 0, voice = "guiro_short", delta_velocity = -4 },
+  { step = 0, voice = "kick", probability = 0.52 },
+  { step = 0, voice = "shaker", delta_velocity = -10 },
+  { step = 2, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 2, voice = "maracas", delta_velocity = -6 },
+  { step = 2, voice = "shaker", delta_velocity = -10 },
+  { step = 4, voice = "conga_mute", delta_velocity = -4 },
+  { step = 4, voice = "cowbell", delta_velocity = -14 },
+  { step = 4, voice = "guiro_short", delta_velocity = -4 },
+  { step = 4, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "shaker", delta_velocity = -10 },
+  { step = 6, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 6, voice = "guiro_short", delta_velocity = -4 },
+  { step = 6, voice = "shaker", delta_velocity = -10 },
+  { step = 7, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 8, voice = "guiro_short", delta_velocity = -4 },
+  { step = 8, voice = "kick", probability = 0.49 },
+  { step = 8, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "shaker", delta_velocity = -10 },
+  { step = 10, voice = "conga_mute", delta_velocity = -4 },
+  { step = 10, voice = "cowbell", delta_velocity = -14 },
+  { step = 10, voice = "shaker", delta_velocity = -10 },
+  { step = 12, voice = "conga_open", delta_velocity = -6 },
+  { step = 12, voice = "guiro_short", delta_velocity = -4 },
+  { step = 12, voice = "maracas", delta_velocity = -6 },
+  { step = 12, voice = "shaker", delta_velocity = -10 },
+  { step = 14, voice = "conga_open", delta_velocity = -6 },
+  { step = 14, voice = "guiro_short", delta_velocity = -4 },
+  { step = 14, voice = "shaker", delta_velocity = -10 },
+  { step = 15, voice = "maracas", delta_velocity = -6 },
+]
+
+# 59 : bolero, densité 0, dense, mesure B.
+[[patterns]]
+density = 0
+tag = "bolero_dense"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 0, voice = "guiro_short", delta_velocity = -4 },
+  { step = 0, voice = "kick", probability = 0.52 },
+  { step = 0, voice = "shaker", delta_velocity = -10 },
+  { step = 2, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 2, voice = "maracas", delta_velocity = -6 },
+  { step = 2, voice = "shaker", delta_velocity = -10 },
+  { step = 4, voice = "conga_mute", delta_velocity = -4 },
+  { step = 4, voice = "cowbell", delta_velocity = -14 },
+  { step = 4, voice = "guiro_short", delta_velocity = -4 },
+  { step = 4, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "shaker", delta_velocity = -10 },
+  { step = 6, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 6, voice = "guiro_short", delta_velocity = -4 },
+  { step = 6, voice = "shaker", delta_velocity = -10 },
+  { step = 7, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 8, voice = "guiro_short", delta_velocity = -4 },
+  { step = 8, voice = "kick", probability = 0.49 },
+  { step = 8, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "shaker", delta_velocity = -10 },
+  { step = 10, voice = "conga_mute", delta_velocity = -4 },
+  { step = 10, voice = "cowbell", delta_velocity = -14 },
+  { step = 10, voice = "shaker", delta_velocity = -10 },
+  { step = 12, voice = "conga_open", delta_velocity = -6 },
+  { step = 12, voice = "guiro_short", delta_velocity = -4 },
+  { step = 12, voice = "shaker", delta_velocity = -10 },
+  { step = 13, voice = "maracas", delta_velocity = -6 },
+  { step = 14, voice = "conga_open", delta_velocity = -6 },
+  { step = 14, voice = "guiro_short", delta_velocity = -4 },
+  { step = 14, voice = "shaker", delta_velocity = -10 },
+  { step = 15, voice = "maracas", delta_velocity = -6 },
+]
+
+# 60 : bolero, densité 1, sparse, mesure A.
+[[patterns]]
+density = 1
+tag = "bolero_sparse"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 0, voice = "hat_closed", probability = 0.3 },
+  { step = 0, voice = "hat_pedal", probability = 0.29 },
+  { step = 0, voice = "kick", probability = 0.52 },
+  { step = 2, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 2, voice = "hat_closed", probability = 0.3 },
+  { step = 2, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "hat_closed", probability = 0.3 },
+  { step = 4, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "sidestick", probability = 0.17 },
+  { step = 4, voice = "snare", probability = 0.61 },
+  { step = 6, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 6, voice = "hat_closed", probability = 0.27 },
+  { step = 6, voice = "kick", probability = 0.24 },
+  { step = 7, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 8, voice = "hat_closed", probability = 0.3 },
+  { step = 8, voice = "hat_pedal", probability = 0.26 },
+  { step = 8, voice = "kick", probability = 0.49 },
+  { step = 8, voice = "maracas", delta_velocity = -6 },
+  { step = 10, voice = "hat_open", probability = 0.24 },
+  { step = 12, voice = "hat_closed", probability = 0.25 },
+  { step = 12, voice = "maracas", delta_velocity = -6 },
+  { step = 12, voice = "sidestick", probability = 0.16 },
+  { step = 12, voice = "snare", probability = 0.6 },
+  { step = 15, voice = "maracas", delta_velocity = -6 },
+]
+
+# 61 : bolero, densité 1, sparse, mesure B.
+[[patterns]]
+density = 1
+tag = "bolero_sparse"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 0, voice = "hat_closed", probability = 0.3 },
+  { step = 0, voice = "hat_pedal", probability = 0.29 },
+  { step = 0, voice = "kick", probability = 0.52 },
+  { step = 2, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 2, voice = "hat_closed", probability = 0.3 },
+  { step = 2, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "hat_closed", probability = 0.3 },
+  { step = 4, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "sidestick", probability = 0.17 },
+  { step = 4, voice = "snare", probability = 0.61 },
+  { step = 6, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 6, voice = "hat_closed", probability = 0.27 },
+  { step = 6, voice = "kick", probability = 0.24 },
+  { step = 7, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 8, voice = "hat_closed", probability = 0.3 },
+  { step = 8, voice = "hat_pedal", probability = 0.26 },
+  { step = 8, voice = "kick", probability = 0.49 },
+  { step = 8, voice = "maracas", delta_velocity = -6 },
+  { step = 10, voice = "hat_open", probability = 0.24 },
+  { step = 12, voice = "hat_closed", probability = 0.25 },
+  { step = 12, voice = "sidestick", probability = 0.16 },
+  { step = 12, voice = "snare", probability = 0.6 },
+  { step = 13, voice = "maracas", delta_velocity = -6 },
+  { step = 15, voice = "maracas", delta_velocity = -6 },
+]
+
+# 62 : bolero, densité 1, medium, mesure A.
+[[patterns]]
+density = 1
+tag = "bolero_medium"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 0, voice = "hat_closed", probability = 0.3 },
+  { step = 0, voice = "hat_pedal", probability = 0.29 },
+  { step = 0, voice = "kick", probability = 0.52 },
+  { step = 2, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 2, voice = "hat_closed", probability = 0.3 },
+  { step = 2, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "conga_mute", delta_velocity = -4 },
+  { step = 4, voice = "cowbell", delta_velocity = -14 },
+  { step = 4, voice = "hat_closed", probability = 0.3 },
+  { step = 4, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "sidestick", probability = 0.17 },
+  { step = 4, voice = "snare", probability = 0.61 },
+  { step = 6, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 6, voice = "hat_closed", probability = 0.27 },
+  { step = 6, voice = "kick", probability = 0.24 },
+  { step = 7, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 8, voice = "hat_closed", probability = 0.3 },
+  { step = 8, voice = "hat_pedal", probability = 0.26 },
+  { step = 8, voice = "kick", probability = 0.49 },
+  { step = 8, voice = "maracas", delta_velocity = -6 },
+  { step = 10, voice = "conga_mute", delta_velocity = -4 },
+  { step = 10, voice = "cowbell", delta_velocity = -14 },
+  { step = 10, voice = "hat_open", probability = 0.24 },
+  { step = 12, voice = "conga_open", delta_velocity = -6 },
+  { step = 12, voice = "hat_closed", probability = 0.25 },
+  { step = 12, voice = "maracas", delta_velocity = -6 },
+  { step = 12, voice = "sidestick", probability = 0.16 },
+  { step = 12, voice = "snare", probability = 0.6 },
+  { step = 14, voice = "conga_open", delta_velocity = -6 },
+  { step = 15, voice = "maracas", delta_velocity = -6 },
+]
+
+# 63 : bolero, densité 1, medium, mesure B.
+[[patterns]]
+density = 1
+tag = "bolero_medium"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 0, voice = "hat_closed", probability = 0.3 },
+  { step = 0, voice = "hat_pedal", probability = 0.29 },
+  { step = 0, voice = "kick", probability = 0.52 },
+  { step = 2, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 2, voice = "hat_closed", probability = 0.3 },
+  { step = 2, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "conga_mute", delta_velocity = -4 },
+  { step = 4, voice = "cowbell", delta_velocity = -14 },
+  { step = 4, voice = "hat_closed", probability = 0.3 },
+  { step = 4, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "sidestick", probability = 0.17 },
+  { step = 4, voice = "snare", probability = 0.61 },
+  { step = 6, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 6, voice = "hat_closed", probability = 0.27 },
+  { step = 6, voice = "kick", probability = 0.24 },
+  { step = 7, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 8, voice = "hat_closed", probability = 0.3 },
+  { step = 8, voice = "hat_pedal", probability = 0.26 },
+  { step = 8, voice = "kick", probability = 0.49 },
+  { step = 8, voice = "maracas", delta_velocity = -6 },
+  { step = 10, voice = "conga_mute", delta_velocity = -4 },
+  { step = 10, voice = "cowbell", delta_velocity = -14 },
+  { step = 10, voice = "hat_open", probability = 0.24 },
+  { step = 12, voice = "conga_open", delta_velocity = -6 },
+  { step = 12, voice = "hat_closed", probability = 0.25 },
+  { step = 12, voice = "sidestick", probability = 0.16 },
+  { step = 12, voice = "snare", probability = 0.6 },
+  { step = 13, voice = "maracas", delta_velocity = -6 },
+  { step = 14, voice = "conga_open", delta_velocity = -6 },
+  { step = 15, voice = "maracas", delta_velocity = -6 },
+]
+
+# 64 : bolero, densité 1, dense, mesure A.
+[[patterns]]
+density = 1
+tag = "bolero_dense"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 0, voice = "guiro_short", delta_velocity = -4 },
+  { step = 0, voice = "hat_closed", probability = 0.3 },
+  { step = 0, voice = "hat_pedal", probability = 0.29 },
+  { step = 0, voice = "kick", probability = 0.52 },
+  { step = 0, voice = "shaker", delta_velocity = -10 },
+  { step = 2, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 2, voice = "hat_closed", probability = 0.3 },
+  { step = 2, voice = "maracas", delta_velocity = -6 },
+  { step = 2, voice = "shaker", delta_velocity = -10 },
+  { step = 4, voice = "conga_mute", delta_velocity = -4 },
+  { step = 4, voice = "cowbell", delta_velocity = -14 },
+  { step = 4, voice = "guiro_short", delta_velocity = -4 },
+  { step = 4, voice = "hat_closed", probability = 0.3 },
+  { step = 4, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "shaker", delta_velocity = -10 },
+  { step = 4, voice = "sidestick", probability = 0.17 },
+  { step = 4, voice = "snare", probability = 0.61 },
+  { step = 6, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 6, voice = "guiro_short", delta_velocity = -4 },
+  { step = 6, voice = "hat_closed", probability = 0.27 },
+  { step = 6, voice = "kick", probability = 0.24 },
+  { step = 6, voice = "shaker", delta_velocity = -10 },
+  { step = 7, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 8, voice = "guiro_short", delta_velocity = -4 },
+  { step = 8, voice = "hat_closed", probability = 0.3 },
+  { step = 8, voice = "hat_pedal", probability = 0.26 },
+  { step = 8, voice = "kick", probability = 0.49 },
+  { step = 8, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "shaker", delta_velocity = -10 },
+  { step = 10, voice = "conga_mute", delta_velocity = -4 },
+  { step = 10, voice = "cowbell", delta_velocity = -14 },
+  { step = 10, voice = "hat_open", probability = 0.24 },
+  { step = 10, voice = "shaker", delta_velocity = -10 },
+  { step = 12, voice = "conga_open", delta_velocity = -6 },
+  { step = 12, voice = "guiro_short", delta_velocity = -4 },
+  { step = 12, voice = "hat_closed", probability = 0.25 },
+  { step = 12, voice = "maracas", delta_velocity = -6 },
+  { step = 12, voice = "shaker", delta_velocity = -10 },
+  { step = 12, voice = "sidestick", probability = 0.16 },
+  { step = 12, voice = "snare", probability = 0.6 },
+  { step = 14, voice = "conga_open", delta_velocity = -6 },
+  { step = 14, voice = "guiro_short", delta_velocity = -4 },
+  { step = 14, voice = "shaker", delta_velocity = -10 },
+  { step = 15, voice = "maracas", delta_velocity = -6 },
+]
+
+# 65 : bolero, densité 1, dense, mesure B.
+[[patterns]]
+density = 1
+tag = "bolero_dense"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 0, voice = "guiro_short", delta_velocity = -4 },
+  { step = 0, voice = "hat_closed", probability = 0.3 },
+  { step = 0, voice = "hat_pedal", probability = 0.29 },
+  { step = 0, voice = "kick", probability = 0.52 },
+  { step = 0, voice = "shaker", delta_velocity = -10 },
+  { step = 2, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 2, voice = "hat_closed", probability = 0.3 },
+  { step = 2, voice = "maracas", delta_velocity = -6 },
+  { step = 2, voice = "shaker", delta_velocity = -10 },
+  { step = 4, voice = "conga_mute", delta_velocity = -4 },
+  { step = 4, voice = "cowbell", delta_velocity = -14 },
+  { step = 4, voice = "guiro_short", delta_velocity = -4 },
+  { step = 4, voice = "hat_closed", probability = 0.3 },
+  { step = 4, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "shaker", delta_velocity = -10 },
+  { step = 4, voice = "sidestick", probability = 0.17 },
+  { step = 4, voice = "snare", probability = 0.61 },
+  { step = 6, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 6, voice = "guiro_short", delta_velocity = -4 },
+  { step = 6, voice = "hat_closed", probability = 0.27 },
+  { step = 6, voice = "kick", probability = 0.24 },
+  { step = 6, voice = "shaker", delta_velocity = -10 },
+  { step = 7, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 8, voice = "guiro_short", delta_velocity = -4 },
+  { step = 8, voice = "hat_closed", probability = 0.3 },
+  { step = 8, voice = "hat_pedal", probability = 0.26 },
+  { step = 8, voice = "kick", probability = 0.49 },
+  { step = 8, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "shaker", delta_velocity = -10 },
+  { step = 10, voice = "conga_mute", delta_velocity = -4 },
+  { step = 10, voice = "cowbell", delta_velocity = -14 },
+  { step = 10, voice = "hat_open", probability = 0.24 },
+  { step = 10, voice = "shaker", delta_velocity = -10 },
+  { step = 12, voice = "conga_open", delta_velocity = -6 },
+  { step = 12, voice = "guiro_short", delta_velocity = -4 },
+  { step = 12, voice = "hat_closed", probability = 0.25 },
+  { step = 12, voice = "shaker", delta_velocity = -10 },
+  { step = 12, voice = "sidestick", probability = 0.16 },
+  { step = 12, voice = "snare", probability = 0.6 },
+  { step = 13, voice = "maracas", delta_velocity = -6 },
+  { step = 14, voice = "conga_open", delta_velocity = -6 },
+  { step = 14, voice = "guiro_short", delta_velocity = -4 },
+  { step = 14, voice = "shaker", delta_velocity = -10 },
+  { step = 15, voice = "maracas", delta_velocity = -6 },
+]
+
+# 66 : bolero, densité 2, sparse, mesure A.
+[[patterns]]
+density = 2
+tag = "bolero_sparse"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 0, voice = "hat_closed", probability = 0.3 },
+  { step = 0, voice = "hat_pedal", probability = 0.29 },
+  { step = 0, voice = "kick", probability = 0.52 },
+  { step = 0, voice = "ride_bell", probability = 0.1 },
+  { step = 2, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 2, voice = "hat_closed", probability = 0.3 },
+  { step = 2, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "hat_closed", probability = 0.3 },
+  { step = 4, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "sidestick", probability = 0.17 },
+  { step = 4, voice = "snare", probability = 0.61 },
+  { step = 6, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 6, voice = "hat_closed", probability = 0.27 },
+  { step = 6, voice = "kick", probability = 0.24 },
+  { step = 6, voice = "ride_bell", probability = 0.08 },
+  { step = 7, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 8, voice = "hat_closed", probability = 0.3 },
+  { step = 8, voice = "hat_pedal", probability = 0.26 },
+  { step = 8, voice = "kick", probability = 0.49 },
+  { step = 8, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "ride_bell", probability = 0.07 },
+  { step = 10, voice = "hat_open", probability = 0.24 },
+  { step = 10, voice = "hat_pedal", probability = 0.23 },
+  { step = 12, voice = "hat_closed", probability = 0.25 },
+  { step = 12, voice = "hat_pedal", probability = 0.18 },
+  { step = 12, voice = "maracas", delta_velocity = -6 },
+  { step = 12, voice = "ride_bell", probability = 0.08 },
+  { step = 12, voice = "sidestick", probability = 0.16 },
+  { step = 12, voice = "snare", probability = 0.6 },
+  { step = 14, voice = "hat_closed", probability = 0.2 },
+  { step = 15, voice = "maracas", delta_velocity = -6 },
+]
+
+# 67 : bolero, densité 2, sparse, mesure B.
+[[patterns]]
+density = 2
+tag = "bolero_sparse"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 0, voice = "hat_closed", probability = 0.3 },
+  { step = 0, voice = "hat_pedal", probability = 0.29 },
+  { step = 0, voice = "kick", probability = 0.52 },
+  { step = 0, voice = "ride_bell", probability = 0.1 },
+  { step = 2, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 2, voice = "hat_closed", probability = 0.3 },
+  { step = 2, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "hat_closed", probability = 0.3 },
+  { step = 4, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "sidestick", probability = 0.17 },
+  { step = 4, voice = "snare", probability = 0.61 },
+  { step = 6, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 6, voice = "hat_closed", probability = 0.27 },
+  { step = 6, voice = "kick", probability = 0.24 },
+  { step = 6, voice = "ride_bell", probability = 0.08 },
+  { step = 7, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 8, voice = "hat_closed", probability = 0.3 },
+  { step = 8, voice = "hat_pedal", probability = 0.26 },
+  { step = 8, voice = "kick", probability = 0.49 },
+  { step = 8, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "ride_bell", probability = 0.07 },
+  { step = 10, voice = "hat_open", probability = 0.24 },
+  { step = 10, voice = "hat_pedal", probability = 0.23 },
+  { step = 12, voice = "hat_closed", probability = 0.25 },
+  { step = 12, voice = "hat_pedal", probability = 0.18 },
+  { step = 12, voice = "ride_bell", probability = 0.08 },
+  { step = 12, voice = "sidestick", probability = 0.16 },
+  { step = 12, voice = "snare", probability = 0.6 },
+  { step = 13, voice = "maracas", delta_velocity = -6 },
+  { step = 14, voice = "hat_closed", probability = 0.2 },
+  { step = 15, voice = "maracas", delta_velocity = -6 },
+]
+
+# 68 : bolero, densité 2, medium, mesure A.
+[[patterns]]
+density = 2
+tag = "bolero_medium"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 0, voice = "hat_closed", probability = 0.3 },
+  { step = 0, voice = "hat_pedal", probability = 0.29 },
+  { step = 0, voice = "kick", probability = 0.52 },
+  { step = 0, voice = "ride_bell", probability = 0.1 },
+  { step = 2, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 2, voice = "hat_closed", probability = 0.3 },
+  { step = 2, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "conga_mute", delta_velocity = -4 },
+  { step = 4, voice = "cowbell", delta_velocity = -14 },
+  { step = 4, voice = "hat_closed", probability = 0.3 },
+  { step = 4, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "sidestick", probability = 0.17 },
+  { step = 4, voice = "snare", probability = 0.61 },
+  { step = 6, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 6, voice = "hat_closed", probability = 0.27 },
+  { step = 6, voice = "kick", probability = 0.24 },
+  { step = 6, voice = "ride_bell", probability = 0.08 },
+  { step = 7, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 8, voice = "hat_closed", probability = 0.3 },
+  { step = 8, voice = "hat_pedal", probability = 0.26 },
+  { step = 8, voice = "kick", probability = 0.49 },
+  { step = 8, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "ride_bell", probability = 0.07 },
+  { step = 10, voice = "conga_mute", delta_velocity = -4 },
+  { step = 10, voice = "cowbell", delta_velocity = -14 },
+  { step = 10, voice = "hat_open", probability = 0.24 },
+  { step = 10, voice = "hat_pedal", probability = 0.23 },
+  { step = 12, voice = "conga_open", delta_velocity = -6 },
+  { step = 12, voice = "hat_closed", probability = 0.25 },
+  { step = 12, voice = "hat_pedal", probability = 0.18 },
+  { step = 12, voice = "maracas", delta_velocity = -6 },
+  { step = 12, voice = "ride_bell", probability = 0.08 },
+  { step = 12, voice = "sidestick", probability = 0.16 },
+  { step = 12, voice = "snare", probability = 0.6 },
+  { step = 14, voice = "conga_open", delta_velocity = -6 },
+  { step = 14, voice = "hat_closed", probability = 0.2 },
+  { step = 15, voice = "maracas", delta_velocity = -6 },
+]
+
+# 69 : bolero, densité 2, medium, mesure B.
+[[patterns]]
+density = 2
+tag = "bolero_medium"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 0, voice = "hat_closed", probability = 0.3 },
+  { step = 0, voice = "hat_pedal", probability = 0.29 },
+  { step = 0, voice = "kick", probability = 0.52 },
+  { step = 0, voice = "ride_bell", probability = 0.1 },
+  { step = 2, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 2, voice = "hat_closed", probability = 0.3 },
+  { step = 2, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "conga_mute", delta_velocity = -4 },
+  { step = 4, voice = "cowbell", delta_velocity = -14 },
+  { step = 4, voice = "hat_closed", probability = 0.3 },
+  { step = 4, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "sidestick", probability = 0.17 },
+  { step = 4, voice = "snare", probability = 0.61 },
+  { step = 6, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 6, voice = "hat_closed", probability = 0.27 },
+  { step = 6, voice = "kick", probability = 0.24 },
+  { step = 6, voice = "ride_bell", probability = 0.08 },
+  { step = 7, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 8, voice = "hat_closed", probability = 0.3 },
+  { step = 8, voice = "hat_pedal", probability = 0.26 },
+  { step = 8, voice = "kick", probability = 0.49 },
+  { step = 8, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "ride_bell", probability = 0.07 },
+  { step = 10, voice = "conga_mute", delta_velocity = -4 },
+  { step = 10, voice = "cowbell", delta_velocity = -14 },
+  { step = 10, voice = "hat_open", probability = 0.24 },
+  { step = 10, voice = "hat_pedal", probability = 0.23 },
+  { step = 12, voice = "conga_open", delta_velocity = -6 },
+  { step = 12, voice = "hat_closed", probability = 0.25 },
+  { step = 12, voice = "hat_pedal", probability = 0.18 },
+  { step = 12, voice = "ride_bell", probability = 0.08 },
+  { step = 12, voice = "sidestick", probability = 0.16 },
+  { step = 12, voice = "snare", probability = 0.6 },
+  { step = 13, voice = "maracas", delta_velocity = -6 },
+  { step = 14, voice = "conga_open", delta_velocity = -6 },
+  { step = 14, voice = "hat_closed", probability = 0.2 },
+  { step = 15, voice = "maracas", delta_velocity = -6 },
+]
+
+# 70 : bolero, densité 2, dense, mesure A.
+[[patterns]]
+density = 2
+tag = "bolero_dense"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 0, voice = "guiro_short", delta_velocity = -4 },
+  { step = 0, voice = "hat_closed", probability = 0.3 },
+  { step = 0, voice = "hat_pedal", probability = 0.29 },
+  { step = 0, voice = "kick", probability = 0.52 },
+  { step = 0, voice = "ride_bell", probability = 0.1 },
+  { step = 0, voice = "shaker", delta_velocity = -10 },
+  { step = 2, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 2, voice = "hat_closed", probability = 0.3 },
+  { step = 2, voice = "maracas", delta_velocity = -6 },
+  { step = 2, voice = "shaker", delta_velocity = -10 },
+  { step = 4, voice = "conga_mute", delta_velocity = -4 },
+  { step = 4, voice = "cowbell", delta_velocity = -14 },
+  { step = 4, voice = "guiro_short", delta_velocity = -4 },
+  { step = 4, voice = "hat_closed", probability = 0.3 },
+  { step = 4, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "shaker", delta_velocity = -10 },
+  { step = 4, voice = "sidestick", probability = 0.17 },
+  { step = 4, voice = "snare", probability = 0.61 },
+  { step = 6, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 6, voice = "guiro_short", delta_velocity = -4 },
+  { step = 6, voice = "hat_closed", probability = 0.27 },
+  { step = 6, voice = "kick", probability = 0.24 },
+  { step = 6, voice = "ride_bell", probability = 0.08 },
+  { step = 6, voice = "shaker", delta_velocity = -10 },
+  { step = 7, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 8, voice = "guiro_short", delta_velocity = -4 },
+  { step = 8, voice = "hat_closed", probability = 0.3 },
+  { step = 8, voice = "hat_pedal", probability = 0.26 },
+  { step = 8, voice = "kick", probability = 0.49 },
+  { step = 8, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "ride_bell", probability = 0.07 },
+  { step = 8, voice = "shaker", delta_velocity = -10 },
+  { step = 10, voice = "conga_mute", delta_velocity = -4 },
+  { step = 10, voice = "cowbell", delta_velocity = -14 },
+  { step = 10, voice = "hat_open", probability = 0.24 },
+  { step = 10, voice = "hat_pedal", probability = 0.23 },
+  { step = 10, voice = "shaker", delta_velocity = -10 },
+  { step = 12, voice = "conga_open", delta_velocity = -6 },
+  { step = 12, voice = "guiro_short", delta_velocity = -4 },
+  { step = 12, voice = "hat_closed", probability = 0.25 },
+  { step = 12, voice = "hat_pedal", probability = 0.18 },
+  { step = 12, voice = "maracas", delta_velocity = -6 },
+  { step = 12, voice = "ride_bell", probability = 0.08 },
+  { step = 12, voice = "shaker", delta_velocity = -10 },
+  { step = 12, voice = "sidestick", probability = 0.16 },
+  { step = 12, voice = "snare", probability = 0.6 },
+  { step = 14, voice = "conga_open", delta_velocity = -6 },
+  { step = 14, voice = "guiro_short", delta_velocity = -4 },
+  { step = 14, voice = "hat_closed", probability = 0.2 },
+  { step = 14, voice = "shaker", delta_velocity = -10 },
+  { step = 15, voice = "maracas", delta_velocity = -6 },
+]
+
+# 71 : bolero, densité 2, dense, mesure B.
+[[patterns]]
+density = 2
+tag = "bolero_dense"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 0, voice = "guiro_short", delta_velocity = -4 },
+  { step = 0, voice = "hat_closed", probability = 0.3 },
+  { step = 0, voice = "hat_pedal", probability = 0.29 },
+  { step = 0, voice = "kick", probability = 0.52 },
+  { step = 0, voice = "ride_bell", probability = 0.1 },
+  { step = 0, voice = "shaker", delta_velocity = -10 },
+  { step = 2, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 2, voice = "hat_closed", probability = 0.3 },
+  { step = 2, voice = "maracas", delta_velocity = -6 },
+  { step = 2, voice = "shaker", delta_velocity = -10 },
+  { step = 4, voice = "conga_mute", delta_velocity = -4 },
+  { step = 4, voice = "cowbell", delta_velocity = -14 },
+  { step = 4, voice = "guiro_short", delta_velocity = -4 },
+  { step = 4, voice = "hat_closed", probability = 0.3 },
+  { step = 4, voice = "maracas", delta_velocity = -6 },
+  { step = 4, voice = "shaker", delta_velocity = -10 },
+  { step = 4, voice = "sidestick", probability = 0.17 },
+  { step = 4, voice = "snare", probability = 0.61 },
+  { step = 6, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 6, voice = "guiro_short", delta_velocity = -4 },
+  { step = 6, voice = "hat_closed", probability = 0.27 },
+  { step = 6, voice = "kick", probability = 0.24 },
+  { step = 6, voice = "ride_bell", probability = 0.08 },
+  { step = 6, voice = "shaker", delta_velocity = -10 },
+  { step = 7, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 8, voice = "guiro_short", delta_velocity = -4 },
+  { step = 8, voice = "hat_closed", probability = 0.3 },
+  { step = 8, voice = "hat_pedal", probability = 0.26 },
+  { step = 8, voice = "kick", probability = 0.49 },
+  { step = 8, voice = "maracas", delta_velocity = -6 },
+  { step = 8, voice = "ride_bell", probability = 0.07 },
+  { step = 8, voice = "shaker", delta_velocity = -10 },
+  { step = 10, voice = "conga_mute", delta_velocity = -4 },
+  { step = 10, voice = "cowbell", delta_velocity = -14 },
+  { step = 10, voice = "hat_open", probability = 0.24 },
+  { step = 10, voice = "hat_pedal", probability = 0.23 },
+  { step = 10, voice = "shaker", delta_velocity = -10 },
+  { step = 12, voice = "conga_open", delta_velocity = -6 },
+  { step = 12, voice = "guiro_short", delta_velocity = -4 },
+  { step = 12, voice = "hat_closed", probability = 0.25 },
+  { step = 12, voice = "hat_pedal", probability = 0.18 },
+  { step = 12, voice = "ride_bell", probability = 0.08 },
+  { step = 12, voice = "shaker", delta_velocity = -10 },
+  { step = 12, voice = "sidestick", probability = 0.16 },
+  { step = 12, voice = "snare", probability = 0.6 },
+  { step = 13, voice = "maracas", delta_velocity = -6 },
+  { step = 14, voice = "conga_open", delta_velocity = -6 },
+  { step = 14, voice = "guiro_short", delta_velocity = -4 },
+  { step = 14, voice = "hat_closed", probability = 0.2 },
+  { step = 14, voice = "shaker", delta_velocity = -10 },
+  { step = 15, voice = "maracas", delta_velocity = -6 },
+]
+
+# 72 : mambo, densité 0, sparse, mesure A.
+[[patterns]]
+density = 0
+tag = "mambo_sparse"
+weight = 1
+hits = [
+  { step = 0, voice = "conga_mute", delta_velocity = -4 },
+  { step = 0, voice = "cowbell", delta_velocity = -6 },
+  { step = 0, voice = "kick", probability = 0.39 },
+  { step = 2, voice = "conga_mute", delta_velocity = -4 },
+  { step = 4, voice = "conga_mute", delta_velocity = -4 },
+  { step = 4, voice = "cowbell", delta_velocity = -6 },
+  { step = 4, voice = "hat_closed", probability = 0.5 },
+  { step = 6, voice = "conga_mute", delta_velocity = -4 },
+  { step = 8, voice = "conga_mute", delta_velocity = -4 },
+  { step = 8, voice = "cowbell", delta_velocity = -6 },
+  { step = 8, voice = "hat_closed", probability = 0.5 },
+  { step = 10, voice = "conga_mute", delta_velocity = -4 },
+  { step = 12, voice = "conga_mute", delta_velocity = -4 },
+  { step = 12, voice = "cowbell", delta_velocity = -6 },
+  { step = 12, voice = "hat_closed", probability = 0.5 },
+  { step = 14, voice = "conga_mute", delta_velocity = -4 },
+]
+
+# 73 : mambo, densité 0, sparse, mesure B.
+[[patterns]]
+density = 0
+tag = "mambo_sparse"
+weight = 1
+hits = [
+  { step = 0, voice = "conga_mute", delta_velocity = -4 },
+  { step = 0, voice = "cowbell", delta_velocity = -6 },
+  { step = 0, voice = "kick", probability = 0.39 },
+  { step = 2, voice = "conga_mute", delta_velocity = -4 },
+  { step = 4, voice = "conga_mute", delta_velocity = -4 },
+  { step = 4, voice = "cowbell", delta_velocity = -6 },
+  { step = 4, voice = "hat_closed", probability = 0.5 },
+  { step = 6, voice = "conga_mute", delta_velocity = -4 },
+  { step = 8, voice = "conga_mute", delta_velocity = -4 },
+  { step = 8, voice = "cowbell", delta_velocity = -6 },
+  { step = 8, voice = "hat_closed", probability = 0.5 },
+  { step = 10, voice = "conga_mute", delta_velocity = -4 },
+  { step = 12, voice = "conga_mute", delta_velocity = -4 },
+  { step = 12, voice = "cowbell", delta_velocity = -6 },
+  { step = 12, voice = "hat_closed", probability = 0.5 },
+  { step = 14, voice = "conga_mute", delta_velocity = -4 },
+]
+
+# 74 : mambo, densité 0, medium, mesure A.
+[[patterns]]
+density = 0
+tag = "mambo_medium"
+weight = 1
+hits = [
+  { step = 0, voice = "conga_low" },
+  { step = 0, voice = "conga_mute", delta_velocity = -4 },
+  { step = 0, voice = "cowbell", delta_velocity = -6 },
+  { step = 0, voice = "guiro_long", delta_velocity = -4 },
+  { step = 0, voice = "kick", probability = 0.39 },
+  { step = 2, voice = "conga_mute", delta_velocity = -4 },
+  { step = 2, voice = "cowbell", delta_velocity = -10 },
+  { step = 3, voice = "cowbell", delta_velocity = -10 },
+  { step = 3, voice = "guiro_long", delta_velocity = -4 },
+  { step = 4, voice = "conga_mute", delta_velocity = -4 },
+  { step = 4, voice = "cowbell", delta_velocity = -6 },
+  { step = 4, voice = "guiro_long", delta_velocity = -4 },
+  { step = 4, voice = "hat_closed", probability = 0.5 },
+  { step = 6, voice = "conga_mute", delta_velocity = -4 },
+  { step = 6, voice = "cowbell", delta_velocity = -10 },
+  { step = 7, voice = "cowbell", delta_velocity = -10 },
+  { step = 7, voice = "guiro_long", delta_velocity = -4 },
+  { step = 8, voice = "conga_low" },
+  { step = 8, voice = "conga_mute", delta_velocity = -4 },
+  { step = 8, voice = "cowbell", delta_velocity = -6 },
+  { step = 8, voice = "guiro_long", delta_velocity = -4 },
+  { step = 8, voice = "hat_closed", probability = 0.5 },
+  { step = 10, voice = "conga_mute", delta_velocity = -4 },
+  { step = 10, voice = "cowbell", delta_velocity = -10 },
+  { step = 11, voice = "cowbell", delta_velocity = -10 },
+  { step = 11, voice = "guiro_long", delta_velocity = -4 },
+  { step = 12, voice = "conga_mute", delta_velocity = -4 },
+  { step = 12, voice = "cowbell", delta_velocity = -6 },
+  { step = 12, voice = "guiro_long", delta_velocity = -4 },
+  { step = 12, voice = "hat_closed", probability = 0.5 },
+  { step = 14, voice = "conga_mute", delta_velocity = -4 },
+  { step = 14, voice = "cowbell", delta_velocity = -10 },
+  { step = 15, voice = "cowbell", delta_velocity = -10 },
+  { step = 15, voice = "guiro_long", delta_velocity = -4 },
+]
+
+# 75 : mambo, densité 0, medium, mesure B.
+[[patterns]]
+density = 0
+tag = "mambo_medium"
+weight = 1
+hits = [
+  { step = 0, voice = "conga_low" },
+  { step = 0, voice = "conga_mute", delta_velocity = -4 },
+  { step = 0, voice = "cowbell", delta_velocity = -6 },
+  { step = 0, voice = "guiro_long", delta_velocity = -4 },
+  { step = 0, voice = "kick", probability = 0.39 },
+  { step = 2, voice = "conga_mute", delta_velocity = -4 },
+  { step = 2, voice = "cowbell", delta_velocity = -10 },
+  { step = 3, voice = "cowbell", delta_velocity = -10 },
+  { step = 3, voice = "guiro_long", delta_velocity = -4 },
+  { step = 4, voice = "conga_mute", delta_velocity = -4 },
+  { step = 4, voice = "cowbell", delta_velocity = -6 },
+  { step = 4, voice = "guiro_long", delta_velocity = -4 },
+  { step = 4, voice = "hat_closed", probability = 0.5 },
+  { step = 6, voice = "conga_mute", delta_velocity = -4 },
+  { step = 6, voice = "cowbell", delta_velocity = -10 },
+  { step = 7, voice = "cowbell", delta_velocity = -10 },
+  { step = 7, voice = "guiro_long", delta_velocity = -4 },
+  { step = 8, voice = "conga_low" },
+  { step = 8, voice = "conga_mute", delta_velocity = -4 },
+  { step = 8, voice = "cowbell", delta_velocity = -6 },
+  { step = 8, voice = "guiro_long", delta_velocity = -4 },
+  { step = 8, voice = "hat_closed", probability = 0.5 },
+  { step = 10, voice = "conga_mute", delta_velocity = -4 },
+  { step = 10, voice = "cowbell", delta_velocity = -10 },
+  { step = 11, voice = "cowbell", delta_velocity = -10 },
+  { step = 11, voice = "guiro_long", delta_velocity = -4 },
+  { step = 12, voice = "conga_mute", delta_velocity = -4 },
+  { step = 12, voice = "cowbell", delta_velocity = -6 },
+  { step = 12, voice = "guiro_long", delta_velocity = -4 },
+  { step = 12, voice = "hat_closed", probability = 0.5 },
+  { step = 14, voice = "conga_mute", delta_velocity = -4 },
+  { step = 15, voice = "cowbell", delta_velocity = -10 },
+  { step = 15, voice = "cowbell", delta_velocity = -10 },
+  { step = 15, voice = "guiro_long", delta_velocity = -4 },
+]
+
+# 76 : mambo, densité 0, dense, mesure A.
+[[patterns]]
+density = 0
+tag = "mambo_dense"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 0, voice = "conga_low" },
+  { step = 0, voice = "conga_mute", delta_velocity = -4 },
+  { step = 0, voice = "cowbell", delta_velocity = -6 },
+  { step = 0, voice = "guiro_long", delta_velocity = -4 },
+  { step = 0, voice = "kick", probability = 0.39 },
+  { step = 0, voice = "maracas", delta_velocity = -12 },
+  { step = 1, voice = "maracas", delta_velocity = -12 },
+  { step = 2, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 2, voice = "conga_mute", delta_velocity = -4 },
+  { step = 2, voice = "cowbell", delta_velocity = -10 },
+  { step = 2, voice = "maracas", delta_velocity = -12 },
+  { step = 3, voice = "cowbell", delta_velocity = -10 },
+  { step = 3, voice = "guiro_long", delta_velocity = -4 },
+  { step = 3, voice = "maracas", delta_velocity = -12 },
+  { step = 4, voice = "conga_mute", delta_velocity = -4 },
+  { step = 4, voice = "cowbell", delta_velocity = -6 },
+  { step = 4, voice = "guiro_long", delta_velocity = -4 },
+  { step = 4, voice = "hat_closed", probability = 0.5 },
+  { step = 4, voice = "maracas", delta_velocity = -12 },
+  { step = 4, voice = "timbale_low", probability = 0.5 },
+  { step = 5, voice = "maracas", delta_velocity = -12 },
+  { step = 6, voice = "conga_mute", delta_velocity = -4 },
+  { step = 6, voice = "cowbell", delta_velocity = -10 },
+  { step = 6, voice = "maracas", delta_velocity = -12 },
+  { step = 7, voice = "cowbell", delta_velocity = -10 },
+  { step = 7, voice = "guiro_long", delta_velocity = -4 },
+  { step = 7, voice = "maracas", delta_velocity = -12 },
+  { step = 8, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 8, voice = "conga_low" },
+  { step = 8, voice = "conga_mute", delta_velocity = -4 },
+  { step = 8, voice = "cowbell", delta_velocity = -6 },
+  { step = 8, voice = "guiro_long", delta_velocity = -4 },
+  { step = 8, voice = "hat_closed", probability = 0.5 },
+  { step = 8, voice = "maracas", delta_velocity = -12 },
+  { step = 9, voice = "maracas", delta_velocity = -12 },
+  { step = 10, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 10, voice = "conga_mute", delta_velocity = -4 },
+  { step = 10, voice = "cowbell", delta_velocity = -10 },
+  { step = 10, voice = "maracas", delta_velocity = -12 },
+  { step = 10, voice = "timbale_hi" },
+  { step = 11, voice = "cowbell", delta_velocity = -10 },
+  { step = 11, voice = "guiro_long", delta_velocity = -4 },
+  { step = 11, voice = "maracas", delta_velocity = -12 },
+  { step = 12, voice = "conga_mute", delta_velocity = -4 },
+  { step = 12, voice = "cowbell", delta_velocity = -6 },
+  { step = 12, voice = "guiro_long", delta_velocity = -4 },
+  { step = 12, voice = "hat_closed", probability = 0.5 },
+  { step = 12, voice = "maracas", delta_velocity = -12 },
+  { step = 12, voice = "timbale_low", probability = 0.5 },
+  { step = 13, voice = "maracas", delta_velocity = -12 },
+  { step = 14, voice = "conga_mute", delta_velocity = -4 },
+  { step = 14, voice = "cowbell", delta_velocity = -10 },
+  { step = 14, voice = "maracas", delta_velocity = -12 },
+  { step = 14, voice = "timbale_hi" },
+  { step = 15, voice = "cowbell", delta_velocity = -10 },
+  { step = 15, voice = "guiro_long", delta_velocity = -4 },
+  { step = 15, voice = "maracas", delta_velocity = -12 },
+]
+
+# 77 : mambo, densité 0, dense, mesure B.
+[[patterns]]
+density = 0
+tag = "mambo_dense"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 0, voice = "conga_low" },
+  { step = 0, voice = "conga_mute", delta_velocity = -4 },
+  { step = 0, voice = "cowbell", delta_velocity = -6 },
+  { step = 0, voice = "guiro_long", delta_velocity = -4 },
+  { step = 0, voice = "kick", probability = 0.39 },
+  { step = 0, voice = "maracas", delta_velocity = -12 },
+  { step = 1, voice = "maracas", delta_velocity = -12 },
+  { step = 2, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 2, voice = "conga_mute", delta_velocity = -4 },
+  { step = 2, voice = "cowbell", delta_velocity = -10 },
+  { step = 2, voice = "maracas", delta_velocity = -12 },
+  { step = 3, voice = "cowbell", delta_velocity = -10 },
+  { step = 3, voice = "guiro_long", delta_velocity = -4 },
+  { step = 3, voice = "maracas", delta_velocity = -12 },
+  { step = 4, voice = "conga_mute", delta_velocity = -4 },
+  { step = 4, voice = "cowbell", delta_velocity = -6 },
+  { step = 4, voice = "guiro_long", delta_velocity = -4 },
+  { step = 4, voice = "hat_closed", probability = 0.5 },
+  { step = 4, voice = "maracas", delta_velocity = -12 },
+  { step = 4, voice = "timbale_low", probability = 0.5 },
+  { step = 5, voice = "maracas", delta_velocity = -12 },
+  { step = 6, voice = "conga_mute", delta_velocity = -4 },
+  { step = 6, voice = "cowbell", delta_velocity = -10 },
+  { step = 6, voice = "maracas", delta_velocity = -12 },
+  { step = 7, voice = "cowbell", delta_velocity = -10 },
+  { step = 7, voice = "guiro_long", delta_velocity = -4 },
+  { step = 7, voice = "maracas", delta_velocity = -12 },
+  { step = 8, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 8, voice = "conga_low" },
+  { step = 8, voice = "conga_mute", delta_velocity = -4 },
+  { step = 8, voice = "cowbell", delta_velocity = -6 },
+  { step = 8, voice = "guiro_long", delta_velocity = -4 },
+  { step = 8, voice = "hat_closed", probability = 0.5 },
+  { step = 8, voice = "maracas", delta_velocity = -12 },
+  { step = 9, voice = "maracas", delta_velocity = -12 },
+  { step = 10, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 10, voice = "conga_mute", delta_velocity = -4 },
+  { step = 10, voice = "cowbell", delta_velocity = -10 },
+  { step = 10, voice = "maracas", delta_velocity = -12 },
+  { step = 10, voice = "timbale_hi" },
+  { step = 11, voice = "cowbell", delta_velocity = -10 },
+  { step = 11, voice = "guiro_long", delta_velocity = -4 },
+  { step = 11, voice = "maracas", delta_velocity = -12 },
+  { step = 12, voice = "conga_mute", delta_velocity = -4 },
+  { step = 12, voice = "cowbell", delta_velocity = -6 },
+  { step = 12, voice = "guiro_long", delta_velocity = -4 },
+  { step = 12, voice = "hat_closed", probability = 0.5 },
+  { step = 12, voice = "maracas", delta_velocity = -12 },
+  { step = 12, voice = "timbale_low", probability = 0.5 },
+  { step = 13, voice = "maracas", delta_velocity = -12 },
+  { step = 14, voice = "conga_mute", delta_velocity = -4 },
+  { step = 14, voice = "maracas", delta_velocity = -12 },
+  { step = 14, voice = "timbale_hi" },
+  { step = 15, voice = "cowbell", delta_velocity = -10 },
+  { step = 15, voice = "cowbell", delta_velocity = -10 },
+  { step = 15, voice = "guiro_long", delta_velocity = -4 },
+  { step = 15, voice = "maracas", delta_velocity = -12 },
+]
+
+# 78 : mambo, densité 1, sparse, mesure A.
+[[patterns]]
+density = 1
+tag = "mambo_sparse"
+weight = 1
+hits = [
+  { step = 0, voice = "conga_mute", delta_velocity = -4 },
+  { step = 0, voice = "cowbell", delta_velocity = -6 },
+  { step = 0, voice = "crash", probability = 0.17 },
+  { step = 0, voice = "hat_closed", probability = 0.44 },
+  { step = 0, voice = "kick", probability = 0.39 },
+  { step = 0, voice = "tom_high", probability = 0.13 },
+  { step = 2, voice = "conga_mute", delta_velocity = -4 },
+  { step = 4, voice = "conga_mute", delta_velocity = -4 },
+  { step = 4, voice = "cowbell", delta_velocity = -6 },
+  { step = 4, voice = "hat_closed", probability = 0.5 },
+  { step = 4, voice = "kick", probability = 0.24 },
+  { step = 6, voice = "conga_mute", delta_velocity = -4 },
+  { step = 6, voice = "kick", probability = 0.25 },
+  { step = 6, voice = "tom_high", probability = 0.14 },
+  { step = 8, voice = "conga_mute", delta_velocity = -4 },
+  { step = 8, voice = "cowbell", delta_velocity = -6 },
+  { step = 8, voice = "hat_closed", probability = 0.5 },
+  { step = 8, voice = "kick", probability = 0.24 },
+  { step = 10, voice = "conga_mute", delta_velocity = -4 },
+  { step = 10, voice = "tom_high", probability = 0.1 },
+  { step = 12, voice = "conga_mute", delta_velocity = -4 },
+  { step = 12, voice = "cowbell", delta_velocity = -6 },
+  { step = 12, voice = "hat_closed", probability = 0.5 },
+  { step = 12, voice = "kick", probability = 0.26 },
+  { step = 12, voice = "tom_low", probability = 0.17 },
+  { step = 14, voice = "conga_mute", delta_velocity = -4 },
+  { step = 14, voice = "tom_low", probability = 0.12 },
+]
+
+# 79 : mambo, densité 1, sparse, mesure B.
+[[patterns]]
+density = 1
+tag = "mambo_sparse"
+weight = 1
+hits = [
+  { step = 0, voice = "conga_mute", delta_velocity = -4 },
+  { step = 0, voice = "cowbell", delta_velocity = -6 },
+  { step = 0, voice = "crash", probability = 0.17 },
+  { step = 0, voice = "hat_closed", probability = 0.44 },
+  { step = 0, voice = "kick", probability = 0.39 },
+  { step = 0, voice = "tom_high", probability = 0.13 },
+  { step = 2, voice = "conga_mute", delta_velocity = -4 },
+  { step = 4, voice = "conga_mute", delta_velocity = -4 },
+  { step = 4, voice = "cowbell", delta_velocity = -6 },
+  { step = 4, voice = "hat_closed", probability = 0.5 },
+  { step = 4, voice = "kick", probability = 0.24 },
+  { step = 6, voice = "conga_mute", delta_velocity = -4 },
+  { step = 6, voice = "kick", probability = 0.25 },
+  { step = 6, voice = "tom_high", probability = 0.14 },
+  { step = 8, voice = "conga_mute", delta_velocity = -4 },
+  { step = 8, voice = "cowbell", delta_velocity = -6 },
+  { step = 8, voice = "hat_closed", probability = 0.5 },
+  { step = 8, voice = "kick", probability = 0.24 },
+  { step = 10, voice = "conga_mute", delta_velocity = -4 },
+  { step = 10, voice = "tom_high", probability = 0.1 },
+  { step = 12, voice = "conga_mute", delta_velocity = -4 },
+  { step = 12, voice = "cowbell", delta_velocity = -6 },
+  { step = 12, voice = "hat_closed", probability = 0.5 },
+  { step = 12, voice = "kick", probability = 0.26 },
+  { step = 12, voice = "tom_low", probability = 0.17 },
+  { step = 14, voice = "conga_mute", delta_velocity = -4 },
+  { step = 14, voice = "tom_low", probability = 0.12 },
+]
+
+# 80 : mambo, densité 1, medium, mesure A.
+[[patterns]]
+density = 1
+tag = "mambo_medium"
+weight = 1
+hits = [
+  { step = 0, voice = "conga_low" },
+  { step = 0, voice = "conga_mute", delta_velocity = -4 },
+  { step = 0, voice = "cowbell", delta_velocity = -6 },
+  { step = 0, voice = "crash", probability = 0.17 },
+  { step = 0, voice = "guiro_long", delta_velocity = -4 },
+  { step = 0, voice = "hat_closed", probability = 0.44 },
+  { step = 0, voice = "kick", probability = 0.39 },
+  { step = 0, voice = "tom_high", probability = 0.13 },
+  { step = 2, voice = "conga_mute", delta_velocity = -4 },
+  { step = 2, voice = "cowbell", delta_velocity = -10 },
+  { step = 3, voice = "cowbell", delta_velocity = -10 },
+  { step = 3, voice = "guiro_long", delta_velocity = -4 },
+  { step = 4, voice = "conga_mute", delta_velocity = -4 },
+  { step = 4, voice = "cowbell", delta_velocity = -6 },
+  { step = 4, voice = "guiro_long", delta_velocity = -4 },
+  { step = 4, voice = "hat_closed", probability = 0.5 },
+  { step = 4, voice = "kick", probability = 0.24 },
+  { step = 6, voice = "conga_mute", delta_velocity = -4 },
+  { step = 6, voice = "cowbell", delta_velocity = -10 },
+  { step = 6, voice = "kick", probability = 0.25 },
+  { step = 6, voice = "tom_high", probability = 0.14 },
+  { step = 7, voice = "cowbell", delta_velocity = -10 },
+  { step = 7, voice = "guiro_long", delta_velocity = -4 },
+  { step = 8, voice = "conga_low" },
+  { step = 8, voice = "conga_mute", delta_velocity = -4 },
+  { step = 8, voice = "cowbell", delta_velocity = -6 },
+  { step = 8, voice = "guiro_long", delta_velocity = -4 },
+  { step = 8, voice = "hat_closed", probability = 0.5 },
+  { step = 8, voice = "kick", probability = 0.24 },
+  { step = 10, voice = "conga_mute", delta_velocity = -4 },
+  { step = 10, voice = "cowbell", delta_velocity = -10 },
+  { step = 10, voice = "tom_high", probability = 0.1 },
+  { step = 11, voice = "cowbell", delta_velocity = -10 },
+  { step = 11, voice = "guiro_long", delta_velocity = -4 },
+  { step = 12, voice = "conga_mute", delta_velocity = -4 },
+  { step = 12, voice = "cowbell", delta_velocity = -6 },
+  { step = 12, voice = "guiro_long", delta_velocity = -4 },
+  { step = 12, voice = "hat_closed", probability = 0.5 },
+  { step = 12, voice = "kick", probability = 0.26 },
+  { step = 12, voice = "tom_low", probability = 0.17 },
+  { step = 14, voice = "conga_mute", delta_velocity = -4 },
+  { step = 14, voice = "cowbell", delta_velocity = -10 },
+  { step = 14, voice = "tom_low", probability = 0.12 },
+  { step = 15, voice = "cowbell", delta_velocity = -10 },
+  { step = 15, voice = "guiro_long", delta_velocity = -4 },
+]
+
+# 81 : mambo, densité 1, medium, mesure B.
+[[patterns]]
+density = 1
+tag = "mambo_medium"
+weight = 1
+hits = [
+  { step = 0, voice = "conga_low" },
+  { step = 0, voice = "conga_mute", delta_velocity = -4 },
+  { step = 0, voice = "cowbell", delta_velocity = -6 },
+  { step = 0, voice = "crash", probability = 0.17 },
+  { step = 0, voice = "guiro_long", delta_velocity = -4 },
+  { step = 0, voice = "hat_closed", probability = 0.44 },
+  { step = 0, voice = "kick", probability = 0.39 },
+  { step = 0, voice = "tom_high", probability = 0.13 },
+  { step = 2, voice = "conga_mute", delta_velocity = -4 },
+  { step = 2, voice = "cowbell", delta_velocity = -10 },
+  { step = 3, voice = "cowbell", delta_velocity = -10 },
+  { step = 3, voice = "guiro_long", delta_velocity = -4 },
+  { step = 4, voice = "conga_mute", delta_velocity = -4 },
+  { step = 4, voice = "cowbell", delta_velocity = -6 },
+  { step = 4, voice = "guiro_long", delta_velocity = -4 },
+  { step = 4, voice = "hat_closed", probability = 0.5 },
+  { step = 4, voice = "kick", probability = 0.24 },
+  { step = 6, voice = "conga_mute", delta_velocity = -4 },
+  { step = 6, voice = "cowbell", delta_velocity = -10 },
+  { step = 6, voice = "kick", probability = 0.25 },
+  { step = 6, voice = "tom_high", probability = 0.14 },
+  { step = 7, voice = "cowbell", delta_velocity = -10 },
+  { step = 7, voice = "guiro_long", delta_velocity = -4 },
+  { step = 8, voice = "conga_low" },
+  { step = 8, voice = "conga_mute", delta_velocity = -4 },
+  { step = 8, voice = "cowbell", delta_velocity = -6 },
+  { step = 8, voice = "guiro_long", delta_velocity = -4 },
+  { step = 8, voice = "hat_closed", probability = 0.5 },
+  { step = 8, voice = "kick", probability = 0.24 },
+  { step = 10, voice = "conga_mute", delta_velocity = -4 },
+  { step = 10, voice = "cowbell", delta_velocity = -10 },
+  { step = 10, voice = "tom_high", probability = 0.1 },
+  { step = 11, voice = "cowbell", delta_velocity = -10 },
+  { step = 11, voice = "guiro_long", delta_velocity = -4 },
+  { step = 12, voice = "conga_mute", delta_velocity = -4 },
+  { step = 12, voice = "cowbell", delta_velocity = -6 },
+  { step = 12, voice = "guiro_long", delta_velocity = -4 },
+  { step = 12, voice = "hat_closed", probability = 0.5 },
+  { step = 12, voice = "kick", probability = 0.26 },
+  { step = 12, voice = "tom_low", probability = 0.17 },
+  { step = 14, voice = "conga_mute", delta_velocity = -4 },
+  { step = 14, voice = "tom_low", probability = 0.12 },
+  { step = 15, voice = "cowbell", delta_velocity = -10 },
+  { step = 15, voice = "cowbell", delta_velocity = -10 },
+  { step = 15, voice = "guiro_long", delta_velocity = -4 },
+]
+
+# 82 : mambo, densité 1, dense, mesure A.
+[[patterns]]
+density = 1
+tag = "mambo_dense"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 0, voice = "conga_low" },
+  { step = 0, voice = "conga_mute", delta_velocity = -4 },
+  { step = 0, voice = "cowbell", delta_velocity = -6 },
+  { step = 0, voice = "crash", probability = 0.17 },
+  { step = 0, voice = "guiro_long", delta_velocity = -4 },
+  { step = 0, voice = "hat_closed", probability = 0.44 },
+  { step = 0, voice = "kick", probability = 0.39 },
+  { step = 0, voice = "maracas", delta_velocity = -12 },
+  { step = 0, voice = "tom_high", probability = 0.13 },
+  { step = 1, voice = "maracas", delta_velocity = -12 },
+  { step = 2, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 2, voice = "conga_mute", delta_velocity = -4 },
+  { step = 2, voice = "cowbell", delta_velocity = -10 },
+  { step = 2, voice = "maracas", delta_velocity = -12 },
+  { step = 3, voice = "cowbell", delta_velocity = -10 },
+  { step = 3, voice = "guiro_long", delta_velocity = -4 },
+  { step = 3, voice = "maracas", delta_velocity = -12 },
+  { step = 4, voice = "conga_mute", delta_velocity = -4 },
+  { step = 4, voice = "cowbell", delta_velocity = -6 },
+  { step = 4, voice = "guiro_long", delta_velocity = -4 },
+  { step = 4, voice = "hat_closed", probability = 0.5 },
+  { step = 4, voice = "kick", probability = 0.24 },
+  { step = 4, voice = "maracas", delta_velocity = -12 },
+  { step = 4, voice = "timbale_low", probability = 0.5 },
+  { step = 5, voice = "maracas", delta_velocity = -12 },
+  { step = 6, voice = "conga_mute", delta_velocity = -4 },
+  { step = 6, voice = "cowbell", delta_velocity = -10 },
+  { step = 6, voice = "kick", probability = 0.25 },
+  { step = 6, voice = "maracas", delta_velocity = -12 },
+  { step = 6, voice = "tom_high", probability = 0.14 },
+  { step = 7, voice = "cowbell", delta_velocity = -10 },
+  { step = 7, voice = "guiro_long", delta_velocity = -4 },
+  { step = 7, voice = "maracas", delta_velocity = -12 },
+  { step = 8, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 8, voice = "conga_low" },
+  { step = 8, voice = "conga_mute", delta_velocity = -4 },
+  { step = 8, voice = "cowbell", delta_velocity = -6 },
+  { step = 8, voice = "guiro_long", delta_velocity = -4 },
+  { step = 8, voice = "hat_closed", probability = 0.5 },
+  { step = 8, voice = "kick", probability = 0.24 },
+  { step = 8, voice = "maracas", delta_velocity = -12 },
+  { step = 9, voice = "maracas", delta_velocity = -12 },
+  { step = 10, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 10, voice = "conga_mute", delta_velocity = -4 },
+  { step = 10, voice = "cowbell", delta_velocity = -10 },
+  { step = 10, voice = "maracas", delta_velocity = -12 },
+  { step = 10, voice = "timbale_hi" },
+  { step = 10, voice = "tom_high", probability = 0.1 },
+  { step = 11, voice = "cowbell", delta_velocity = -10 },
+  { step = 11, voice = "guiro_long", delta_velocity = -4 },
+  { step = 11, voice = "maracas", delta_velocity = -12 },
+  { step = 12, voice = "conga_mute", delta_velocity = -4 },
+  { step = 12, voice = "cowbell", delta_velocity = -6 },
+  { step = 12, voice = "guiro_long", delta_velocity = -4 },
+  { step = 12, voice = "hat_closed", probability = 0.5 },
+  { step = 12, voice = "kick", probability = 0.26 },
+  { step = 12, voice = "maracas", delta_velocity = -12 },
+  { step = 12, voice = "timbale_low", probability = 0.5 },
+  { step = 12, voice = "tom_low", probability = 0.17 },
+  { step = 13, voice = "maracas", delta_velocity = -12 },
+  { step = 14, voice = "conga_mute", delta_velocity = -4 },
+  { step = 14, voice = "cowbell", delta_velocity = -10 },
+  { step = 14, voice = "maracas", delta_velocity = -12 },
+  { step = 14, voice = "timbale_hi" },
+  { step = 14, voice = "tom_low", probability = 0.12 },
+  { step = 15, voice = "cowbell", delta_velocity = -10 },
+  { step = 15, voice = "guiro_long", delta_velocity = -4 },
+  { step = 15, voice = "maracas", delta_velocity = -12 },
+]
+
+# 83 : mambo, densité 1, dense, mesure B.
+[[patterns]]
+density = 1
+tag = "mambo_dense"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 0, voice = "conga_low" },
+  { step = 0, voice = "conga_mute", delta_velocity = -4 },
+  { step = 0, voice = "cowbell", delta_velocity = -6 },
+  { step = 0, voice = "crash", probability = 0.17 },
+  { step = 0, voice = "guiro_long", delta_velocity = -4 },
+  { step = 0, voice = "hat_closed", probability = 0.44 },
+  { step = 0, voice = "kick", probability = 0.39 },
+  { step = 0, voice = "maracas", delta_velocity = -12 },
+  { step = 0, voice = "tom_high", probability = 0.13 },
+  { step = 1, voice = "maracas", delta_velocity = -12 },
+  { step = 2, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 2, voice = "conga_mute", delta_velocity = -4 },
+  { step = 2, voice = "cowbell", delta_velocity = -10 },
+  { step = 2, voice = "maracas", delta_velocity = -12 },
+  { step = 3, voice = "cowbell", delta_velocity = -10 },
+  { step = 3, voice = "guiro_long", delta_velocity = -4 },
+  { step = 3, voice = "maracas", delta_velocity = -12 },
+  { step = 4, voice = "conga_mute", delta_velocity = -4 },
+  { step = 4, voice = "cowbell", delta_velocity = -6 },
+  { step = 4, voice = "guiro_long", delta_velocity = -4 },
+  { step = 4, voice = "hat_closed", probability = 0.5 },
+  { step = 4, voice = "kick", probability = 0.24 },
+  { step = 4, voice = "maracas", delta_velocity = -12 },
+  { step = 4, voice = "timbale_low", probability = 0.5 },
+  { step = 5, voice = "maracas", delta_velocity = -12 },
+  { step = 6, voice = "conga_mute", delta_velocity = -4 },
+  { step = 6, voice = "cowbell", delta_velocity = -10 },
+  { step = 6, voice = "kick", probability = 0.25 },
+  { step = 6, voice = "maracas", delta_velocity = -12 },
+  { step = 6, voice = "tom_high", probability = 0.14 },
+  { step = 7, voice = "cowbell", delta_velocity = -10 },
+  { step = 7, voice = "guiro_long", delta_velocity = -4 },
+  { step = 7, voice = "maracas", delta_velocity = -12 },
+  { step = 8, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 8, voice = "conga_low" },
+  { step = 8, voice = "conga_mute", delta_velocity = -4 },
+  { step = 8, voice = "cowbell", delta_velocity = -6 },
+  { step = 8, voice = "guiro_long", delta_velocity = -4 },
+  { step = 8, voice = "hat_closed", probability = 0.5 },
+  { step = 8, voice = "kick", probability = 0.24 },
+  { step = 8, voice = "maracas", delta_velocity = -12 },
+  { step = 9, voice = "maracas", delta_velocity = -12 },
+  { step = 10, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 10, voice = "conga_mute", delta_velocity = -4 },
+  { step = 10, voice = "cowbell", delta_velocity = -10 },
+  { step = 10, voice = "maracas", delta_velocity = -12 },
+  { step = 10, voice = "timbale_hi" },
+  { step = 10, voice = "tom_high", probability = 0.1 },
+  { step = 11, voice = "cowbell", delta_velocity = -10 },
+  { step = 11, voice = "guiro_long", delta_velocity = -4 },
+  { step = 11, voice = "maracas", delta_velocity = -12 },
+  { step = 12, voice = "conga_mute", delta_velocity = -4 },
+  { step = 12, voice = "cowbell", delta_velocity = -6 },
+  { step = 12, voice = "guiro_long", delta_velocity = -4 },
+  { step = 12, voice = "hat_closed", probability = 0.5 },
+  { step = 12, voice = "kick", probability = 0.26 },
+  { step = 12, voice = "maracas", delta_velocity = -12 },
+  { step = 12, voice = "timbale_low", probability = 0.5 },
+  { step = 12, voice = "tom_low", probability = 0.17 },
+  { step = 13, voice = "maracas", delta_velocity = -12 },
+  { step = 14, voice = "conga_mute", delta_velocity = -4 },
+  { step = 14, voice = "maracas", delta_velocity = -12 },
+  { step = 14, voice = "timbale_hi" },
+  { step = 14, voice = "tom_low", probability = 0.12 },
+  { step = 15, voice = "cowbell", delta_velocity = -10 },
+  { step = 15, voice = "cowbell", delta_velocity = -10 },
+  { step = 15, voice = "guiro_long", delta_velocity = -4 },
+  { step = 15, voice = "maracas", delta_velocity = -12 },
+]
+
+# 84 : mambo, densité 2, sparse, mesure A.
+[[patterns]]
+density = 2
+tag = "mambo_sparse"
+weight = 1
+hits = [
+  { step = 0, voice = "conga_mute", delta_velocity = -4 },
+  { step = 0, voice = "cowbell", delta_velocity = -6 },
+  { step = 0, voice = "crash", probability = 0.17 },
+  { step = 0, voice = "hat_closed", probability = 0.44 },
+  { step = 0, voice = "kick", probability = 0.39 },
+  { step = 0, voice = "tom_high", probability = 0.13 },
+  { step = 2, voice = "conga_mute", delta_velocity = -4 },
+  { step = 2, voice = "ride", probability = 0.12 },
+  { step = 4, voice = "conga_mute", delta_velocity = -4 },
+  { step = 4, voice = "cowbell", delta_velocity = -6 },
+  { step = 4, voice = "hat_closed", probability = 0.5 },
+  { step = 4, voice = "kick", probability = 0.24 },
+  { step = 4, voice = "snare", probability = 0.24 },
+  { step = 6, voice = "conga_mute", delta_velocity = -4 },
+  { step = 6, voice = "hat_pedal", probability = 0.24 },
+  { step = 6, voice = "kick", probability = 0.25 },
+  { step = 6, voice = "tom_high", probability = 0.14 },
+  { step = 8, voice = "conga_mute", delta_velocity = -4 },
+  { step = 8, voice = "cowbell", delta_velocity = -6 },
+  { step = 8, voice = "hat_closed", probability = 0.5 },
+  { step = 8, voice = "kick", probability = 0.24 },
+  { step = 8, voice = "tom_high", probability = 0.09 },
+  { step = 10, voice = "conga_mute", delta_velocity = -4 },
+  { step = 10, voice = "tom_high", probability = 0.1 },
+  { step = 12, voice = "conga_mute", delta_velocity = -4 },
+  { step = 12, voice = "cowbell", delta_velocity = -6 },
+  { step = 12, voice = "hat_closed", probability = 0.5 },
+  { step = 12, voice = "kick", probability = 0.26 },
+  { step = 12, voice = "snare", probability = 0.23 },
+  { step = 12, voice = "tom_low", probability = 0.17 },
+  { step = 14, voice = "conga_mute", delta_velocity = -4 },
+  { step = 14, voice = "hat_closed", probability = 0.21 },
+  { step = 14, voice = "hat_pedal", probability = 0.16 },
+  { step = 14, voice = "tom_low", probability = 0.12 },
+]
+
+# 85 : mambo, densité 2, sparse, mesure B.
+[[patterns]]
+density = 2
+tag = "mambo_sparse"
+weight = 1
+hits = [
+  { step = 0, voice = "conga_mute", delta_velocity = -4 },
+  { step = 0, voice = "cowbell", delta_velocity = -6 },
+  { step = 0, voice = "crash", probability = 0.17 },
+  { step = 0, voice = "hat_closed", probability = 0.44 },
+  { step = 0, voice = "kick", probability = 0.39 },
+  { step = 0, voice = "tom_high", probability = 0.13 },
+  { step = 2, voice = "conga_mute", delta_velocity = -4 },
+  { step = 2, voice = "ride", probability = 0.12 },
+  { step = 4, voice = "conga_mute", delta_velocity = -4 },
+  { step = 4, voice = "cowbell", delta_velocity = -6 },
+  { step = 4, voice = "hat_closed", probability = 0.5 },
+  { step = 4, voice = "kick", probability = 0.24 },
+  { step = 4, voice = "snare", probability = 0.24 },
+  { step = 6, voice = "conga_mute", delta_velocity = -4 },
+  { step = 6, voice = "hat_pedal", probability = 0.24 },
+  { step = 6, voice = "kick", probability = 0.25 },
+  { step = 6, voice = "tom_high", probability = 0.14 },
+  { step = 8, voice = "conga_mute", delta_velocity = -4 },
+  { step = 8, voice = "cowbell", delta_velocity = -6 },
+  { step = 8, voice = "hat_closed", probability = 0.5 },
+  { step = 8, voice = "kick", probability = 0.24 },
+  { step = 8, voice = "tom_high", probability = 0.09 },
+  { step = 10, voice = "conga_mute", delta_velocity = -4 },
+  { step = 10, voice = "tom_high", probability = 0.1 },
+  { step = 12, voice = "conga_mute", delta_velocity = -4 },
+  { step = 12, voice = "cowbell", delta_velocity = -6 },
+  { step = 12, voice = "hat_closed", probability = 0.5 },
+  { step = 12, voice = "kick", probability = 0.26 },
+  { step = 12, voice = "snare", probability = 0.23 },
+  { step = 12, voice = "tom_low", probability = 0.17 },
+  { step = 14, voice = "conga_mute", delta_velocity = -4 },
+  { step = 14, voice = "hat_closed", probability = 0.21 },
+  { step = 14, voice = "hat_pedal", probability = 0.16 },
+  { step = 14, voice = "tom_low", probability = 0.12 },
+]
+
+# 86 : mambo, densité 2, medium, mesure A.
+[[patterns]]
+density = 2
+tag = "mambo_medium"
+weight = 1
+hits = [
+  { step = 0, voice = "conga_low" },
+  { step = 0, voice = "conga_mute", delta_velocity = -4 },
+  { step = 0, voice = "cowbell", delta_velocity = -6 },
+  { step = 0, voice = "crash", probability = 0.17 },
+  { step = 0, voice = "guiro_long", delta_velocity = -4 },
+  { step = 0, voice = "hat_closed", probability = 0.44 },
+  { step = 0, voice = "kick", probability = 0.39 },
+  { step = 0, voice = "tom_high", probability = 0.13 },
+  { step = 2, voice = "conga_mute", delta_velocity = -4 },
+  { step = 2, voice = "cowbell", delta_velocity = -10 },
+  { step = 2, voice = "ride", probability = 0.12 },
+  { step = 3, voice = "cowbell", delta_velocity = -10 },
+  { step = 3, voice = "guiro_long", delta_velocity = -4 },
+  { step = 4, voice = "conga_mute", delta_velocity = -4 },
+  { step = 4, voice = "cowbell", delta_velocity = -6 },
+  { step = 4, voice = "guiro_long", delta_velocity = -4 },
+  { step = 4, voice = "hat_closed", probability = 0.5 },
+  { step = 4, voice = "kick", probability = 0.24 },
+  { step = 4, voice = "snare", probability = 0.24 },
+  { step = 6, voice = "conga_mute", delta_velocity = -4 },
+  { step = 6, voice = "cowbell", delta_velocity = -10 },
+  { step = 6, voice = "hat_pedal", probability = 0.24 },
+  { step = 6, voice = "kick", probability = 0.25 },
+  { step = 6, voice = "tom_high", probability = 0.14 },
+  { step = 7, voice = "cowbell", delta_velocity = -10 },
+  { step = 7, voice = "guiro_long", delta_velocity = -4 },
+  { step = 8, voice = "conga_low" },
+  { step = 8, voice = "conga_mute", delta_velocity = -4 },
+  { step = 8, voice = "cowbell", delta_velocity = -6 },
+  { step = 8, voice = "guiro_long", delta_velocity = -4 },
+  { step = 8, voice = "hat_closed", probability = 0.5 },
+  { step = 8, voice = "kick", probability = 0.24 },
+  { step = 8, voice = "tom_high", probability = 0.09 },
+  { step = 10, voice = "conga_mute", delta_velocity = -4 },
+  { step = 10, voice = "cowbell", delta_velocity = -10 },
+  { step = 10, voice = "tom_high", probability = 0.1 },
+  { step = 11, voice = "cowbell", delta_velocity = -10 },
+  { step = 11, voice = "guiro_long", delta_velocity = -4 },
+  { step = 12, voice = "conga_mute", delta_velocity = -4 },
+  { step = 12, voice = "cowbell", delta_velocity = -6 },
+  { step = 12, voice = "guiro_long", delta_velocity = -4 },
+  { step = 12, voice = "hat_closed", probability = 0.5 },
+  { step = 12, voice = "kick", probability = 0.26 },
+  { step = 12, voice = "snare", probability = 0.23 },
+  { step = 12, voice = "tom_low", probability = 0.17 },
+  { step = 14, voice = "conga_mute", delta_velocity = -4 },
+  { step = 14, voice = "cowbell", delta_velocity = -10 },
+  { step = 14, voice = "hat_closed", probability = 0.21 },
+  { step = 14, voice = "hat_pedal", probability = 0.16 },
+  { step = 14, voice = "tom_low", probability = 0.12 },
+  { step = 15, voice = "cowbell", delta_velocity = -10 },
+  { step = 15, voice = "guiro_long", delta_velocity = -4 },
+]
+
+# 87 : mambo, densité 2, medium, mesure B.
+[[patterns]]
+density = 2
+tag = "mambo_medium"
+weight = 1
+hits = [
+  { step = 0, voice = "conga_low" },
+  { step = 0, voice = "conga_mute", delta_velocity = -4 },
+  { step = 0, voice = "cowbell", delta_velocity = -6 },
+  { step = 0, voice = "crash", probability = 0.17 },
+  { step = 0, voice = "guiro_long", delta_velocity = -4 },
+  { step = 0, voice = "hat_closed", probability = 0.44 },
+  { step = 0, voice = "kick", probability = 0.39 },
+  { step = 0, voice = "tom_high", probability = 0.13 },
+  { step = 2, voice = "conga_mute", delta_velocity = -4 },
+  { step = 2, voice = "cowbell", delta_velocity = -10 },
+  { step = 2, voice = "ride", probability = 0.12 },
+  { step = 3, voice = "cowbell", delta_velocity = -10 },
+  { step = 3, voice = "guiro_long", delta_velocity = -4 },
+  { step = 4, voice = "conga_mute", delta_velocity = -4 },
+  { step = 4, voice = "cowbell", delta_velocity = -6 },
+  { step = 4, voice = "guiro_long", delta_velocity = -4 },
+  { step = 4, voice = "hat_closed", probability = 0.5 },
+  { step = 4, voice = "kick", probability = 0.24 },
+  { step = 4, voice = "snare", probability = 0.24 },
+  { step = 6, voice = "conga_mute", delta_velocity = -4 },
+  { step = 6, voice = "cowbell", delta_velocity = -10 },
+  { step = 6, voice = "hat_pedal", probability = 0.24 },
+  { step = 6, voice = "kick", probability = 0.25 },
+  { step = 6, voice = "tom_high", probability = 0.14 },
+  { step = 7, voice = "cowbell", delta_velocity = -10 },
+  { step = 7, voice = "guiro_long", delta_velocity = -4 },
+  { step = 8, voice = "conga_low" },
+  { step = 8, voice = "conga_mute", delta_velocity = -4 },
+  { step = 8, voice = "cowbell", delta_velocity = -6 },
+  { step = 8, voice = "guiro_long", delta_velocity = -4 },
+  { step = 8, voice = "hat_closed", probability = 0.5 },
+  { step = 8, voice = "kick", probability = 0.24 },
+  { step = 8, voice = "tom_high", probability = 0.09 },
+  { step = 10, voice = "conga_mute", delta_velocity = -4 },
+  { step = 10, voice = "cowbell", delta_velocity = -10 },
+  { step = 10, voice = "tom_high", probability = 0.1 },
+  { step = 11, voice = "cowbell", delta_velocity = -10 },
+  { step = 11, voice = "guiro_long", delta_velocity = -4 },
+  { step = 12, voice = "conga_mute", delta_velocity = -4 },
+  { step = 12, voice = "cowbell", delta_velocity = -6 },
+  { step = 12, voice = "guiro_long", delta_velocity = -4 },
+  { step = 12, voice = "hat_closed", probability = 0.5 },
+  { step = 12, voice = "kick", probability = 0.26 },
+  { step = 12, voice = "snare", probability = 0.23 },
+  { step = 12, voice = "tom_low", probability = 0.17 },
+  { step = 14, voice = "conga_mute", delta_velocity = -4 },
+  { step = 14, voice = "hat_closed", probability = 0.21 },
+  { step = 14, voice = "hat_pedal", probability = 0.16 },
+  { step = 14, voice = "tom_low", probability = 0.12 },
+  { step = 15, voice = "cowbell", delta_velocity = -10 },
+  { step = 15, voice = "cowbell", delta_velocity = -10 },
+  { step = 15, voice = "guiro_long", delta_velocity = -4 },
+]
+
+# 88 : mambo, densité 2, dense, mesure A.
+[[patterns]]
+density = 2
+tag = "mambo_dense"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 0, voice = "conga_low" },
+  { step = 0, voice = "conga_mute", delta_velocity = -4 },
+  { step = 0, voice = "cowbell", delta_velocity = -6 },
+  { step = 0, voice = "crash", probability = 0.17 },
+  { step = 0, voice = "guiro_long", delta_velocity = -4 },
+  { step = 0, voice = "hat_closed", probability = 0.44 },
+  { step = 0, voice = "kick", probability = 0.39 },
+  { step = 0, voice = "maracas", delta_velocity = -12 },
+  { step = 0, voice = "tom_high", probability = 0.13 },
+  { step = 1, voice = "maracas", delta_velocity = -12 },
+  { step = 2, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 2, voice = "conga_mute", delta_velocity = -4 },
+  { step = 2, voice = "cowbell", delta_velocity = -10 },
+  { step = 2, voice = "maracas", delta_velocity = -12 },
+  { step = 2, voice = "ride", probability = 0.12 },
+  { step = 3, voice = "cowbell", delta_velocity = -10 },
+  { step = 3, voice = "guiro_long", delta_velocity = -4 },
+  { step = 3, voice = "maracas", delta_velocity = -12 },
+  { step = 4, voice = "conga_mute", delta_velocity = -4 },
+  { step = 4, voice = "cowbell", delta_velocity = -6 },
+  { step = 4, voice = "guiro_long", delta_velocity = -4 },
+  { step = 4, voice = "hat_closed", probability = 0.5 },
+  { step = 4, voice = "kick", probability = 0.24 },
+  { step = 4, voice = "maracas", delta_velocity = -12 },
+  { step = 4, voice = "snare", probability = 0.24 },
+  { step = 4, voice = "timbale_low", probability = 0.5 },
+  { step = 5, voice = "maracas", delta_velocity = -12 },
+  { step = 6, voice = "conga_mute", delta_velocity = -4 },
+  { step = 6, voice = "cowbell", delta_velocity = -10 },
+  { step = 6, voice = "hat_pedal", probability = 0.24 },
+  { step = 6, voice = "kick", probability = 0.25 },
+  { step = 6, voice = "maracas", delta_velocity = -12 },
+  { step = 6, voice = "tom_high", probability = 0.14 },
+  { step = 7, voice = "cowbell", delta_velocity = -10 },
+  { step = 7, voice = "guiro_long", delta_velocity = -4 },
+  { step = 7, voice = "maracas", delta_velocity = -12 },
+  { step = 8, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 8, voice = "conga_low" },
+  { step = 8, voice = "conga_mute", delta_velocity = -4 },
+  { step = 8, voice = "cowbell", delta_velocity = -6 },
+  { step = 8, voice = "guiro_long", delta_velocity = -4 },
+  { step = 8, voice = "hat_closed", probability = 0.5 },
+  { step = 8, voice = "kick", probability = 0.24 },
+  { step = 8, voice = "maracas", delta_velocity = -12 },
+  { step = 8, voice = "tom_high", probability = 0.09 },
+  { step = 9, voice = "maracas", delta_velocity = -12 },
+  { step = 10, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 10, voice = "conga_mute", delta_velocity = -4 },
+  { step = 10, voice = "cowbell", delta_velocity = -10 },
+  { step = 10, voice = "maracas", delta_velocity = -12 },
+  { step = 10, voice = "timbale_hi" },
+  { step = 10, voice = "tom_high", probability = 0.1 },
+  { step = 11, voice = "cowbell", delta_velocity = -10 },
+  { step = 11, voice = "guiro_long", delta_velocity = -4 },
+  { step = 11, voice = "maracas", delta_velocity = -12 },
+  { step = 12, voice = "conga_mute", delta_velocity = -4 },
+  { step = 12, voice = "cowbell", delta_velocity = -6 },
+  { step = 12, voice = "guiro_long", delta_velocity = -4 },
+  { step = 12, voice = "hat_closed", probability = 0.5 },
+  { step = 12, voice = "kick", probability = 0.26 },
+  { step = 12, voice = "maracas", delta_velocity = -12 },
+  { step = 12, voice = "snare", probability = 0.23 },
+  { step = 12, voice = "timbale_low", probability = 0.5 },
+  { step = 12, voice = "tom_low", probability = 0.17 },
+  { step = 13, voice = "maracas", delta_velocity = -12 },
+  { step = 14, voice = "conga_mute", delta_velocity = -4 },
+  { step = 14, voice = "cowbell", delta_velocity = -10 },
+  { step = 14, voice = "hat_closed", probability = 0.21 },
+  { step = 14, voice = "hat_pedal", probability = 0.16 },
+  { step = 14, voice = "maracas", delta_velocity = -12 },
+  { step = 14, voice = "timbale_hi" },
+  { step = 14, voice = "tom_low", probability = 0.12 },
+  { step = 15, voice = "cowbell", delta_velocity = -10 },
+  { step = 15, voice = "guiro_long", delta_velocity = -4 },
+  { step = 15, voice = "maracas", delta_velocity = -12 },
+]
+
+# 89 : mambo, densité 2, dense, mesure B.
+[[patterns]]
+density = 2
+tag = "mambo_dense"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 0, voice = "conga_low" },
+  { step = 0, voice = "conga_mute", delta_velocity = -4 },
+  { step = 0, voice = "cowbell", delta_velocity = -6 },
+  { step = 0, voice = "crash", probability = 0.17 },
+  { step = 0, voice = "guiro_long", delta_velocity = -4 },
+  { step = 0, voice = "hat_closed", probability = 0.44 },
+  { step = 0, voice = "kick", probability = 0.39 },
+  { step = 0, voice = "maracas", delta_velocity = -12 },
+  { step = 0, voice = "tom_high", probability = 0.13 },
+  { step = 1, voice = "maracas", delta_velocity = -12 },
+  { step = 2, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 2, voice = "conga_mute", delta_velocity = -4 },
+  { step = 2, voice = "cowbell", delta_velocity = -10 },
+  { step = 2, voice = "maracas", delta_velocity = -12 },
+  { step = 2, voice = "ride", probability = 0.12 },
+  { step = 3, voice = "cowbell", delta_velocity = -10 },
+  { step = 3, voice = "guiro_long", delta_velocity = -4 },
+  { step = 3, voice = "maracas", delta_velocity = -12 },
+  { step = 4, voice = "conga_mute", delta_velocity = -4 },
+  { step = 4, voice = "cowbell", delta_velocity = -6 },
+  { step = 4, voice = "guiro_long", delta_velocity = -4 },
+  { step = 4, voice = "hat_closed", probability = 0.5 },
+  { step = 4, voice = "kick", probability = 0.24 },
+  { step = 4, voice = "maracas", delta_velocity = -12 },
+  { step = 4, voice = "snare", probability = 0.24 },
+  { step = 4, voice = "timbale_low", probability = 0.5 },
+  { step = 5, voice = "maracas", delta_velocity = -12 },
+  { step = 6, voice = "conga_mute", delta_velocity = -4 },
+  { step = 6, voice = "cowbell", delta_velocity = -10 },
+  { step = 6, voice = "hat_pedal", probability = 0.24 },
+  { step = 6, voice = "kick", probability = 0.25 },
+  { step = 6, voice = "maracas", delta_velocity = -12 },
+  { step = 6, voice = "tom_high", probability = 0.14 },
+  { step = 7, voice = "cowbell", delta_velocity = -10 },
+  { step = 7, voice = "guiro_long", delta_velocity = -4 },
+  { step = 7, voice = "maracas", delta_velocity = -12 },
+  { step = 8, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 8, voice = "conga_low" },
+  { step = 8, voice = "conga_mute", delta_velocity = -4 },
+  { step = 8, voice = "cowbell", delta_velocity = -6 },
+  { step = 8, voice = "guiro_long", delta_velocity = -4 },
+  { step = 8, voice = "hat_closed", probability = 0.5 },
+  { step = 8, voice = "kick", probability = 0.24 },
+  { step = 8, voice = "maracas", delta_velocity = -12 },
+  { step = 8, voice = "tom_high", probability = 0.09 },
+  { step = 9, voice = "maracas", delta_velocity = -12 },
+  { step = 10, voice = "bongo_lo", delta_velocity = -4 },
+  { step = 10, voice = "conga_mute", delta_velocity = -4 },
+  { step = 10, voice = "cowbell", delta_velocity = -10 },
+  { step = 10, voice = "maracas", delta_velocity = -12 },
+  { step = 10, voice = "timbale_hi" },
+  { step = 10, voice = "tom_high", probability = 0.1 },
+  { step = 11, voice = "cowbell", delta_velocity = -10 },
+  { step = 11, voice = "guiro_long", delta_velocity = -4 },
+  { step = 11, voice = "maracas", delta_velocity = -12 },
+  { step = 12, voice = "conga_mute", delta_velocity = -4 },
+  { step = 12, voice = "cowbell", delta_velocity = -6 },
+  { step = 12, voice = "guiro_long", delta_velocity = -4 },
+  { step = 12, voice = "hat_closed", probability = 0.5 },
+  { step = 12, voice = "kick", probability = 0.26 },
+  { step = 12, voice = "maracas", delta_velocity = -12 },
+  { step = 12, voice = "snare", probability = 0.23 },
+  { step = 12, voice = "timbale_low", probability = 0.5 },
+  { step = 12, voice = "tom_low", probability = 0.17 },
+  { step = 13, voice = "maracas", delta_velocity = -12 },
+  { step = 14, voice = "conga_mute", delta_velocity = -4 },
+  { step = 14, voice = "hat_closed", probability = 0.21 },
+  { step = 14, voice = "hat_pedal", probability = 0.16 },
+  { step = 14, voice = "maracas", delta_velocity = -12 },
+  { step = 14, voice = "timbale_hi" },
+  { step = 14, voice = "tom_low", probability = 0.12 },
+  { step = 15, voice = "cowbell", delta_velocity = -10 },
+  { step = 15, voice = "cowbell", delta_velocity = -10 },
+  { step = 15, voice = "guiro_long", delta_velocity = -4 },
+  { step = 15, voice = "maracas", delta_velocity = -12 },
+]
+
+# 90 : songo, densité 0, sparse, mesure A.
+[[patterns]]
+density = 0
+tag = "songo_sparse"
+weight = 1
+hits = [
+  { step = 0, voice = "conga_mute", delta_velocity = -6 },
+  { step = 0, voice = "cowbell", delta_velocity = -4 },
+  { step = 0, voice = "hat_pedal", probability = 0.65 },
+  { step = 2, voice = "conga_mute", delta_velocity = -6 },
+  { step = 3, voice = "kick", probability = 0.75 },
+  { step = 4, voice = "conga_mute", delta_velocity = -6 },
+  { step = 4, voice = "hat_pedal", probability = 0.67 },
+  { step = 6, voice = "conga_mute", delta_velocity = -6 },
+  { step = 6, voice = "kick", probability = 0.75 },
+  { step = 8, voice = "conga_mute", delta_velocity = -6 },
+  { step = 8, voice = "cowbell", delta_velocity = -4 },
+  { step = 8, voice = "hat_pedal", probability = 0.65 },
+  { step = 10, voice = "conga_mute", delta_velocity = -6 },
+  { step = 11, voice = "kick", probability = 0.73 },
+  { step = 12, voice = "conga_mute", delta_velocity = -6 },
+  { step = 12, voice = "hat_pedal", probability = 0.61 },
+  { step = 14, voice = "conga_mute", delta_velocity = -6 },
+  { step = 14, voice = "kick", probability = 0.59 },
+]
+
+# 91 : songo, densité 0, sparse, mesure B.
+[[patterns]]
+density = 0
+tag = "songo_sparse"
+weight = 1
+hits = [
+  { step = 0, voice = "conga_mute", delta_velocity = -6 },
+  { step = 0, voice = "cowbell", delta_velocity = -4 },
+  { step = 0, voice = "hat_pedal", probability = 0.65 },
+  { step = 2, voice = "conga_mute", delta_velocity = -6 },
+  { step = 3, voice = "kick", probability = 0.75 },
+  { step = 4, voice = "conga_mute", delta_velocity = -6 },
+  { step = 4, voice = "hat_pedal", probability = 0.67 },
+  { step = 6, voice = "conga_mute", delta_velocity = -6 },
+  { step = 6, voice = "kick", probability = 0.75 },
+  { step = 8, voice = "conga_mute", delta_velocity = -6 },
+  { step = 8, voice = "hat_pedal", probability = 0.65 },
+  { step = 10, voice = "conga_mute", delta_velocity = -6 },
+  { step = 10, voice = "cowbell", delta_velocity = -4 },
+  { step = 11, voice = "kick", probability = 0.73 },
+  { step = 12, voice = "conga_mute", delta_velocity = -6 },
+  { step = 12, voice = "hat_pedal", probability = 0.61 },
+  { step = 14, voice = "conga_mute", delta_velocity = -6 },
+  { step = 14, voice = "kick", probability = 0.59 },
+]
+
+# 92 : songo, densité 0, medium, mesure A.
+[[patterns]]
+density = 0
+tag = "songo_medium"
+weight = 1
+hits = [
+  { step = 0, voice = "conga_low" },
+  { step = 0, voice = "conga_mute", delta_velocity = -6 },
+  { step = 0, voice = "cowbell", delta_velocity = -4 },
+  { step = 0, voice = "guiro_long", delta_velocity = -4 },
+  { step = 0, voice = "hat_pedal", probability = 0.65 },
+  { step = 2, voice = "conga_mute", delta_velocity = -6 },
+  { step = 3, voice = "guiro_long", delta_velocity = -4 },
+  { step = 3, voice = "kick", probability = 0.75 },
+  { step = 4, voice = "conga_mute", delta_velocity = -6 },
+  { step = 4, voice = "guiro_long", delta_velocity = -4 },
+  { step = 4, voice = "hat_pedal", probability = 0.67 },
+  { step = 6, voice = "conga_mute", delta_velocity = -6 },
+  { step = 6, voice = "kick", probability = 0.75 },
+  { step = 7, voice = "guiro_long", delta_velocity = -4 },
+  { step = 8, voice = "conga_low" },
+  { step = 8, voice = "conga_mute", delta_velocity = -6 },
+  { step = 8, voice = "cowbell", delta_velocity = -4 },
+  { step = 8, voice = "guiro_long", delta_velocity = -4 },
+  { step = 8, voice = "hat_pedal", probability = 0.65 },
+  { step = 10, voice = "conga_mute", delta_velocity = -6 },
+  { step = 11, voice = "guiro_long", delta_velocity = -4 },
+  { step = 11, voice = "kick", probability = 0.73 },
+  { step = 12, voice = "conga_mute", delta_velocity = -6 },
+  { step = 12, voice = "guiro_long", delta_velocity = -4 },
+  { step = 12, voice = "hat_pedal", probability = 0.61 },
+  { step = 14, voice = "conga_mute", delta_velocity = -6 },
+  { step = 14, voice = "kick", probability = 0.59 },
+  { step = 15, voice = "guiro_long", delta_velocity = -4 },
+]
+
+# 93 : songo, densité 0, medium, mesure B.
+[[patterns]]
+density = 0
+tag = "songo_medium"
+weight = 1
+hits = [
+  { step = 0, voice = "conga_low" },
+  { step = 0, voice = "conga_mute", delta_velocity = -6 },
+  { step = 0, voice = "cowbell", delta_velocity = -4 },
+  { step = 0, voice = "guiro_long", delta_velocity = -4 },
+  { step = 0, voice = "hat_pedal", probability = 0.65 },
+  { step = 2, voice = "conga_mute", delta_velocity = -6 },
+  { step = 3, voice = "guiro_long", delta_velocity = -4 },
+  { step = 3, voice = "kick", probability = 0.75 },
+  { step = 4, voice = "conga_mute", delta_velocity = -6 },
+  { step = 4, voice = "guiro_long", delta_velocity = -4 },
+  { step = 4, voice = "hat_pedal", probability = 0.67 },
+  { step = 6, voice = "conga_mute", delta_velocity = -6 },
+  { step = 6, voice = "kick", probability = 0.75 },
+  { step = 7, voice = "guiro_long", delta_velocity = -4 },
+  { step = 8, voice = "conga_low" },
+  { step = 8, voice = "conga_mute", delta_velocity = -6 },
+  { step = 8, voice = "guiro_long", delta_velocity = -4 },
+  { step = 8, voice = "hat_pedal", probability = 0.65 },
+  { step = 10, voice = "conga_mute", delta_velocity = -6 },
+  { step = 10, voice = "cowbell", delta_velocity = -4 },
+  { step = 11, voice = "guiro_long", delta_velocity = -4 },
+  { step = 11, voice = "kick", probability = 0.73 },
+  { step = 12, voice = "conga_mute", delta_velocity = -6 },
+  { step = 12, voice = "guiro_long", delta_velocity = -4 },
+  { step = 12, voice = "hat_pedal", probability = 0.61 },
+  { step = 14, voice = "conga_mute", delta_velocity = -6 },
+  { step = 14, voice = "kick", probability = 0.59 },
+  { step = 15, voice = "guiro_long", delta_velocity = -4 },
+]
+
+# 94 : songo, densité 0, dense, mesure A.
+[[patterns]]
+density = 0
+tag = "songo_dense"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 0, voice = "conga_low" },
+  { step = 0, voice = "conga_mute", delta_velocity = -6 },
+  { step = 0, voice = "cowbell", delta_velocity = -4 },
+  { step = 0, voice = "guiro_long", delta_velocity = -4 },
+  { step = 0, voice = "hat_pedal", probability = 0.65 },
+  { step = 2, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 2, voice = "conga_mute", delta_velocity = -6 },
+  { step = 2, voice = "maracas", delta_velocity = -10 },
+  { step = 3, voice = "guiro_long", delta_velocity = -4 },
+  { step = 3, voice = "kick", probability = 0.75 },
+  { step = 4, voice = "conga_mute", delta_velocity = -6 },
+  { step = 4, voice = "guiro_long", delta_velocity = -4 },
+  { step = 4, voice = "hat_pedal", probability = 0.67 },
+  { step = 6, voice = "conga_mute", delta_velocity = -6 },
+  { step = 6, voice = "kick", probability = 0.75 },
+  { step = 6, voice = "maracas", delta_velocity = -10 },
+  { step = 6, voice = "timbale_hi", delta_velocity = -2 },
+  { step = 7, voice = "guiro_long", delta_velocity = -4 },
+  { step = 8, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 8, voice = "conga_low" },
+  { step = 8, voice = "conga_mute", delta_velocity = -6 },
+  { step = 8, voice = "cowbell", delta_velocity = -4 },
+  { step = 8, voice = "guiro_long", delta_velocity = -4 },
+  { step = 8, voice = "hat_pedal", probability = 0.65 },
+  { step = 10, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 10, voice = "conga_mute", delta_velocity = -6 },
+  { step = 10, voice = "maracas", delta_velocity = -10 },
+  { step = 10, voice = "timbale_hi", delta_velocity = -2 },
+  { step = 11, voice = "guiro_long", delta_velocity = -4 },
+  { step = 11, voice = "kick", probability = 0.73 },
+  { step = 12, voice = "conga_mute", delta_velocity = -6 },
+  { step = 12, voice = "guiro_long", delta_velocity = -4 },
+  { step = 12, voice = "hat_pedal", probability = 0.61 },
+  { step = 12, voice = "timbale_hi", delta_velocity = -2 },
+  { step = 14, voice = "conga_mute", delta_velocity = -6 },
+  { step = 14, voice = "kick", probability = 0.59 },
+  { step = 14, voice = "maracas", delta_velocity = -10 },
+  { step = 14, voice = "timbale_hi", delta_velocity = -2 },
+  { step = 15, voice = "guiro_long", delta_velocity = -4 },
+]
+
+# 95 : songo, densité 0, dense, mesure B.
+[[patterns]]
+density = 0
+tag = "songo_dense"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 0, voice = "conga_low" },
+  { step = 0, voice = "conga_mute", delta_velocity = -6 },
+  { step = 0, voice = "cowbell", delta_velocity = -4 },
+  { step = 0, voice = "guiro_long", delta_velocity = -4 },
+  { step = 0, voice = "hat_pedal", probability = 0.65 },
+  { step = 2, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 2, voice = "conga_mute", delta_velocity = -6 },
+  { step = 2, voice = "maracas", delta_velocity = -10 },
+  { step = 3, voice = "guiro_long", delta_velocity = -4 },
+  { step = 3, voice = "kick", probability = 0.75 },
+  { step = 4, voice = "conga_mute", delta_velocity = -6 },
+  { step = 4, voice = "guiro_long", delta_velocity = -4 },
+  { step = 4, voice = "hat_pedal", probability = 0.67 },
+  { step = 6, voice = "conga_mute", delta_velocity = -6 },
+  { step = 6, voice = "kick", probability = 0.75 },
+  { step = 6, voice = "maracas", delta_velocity = -10 },
+  { step = 6, voice = "timbale_hi", delta_velocity = -2 },
+  { step = 7, voice = "guiro_long", delta_velocity = -4 },
+  { step = 8, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 8, voice = "conga_low" },
+  { step = 8, voice = "conga_mute", delta_velocity = -6 },
+  { step = 8, voice = "guiro_long", delta_velocity = -4 },
+  { step = 8, voice = "hat_pedal", probability = 0.65 },
+  { step = 10, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 10, voice = "conga_mute", delta_velocity = -6 },
+  { step = 10, voice = "cowbell", delta_velocity = -4 },
+  { step = 10, voice = "maracas", delta_velocity = -10 },
+  { step = 10, voice = "timbale_hi", delta_velocity = -2 },
+  { step = 11, voice = "guiro_long", delta_velocity = -4 },
+  { step = 11, voice = "kick", probability = 0.73 },
+  { step = 12, voice = "conga_mute", delta_velocity = -6 },
+  { step = 12, voice = "guiro_long", delta_velocity = -4 },
+  { step = 12, voice = "hat_pedal", probability = 0.61 },
+  { step = 12, voice = "timbale_hi", delta_velocity = -2 },
+  { step = 14, voice = "conga_mute", delta_velocity = -6 },
+  { step = 14, voice = "kick", probability = 0.59 },
+  { step = 14, voice = "maracas", delta_velocity = -10 },
+  { step = 14, voice = "timbale_hi", delta_velocity = -2 },
+  { step = 15, voice = "guiro_long", delta_velocity = -4 },
+]
+
+# 96 : songo, densité 1, sparse, mesure A.
+[[patterns]]
+density = 1
+tag = "songo_sparse"
+weight = 1
+hits = [
+  { step = 0, voice = "conga_mute", delta_velocity = -6 },
+  { step = 0, voice = "cowbell", delta_velocity = -4 },
+  { step = 0, voice = "hat_pedal", probability = 0.65 },
+  { step = 0, voice = "kick", probability = 0.29 },
+  { step = 0, voice = "ride", probability = 0.21 },
+  { step = 0, voice = "ride_bell", probability = 0.19 },
+  { step = 1, voice = "snare", probability = 0.35 },
+  { step = 2, voice = "conga_mute", delta_velocity = -6 },
+  { step = 2, voice = "hat_pedal", probability = 0.3 },
+  { step = 2, voice = "ride", probability = 0.23 },
+  { step = 2, voice = "snare", probability = 0.35 },
+  { step = 3, voice = "kick", probability = 0.75 },
+  { step = 3, voice = "snare", probability = 0.68 },
+  { step = 4, voice = "conga_mute", delta_velocity = -6 },
+  { step = 4, voice = "hat_pedal", probability = 0.67 },
+  { step = 4, voice = "ride", probability = 0.22 },
+  { step = 4, voice = "ride_bell", probability = 0.27 },
+  { step = 5, voice = "snare", probability = 0.66 },
+  { step = 6, voice = "conga_mute", delta_velocity = -6 },
+  { step = 6, voice = "kick", probability = 0.75 },
+  { step = 6, voice = "ride", probability = 0.35 },
+  { step = 6, voice = "snare", probability = 0.32 },
+  { step = 7, voice = "snare", probability = 0.59 },
+  { step = 8, voice = "conga_mute", delta_velocity = -6 },
+  { step = 8, voice = "cowbell", delta_velocity = -4 },
+  { step = 8, voice = "hat_pedal", probability = 0.65 },
+  { step = 8, voice = "kick", probability = 0.22 },
+  { step = 8, voice = "ride", probability = 0.25 },
+  { step = 8, voice = "ride_bell", probability = 0.2 },
+  { step = 9, voice = "snare", probability = 0.58 },
+  { step = 10, voice = "conga_mute", delta_velocity = -6 },
+  { step = 10, voice = "hat_pedal", probability = 0.31 },
+  { step = 10, voice = "ride", probability = 0.31 },
+  { step = 10, voice = "snare", probability = 0.34 },
+  { step = 11, voice = "kick", probability = 0.73 },
+  { step = 11, voice = "snare", probability = 0.54 },
+  { step = 12, voice = "conga_mute", delta_velocity = -6 },
+  { step = 12, voice = "hat_pedal", probability = 0.61 },
+  { step = 12, voice = "ride_bell", probability = 0.19 },
+  { step = 13, voice = "snare", probability = 0.62 },
+  { step = 14, voice = "conga_mute", delta_velocity = -6 },
+  { step = 14, voice = "kick", probability = 0.59 },
+  { step = 14, voice = "ride", probability = 0.2 },
+  { step = 14, voice = "tom_low", probability = 0.22 },
+  { step = 15, voice = "snare", probability = 0.46 },
+  { step = 15, voice = "tom_low", probability = 0.19 },
+]
+
+# 97 : songo, densité 1, sparse, mesure B.
+[[patterns]]
+density = 1
+tag = "songo_sparse"
+weight = 1
+hits = [
+  { step = 0, voice = "conga_mute", delta_velocity = -6 },
+  { step = 0, voice = "cowbell", delta_velocity = -4 },
+  { step = 0, voice = "hat_pedal", probability = 0.65 },
+  { step = 0, voice = "kick", probability = 0.29 },
+  { step = 0, voice = "ride", probability = 0.21 },
+  { step = 0, voice = "ride_bell", probability = 0.19 },
+  { step = 1, voice = "snare", probability = 0.35 },
+  { step = 2, voice = "conga_mute", delta_velocity = -6 },
+  { step = 2, voice = "hat_pedal", probability = 0.3 },
+  { step = 2, voice = "ride", probability = 0.23 },
+  { step = 2, voice = "snare", probability = 0.35 },
+  { step = 3, voice = "kick", probability = 0.75 },
+  { step = 3, voice = "snare", probability = 0.68 },
+  { step = 4, voice = "conga_mute", delta_velocity = -6 },
+  { step = 4, voice = "hat_pedal", probability = 0.67 },
+  { step = 4, voice = "ride", probability = 0.22 },
+  { step = 4, voice = "ride_bell", probability = 0.27 },
+  { step = 5, voice = "snare", probability = 0.66 },
+  { step = 6, voice = "conga_mute", delta_velocity = -6 },
+  { step = 6, voice = "kick", probability = 0.75 },
+  { step = 6, voice = "ride", probability = 0.35 },
+  { step = 6, voice = "snare", probability = 0.32 },
+  { step = 7, voice = "snare", probability = 0.59 },
+  { step = 8, voice = "conga_mute", delta_velocity = -6 },
+  { step = 8, voice = "hat_pedal", probability = 0.65 },
+  { step = 8, voice = "kick", probability = 0.22 },
+  { step = 8, voice = "ride", probability = 0.25 },
+  { step = 8, voice = "ride_bell", probability = 0.2 },
+  { step = 9, voice = "snare", probability = 0.58 },
+  { step = 10, voice = "conga_mute", delta_velocity = -6 },
+  { step = 10, voice = "cowbell", delta_velocity = -4 },
+  { step = 10, voice = "hat_pedal", probability = 0.31 },
+  { step = 10, voice = "ride", probability = 0.31 },
+  { step = 10, voice = "snare", probability = 0.34 },
+  { step = 11, voice = "kick", probability = 0.73 },
+  { step = 11, voice = "snare", probability = 0.54 },
+  { step = 12, voice = "conga_mute", delta_velocity = -6 },
+  { step = 12, voice = "hat_pedal", probability = 0.61 },
+  { step = 12, voice = "ride_bell", probability = 0.19 },
+  { step = 13, voice = "snare", probability = 0.62 },
+  { step = 14, voice = "conga_mute", delta_velocity = -6 },
+  { step = 14, voice = "kick", probability = 0.59 },
+  { step = 14, voice = "ride", probability = 0.2 },
+  { step = 14, voice = "tom_low", probability = 0.22 },
+  { step = 15, voice = "snare", probability = 0.46 },
+  { step = 15, voice = "tom_low", probability = 0.19 },
+]
+
+# 98 : songo, densité 1, medium, mesure A.
+[[patterns]]
+density = 1
+tag = "songo_medium"
+weight = 1
+hits = [
+  { step = 0, voice = "conga_low" },
+  { step = 0, voice = "conga_mute", delta_velocity = -6 },
+  { step = 0, voice = "cowbell", delta_velocity = -4 },
+  { step = 0, voice = "guiro_long", delta_velocity = -4 },
+  { step = 0, voice = "hat_pedal", probability = 0.65 },
+  { step = 0, voice = "kick", probability = 0.29 },
+  { step = 0, voice = "ride", probability = 0.21 },
+  { step = 0, voice = "ride_bell", probability = 0.19 },
+  { step = 1, voice = "snare", probability = 0.35 },
+  { step = 2, voice = "conga_mute", delta_velocity = -6 },
+  { step = 2, voice = "hat_pedal", probability = 0.3 },
+  { step = 2, voice = "ride", probability = 0.23 },
+  { step = 2, voice = "snare", probability = 0.35 },
+  { step = 3, voice = "guiro_long", delta_velocity = -4 },
+  { step = 3, voice = "kick", probability = 0.75 },
+  { step = 3, voice = "snare", probability = 0.68 },
+  { step = 4, voice = "conga_mute", delta_velocity = -6 },
+  { step = 4, voice = "guiro_long", delta_velocity = -4 },
+  { step = 4, voice = "hat_pedal", probability = 0.67 },
+  { step = 4, voice = "ride", probability = 0.22 },
+  { step = 4, voice = "ride_bell", probability = 0.27 },
+  { step = 5, voice = "snare", probability = 0.66 },
+  { step = 6, voice = "conga_mute", delta_velocity = -6 },
+  { step = 6, voice = "kick", probability = 0.75 },
+  { step = 6, voice = "ride", probability = 0.35 },
+  { step = 6, voice = "snare", probability = 0.32 },
+  { step = 7, voice = "guiro_long", delta_velocity = -4 },
+  { step = 7, voice = "snare", probability = 0.59 },
+  { step = 8, voice = "conga_low" },
+  { step = 8, voice = "conga_mute", delta_velocity = -6 },
+  { step = 8, voice = "cowbell", delta_velocity = -4 },
+  { step = 8, voice = "guiro_long", delta_velocity = -4 },
+  { step = 8, voice = "hat_pedal", probability = 0.65 },
+  { step = 8, voice = "kick", probability = 0.22 },
+  { step = 8, voice = "ride", probability = 0.25 },
+  { step = 8, voice = "ride_bell", probability = 0.2 },
+  { step = 9, voice = "snare", probability = 0.58 },
+  { step = 10, voice = "conga_mute", delta_velocity = -6 },
+  { step = 10, voice = "hat_pedal", probability = 0.31 },
+  { step = 10, voice = "ride", probability = 0.31 },
+  { step = 10, voice = "snare", probability = 0.34 },
+  { step = 11, voice = "guiro_long", delta_velocity = -4 },
+  { step = 11, voice = "kick", probability = 0.73 },
+  { step = 11, voice = "snare", probability = 0.54 },
+  { step = 12, voice = "conga_mute", delta_velocity = -6 },
+  { step = 12, voice = "guiro_long", delta_velocity = -4 },
+  { step = 12, voice = "hat_pedal", probability = 0.61 },
+  { step = 12, voice = "ride_bell", probability = 0.19 },
+  { step = 13, voice = "snare", probability = 0.62 },
+  { step = 14, voice = "conga_mute", delta_velocity = -6 },
+  { step = 14, voice = "kick", probability = 0.59 },
+  { step = 14, voice = "ride", probability = 0.2 },
+  { step = 14, voice = "tom_low", probability = 0.22 },
+  { step = 15, voice = "guiro_long", delta_velocity = -4 },
+  { step = 15, voice = "snare", probability = 0.46 },
+  { step = 15, voice = "tom_low", probability = 0.19 },
+]
+
+# 99 : songo, densité 1, medium, mesure B.
+[[patterns]]
+density = 1
+tag = "songo_medium"
+weight = 1
+hits = [
+  { step = 0, voice = "conga_low" },
+  { step = 0, voice = "conga_mute", delta_velocity = -6 },
+  { step = 0, voice = "cowbell", delta_velocity = -4 },
+  { step = 0, voice = "guiro_long", delta_velocity = -4 },
+  { step = 0, voice = "hat_pedal", probability = 0.65 },
+  { step = 0, voice = "kick", probability = 0.29 },
+  { step = 0, voice = "ride", probability = 0.21 },
+  { step = 0, voice = "ride_bell", probability = 0.19 },
+  { step = 1, voice = "snare", probability = 0.35 },
+  { step = 2, voice = "conga_mute", delta_velocity = -6 },
+  { step = 2, voice = "hat_pedal", probability = 0.3 },
+  { step = 2, voice = "ride", probability = 0.23 },
+  { step = 2, voice = "snare", probability = 0.35 },
+  { step = 3, voice = "guiro_long", delta_velocity = -4 },
+  { step = 3, voice = "kick", probability = 0.75 },
+  { step = 3, voice = "snare", probability = 0.68 },
+  { step = 4, voice = "conga_mute", delta_velocity = -6 },
+  { step = 4, voice = "guiro_long", delta_velocity = -4 },
+  { step = 4, voice = "hat_pedal", probability = 0.67 },
+  { step = 4, voice = "ride", probability = 0.22 },
+  { step = 4, voice = "ride_bell", probability = 0.27 },
+  { step = 5, voice = "snare", probability = 0.66 },
+  { step = 6, voice = "conga_mute", delta_velocity = -6 },
+  { step = 6, voice = "kick", probability = 0.75 },
+  { step = 6, voice = "ride", probability = 0.35 },
+  { step = 6, voice = "snare", probability = 0.32 },
+  { step = 7, voice = "guiro_long", delta_velocity = -4 },
+  { step = 7, voice = "snare", probability = 0.59 },
+  { step = 8, voice = "conga_low" },
+  { step = 8, voice = "conga_mute", delta_velocity = -6 },
+  { step = 8, voice = "guiro_long", delta_velocity = -4 },
+  { step = 8, voice = "hat_pedal", probability = 0.65 },
+  { step = 8, voice = "kick", probability = 0.22 },
+  { step = 8, voice = "ride", probability = 0.25 },
+  { step = 8, voice = "ride_bell", probability = 0.2 },
+  { step = 9, voice = "snare", probability = 0.58 },
+  { step = 10, voice = "conga_mute", delta_velocity = -6 },
+  { step = 10, voice = "cowbell", delta_velocity = -4 },
+  { step = 10, voice = "hat_pedal", probability = 0.31 },
+  { step = 10, voice = "ride", probability = 0.31 },
+  { step = 10, voice = "snare", probability = 0.34 },
+  { step = 11, voice = "guiro_long", delta_velocity = -4 },
+  { step = 11, voice = "kick", probability = 0.73 },
+  { step = 11, voice = "snare", probability = 0.54 },
+  { step = 12, voice = "conga_mute", delta_velocity = -6 },
+  { step = 12, voice = "guiro_long", delta_velocity = -4 },
+  { step = 12, voice = "hat_pedal", probability = 0.61 },
+  { step = 12, voice = "ride_bell", probability = 0.19 },
+  { step = 13, voice = "snare", probability = 0.62 },
+  { step = 14, voice = "conga_mute", delta_velocity = -6 },
+  { step = 14, voice = "kick", probability = 0.59 },
+  { step = 14, voice = "ride", probability = 0.2 },
+  { step = 14, voice = "tom_low", probability = 0.22 },
+  { step = 15, voice = "guiro_long", delta_velocity = -4 },
+  { step = 15, voice = "snare", probability = 0.46 },
+  { step = 15, voice = "tom_low", probability = 0.19 },
+]
+
+# 100 : songo, densité 1, dense, mesure A.
+[[patterns]]
+density = 1
+tag = "songo_dense"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 0, voice = "conga_low" },
+  { step = 0, voice = "conga_mute", delta_velocity = -6 },
+  { step = 0, voice = "cowbell", delta_velocity = -4 },
+  { step = 0, voice = "guiro_long", delta_velocity = -4 },
+  { step = 0, voice = "hat_pedal", probability = 0.65 },
+  { step = 0, voice = "kick", probability = 0.29 },
+  { step = 0, voice = "ride", probability = 0.21 },
+  { step = 0, voice = "ride_bell", probability = 0.19 },
+  { step = 1, voice = "snare", probability = 0.35 },
+  { step = 2, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 2, voice = "conga_mute", delta_velocity = -6 },
+  { step = 2, voice = "hat_pedal", probability = 0.3 },
+  { step = 2, voice = "maracas", delta_velocity = -10 },
+  { step = 2, voice = "ride", probability = 0.23 },
+  { step = 2, voice = "snare", probability = 0.35 },
+  { step = 3, voice = "guiro_long", delta_velocity = -4 },
+  { step = 3, voice = "kick", probability = 0.75 },
+  { step = 3, voice = "snare", probability = 0.68 },
+  { step = 4, voice = "conga_mute", delta_velocity = -6 },
+  { step = 4, voice = "guiro_long", delta_velocity = -4 },
+  { step = 4, voice = "hat_pedal", probability = 0.67 },
+  { step = 4, voice = "ride", probability = 0.22 },
+  { step = 4, voice = "ride_bell", probability = 0.27 },
+  { step = 5, voice = "snare", probability = 0.66 },
+  { step = 6, voice = "conga_mute", delta_velocity = -6 },
+  { step = 6, voice = "kick", probability = 0.75 },
+  { step = 6, voice = "maracas", delta_velocity = -10 },
+  { step = 6, voice = "ride", probability = 0.35 },
+  { step = 6, voice = "snare", probability = 0.32 },
+  { step = 6, voice = "timbale_hi", delta_velocity = -2 },
+  { step = 7, voice = "guiro_long", delta_velocity = -4 },
+  { step = 7, voice = "snare", probability = 0.59 },
+  { step = 8, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 8, voice = "conga_low" },
+  { step = 8, voice = "conga_mute", delta_velocity = -6 },
+  { step = 8, voice = "cowbell", delta_velocity = -4 },
+  { step = 8, voice = "guiro_long", delta_velocity = -4 },
+  { step = 8, voice = "hat_pedal", probability = 0.65 },
+  { step = 8, voice = "kick", probability = 0.22 },
+  { step = 8, voice = "ride", probability = 0.25 },
+  { step = 8, voice = "ride_bell", probability = 0.2 },
+  { step = 9, voice = "snare", probability = 0.58 },
+  { step = 10, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 10, voice = "conga_mute", delta_velocity = -6 },
+  { step = 10, voice = "hat_pedal", probability = 0.31 },
+  { step = 10, voice = "maracas", delta_velocity = -10 },
+  { step = 10, voice = "ride", probability = 0.31 },
+  { step = 10, voice = "snare", probability = 0.34 },
+  { step = 10, voice = "timbale_hi", delta_velocity = -2 },
+  { step = 11, voice = "guiro_long", delta_velocity = -4 },
+  { step = 11, voice = "kick", probability = 0.73 },
+  { step = 11, voice = "snare", probability = 0.54 },
+  { step = 12, voice = "conga_mute", delta_velocity = -6 },
+  { step = 12, voice = "guiro_long", delta_velocity = -4 },
+  { step = 12, voice = "hat_pedal", probability = 0.61 },
+  { step = 12, voice = "ride_bell", probability = 0.19 },
+  { step = 12, voice = "timbale_hi", delta_velocity = -2 },
+  { step = 13, voice = "snare", probability = 0.62 },
+  { step = 14, voice = "conga_mute", delta_velocity = -6 },
+  { step = 14, voice = "kick", probability = 0.59 },
+  { step = 14, voice = "maracas", delta_velocity = -10 },
+  { step = 14, voice = "ride", probability = 0.2 },
+  { step = 14, voice = "timbale_hi", delta_velocity = -2 },
+  { step = 14, voice = "tom_low", probability = 0.22 },
+  { step = 15, voice = "guiro_long", delta_velocity = -4 },
+  { step = 15, voice = "snare", probability = 0.46 },
+  { step = 15, voice = "tom_low", probability = 0.19 },
+]
+
+# 101 : songo, densité 1, dense, mesure B.
+[[patterns]]
+density = 1
+tag = "songo_dense"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 0, voice = "conga_low" },
+  { step = 0, voice = "conga_mute", delta_velocity = -6 },
+  { step = 0, voice = "cowbell", delta_velocity = -4 },
+  { step = 0, voice = "guiro_long", delta_velocity = -4 },
+  { step = 0, voice = "hat_pedal", probability = 0.65 },
+  { step = 0, voice = "kick", probability = 0.29 },
+  { step = 0, voice = "ride", probability = 0.21 },
+  { step = 0, voice = "ride_bell", probability = 0.19 },
+  { step = 1, voice = "snare", probability = 0.35 },
+  { step = 2, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 2, voice = "conga_mute", delta_velocity = -6 },
+  { step = 2, voice = "hat_pedal", probability = 0.3 },
+  { step = 2, voice = "maracas", delta_velocity = -10 },
+  { step = 2, voice = "ride", probability = 0.23 },
+  { step = 2, voice = "snare", probability = 0.35 },
+  { step = 3, voice = "guiro_long", delta_velocity = -4 },
+  { step = 3, voice = "kick", probability = 0.75 },
+  { step = 3, voice = "snare", probability = 0.68 },
+  { step = 4, voice = "conga_mute", delta_velocity = -6 },
+  { step = 4, voice = "guiro_long", delta_velocity = -4 },
+  { step = 4, voice = "hat_pedal", probability = 0.67 },
+  { step = 4, voice = "ride", probability = 0.22 },
+  { step = 4, voice = "ride_bell", probability = 0.27 },
+  { step = 5, voice = "snare", probability = 0.66 },
+  { step = 6, voice = "conga_mute", delta_velocity = -6 },
+  { step = 6, voice = "kick", probability = 0.75 },
+  { step = 6, voice = "maracas", delta_velocity = -10 },
+  { step = 6, voice = "ride", probability = 0.35 },
+  { step = 6, voice = "snare", probability = 0.32 },
+  { step = 6, voice = "timbale_hi", delta_velocity = -2 },
+  { step = 7, voice = "guiro_long", delta_velocity = -4 },
+  { step = 7, voice = "snare", probability = 0.59 },
+  { step = 8, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 8, voice = "conga_low" },
+  { step = 8, voice = "conga_mute", delta_velocity = -6 },
+  { step = 8, voice = "guiro_long", delta_velocity = -4 },
+  { step = 8, voice = "hat_pedal", probability = 0.65 },
+  { step = 8, voice = "kick", probability = 0.22 },
+  { step = 8, voice = "ride", probability = 0.25 },
+  { step = 8, voice = "ride_bell", probability = 0.2 },
+  { step = 9, voice = "snare", probability = 0.58 },
+  { step = 10, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 10, voice = "conga_mute", delta_velocity = -6 },
+  { step = 10, voice = "cowbell", delta_velocity = -4 },
+  { step = 10, voice = "hat_pedal", probability = 0.31 },
+  { step = 10, voice = "maracas", delta_velocity = -10 },
+  { step = 10, voice = "ride", probability = 0.31 },
+  { step = 10, voice = "snare", probability = 0.34 },
+  { step = 10, voice = "timbale_hi", delta_velocity = -2 },
+  { step = 11, voice = "guiro_long", delta_velocity = -4 },
+  { step = 11, voice = "kick", probability = 0.73 },
+  { step = 11, voice = "snare", probability = 0.54 },
+  { step = 12, voice = "conga_mute", delta_velocity = -6 },
+  { step = 12, voice = "guiro_long", delta_velocity = -4 },
+  { step = 12, voice = "hat_pedal", probability = 0.61 },
+  { step = 12, voice = "ride_bell", probability = 0.19 },
+  { step = 12, voice = "timbale_hi", delta_velocity = -2 },
+  { step = 13, voice = "snare", probability = 0.62 },
+  { step = 14, voice = "conga_mute", delta_velocity = -6 },
+  { step = 14, voice = "kick", probability = 0.59 },
+  { step = 14, voice = "maracas", delta_velocity = -10 },
+  { step = 14, voice = "ride", probability = 0.2 },
+  { step = 14, voice = "timbale_hi", delta_velocity = -2 },
+  { step = 14, voice = "tom_low", probability = 0.22 },
+  { step = 15, voice = "guiro_long", delta_velocity = -4 },
+  { step = 15, voice = "snare", probability = 0.46 },
+  { step = 15, voice = "tom_low", probability = 0.19 },
+]
+
+# 102 : songo, densité 2, sparse, mesure A.
+[[patterns]]
+density = 2
+tag = "songo_sparse"
+weight = 1
+hits = [
+  { step = 0, voice = "conga_mute", delta_velocity = -6 },
+  { step = 0, voice = "cowbell", delta_velocity = -4 },
+  { step = 0, voice = "hat_open", probability = 0.07 },
+  { step = 0, voice = "hat_pedal", probability = 0.65 },
+  { step = 0, voice = "kick", probability = 0.29 },
+  { step = 0, voice = "ride", probability = 0.21 },
+  { step = 0, voice = "ride_bell", probability = 0.19 },
+  { step = 0, voice = "snare", probability = 0.22 },
+  { step = 0, voice = "tom_high", probability = 0.08 },
+  { step = 1, voice = "snare", probability = 0.35 },
+  { step = 1, voice = "tom_high", probability = 0.06 },
+  { step = 2, voice = "conga_mute", delta_velocity = -6 },
+  { step = 2, voice = "hat_pedal", probability = 0.3 },
+  { step = 2, voice = "ride", probability = 0.23 },
+  { step = 2, voice = "snare", probability = 0.35 },
+  { step = 2, voice = "tom_high", probability = 0.07 },
+  { step = 3, voice = "kick", probability = 0.75 },
+  { step = 3, voice = "snare", probability = 0.68 },
+  { step = 4, voice = "conga_mute", delta_velocity = -6 },
+  { step = 4, voice = "hat_closed", probability = 0.22 },
+  { step = 4, voice = "hat_pedal", probability = 0.67 },
+  { step = 4, voice = "ride", probability = 0.22 },
+  { step = 4, voice = "ride_bell", probability = 0.27 },
+  { step = 4, voice = "snare", probability = 0.22 },
+  { step = 5, voice = "snare", probability = 0.66 },
+  { step = 6, voice = "conga_mute", delta_velocity = -6 },
+  { step = 6, voice = "hat_pedal", probability = 0.23 },
+  { step = 6, voice = "kick", probability = 0.75 },
+  { step = 6, voice = "ride", probability = 0.35 },
+  { step = 6, voice = "snare", probability = 0.32 },
+  { step = 7, voice = "ride", probability = 0.18 },
+  { step = 7, voice = "snare", probability = 0.59 },
+  { step = 8, voice = "conga_mute", delta_velocity = -6 },
+  { step = 8, voice = "cowbell", delta_velocity = -4 },
+  { step = 8, voice = "hat_pedal", probability = 0.65 },
+  { step = 8, voice = "kick", probability = 0.22 },
+  { step = 8, voice = "ride", probability = 0.25 },
+  { step = 8, voice = "ride_bell", probability = 0.2 },
+  { step = 8, voice = "snare", probability = 0.17 },
+  { step = 9, voice = "sidestick", probability = 0.12 },
+  { step = 9, voice = "snare", probability = 0.58 },
+  { step = 9, voice = "tom_high", probability = 0.08 },
+  { step = 10, voice = "conga_mute", delta_velocity = -6 },
+  { step = 10, voice = "hat_pedal", probability = 0.31 },
+  { step = 10, voice = "ride", probability = 0.31 },
+  { step = 10, voice = "snare", probability = 0.34 },
+  { step = 10, voice = "tom_high", probability = 0.07 },
+  { step = 11, voice = "kick", probability = 0.73 },
+  { step = 11, voice = "snare", probability = 0.54 },
+  { step = 12, voice = "conga_mute", delta_velocity = -6 },
+  { step = 12, voice = "hat_closed", probability = 0.24 },
+  { step = 12, voice = "hat_pedal", probability = 0.61 },
+  { step = 12, voice = "ride", probability = 0.2 },
+  { step = 12, voice = "ride_bell", probability = 0.19 },
+  { step = 12, voice = "snare", probability = 0.22 },
+  { step = 12, voice = "tom_low", probability = 0.09 },
+  { step = 13, voice = "snare", probability = 0.62 },
+  { step = 14, voice = "conga_mute", delta_velocity = -6 },
+  { step = 14, voice = "hat_pedal", probability = 0.24 },
+  { step = 14, voice = "kick", probability = 0.59 },
+  { step = 14, voice = "ride", probability = 0.2 },
+  { step = 14, voice = "snare", probability = 0.22 },
+  { step = 14, voice = "tom_low", probability = 0.22 },
+  { step = 15, voice = "snare", probability = 0.46 },
+  { step = 15, voice = "tom_low", probability = 0.19 },
+]
+
+# 103 : songo, densité 2, sparse, mesure B.
+[[patterns]]
+density = 2
+tag = "songo_sparse"
+weight = 1
+hits = [
+  { step = 0, voice = "conga_mute", delta_velocity = -6 },
+  { step = 0, voice = "cowbell", delta_velocity = -4 },
+  { step = 0, voice = "hat_open", probability = 0.07 },
+  { step = 0, voice = "hat_pedal", probability = 0.65 },
+  { step = 0, voice = "kick", probability = 0.29 },
+  { step = 0, voice = "ride", probability = 0.21 },
+  { step = 0, voice = "ride_bell", probability = 0.19 },
+  { step = 0, voice = "snare", probability = 0.22 },
+  { step = 0, voice = "tom_high", probability = 0.08 },
+  { step = 1, voice = "snare", probability = 0.35 },
+  { step = 1, voice = "tom_high", probability = 0.06 },
+  { step = 2, voice = "conga_mute", delta_velocity = -6 },
+  { step = 2, voice = "hat_pedal", probability = 0.3 },
+  { step = 2, voice = "ride", probability = 0.23 },
+  { step = 2, voice = "snare", probability = 0.35 },
+  { step = 2, voice = "tom_high", probability = 0.07 },
+  { step = 3, voice = "kick", probability = 0.75 },
+  { step = 3, voice = "snare", probability = 0.68 },
+  { step = 4, voice = "conga_mute", delta_velocity = -6 },
+  { step = 4, voice = "hat_closed", probability = 0.22 },
+  { step = 4, voice = "hat_pedal", probability = 0.67 },
+  { step = 4, voice = "ride", probability = 0.22 },
+  { step = 4, voice = "ride_bell", probability = 0.27 },
+  { step = 4, voice = "snare", probability = 0.22 },
+  { step = 5, voice = "snare", probability = 0.66 },
+  { step = 6, voice = "conga_mute", delta_velocity = -6 },
+  { step = 6, voice = "hat_pedal", probability = 0.23 },
+  { step = 6, voice = "kick", probability = 0.75 },
+  { step = 6, voice = "ride", probability = 0.35 },
+  { step = 6, voice = "snare", probability = 0.32 },
+  { step = 7, voice = "ride", probability = 0.18 },
+  { step = 7, voice = "snare", probability = 0.59 },
+  { step = 8, voice = "conga_mute", delta_velocity = -6 },
+  { step = 8, voice = "hat_pedal", probability = 0.65 },
+  { step = 8, voice = "kick", probability = 0.22 },
+  { step = 8, voice = "ride", probability = 0.25 },
+  { step = 8, voice = "ride_bell", probability = 0.2 },
+  { step = 8, voice = "snare", probability = 0.17 },
+  { step = 9, voice = "sidestick", probability = 0.12 },
+  { step = 9, voice = "snare", probability = 0.58 },
+  { step = 9, voice = "tom_high", probability = 0.08 },
+  { step = 10, voice = "conga_mute", delta_velocity = -6 },
+  { step = 10, voice = "cowbell", delta_velocity = -4 },
+  { step = 10, voice = "hat_pedal", probability = 0.31 },
+  { step = 10, voice = "ride", probability = 0.31 },
+  { step = 10, voice = "snare", probability = 0.34 },
+  { step = 10, voice = "tom_high", probability = 0.07 },
+  { step = 11, voice = "kick", probability = 0.73 },
+  { step = 11, voice = "snare", probability = 0.54 },
+  { step = 12, voice = "conga_mute", delta_velocity = -6 },
+  { step = 12, voice = "hat_closed", probability = 0.24 },
+  { step = 12, voice = "hat_pedal", probability = 0.61 },
+  { step = 12, voice = "ride", probability = 0.2 },
+  { step = 12, voice = "ride_bell", probability = 0.19 },
+  { step = 12, voice = "snare", probability = 0.22 },
+  { step = 12, voice = "tom_low", probability = 0.09 },
+  { step = 13, voice = "snare", probability = 0.62 },
+  { step = 14, voice = "conga_mute", delta_velocity = -6 },
+  { step = 14, voice = "hat_pedal", probability = 0.24 },
+  { step = 14, voice = "kick", probability = 0.59 },
+  { step = 14, voice = "ride", probability = 0.2 },
+  { step = 14, voice = "snare", probability = 0.22 },
+  { step = 14, voice = "tom_low", probability = 0.22 },
+  { step = 15, voice = "snare", probability = 0.46 },
+  { step = 15, voice = "tom_low", probability = 0.19 },
+]
+
+# 104 : songo, densité 2, medium, mesure A.
+[[patterns]]
+density = 2
+tag = "songo_medium"
+weight = 1
+hits = [
+  { step = 0, voice = "conga_low" },
+  { step = 0, voice = "conga_mute", delta_velocity = -6 },
+  { step = 0, voice = "cowbell", delta_velocity = -4 },
+  { step = 0, voice = "guiro_long", delta_velocity = -4 },
+  { step = 0, voice = "hat_open", probability = 0.07 },
+  { step = 0, voice = "hat_pedal", probability = 0.65 },
+  { step = 0, voice = "kick", probability = 0.29 },
+  { step = 0, voice = "ride", probability = 0.21 },
+  { step = 0, voice = "ride_bell", probability = 0.19 },
+  { step = 0, voice = "snare", probability = 0.22 },
+  { step = 0, voice = "tom_high", probability = 0.08 },
+  { step = 1, voice = "snare", probability = 0.35 },
+  { step = 1, voice = "tom_high", probability = 0.06 },
+  { step = 2, voice = "conga_mute", delta_velocity = -6 },
+  { step = 2, voice = "hat_pedal", probability = 0.3 },
+  { step = 2, voice = "ride", probability = 0.23 },
+  { step = 2, voice = "snare", probability = 0.35 },
+  { step = 2, voice = "tom_high", probability = 0.07 },
+  { step = 3, voice = "guiro_long", delta_velocity = -4 },
+  { step = 3, voice = "kick", probability = 0.75 },
+  { step = 3, voice = "snare", probability = 0.68 },
+  { step = 4, voice = "conga_mute", delta_velocity = -6 },
+  { step = 4, voice = "guiro_long", delta_velocity = -4 },
+  { step = 4, voice = "hat_closed", probability = 0.22 },
+  { step = 4, voice = "hat_pedal", probability = 0.67 },
+  { step = 4, voice = "ride", probability = 0.22 },
+  { step = 4, voice = "ride_bell", probability = 0.27 },
+  { step = 4, voice = "snare", probability = 0.22 },
+  { step = 5, voice = "snare", probability = 0.66 },
+  { step = 6, voice = "conga_mute", delta_velocity = -6 },
+  { step = 6, voice = "hat_pedal", probability = 0.23 },
+  { step = 6, voice = "kick", probability = 0.75 },
+  { step = 6, voice = "ride", probability = 0.35 },
+  { step = 6, voice = "snare", probability = 0.32 },
+  { step = 7, voice = "guiro_long", delta_velocity = -4 },
+  { step = 7, voice = "ride", probability = 0.18 },
+  { step = 7, voice = "snare", probability = 0.59 },
+  { step = 8, voice = "conga_low" },
+  { step = 8, voice = "conga_mute", delta_velocity = -6 },
+  { step = 8, voice = "cowbell", delta_velocity = -4 },
+  { step = 8, voice = "guiro_long", delta_velocity = -4 },
+  { step = 8, voice = "hat_pedal", probability = 0.65 },
+  { step = 8, voice = "kick", probability = 0.22 },
+  { step = 8, voice = "ride", probability = 0.25 },
+  { step = 8, voice = "ride_bell", probability = 0.2 },
+  { step = 8, voice = "snare", probability = 0.17 },
+  { step = 9, voice = "sidestick", probability = 0.12 },
+  { step = 9, voice = "snare", probability = 0.58 },
+  { step = 9, voice = "tom_high", probability = 0.08 },
+  { step = 10, voice = "conga_mute", delta_velocity = -6 },
+  { step = 10, voice = "hat_pedal", probability = 0.31 },
+  { step = 10, voice = "ride", probability = 0.31 },
+  { step = 10, voice = "snare", probability = 0.34 },
+  { step = 10, voice = "tom_high", probability = 0.07 },
+  { step = 11, voice = "guiro_long", delta_velocity = -4 },
+  { step = 11, voice = "kick", probability = 0.73 },
+  { step = 11, voice = "snare", probability = 0.54 },
+  { step = 12, voice = "conga_mute", delta_velocity = -6 },
+  { step = 12, voice = "guiro_long", delta_velocity = -4 },
+  { step = 12, voice = "hat_closed", probability = 0.24 },
+  { step = 12, voice = "hat_pedal", probability = 0.61 },
+  { step = 12, voice = "ride", probability = 0.2 },
+  { step = 12, voice = "ride_bell", probability = 0.19 },
+  { step = 12, voice = "snare", probability = 0.22 },
+  { step = 12, voice = "tom_low", probability = 0.09 },
+  { step = 13, voice = "snare", probability = 0.62 },
+  { step = 14, voice = "conga_mute", delta_velocity = -6 },
+  { step = 14, voice = "hat_pedal", probability = 0.24 },
+  { step = 14, voice = "kick", probability = 0.59 },
+  { step = 14, voice = "ride", probability = 0.2 },
+  { step = 14, voice = "snare", probability = 0.22 },
+  { step = 14, voice = "tom_low", probability = 0.22 },
+  { step = 15, voice = "guiro_long", delta_velocity = -4 },
+  { step = 15, voice = "snare", probability = 0.46 },
+  { step = 15, voice = "tom_low", probability = 0.19 },
+]
+
+# 105 : songo, densité 2, medium, mesure B.
+[[patterns]]
+density = 2
+tag = "songo_medium"
+weight = 1
+hits = [
+  { step = 0, voice = "conga_low" },
+  { step = 0, voice = "conga_mute", delta_velocity = -6 },
+  { step = 0, voice = "cowbell", delta_velocity = -4 },
+  { step = 0, voice = "guiro_long", delta_velocity = -4 },
+  { step = 0, voice = "hat_open", probability = 0.07 },
+  { step = 0, voice = "hat_pedal", probability = 0.65 },
+  { step = 0, voice = "kick", probability = 0.29 },
+  { step = 0, voice = "ride", probability = 0.21 },
+  { step = 0, voice = "ride_bell", probability = 0.19 },
+  { step = 0, voice = "snare", probability = 0.22 },
+  { step = 0, voice = "tom_high", probability = 0.08 },
+  { step = 1, voice = "snare", probability = 0.35 },
+  { step = 1, voice = "tom_high", probability = 0.06 },
+  { step = 2, voice = "conga_mute", delta_velocity = -6 },
+  { step = 2, voice = "hat_pedal", probability = 0.3 },
+  { step = 2, voice = "ride", probability = 0.23 },
+  { step = 2, voice = "snare", probability = 0.35 },
+  { step = 2, voice = "tom_high", probability = 0.07 },
+  { step = 3, voice = "guiro_long", delta_velocity = -4 },
+  { step = 3, voice = "kick", probability = 0.75 },
+  { step = 3, voice = "snare", probability = 0.68 },
+  { step = 4, voice = "conga_mute", delta_velocity = -6 },
+  { step = 4, voice = "guiro_long", delta_velocity = -4 },
+  { step = 4, voice = "hat_closed", probability = 0.22 },
+  { step = 4, voice = "hat_pedal", probability = 0.67 },
+  { step = 4, voice = "ride", probability = 0.22 },
+  { step = 4, voice = "ride_bell", probability = 0.27 },
+  { step = 4, voice = "snare", probability = 0.22 },
+  { step = 5, voice = "snare", probability = 0.66 },
+  { step = 6, voice = "conga_mute", delta_velocity = -6 },
+  { step = 6, voice = "hat_pedal", probability = 0.23 },
+  { step = 6, voice = "kick", probability = 0.75 },
+  { step = 6, voice = "ride", probability = 0.35 },
+  { step = 6, voice = "snare", probability = 0.32 },
+  { step = 7, voice = "guiro_long", delta_velocity = -4 },
+  { step = 7, voice = "ride", probability = 0.18 },
+  { step = 7, voice = "snare", probability = 0.59 },
+  { step = 8, voice = "conga_low" },
+  { step = 8, voice = "conga_mute", delta_velocity = -6 },
+  { step = 8, voice = "guiro_long", delta_velocity = -4 },
+  { step = 8, voice = "hat_pedal", probability = 0.65 },
+  { step = 8, voice = "kick", probability = 0.22 },
+  { step = 8, voice = "ride", probability = 0.25 },
+  { step = 8, voice = "ride_bell", probability = 0.2 },
+  { step = 8, voice = "snare", probability = 0.17 },
+  { step = 9, voice = "sidestick", probability = 0.12 },
+  { step = 9, voice = "snare", probability = 0.58 },
+  { step = 9, voice = "tom_high", probability = 0.08 },
+  { step = 10, voice = "conga_mute", delta_velocity = -6 },
+  { step = 10, voice = "cowbell", delta_velocity = -4 },
+  { step = 10, voice = "hat_pedal", probability = 0.31 },
+  { step = 10, voice = "ride", probability = 0.31 },
+  { step = 10, voice = "snare", probability = 0.34 },
+  { step = 10, voice = "tom_high", probability = 0.07 },
+  { step = 11, voice = "guiro_long", delta_velocity = -4 },
+  { step = 11, voice = "kick", probability = 0.73 },
+  { step = 11, voice = "snare", probability = 0.54 },
+  { step = 12, voice = "conga_mute", delta_velocity = -6 },
+  { step = 12, voice = "guiro_long", delta_velocity = -4 },
+  { step = 12, voice = "hat_closed", probability = 0.24 },
+  { step = 12, voice = "hat_pedal", probability = 0.61 },
+  { step = 12, voice = "ride", probability = 0.2 },
+  { step = 12, voice = "ride_bell", probability = 0.19 },
+  { step = 12, voice = "snare", probability = 0.22 },
+  { step = 12, voice = "tom_low", probability = 0.09 },
+  { step = 13, voice = "snare", probability = 0.62 },
+  { step = 14, voice = "conga_mute", delta_velocity = -6 },
+  { step = 14, voice = "hat_pedal", probability = 0.24 },
+  { step = 14, voice = "kick", probability = 0.59 },
+  { step = 14, voice = "ride", probability = 0.2 },
+  { step = 14, voice = "snare", probability = 0.22 },
+  { step = 14, voice = "tom_low", probability = 0.22 },
+  { step = 15, voice = "guiro_long", delta_velocity = -4 },
+  { step = 15, voice = "snare", probability = 0.46 },
+  { step = 15, voice = "tom_low", probability = 0.19 },
+]
+
+# 106 : songo, densité 2, dense, mesure A.
+[[patterns]]
+density = 2
+tag = "songo_dense"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 0, voice = "conga_low" },
+  { step = 0, voice = "conga_mute", delta_velocity = -6 },
+  { step = 0, voice = "cowbell", delta_velocity = -4 },
+  { step = 0, voice = "guiro_long", delta_velocity = -4 },
+  { step = 0, voice = "hat_open", probability = 0.07 },
+  { step = 0, voice = "hat_pedal", probability = 0.65 },
+  { step = 0, voice = "kick", probability = 0.29 },
+  { step = 0, voice = "ride", probability = 0.21 },
+  { step = 0, voice = "ride_bell", probability = 0.19 },
+  { step = 0, voice = "snare", probability = 0.22 },
+  { step = 0, voice = "tom_high", probability = 0.08 },
+  { step = 1, voice = "snare", probability = 0.35 },
+  { step = 1, voice = "tom_high", probability = 0.06 },
+  { step = 2, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 2, voice = "conga_mute", delta_velocity = -6 },
+  { step = 2, voice = "hat_pedal", probability = 0.3 },
+  { step = 2, voice = "maracas", delta_velocity = -10 },
+  { step = 2, voice = "ride", probability = 0.23 },
+  { step = 2, voice = "snare", probability = 0.35 },
+  { step = 2, voice = "tom_high", probability = 0.07 },
+  { step = 3, voice = "guiro_long", delta_velocity = -4 },
+  { step = 3, voice = "kick", probability = 0.75 },
+  { step = 3, voice = "snare", probability = 0.68 },
+  { step = 4, voice = "conga_mute", delta_velocity = -6 },
+  { step = 4, voice = "guiro_long", delta_velocity = -4 },
+  { step = 4, voice = "hat_closed", probability = 0.22 },
+  { step = 4, voice = "hat_pedal", probability = 0.67 },
+  { step = 4, voice = "ride", probability = 0.22 },
+  { step = 4, voice = "ride_bell", probability = 0.27 },
+  { step = 4, voice = "snare", probability = 0.22 },
+  { step = 5, voice = "snare", probability = 0.66 },
+  { step = 6, voice = "conga_mute", delta_velocity = -6 },
+  { step = 6, voice = "hat_pedal", probability = 0.23 },
+  { step = 6, voice = "kick", probability = 0.75 },
+  { step = 6, voice = "maracas", delta_velocity = -10 },
+  { step = 6, voice = "ride", probability = 0.35 },
+  { step = 6, voice = "snare", probability = 0.32 },
+  { step = 6, voice = "timbale_hi", delta_velocity = -2 },
+  { step = 7, voice = "guiro_long", delta_velocity = -4 },
+  { step = 7, voice = "ride", probability = 0.18 },
+  { step = 7, voice = "snare", probability = 0.59 },
+  { step = 8, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 8, voice = "conga_low" },
+  { step = 8, voice = "conga_mute", delta_velocity = -6 },
+  { step = 8, voice = "cowbell", delta_velocity = -4 },
+  { step = 8, voice = "guiro_long", delta_velocity = -4 },
+  { step = 8, voice = "hat_pedal", probability = 0.65 },
+  { step = 8, voice = "kick", probability = 0.22 },
+  { step = 8, voice = "ride", probability = 0.25 },
+  { step = 8, voice = "ride_bell", probability = 0.2 },
+  { step = 8, voice = "snare", probability = 0.17 },
+  { step = 9, voice = "sidestick", probability = 0.12 },
+  { step = 9, voice = "snare", probability = 0.58 },
+  { step = 9, voice = "tom_high", probability = 0.08 },
+  { step = 10, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 10, voice = "conga_mute", delta_velocity = -6 },
+  { step = 10, voice = "hat_pedal", probability = 0.31 },
+  { step = 10, voice = "maracas", delta_velocity = -10 },
+  { step = 10, voice = "ride", probability = 0.31 },
+  { step = 10, voice = "snare", probability = 0.34 },
+  { step = 10, voice = "timbale_hi", delta_velocity = -2 },
+  { step = 10, voice = "tom_high", probability = 0.07 },
+  { step = 11, voice = "guiro_long", delta_velocity = -4 },
+  { step = 11, voice = "kick", probability = 0.73 },
+  { step = 11, voice = "snare", probability = 0.54 },
+  { step = 12, voice = "conga_mute", delta_velocity = -6 },
+  { step = 12, voice = "guiro_long", delta_velocity = -4 },
+  { step = 12, voice = "hat_closed", probability = 0.24 },
+  { step = 12, voice = "hat_pedal", probability = 0.61 },
+  { step = 12, voice = "ride", probability = 0.2 },
+  { step = 12, voice = "ride_bell", probability = 0.19 },
+  { step = 12, voice = "snare", probability = 0.22 },
+  { step = 12, voice = "timbale_hi", delta_velocity = -2 },
+  { step = 12, voice = "tom_low", probability = 0.09 },
+  { step = 13, voice = "snare", probability = 0.62 },
+  { step = 14, voice = "conga_mute", delta_velocity = -6 },
+  { step = 14, voice = "hat_pedal", probability = 0.24 },
+  { step = 14, voice = "kick", probability = 0.59 },
+  { step = 14, voice = "maracas", delta_velocity = -10 },
+  { step = 14, voice = "ride", probability = 0.2 },
+  { step = 14, voice = "snare", probability = 0.22 },
+  { step = 14, voice = "timbale_hi", delta_velocity = -2 },
+  { step = 14, voice = "tom_low", probability = 0.22 },
+  { step = 15, voice = "guiro_long", delta_velocity = -4 },
+  { step = 15, voice = "snare", probability = 0.46 },
+  { step = 15, voice = "tom_low", probability = 0.19 },
+]
+
+# 107 : songo, densité 2, dense, mesure B.
+[[patterns]]
+density = 2
+tag = "songo_dense"
+weight = 1
+hits = [
+  { step = 0, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 0, voice = "conga_low" },
+  { step = 0, voice = "conga_mute", delta_velocity = -6 },
+  { step = 0, voice = "cowbell", delta_velocity = -4 },
+  { step = 0, voice = "guiro_long", delta_velocity = -4 },
+  { step = 0, voice = "hat_open", probability = 0.07 },
+  { step = 0, voice = "hat_pedal", probability = 0.65 },
+  { step = 0, voice = "kick", probability = 0.29 },
+  { step = 0, voice = "ride", probability = 0.21 },
+  { step = 0, voice = "ride_bell", probability = 0.19 },
+  { step = 0, voice = "snare", probability = 0.22 },
+  { step = 0, voice = "tom_high", probability = 0.08 },
+  { step = 1, voice = "snare", probability = 0.35 },
+  { step = 1, voice = "tom_high", probability = 0.06 },
+  { step = 2, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 2, voice = "conga_mute", delta_velocity = -6 },
+  { step = 2, voice = "hat_pedal", probability = 0.3 },
+  { step = 2, voice = "maracas", delta_velocity = -10 },
+  { step = 2, voice = "ride", probability = 0.23 },
+  { step = 2, voice = "snare", probability = 0.35 },
+  { step = 2, voice = "tom_high", probability = 0.07 },
+  { step = 3, voice = "guiro_long", delta_velocity = -4 },
+  { step = 3, voice = "kick", probability = 0.75 },
+  { step = 3, voice = "snare", probability = 0.68 },
+  { step = 4, voice = "conga_mute", delta_velocity = -6 },
+  { step = 4, voice = "guiro_long", delta_velocity = -4 },
+  { step = 4, voice = "hat_closed", probability = 0.22 },
+  { step = 4, voice = "hat_pedal", probability = 0.67 },
+  { step = 4, voice = "ride", probability = 0.22 },
+  { step = 4, voice = "ride_bell", probability = 0.27 },
+  { step = 4, voice = "snare", probability = 0.22 },
+  { step = 5, voice = "snare", probability = 0.66 },
+  { step = 6, voice = "conga_mute", delta_velocity = -6 },
+  { step = 6, voice = "hat_pedal", probability = 0.23 },
+  { step = 6, voice = "kick", probability = 0.75 },
+  { step = 6, voice = "maracas", delta_velocity = -10 },
+  { step = 6, voice = "ride", probability = 0.35 },
+  { step = 6, voice = "snare", probability = 0.32 },
+  { step = 6, voice = "timbale_hi", delta_velocity = -2 },
+  { step = 7, voice = "guiro_long", delta_velocity = -4 },
+  { step = 7, voice = "ride", probability = 0.18 },
+  { step = 7, voice = "snare", probability = 0.59 },
+  { step = 8, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 8, voice = "conga_low" },
+  { step = 8, voice = "conga_mute", delta_velocity = -6 },
+  { step = 8, voice = "guiro_long", delta_velocity = -4 },
+  { step = 8, voice = "hat_pedal", probability = 0.65 },
+  { step = 8, voice = "kick", probability = 0.22 },
+  { step = 8, voice = "ride", probability = 0.25 },
+  { step = 8, voice = "ride_bell", probability = 0.2 },
+  { step = 8, voice = "snare", probability = 0.17 },
+  { step = 9, voice = "sidestick", probability = 0.12 },
+  { step = 9, voice = "snare", probability = 0.58 },
+  { step = 9, voice = "tom_high", probability = 0.08 },
+  { step = 10, voice = "bongo_hi", delta_velocity = -8 },
+  { step = 10, voice = "conga_mute", delta_velocity = -6 },
+  { step = 10, voice = "cowbell", delta_velocity = -4 },
+  { step = 10, voice = "hat_pedal", probability = 0.31 },
+  { step = 10, voice = "maracas", delta_velocity = -10 },
+  { step = 10, voice = "ride", probability = 0.31 },
+  { step = 10, voice = "snare", probability = 0.34 },
+  { step = 10, voice = "timbale_hi", delta_velocity = -2 },
+  { step = 10, voice = "tom_high", probability = 0.07 },
+  { step = 11, voice = "guiro_long", delta_velocity = -4 },
+  { step = 11, voice = "kick", probability = 0.73 },
+  { step = 11, voice = "snare", probability = 0.54 },
+  { step = 12, voice = "conga_mute", delta_velocity = -6 },
+  { step = 12, voice = "guiro_long", delta_velocity = -4 },
+  { step = 12, voice = "hat_closed", probability = 0.24 },
+  { step = 12, voice = "hat_pedal", probability = 0.61 },
+  { step = 12, voice = "ride", probability = 0.2 },
+  { step = 12, voice = "ride_bell", probability = 0.19 },
+  { step = 12, voice = "snare", probability = 0.22 },
+  { step = 12, voice = "timbale_hi", delta_velocity = -2 },
+  { step = 12, voice = "tom_low", probability = 0.09 },
+  { step = 13, voice = "snare", probability = 0.62 },
+  { step = 14, voice = "conga_mute", delta_velocity = -6 },
+  { step = 14, voice = "hat_pedal", probability = 0.24 },
+  { step = 14, voice = "kick", probability = 0.59 },
+  { step = 14, voice = "maracas", delta_velocity = -10 },
+  { step = 14, voice = "ride", probability = 0.2 },
+  { step = 14, voice = "snare", probability = 0.22 },
+  { step = 14, voice = "timbale_hi", delta_velocity = -2 },
+  { step = 14, voice = "tom_low", probability = 0.22 },
+  { step = 15, voice = "guiro_long", delta_velocity = -4 },
+  { step = 15, voice = "snare", probability = 0.46 },
+  { step = 15, voice = "tom_low", probability = 0.19 },
+]
+
+[[phrases]]
+density = 0
+tag = "cha_cha_sparse"
+weight = 3
+at = "any"
+patterns = [36, 37]
+
+[[phrases]]
+density = 0
+tag = "cha_cha_sparse"
+weight = 2
+at = "any"
+patterns = [36, 37, 36, 37]
+
+[[phrases]]
+density = 0
+tag = "cha_cha_sparse"
+weight = 1
+at = "any"
+patterns = [37, 36]
+
+[[phrases]]
+density = 0
+tag = "cha_cha_sparse"
+weight = 3
+at = "part_end"
+patterns = [36, 37]
+
+[[phrases]]
+density = 0
+tag = "cha_cha_medium"
+weight = 3
+at = "any"
+patterns = [38, 39]
+
+[[phrases]]
+density = 0
+tag = "cha_cha_medium"
+weight = 2
+at = "any"
+patterns = [38, 39, 38, 39]
+
+[[phrases]]
+density = 0
+tag = "cha_cha_medium"
+weight = 1
+at = "any"
+patterns = [39, 38]
+
+[[phrases]]
+density = 0
+tag = "cha_cha_medium"
+weight = 3
+at = "part_end"
+patterns = [38, 39]
+
+[[phrases]]
+density = 0
+tag = "cha_cha_dense"
+weight = 3
+at = "any"
+patterns = [40, 41]
+
+[[phrases]]
+density = 0
+tag = "cha_cha_dense"
+weight = 2
+at = "any"
+patterns = [40, 41, 40, 41]
+
+[[phrases]]
+density = 0
+tag = "cha_cha_dense"
+weight = 1
+at = "any"
+patterns = [41, 40]
+
+[[phrases]]
+density = 0
+tag = "cha_cha_dense"
+weight = 3
+at = "part_end"
+patterns = [40, 41]
+
+[[phrases]]
+density = 1
+tag = "cha_cha_sparse"
+weight = 3
+at = "any"
+patterns = [42, 43]
+
+[[phrases]]
+density = 1
+tag = "cha_cha_sparse"
+weight = 2
+at = "any"
+patterns = [42, 43, 42, 43]
+
+[[phrases]]
+density = 1
+tag = "cha_cha_sparse"
+weight = 1
+at = "any"
+patterns = [43, 42]
+
+[[phrases]]
+density = 1
+tag = "cha_cha_sparse"
+weight = 3
+at = "part_end"
+patterns = [42, 43]
+
+[[phrases]]
+density = 1
+tag = "cha_cha_medium"
+weight = 3
+at = "any"
+patterns = [44, 45]
+
+[[phrases]]
+density = 1
+tag = "cha_cha_medium"
+weight = 2
+at = "any"
+patterns = [44, 45, 44, 45]
+
+[[phrases]]
+density = 1
+tag = "cha_cha_medium"
+weight = 1
+at = "any"
+patterns = [45, 44]
+
+[[phrases]]
+density = 1
+tag = "cha_cha_medium"
+weight = 3
+at = "part_end"
+patterns = [44, 45]
+
+[[phrases]]
+density = 1
+tag = "cha_cha_dense"
+weight = 3
+at = "any"
+patterns = [46, 47]
+
+[[phrases]]
+density = 1
+tag = "cha_cha_dense"
+weight = 2
+at = "any"
+patterns = [46, 47, 46, 47]
+
+[[phrases]]
+density = 1
+tag = "cha_cha_dense"
+weight = 1
+at = "any"
+patterns = [47, 46]
+
+[[phrases]]
+density = 1
+tag = "cha_cha_dense"
+weight = 3
+at = "part_end"
+patterns = [46, 47]
+
+[[phrases]]
+density = 2
+tag = "cha_cha_sparse"
+weight = 3
+at = "any"
+patterns = [48, 49]
+
+[[phrases]]
+density = 2
+tag = "cha_cha_sparse"
+weight = 2
+at = "any"
+patterns = [48, 49, 48, 49]
+
+[[phrases]]
+density = 2
+tag = "cha_cha_sparse"
+weight = 1
+at = "any"
+patterns = [49, 48]
+
+[[phrases]]
+density = 2
+tag = "cha_cha_sparse"
+weight = 3
+at = "part_end"
+patterns = [48, 49]
+
+[[phrases]]
+density = 2
+tag = "cha_cha_medium"
+weight = 3
+at = "any"
+patterns = [50, 51]
+
+[[phrases]]
+density = 2
+tag = "cha_cha_medium"
+weight = 2
+at = "any"
+patterns = [50, 51, 50, 51]
+
+[[phrases]]
+density = 2
+tag = "cha_cha_medium"
+weight = 1
+at = "any"
+patterns = [51, 50]
+
+[[phrases]]
+density = 2
+tag = "cha_cha_medium"
+weight = 3
+at = "part_end"
+patterns = [50, 51]
+
+[[phrases]]
+density = 2
+tag = "cha_cha_dense"
+weight = 3
+at = "any"
+patterns = [52, 53]
+
+[[phrases]]
+density = 2
+tag = "cha_cha_dense"
+weight = 2
+at = "any"
+patterns = [52, 53, 52, 53]
+
+[[phrases]]
+density = 2
+tag = "cha_cha_dense"
+weight = 1
+at = "any"
+patterns = [53, 52]
+
+[[phrases]]
+density = 2
+tag = "cha_cha_dense"
+weight = 3
+at = "part_end"
+patterns = [52, 53]
+
+[[phrases]]
+density = 0
+tag = "bolero_sparse"
+weight = 3
+at = "any"
+patterns = [54, 55]
+
+[[phrases]]
+density = 0
+tag = "bolero_sparse"
+weight = 2
+at = "any"
+patterns = [54, 55, 54, 55]
+
+[[phrases]]
+density = 0
+tag = "bolero_sparse"
+weight = 1
+at = "any"
+patterns = [55, 54]
+
+[[phrases]]
+density = 0
+tag = "bolero_sparse"
+weight = 3
+at = "part_end"
+patterns = [54, 55]
+
+[[phrases]]
+density = 0
+tag = "bolero_medium"
+weight = 3
+at = "any"
+patterns = [56, 57]
+
+[[phrases]]
+density = 0
+tag = "bolero_medium"
+weight = 2
+at = "any"
+patterns = [56, 57, 56, 57]
+
+[[phrases]]
+density = 0
+tag = "bolero_medium"
+weight = 1
+at = "any"
+patterns = [57, 56]
+
+[[phrases]]
+density = 0
+tag = "bolero_medium"
+weight = 3
+at = "part_end"
+patterns = [56, 57]
+
+[[phrases]]
+density = 0
+tag = "bolero_dense"
+weight = 3
+at = "any"
+patterns = [58, 59]
+
+[[phrases]]
+density = 0
+tag = "bolero_dense"
+weight = 2
+at = "any"
+patterns = [58, 59, 58, 59]
+
+[[phrases]]
+density = 0
+tag = "bolero_dense"
+weight = 1
+at = "any"
+patterns = [59, 58]
+
+[[phrases]]
+density = 0
+tag = "bolero_dense"
+weight = 3
+at = "part_end"
+patterns = [58, 59]
+
+[[phrases]]
+density = 1
+tag = "bolero_sparse"
+weight = 3
+at = "any"
+patterns = [60, 61]
+
+[[phrases]]
+density = 1
+tag = "bolero_sparse"
+weight = 2
+at = "any"
+patterns = [60, 61, 60, 61]
+
+[[phrases]]
+density = 1
+tag = "bolero_sparse"
+weight = 1
+at = "any"
+patterns = [61, 60]
+
+[[phrases]]
+density = 1
+tag = "bolero_sparse"
+weight = 3
+at = "part_end"
+patterns = [60, 61]
+
+[[phrases]]
+density = 1
+tag = "bolero_medium"
+weight = 3
+at = "any"
+patterns = [62, 63]
+
+[[phrases]]
+density = 1
+tag = "bolero_medium"
+weight = 2
+at = "any"
+patterns = [62, 63, 62, 63]
+
+[[phrases]]
+density = 1
+tag = "bolero_medium"
+weight = 1
+at = "any"
+patterns = [63, 62]
+
+[[phrases]]
+density = 1
+tag = "bolero_medium"
+weight = 3
+at = "part_end"
+patterns = [62, 63]
+
+[[phrases]]
+density = 1
+tag = "bolero_dense"
+weight = 3
+at = "any"
+patterns = [64, 65]
+
+[[phrases]]
+density = 1
+tag = "bolero_dense"
+weight = 2
+at = "any"
+patterns = [64, 65, 64, 65]
+
+[[phrases]]
+density = 1
+tag = "bolero_dense"
+weight = 1
+at = "any"
+patterns = [65, 64]
+
+[[phrases]]
+density = 1
+tag = "bolero_dense"
+weight = 3
+at = "part_end"
+patterns = [64, 65]
+
+[[phrases]]
+density = 2
+tag = "bolero_sparse"
+weight = 3
+at = "any"
+patterns = [66, 67]
+
+[[phrases]]
+density = 2
+tag = "bolero_sparse"
+weight = 2
+at = "any"
+patterns = [66, 67, 66, 67]
+
+[[phrases]]
+density = 2
+tag = "bolero_sparse"
+weight = 1
+at = "any"
+patterns = [67, 66]
+
+[[phrases]]
+density = 2
+tag = "bolero_sparse"
+weight = 3
+at = "part_end"
+patterns = [66, 67]
+
+[[phrases]]
+density = 2
+tag = "bolero_medium"
+weight = 3
+at = "any"
+patterns = [68, 69]
+
+[[phrases]]
+density = 2
+tag = "bolero_medium"
+weight = 2
+at = "any"
+patterns = [68, 69, 68, 69]
+
+[[phrases]]
+density = 2
+tag = "bolero_medium"
+weight = 1
+at = "any"
+patterns = [69, 68]
+
+[[phrases]]
+density = 2
+tag = "bolero_medium"
+weight = 3
+at = "part_end"
+patterns = [68, 69]
+
+[[phrases]]
+density = 2
+tag = "bolero_dense"
+weight = 3
+at = "any"
+patterns = [70, 71]
+
+[[phrases]]
+density = 2
+tag = "bolero_dense"
+weight = 2
+at = "any"
+patterns = [70, 71, 70, 71]
+
+[[phrases]]
+density = 2
+tag = "bolero_dense"
+weight = 1
+at = "any"
+patterns = [71, 70]
+
+[[phrases]]
+density = 2
+tag = "bolero_dense"
+weight = 3
+at = "part_end"
+patterns = [70, 71]
+
+[[phrases]]
+density = 0
+tag = "mambo_sparse"
+weight = 3
+at = "any"
+patterns = [72, 73]
+
+[[phrases]]
+density = 0
+tag = "mambo_sparse"
+weight = 2
+at = "any"
+patterns = [72, 73, 72, 73]
+
+[[phrases]]
+density = 0
+tag = "mambo_sparse"
+weight = 1
+at = "any"
+patterns = [73, 72]
+
+[[phrases]]
+density = 0
+tag = "mambo_sparse"
+weight = 3
+at = "part_end"
+patterns = [72, 73]
+
+[[phrases]]
+density = 0
+tag = "mambo_medium"
+weight = 3
+at = "any"
+patterns = [74, 75]
+
+[[phrases]]
+density = 0
+tag = "mambo_medium"
+weight = 2
+at = "any"
+patterns = [74, 75, 74, 75]
+
+[[phrases]]
+density = 0
+tag = "mambo_medium"
+weight = 1
+at = "any"
+patterns = [75, 74]
+
+[[phrases]]
+density = 0
+tag = "mambo_medium"
+weight = 3
+at = "part_end"
+patterns = [74, 75]
+
+[[phrases]]
+density = 0
+tag = "mambo_dense"
+weight = 3
+at = "any"
+patterns = [76, 77]
+
+[[phrases]]
+density = 0
+tag = "mambo_dense"
+weight = 2
+at = "any"
+patterns = [76, 77, 76, 77]
+
+[[phrases]]
+density = 0
+tag = "mambo_dense"
+weight = 1
+at = "any"
+patterns = [77, 76]
+
+[[phrases]]
+density = 0
+tag = "mambo_dense"
+weight = 3
+at = "part_end"
+patterns = [76, 77]
+
+[[phrases]]
+density = 1
+tag = "mambo_sparse"
+weight = 3
+at = "any"
+patterns = [78, 79]
+
+[[phrases]]
+density = 1
+tag = "mambo_sparse"
+weight = 2
+at = "any"
+patterns = [78, 79, 78, 79]
+
+[[phrases]]
+density = 1
+tag = "mambo_sparse"
+weight = 1
+at = "any"
+patterns = [79, 78]
+
+[[phrases]]
+density = 1
+tag = "mambo_sparse"
+weight = 3
+at = "part_end"
+patterns = [78, 79]
+
+[[phrases]]
+density = 1
+tag = "mambo_medium"
+weight = 3
+at = "any"
+patterns = [80, 81]
+
+[[phrases]]
+density = 1
+tag = "mambo_medium"
+weight = 2
+at = "any"
+patterns = [80, 81, 80, 81]
+
+[[phrases]]
+density = 1
+tag = "mambo_medium"
+weight = 1
+at = "any"
+patterns = [81, 80]
+
+[[phrases]]
+density = 1
+tag = "mambo_medium"
+weight = 3
+at = "part_end"
+patterns = [80, 81]
+
+[[phrases]]
+density = 1
+tag = "mambo_dense"
+weight = 3
+at = "any"
+patterns = [82, 83]
+
+[[phrases]]
+density = 1
+tag = "mambo_dense"
+weight = 2
+at = "any"
+patterns = [82, 83, 82, 83]
+
+[[phrases]]
+density = 1
+tag = "mambo_dense"
+weight = 1
+at = "any"
+patterns = [83, 82]
+
+[[phrases]]
+density = 1
+tag = "mambo_dense"
+weight = 3
+at = "part_end"
+patterns = [82, 83]
+
+[[phrases]]
+density = 2
+tag = "mambo_sparse"
+weight = 3
+at = "any"
+patterns = [84, 85]
+
+[[phrases]]
+density = 2
+tag = "mambo_sparse"
+weight = 2
+at = "any"
+patterns = [84, 85, 84, 85]
+
+[[phrases]]
+density = 2
+tag = "mambo_sparse"
+weight = 1
+at = "any"
+patterns = [85, 84]
+
+[[phrases]]
+density = 2
+tag = "mambo_sparse"
+weight = 3
+at = "part_end"
+patterns = [84, 85]
+
+[[phrases]]
+density = 2
+tag = "mambo_medium"
+weight = 3
+at = "any"
+patterns = [86, 87]
+
+[[phrases]]
+density = 2
+tag = "mambo_medium"
+weight = 2
+at = "any"
+patterns = [86, 87, 86, 87]
+
+[[phrases]]
+density = 2
+tag = "mambo_medium"
+weight = 1
+at = "any"
+patterns = [87, 86]
+
+[[phrases]]
+density = 2
+tag = "mambo_medium"
+weight = 3
+at = "part_end"
+patterns = [86, 87]
+
+[[phrases]]
+density = 2
+tag = "mambo_dense"
+weight = 3
+at = "any"
+patterns = [88, 89]
+
+[[phrases]]
+density = 2
+tag = "mambo_dense"
+weight = 2
+at = "any"
+patterns = [88, 89, 88, 89]
+
+[[phrases]]
+density = 2
+tag = "mambo_dense"
+weight = 1
+at = "any"
+patterns = [89, 88]
+
+[[phrases]]
+density = 2
+tag = "mambo_dense"
+weight = 3
+at = "part_end"
+patterns = [88, 89]
+
+[[phrases]]
+density = 0
+tag = "songo_sparse"
+weight = 3
+at = "any"
+patterns = [90, 91]
+
+[[phrases]]
+density = 0
+tag = "songo_sparse"
+weight = 2
+at = "any"
+patterns = [90, 91, 90, 91]
+
+[[phrases]]
+density = 0
+tag = "songo_sparse"
+weight = 1
+at = "any"
+patterns = [91, 90]
+
+[[phrases]]
+density = 0
+tag = "songo_sparse"
+weight = 3
+at = "part_end"
+patterns = [90, 91]
+
+[[phrases]]
+density = 0
+tag = "songo_medium"
+weight = 3
+at = "any"
+patterns = [92, 93]
+
+[[phrases]]
+density = 0
+tag = "songo_medium"
+weight = 2
+at = "any"
+patterns = [92, 93, 92, 93]
+
+[[phrases]]
+density = 0
+tag = "songo_medium"
+weight = 1
+at = "any"
+patterns = [93, 92]
+
+[[phrases]]
+density = 0
+tag = "songo_medium"
+weight = 3
+at = "part_end"
+patterns = [92, 93]
+
+[[phrases]]
+density = 0
+tag = "songo_dense"
+weight = 3
+at = "any"
+patterns = [94, 95]
+
+[[phrases]]
+density = 0
+tag = "songo_dense"
+weight = 2
+at = "any"
+patterns = [94, 95, 94, 95]
+
+[[phrases]]
+density = 0
+tag = "songo_dense"
+weight = 1
+at = "any"
+patterns = [95, 94]
+
+[[phrases]]
+density = 0
+tag = "songo_dense"
+weight = 3
+at = "part_end"
+patterns = [94, 95]
+
+[[phrases]]
+density = 1
+tag = "songo_sparse"
+weight = 3
+at = "any"
+patterns = [96, 97]
+
+[[phrases]]
+density = 1
+tag = "songo_sparse"
+weight = 2
+at = "any"
+patterns = [96, 97, 96, 97]
+
+[[phrases]]
+density = 1
+tag = "songo_sparse"
+weight = 1
+at = "any"
+patterns = [97, 96]
+
+[[phrases]]
+density = 1
+tag = "songo_sparse"
+weight = 3
+at = "part_end"
+patterns = [96, 97]
+
+[[phrases]]
+density = 1
+tag = "songo_medium"
+weight = 3
+at = "any"
+patterns = [98, 99]
+
+[[phrases]]
+density = 1
+tag = "songo_medium"
+weight = 2
+at = "any"
+patterns = [98, 99, 98, 99]
+
+[[phrases]]
+density = 1
+tag = "songo_medium"
+weight = 1
+at = "any"
+patterns = [99, 98]
+
+[[phrases]]
+density = 1
+tag = "songo_medium"
+weight = 3
+at = "part_end"
+patterns = [98, 99]
+
+[[phrases]]
+density = 1
+tag = "songo_dense"
+weight = 3
+at = "any"
+patterns = [100, 101]
+
+[[phrases]]
+density = 1
+tag = "songo_dense"
+weight = 2
+at = "any"
+patterns = [100, 101, 100, 101]
+
+[[phrases]]
+density = 1
+tag = "songo_dense"
+weight = 1
+at = "any"
+patterns = [101, 100]
+
+[[phrases]]
+density = 1
+tag = "songo_dense"
+weight = 3
+at = "part_end"
+patterns = [100, 101]
+
+[[phrases]]
+density = 2
+tag = "songo_sparse"
+weight = 3
+at = "any"
+patterns = [102, 103]
+
+[[phrases]]
+density = 2
+tag = "songo_sparse"
+weight = 2
+at = "any"
+patterns = [102, 103, 102, 103]
+
+[[phrases]]
+density = 2
+tag = "songo_sparse"
+weight = 1
+at = "any"
+patterns = [103, 102]
+
+[[phrases]]
+density = 2
+tag = "songo_sparse"
+weight = 3
+at = "part_end"
+patterns = [102, 103]
+
+[[phrases]]
+density = 2
+tag = "songo_medium"
+weight = 3
+at = "any"
+patterns = [104, 105]
+
+[[phrases]]
+density = 2
+tag = "songo_medium"
+weight = 2
+at = "any"
+patterns = [104, 105, 104, 105]
+
+[[phrases]]
+density = 2
+tag = "songo_medium"
+weight = 1
+at = "any"
+patterns = [105, 104]
+
+[[phrases]]
+density = 2
+tag = "songo_medium"
+weight = 3
+at = "part_end"
+patterns = [104, 105]
+
+[[phrases]]
+density = 2
+tag = "songo_dense"
+weight = 3
+at = "any"
+patterns = [106, 107]
+
+[[phrases]]
+density = 2
+tag = "songo_dense"
+weight = 2
+at = "any"
+patterns = [106, 107, 106, 107]
+
+[[phrases]]
+density = 2
+tag = "songo_dense"
+weight = 1
+at = "any"
+patterns = [107, 106]
+
+[[phrases]]
+density = 2
+tag = "songo_dense"
+weight = 3
+at = "part_end"
+patterns = [106, 107]
+# p1:fin patterns

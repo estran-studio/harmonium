@@ -365,8 +365,8 @@ fn la_basse_joue_deux_appuis_et_arrive_sur_la_basse_publiee_a_chaque_changement(
                     arrival.pitch % 12
                 );
                 assert!(
-                    (35..=46).contains(&arrival.pitch),
-                    "{ctx} pas {} : arrivée {} hors de 35..=46",
+                    (32..=43).contains(&arrival.pitch),
+                    "{ctx} pas {} : arrivée {} hors de 32..=43",
                     change.start_step,
                     arrival.pitch
                 );
@@ -461,7 +461,14 @@ fn le_comping_ne_joue_que_des_notes_de_l_accord_publie_dans_la_famille_et_le_reg
                 // mesure suivante.
                 let ahead = (step + duration == 16).then(|| flow.get(index + 1)).flatten();
                 let played = pcs(&pitches);
-                let fits = |c: &ChordContext| played.iter().all(|pc| c.pitch_classes.contains(pc));
+                // Les quartes (Q2) portent des tensions naturelles (9, 11, 13) que le profil ne publie pas.
+                let fits = |c: &ChordContext| {
+                    played.iter().all(|pc| {
+                        c.pitch_classes.contains(pc)
+                            || (family == "quartes"
+                                && [2, 5, 9].contains(&((pc + 12 - c.root_pc) % 12)))
+                    })
+                };
                 // L'accord qui sonne : celui du pas, ou celui de la mesure suivante pour une anticipation.
                 let next = ahead.map(|a| &a.chord_changes[0].context);
                 let fitting: Vec<&ChordContext> =
@@ -472,7 +479,9 @@ fn le_comping_ne_joue_que_des_notes_de_l_accord_publie_dans_la_famille_et_le_reg
                     here.chord_name,
                     here.pitch_classes
                 );
-                if family != "drop_2" {
+                // Seule la famille sans fondamentale ne la joue jamais (Q2 : triades serrées, quartes, structure supérieure et
+                // drop 2 la contiennent ou peuvent la contenir).
+                if family == "sans_fondamentale" {
                     assert!(
                         fitting.iter().any(|c| !played.contains(&c.root_pc)),
                         "{ctx} : fondamentale jouée"

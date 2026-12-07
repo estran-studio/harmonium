@@ -61,7 +61,7 @@ track = "PercussionHigh"
 [[voices]]
 name = "tom"
 note = 43
-velocity = 40
+velocity = 84
 track = "PercussionHigh"
 
 [[voices]]

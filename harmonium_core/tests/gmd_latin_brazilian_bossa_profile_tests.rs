@@ -43,9 +43,10 @@ const SHAKER: u8 = 82;
 const BARS: usize = 16;
 const CHORUSES: usize = 5;
 const SEEDS: [u64; 4] = [1, 2, 3, 17];
-/// Fenêtre de la fondamentale de basse (`low..=high` du profil) et étendue des notes jouées (WJazzD LATIN : 28 à 53).
-const ROOT_WINDOW: (u8, u8) = (34, 45);
-const BASS_RANGE: (u8, u8) = (28, 53);
+/// Fenêtre de la fondamentale de basse (`low..=high` du profil) et étendue des notes jouées (WJazzD LATIN : 28 à 53 ; la
+/// fondamentale du temps 3 à l'octave, Q2, monte jusqu'à 54).
+const ROOT_WINDOW: (u8, u8) = (31, 42);
+const BASS_RANGE: (u8, u8) = (28, 54);
 /// Plages de BPM des trois variantes de tempo (`session.toml`).
 const TEMPOS: [(&str, f32, f32); 3] =
     [("lent", 104.0, 112.0), ("medium", 122.0, 132.0), ("vif", 152.0, 180.0)];
@@ -330,7 +331,10 @@ fn la_basse_arrive_sur_la_basse_publiee_a_chaque_changement_dans_la_fenetre_du_p
                     arrival.pitch % 12
                 );
                 assert!(
-                    (ROOT_WINDOW.0..=ROOT_WINDOW.1).contains(&arrival.pitch),
+                    // Au temps 3, la fondamentale peut être à l'octave (Q2 : gabarit 1).
+                    (ROOT_WINDOW.0..=ROOT_WINDOW.1).contains(&arrival.pitch)
+                        || (change.start_step == 8
+                            && (ROOT_WINDOW.0..=ROOT_WINDOW.1).contains(&(arrival.pitch - 12))),
                     "{ctx} pas {} : arrivée {} hors de {}..={}",
                     change.start_step,
                     arrival.pitch,
@@ -346,7 +350,7 @@ fn la_basse_arrive_sur_la_basse_publiee_a_chaque_changement_dans_la_fenetre_du_p
 #[test]
 fn la_basse_joue_fondamentale_quinte_anticipation_de_la_mesure_suivante_ou_approche() -> TestResult
 {
-    let (mut pickups, mut bars_with_pickup, mut approaches, mut fifths) = (0, 0, 0, 0);
+    let (mut pickups, mut bars, mut bars_with_pickup, mut approaches, mut fifths) = (0, 0, 0, 0, 0);
     for seed in SEEDS {
         let flow = air(seed)?;
         for (index, s) in flow.iter().enumerate() {
@@ -363,23 +367,24 @@ fn la_basse_joue_fondamentale_quinte_anticipation_de_la_mesure_suivante_ou_appro
                     fifths += 1;
                     continue;
                 }
-                // Anticipation (`pickup`, `when = "bar_end"`) : au pas 14, la basse de l'accord de la mesure suivante.
+                // Anticipation (`pickup`, `when = "bar_end"`) : au pas 14, la fondamentale ou la quinte de la
+                // basse de l'accord de la mesure suivante.
                 if note.start_step == 14 {
                     let target =
                         next_bar.ok_or("mesure suivante")?.chord_changes[0].context.bass_pc;
-                    if note.pitch % 12 == target {
+                    if note.pitch % 12 == target || note.pitch % 12 == (target + 7) % 12 {
                         pickups += 1;
                         continue;
                     }
                 }
                 // Sinon une approche : à un ou deux demi-tons de la note de basse suivante (de la mesure
-                // suivante pour la dernière).
+                // suivante pour la dernière) ; sans mesure suivante jouée (break, fin de l'air), rien à vérifier.
                 let next = bass.get(rank + 1).map(|n| n.pitch).or_else(|| {
                     next_bar.and_then(|n| {
                         track(n, BASS).iter().map(|b| (b.start_step, b.pitch)).min().map(|b| b.1)
                     })
                 });
-                let next = next.ok_or("cible d'approche")?;
+                let Some(next) = next else { continue };
                 assert!(
                     (1..=2).contains(&note.pitch.abs_diff(next)),
                     "graine {seed} mesure {} pas {} : {} n'est ni fondamentale, ni quinte, ni anticipation, ni approche de {next}",
@@ -389,22 +394,26 @@ fn la_basse_joue_fondamentale_quinte_anticipation_de_la_mesure_suivante_ou_appro
                 );
                 approaches += 1;
             }
-            // Hors break et hors dernière mesure de l'air, la mesure se termine par l'anticipation.
+            // Hors break et hors dernière mesure de l'air, une mesure sur quatre environ se termine par
+            // l'anticipation (Q1, 021 : 28 % des gabarits ; avant, toutes) ; les autres par l'approche ou
+            // la note du gabarit.
             if !may_be_broken(s) && next_bar.is_some() && !bass.is_empty() {
-                bars_with_pickup += 1;
+                bars += 1;
                 let target = next_bar.ok_or("mesure suivante")?.chord_changes[0].context.bass_pc;
-                assert!(
-                    bass.iter().any(|n| n.start_step == 14 && n.pitch % 12 == target),
-                    "graine {seed} mesure {} : pas d'anticipation de la basse suivante au pas 14",
-                    s.index
-                );
+                if bass.iter().any(|n| {
+                    n.start_step == 14
+                        && (n.pitch % 12 == target || n.pitch % 12 == (target + 7) % 12)
+                }) {
+                    bars_with_pickup += 1;
+                }
             }
         }
     }
     assert!(
-        pickups >= bars_with_pickup / 2 && bars_with_pickup > 200,
-        "{pickups} anticipations pour {bars_with_pickup} mesures"
+        bars > 200 && (15..=45).contains(&(100 * bars_with_pickup / bars)),
+        "{bars_with_pickup} mesures anticipées sur {bars} : attendu 28 % environ"
     );
+    assert!(pickups > 0, "aucune anticipation de la basse suivante");
     assert!(approaches > 0, "aucune approche sur {} graines", SEEDS.len());
     assert!(fifths > 100, "{fifths} quintes seulement : la basse est fondamentale-quinte");
     Ok(())
@@ -464,17 +473,8 @@ fn le_comping_ne_joue_que_des_notes_de_l_accord_publie_ou_de_sa_mesure_suivante_
                     anticipated += 1;
                 }
                 colored += usize::from(!strict(sounding));
-                // Notes guides, shell et sans fondamentale ne jouent jamais la fondamentale ; le drop 2 (accord serré) et la
-                // structure supérieure (triade bâtie sur un autre degré, qui peut contenir la fondamentale) le peuvent.
-                if !["drop_2", "structure_superieure"].contains(&voicing.as_str()) {
-                    assert!(
-                        !played.contains(&sounding.root_pc),
-                        "{ctx} : fondamentale jouée : {pitches:?} sur {} {:?} (mesure suivante : {:?})",
-                        sounding.chord_name,
-                        sounding.pitch_classes,
-                        next.map(|c| &c.chord_name)
-                    );
-                }
+                // Aucune famille tirée ne garantit l'absence de fondamentale depuis Q2 (triades serrées, quartes, structure
+                // supérieure et drop 2 la contiennent ou peuvent la contenir) : on ne contrôle que les notes de l'accord.
                 assert!(
                     i16::from(pitches[0]) >= window.0
                         && i16::from(pitches[pitches.len() - 1]) <= window.1,

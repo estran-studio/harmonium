@@ -231,3 +231,19 @@ Compte rendu, mesures avant / après et limites : `specs/020-qualite-des-styles/
 - **Mise en place** : basse sur les décalages de la grosse caisse (A6, par pas), accords sur la moyenne caisse claire / timekeeper ; `jitter` basse 0,02 et accords 0,02 pas ; `jitter` de la batterie 0,045 pas (écart-type intra-fichier du GMD) ; égrenage ancré sur la première corde (`anchor = 0`).
 
 <!-- q0:fin -->
+
+## Corrections Q1 (phase 021, `TUNING_VERSION` 37)
+
+Compte rendu, sources et mesures avant / après : `specs/021-sous-styles/q1-corrections.md`. Données seulement.
+
+- **Écart type de la vélocité du comping** : les vélocités des motifs de `comping` et du motif par défaut s'écartent de 70 d'un facteur 1,4 (de 51–93 à 48–102 ; les plus faibles sont tenues à 48 pour rester au-dessus du seuil des notes fantômes, 60 % de la médiane). Mesuré par le labo : 13,3 → 17,9 ; cible LMD 24,3 (seule source, séquencée) : on ne va pas jusqu'au bout. Écart à la banque 4,0 → 2,7 ; notes fantômes 0,00 → 0,03 (LMD 0,04) ; niveau moyen 69,6 → 70,4. Distance du comping 1,53 → 1,37.
+
+<!-- q1:fin -->
+
+## Corrections Q2 (phase 021, `TUNING_VERSION` 37)
+
+Compte rendu, sources et tableaux avant / après (banque agrandie) : `specs/021-sous-styles/q1-corrections.md`, section Q2. Données seulement.
+
+- **Voicings du comping** : groupe `voicing` : triades serrées 3, quartes 2, structure supérieure 2, drop 2 1 (avant : drop 2 3, coquille, notes guides, spread, 1 chacun). Tierce + septième 0,91 → 0,73 (cible 0,38), tension 0,56 → 0,36 (0,12), étendue 15 → 9 (8,5). Distance du comping 1,23 → 1,18.
+
+<!-- q2:fin -->

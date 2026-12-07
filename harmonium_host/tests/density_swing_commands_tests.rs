@@ -147,7 +147,7 @@ fn la_densite_fournie_ne_baisse_aucune_piste_et_monte_celles_que_le_profil_pilot
     }
 }
 
-/// Les 32 profils distribués : la densité fournie ne baisse aucune piste (comping, basse,
+/// Les 33 profils distribués : la densité fournie ne baisse aucune piste (comping, basse,
 /// percussion). Le tableau des profils où elle ne change rien (le front masque alors Densité)
 /// s'imprime avec `--nocapture`.
 #[test]

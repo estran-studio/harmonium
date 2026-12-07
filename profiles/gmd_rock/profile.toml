@@ -280,17 +280,17 @@ weak_weight = 1
 tie_priority = ["I", "V", "IV"]
 
 [accompaniment.bass]
-low = 28
-high = 39
+low = 31
+high = 42
 motifs = [
   # 0 : croches à la fondamentale
   { bars = 1, weight = 4, tag = "medium", reference = "chord_root", notes = [{ step = 0, duration = 2, semitones = 0, velocity = 112 }, { step = 2, duration = 2, semitones = 0, velocity = 79 }, { step = 4, duration = 2, semitones = 0, velocity = 92 }, { step = 6, duration = 2, semitones = 0, velocity = 79 }, { step = 8, duration = 2, semitones = 0, velocity = 100 }, { step = 10, duration = 2, semitones = 0, velocity = 79 }, { step = 12, duration = 2, semitones = 0, velocity = 92 }, { step = 14, duration = 2, semitones = 0, velocity = 92 }] },
   # 1 : noires à la fondamentale
   { bars = 1, weight = 3, tag = "sparse", reference = "chord_root", notes = [{ step = 0, duration = 4, semitones = 0, velocity = 112 }, { step = 4, duration = 4, semitones = 0, velocity = 92 }, { step = 8, duration = 4, semitones = 0, velocity = 100 }, { step = 12, duration = 4, semitones = 0, velocity = 92 }] },
   # 2 : croches, octave en contretemps des temps 2 et 4
-  { bars = 1, weight = 2, tag = "dense", reference = "chord_root", notes = [{ step = 0, duration = 2, semitones = 0, velocity = 112 }, { step = 2, duration = 2, semitones = 0, velocity = 79 }, { step = 4, duration = 2, semitones = 0, velocity = 92 }, { step = 6, duration = 2, semitones = 12, velocity = 85 }, { step = 8, duration = 2, semitones = 0, velocity = 100 }, { step = 10, duration = 2, semitones = 0, velocity = 79 }, { step = 12, duration = 2, semitones = 0, velocity = 92 }, { step = 14, duration = 2, semitones = 12, velocity = 98 }] },
+  { bars = 1, weight = 6, tag = "dense", reference = "chord_root", notes = [{ step = 0, duration = 2, semitones = 0, velocity = 112 }, { step = 2, duration = 2, semitones = 0, velocity = 79 }, { step = 4, duration = 2, semitones = 0, velocity = 92 }, { step = 6, duration = 2, semitones = 12, velocity = 85 }, { step = 8, duration = 2, semitones = 0, velocity = 100 }, { step = 10, duration = 2, semitones = 0, velocity = 79 }, { step = 12, duration = 2, semitones = 0, velocity = 92 }, { step = 14, duration = 2, semitones = 12, velocity = 98 }] },
   # 3 : syncopé : fondamentale, contretemps, quinte
-  { bars = 1, weight = 2, tag = "dense", reference = "chord_root", notes = [{ step = 0, duration = 3, semitones = 0, velocity = 112 }, { step = 3, duration = 3, semitones = 0, velocity = 76 }, { step = 6, duration = 2, semitones = 0, velocity = 81 }, { step = 8, duration = 4, semitones = 0, velocity = 102 }, { step = 12, duration = 2, semitones = 7, velocity = 92 }, { step = 14, duration = 2, semitones = 0, velocity = 94 }] },
+  { bars = 1, weight = 6, tag = "dense", reference = "chord_root", notes = [{ step = 0, duration = 3, semitones = 0, velocity = 112 }, { step = 3, duration = 3, semitones = 0, velocity = 76 }, { step = 6, duration = 2, semitones = 0, velocity = 81 }, { step = 8, duration = 4, semitones = 0, velocity = 102 }, { step = 12, duration = 2, semitones = 7, velocity = 92 }, { step = 14, duration = 2, semitones = 0, velocity = 94 }] },
   # 4 : deux mesures : noires, puis croches avec la quinte au temps 4
   { bars = 2, weight = 2, tag = "medium", reference = "chord_root", notes = [{ step = 0, duration = 4, semitones = 0, velocity = 108 }, { step = 4, duration = 4, semitones = 0, velocity = 96 }, { step = 8, duration = 4, semitones = 0, velocity = 100 }, { step = 12, duration = 4, semitones = 0, velocity = 96 }, { step = 16, duration = 2, semitones = 0, velocity = 112 }, { step = 18, duration = 2, semitones = 0, velocity = 79 }, { step = 20, duration = 2, semitones = 0, velocity = 92 }, { step = 22, duration = 2, semitones = 0, velocity = 79 }, { step = 24, duration = 2, semitones = 0, velocity = 100 }, { step = 26, duration = 2, semitones = 0, velocity = 79 }, { step = 28, duration = 2, semitones = 7, velocity = 94 }, { step = 30, duration = 2, semitones = 0, velocity = 94 }] },
   # 5 : note tenue (couplet calme)

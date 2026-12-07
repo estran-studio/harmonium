@@ -211,7 +211,7 @@ default_pattern = 0
 voicing = "drop2"
 low = 52
 high = 78
-color = { none_weight = 2, published_weight = 2, ninth_weight = 3, eleventh_weight = 1, thirteenth_weight = 3 }
+color = { none_weight = 8, published_weight = 2, ninth_weight = 3, eleventh_weight = 1, thirteenth_weight = 3 }
 register_drift = { step = 2, max = 5 }
 patterns = [{ hits = [{ step = 0, direction = "block", duration = 15, velocity = 58 }] }]
 comping = [

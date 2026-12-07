@@ -203,3 +203,21 @@ Compte rendu, mesures avant / après et limites : `specs/020-qualite-des-styles/
 - **Mise en place** : basse sur les décalages de la grosse caisse (A6, par pas), accords sur la moyenne caisse claire / timekeeper ; `jitter` basse 0,02 et accords 0,02 pas (celui de la batterie est déjà mesuré) ; égrenage ancré sur la première corde quand le profil en a un (`anchor = 0`).
 
 <!-- q0:fin -->
+
+## Corrections Q1 (phase 021, `TUNING_VERSION` 37)
+
+Compte rendu, sources et mesures avant / après : `specs/021-sous-styles/q1-corrections.md`. Données seulement.
+
+- **Vélocité des toms** : voix `tom_high` 48 → 79 et `tom_low` 60 → 91 de `percussion.toml`. Mesuré par le labo : 55 → 86 ; cible GMD 86 (seule source) ; écart à la banque 3,0 → 0,02.
+- **Vélocité de la grosse caisse (zabumba)** : voix `kick` 86 → 61. Mesuré par le labo : 87 → 62 ; cible GMD 37 (seule source), **moitié de l'écart** : 019 avait monté la zabumba pour l'audibilité (le GMD, enregistré sur une batterie électronique, joue la grosse caisse à 37 en moyenne), et à la vélocité 32 le modulateur par défaut du SoundFont 2.01 retire 24 dB. Écart à la banque 2,3 → 1,2. À écouter : si la zabumba disparaît du mélange, remonter `kick`.
+- Distance de la batterie 1,36 → 1,19.
+
+<!-- q1:fin -->
+
+## Corrections Q2 (phase 021, `TUNING_VERSION` 37)
+
+Compte rendu, sources et tableaux avant / après (banque agrandie) : `specs/021-sous-styles/q1-corrections.md`, section Q2. Données seulement.
+
+- **Voicings du comping** : groupe `voicing` : coquille 2, notes guides 2, serré 1 (avant : serré, drop 2, coquille, spread, 1 chacun). Étendue 15 → 6 (cible 3), fondamentale 0,86 → 0,26 (0,45). Distance du comping 1,98 → 1,87. **Faible confiance** : une seule référence (Groove2Groove, 4 pièces).
+
+<!-- q2:fin -->
