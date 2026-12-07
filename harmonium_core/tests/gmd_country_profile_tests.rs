@@ -66,7 +66,9 @@ fn stream_of(
         g.force_session_variant_named(group, name)?;
     }
     let mut rng = ChaCha8Rng::seed_from_u64(seed);
-    Ok((1..=bars).map(|bar| MeasureSnapshot::from_measure(&g.generate_measure(bar, &mut rng))).collect())
+    Ok((1..=bars)
+        .map(|bar| MeasureSnapshot::from_measure(&g.generate_measure(bar, &mut rng)))
+        .collect())
 }
 
 /// Sans arc : le niveau de densité de la batterie est celui du jeu (l'arc de chorus le remplace sinon).
@@ -90,7 +92,8 @@ fn context_at(s: &MeasureSnapshot, step: usize) -> &ChordContext {
 
 /// Sons permis du comping : l'accord publié et ses tensions naturelles sans conflit (convention de `bass_voicings_tests`).
 fn allowed_pcs(chord: &ChordContext) -> BTreeSet<u8> {
-    let owned: Vec<u8> = chord.pitch_classes.iter().map(|pc| (pc + 12 - chord.root_pc) % 12).collect();
+    let owned: Vec<u8> =
+        chord.pitch_classes.iter().map(|pc| (pc + 12 - chord.root_pc) % 12).collect();
     let mut allowed: BTreeSet<u8> = chord.pitch_classes.iter().copied().collect();
     for (tension, same_degree) in [(2u8, &[1u8, 2, 3][..]), (5, &[5, 6][..]), (9, &[8, 9][..])] {
         if !owned.iter().any(|o| same_degree.contains(o) || (tension + 12 - o) % 12 == 1) {
@@ -123,15 +126,26 @@ fn le_profil_est_une_boucle_droite_a_seize_pas_avec_cinq_sous_styles_nommes() ->
     let p = profile()?;
     assert_eq!(p.meta.id, ID);
     assert_eq!(p.meter.steps_per_bar, STEPS);
-    assert_eq!((p.meter.min_bpm, p.meter.max_bpm, p.meter.default_swing_ratio), (BPM.0, BPM.1, 0.5));
+    assert_eq!(
+        (p.meter.min_bpm, p.meter.max_bpm, p.meter.default_swing_ratio),
+        (BPM.0, BPM.1, 0.5)
+    );
     assert!(p.fixed_tonality.is_none(), "la tonalité vient de la session et de l'hôte");
     let subs: Vec<_> = p.session.variants.iter().filter(|v| v.group == "sous_style").collect();
     let names: BTreeSet<&str> = subs.iter().map(|v| v.name.as_str()).collect();
     assert_eq!(names, SUBS.iter().map(|s| s.0).collect::<BTreeSet<_>>());
     for v in &subs {
         // Chaque sous-style règle le tempo et les trois étiquettes ; un seul groupe règle le tempo.
-        assert!(v.bpm.is_some() && v.comping.len() == 1 && v.percussion.len() == 1 && v.bass.len() == 1, "{}", v.name);
-        assert!(v.comping[0].tag == v.name && v.percussion[0].tag == v.name && v.bass[0].tag == v.name, "{}", v.name);
+        assert!(
+            v.bpm.is_some() && v.comping.len() == 1 && v.percussion.len() == 1 && v.bass.len() == 1,
+            "{}",
+            v.name
+        );
+        assert!(
+            v.comping[0].tag == v.name && v.percussion[0].tag == v.name && v.bass[0].tag == v.name,
+            "{}",
+            v.name
+        );
     }
     assert_eq!(p.session.variants.iter().filter(|v| v.bpm.is_some()).count(), SUBS.len());
     // Les étiquettes de comping et de basse sont toutes portées par un sous-style : aucun motif orphelin.
@@ -149,7 +163,11 @@ fn chaque_sous_style_impose_publie_sa_variante_et_joue_dans_sa_plage_de_tempo() 
             let flow = stream_of(profile()?, seed, 4, 1, None, &[("sous_style", name)])?;
             let first = &flow[0];
             assert_eq!(drawn(first, "sous_style").as_deref(), Some(name), "{name} graine {seed}");
-            assert!((lo..=hi).contains(&first.tempo), "{name} graine {seed} : {} BPM hors de {lo}..{hi}", first.tempo);
+            assert!(
+                (lo..=hi).contains(&first.tempo),
+                "{name} graine {seed} : {} BPM hors de {lo}..{hi}",
+                first.tempo
+            );
             assert!((BPM.0..=BPM.1).contains(&first.tempo));
             assert!(flow.iter().all(|s| (s.swing_ratio - 0.5).abs() < 1e-6 && s.steps == STEPS));
         }
@@ -158,18 +176,29 @@ fn chaque_sous_style_impose_publie_sa_variante_et_joue_dans_sa_plage_de_tempo() 
 }
 
 #[test]
-fn la_basse_joue_la_fondamentale_et_la_quinte_de_l_accord_publie_sur_son_premier_temps() -> TestResult {
+fn la_basse_joue_la_fondamentale_et_la_quinte_de_l_accord_publie_sur_son_premier_temps()
+-> TestResult {
     for (name, _) in SUBS {
         let (mut fifths, mut roots) = (0usize, 0usize);
         for seed in 1..=8u64 {
             let flow = stream_of(profile()?, seed, TUNE, 1, None, &[("sous_style", name)])?;
             for (bar, snap) in flow.iter().enumerate() {
                 for n in track(snap, BASS) {
-                    let ctx = format!("{name} graine {seed} mesure {} pas {}", bar + 1, n.start_step);
+                    let ctx =
+                        format!("{name} graine {seed} mesure {} pas {}", bar + 1, n.start_step);
                     let chord = context_at(snap, n.start_step);
                     let own = (n.pitch % 12 + 12 - chord.bass_pc) % 12;
-                    assert!(own == 0 || own == 7, "{ctx} : hauteur {} à l'intervalle {own} de {}", n.pitch, chord.chord_name);
-                    assert!((24..=52).contains(&n.pitch), "{ctx} : hauteur {} hors de la fenêtre de basse", n.pitch);
+                    assert!(
+                        own == 0 || own == 7,
+                        "{ctx} : hauteur {} à l'intervalle {own} de {}",
+                        n.pitch,
+                        chord.chord_name
+                    );
+                    assert!(
+                        (24..=52).contains(&n.pitch),
+                        "{ctx} : hauteur {} hors de la fenêtre de basse",
+                        n.pitch
+                    );
                     if n.start_step == 0 {
                         assert_eq!(own, 0, "{ctx} : le premier temps joue la basse publiée");
                     }
@@ -178,10 +207,17 @@ fn la_basse_joue_la_fondamentale_et_la_quinte_de_l_accord_publie_sur_son_premier
                 }
             }
         }
-        assert!(roots > 0 && fifths > 0, "{name} : {roots} fondamentales, {fifths} quintes (alternance attendue)");
+        assert!(
+            roots > 0 && fifths > 0,
+            "{name} : {roots} fondamentales, {fifths} quintes (alternance attendue)"
+        );
         if name == "two_step" || name == "bluegrass" {
             // Le two-step et le bluegrass alternent : la quinte pèse au moins un cinquième des notes (mesuré : 29 à 30 % des temps).
-            assert!(fifths * 5 >= roots + fifths, "{name} : {fifths} quintes sur {}", roots + fifths);
+            assert!(
+                fifths * 5 >= roots + fifths,
+                "{name} : {fifths} quintes sur {}",
+                roots + fifths
+            );
         }
     }
     Ok(())
@@ -199,12 +235,17 @@ fn le_comping_reste_dans_l_accord_publie_et_ses_tensions_naturelles() -> TestRes
                     let current = context_at(snap, step);
                     let played: BTreeSet<u8> = pitches.iter().map(|p| p % 12).collect();
                     // Une attaque anticipée finit sur la barre et joue l'accord de la mesure suivante.
-                    let chord = if !played.is_subset(&allowed_pcs(current)) && step + duration == STEPS {
-                        &flow[bar + 1].chord_changes[0].context
-                    } else {
-                        current
-                    };
-                    assert!(played.is_subset(&allowed_pcs(chord)), "{ctx} : {played:?} hors de {}", chord.chord_name);
+                    let chord =
+                        if !played.is_subset(&allowed_pcs(current)) && step + duration == STEPS {
+                            &flow[bar + 1].chord_changes[0].context
+                        } else {
+                            current
+                        };
+                    assert!(
+                        played.is_subset(&allowed_pcs(chord)),
+                        "{ctx} : {played:?} hors de {}",
+                        chord.chord_name
+                    );
                     total += 1;
                 }
             }
@@ -215,7 +256,8 @@ fn le_comping_reste_dans_l_accord_publie_et_ses_tensions_naturelles() -> TestRes
 }
 
 #[test]
-fn le_bluegrass_joue_une_batterie_legere_sans_relance_et_les_autres_jouent_les_toms_du_gmd() -> TestResult {
+fn le_bluegrass_joue_une_batterie_legere_sans_relance_et_les_autres_jouent_les_toms_du_gmd()
+-> TestResult {
     // Bluegrass : charleston en croches, caisse claire en 2 et 4 ou en contretemps (mesuré dans la banque) ; les relances viennent
     // du GMD country (toms) et ne sont pas copiées pour cette étiquette.
     let toms = [43u8, 47, 50];
@@ -223,7 +265,10 @@ fn le_bluegrass_joue_une_batterie_legere_sans_relance_et_les_autres_jouent_les_t
         let mut count = 0;
         for seed in 1..=8u64 {
             let flow = plain_stream(name, seed, 2)?;
-            count += flow.iter().filter(|s| percussion(s).iter().any(|n| toms.contains(&n.pitch))).count();
+            count += flow
+                .iter()
+                .filter(|s| percussion(s).iter().any(|n| toms.contains(&n.pitch)))
+                .count();
         }
         Ok(count)
     };
@@ -233,7 +278,11 @@ fn le_bluegrass_joue_une_batterie_legere_sans_relance_et_les_autres_jouent_les_t
         let flow = plain_stream(name, 1, 1)?;
         let quiet = flow.iter().filter(|s| percussion(s).is_empty()).count();
         // Seules les mesures sans coup mesurées dans la banque (7 % du bluegrass, 4 à 6 % ailleurs) sont silencieuses.
-        assert!(quiet * 4 <= flow.len(), "{name} : {quiet} mesures sans batterie sur {}", flow.len());
+        assert!(
+            quiet * 4 <= flow.len(),
+            "{name} : {quiet} mesures sans batterie sur {}",
+            flow.len()
+        );
     }
     Ok(())
 }
@@ -251,20 +300,29 @@ fn la_batterie_monte_du_timekeeper_a_l_ossature_puis_aux_notes_fantomes() -> Tes
                     assert!(notes.iter().all(|n| n.start_step < STEPS), "{ctx}");
                     if density == 0 {
                         // Densité 0 = timekeeper seul : la charleston ou le ride ; la caisse claire du train beat (GMD) en est le timekeeper.
-                        let allowed: &[u8] = if name == "train_beat" { &[38, 42, 46, 51] } else { &TIMEKEEPERS };
-                        assert!(notes.iter().all(|n| allowed.contains(&n.pitch)), "{ctx} : {:?}", notes.iter().map(|n| n.pitch).collect::<BTreeSet<_>>());
+                        let allowed: &[u8] =
+                            if name == "train_beat" { &[38, 42, 46, 51] } else { &TIMEKEEPERS };
+                        assert!(
+                            notes.iter().all(|n| allowed.contains(&n.pitch)),
+                            "{ctx} : {:?}",
+                            notes.iter().map(|n| n.pitch).collect::<BTreeSet<_>>()
+                        );
                     }
                     counts[usize::from(density)] += notes.len();
                 }
             }
         }
-        assert!(counts[0] < counts[1] && counts[1] <= counts[2], "{name} : coups par densité {counts:?}");
+        assert!(
+            counts[0] < counts[1] && counts[1] <= counts[2],
+            "{name} : coups par densité {counts:?}"
+        );
     }
     Ok(())
 }
 
 #[test]
-fn le_train_beat_joue_la_grosse_caisse_sur_les_quatre_temps_et_la_caisse_claire_en_doubles_croches() -> TestResult {
+fn le_train_beat_joue_la_grosse_caisse_sur_les_quatre_temps_et_la_caisse_claire_en_doubles_croches()
+-> TestResult {
     // Mesuré dans le fichier GMD country à 114 BPM (73 mesures) : grosse caisse aux pas 0, 4, 8, 12 (≥ 96 % des mesures) et caisse
     // claire à presque chaque pas. Hors relances, hors breaks.
     let mut full = 0;
@@ -273,8 +331,10 @@ fn le_train_beat_joue_la_grosse_caisse_sur_les_quatre_temps_et_la_caisse_claire_
         let flow = plain_stream("train_beat", seed, 1)?;
         for snap in &flow {
             let notes = percussion(snap);
-            let kicks: BTreeSet<usize> = notes.iter().filter(|n| n.pitch == 36).map(|n| n.start_step).collect();
-            let snares: BTreeSet<usize> = notes.iter().filter(|n| n.pitch == 38).map(|n| n.start_step).collect();
+            let kicks: BTreeSet<usize> =
+                notes.iter().filter(|n| n.pitch == 36).map(|n| n.start_step).collect();
+            let snares: BTreeSet<usize> =
+                notes.iter().filter(|n| n.pitch == 38).map(|n| n.start_step).collect();
             if snares.len() >= 12 {
                 bars += 1;
                 full += usize::from([0usize, 4, 8, 12].iter().all(|s| kicks.contains(s)));
@@ -287,7 +347,8 @@ fn le_train_beat_joue_la_grosse_caisse_sur_les_quatre_temps_et_la_caisse_claire_
 }
 
 #[test]
-fn le_backbeat_des_sous_styles_a_charleston_est_a_la_caisse_claire_sur_deux_et_quatre() -> TestResult {
+fn le_backbeat_des_sous_styles_a_charleston_est_a_la_caisse_claire_sur_deux_et_quatre() -> TestResult
+{
     // Mesuré (banque, 4 sources) : la mesure la plus fréquente a la caisse claire ou le cross-stick aux pas 4 et 12 et la charleston
     // en croches ; dans les groupes `contemporary` et `two_step` elle est jouée dans plus de la moitié des mesures de densité 1.
     for name in ["contemporary", "two_step"] {
@@ -295,8 +356,11 @@ fn le_backbeat_des_sous_styles_a_charleston_est_a_la_caisse_claire_sur_deux_et_q
         for seed in 1..=6u64 {
             let flow = plain_stream(name, seed, 1)?;
             for snap in &flow {
-                let hits: BTreeSet<usize> =
-                    percussion(snap).iter().filter(|n| matches!(n.pitch, 37 | 38)).map(|n| n.start_step).collect();
+                let hits: BTreeSet<usize> = percussion(snap)
+                    .iter()
+                    .filter(|n| matches!(n.pitch, 37 | 38))
+                    .map(|n| n.start_step)
+                    .collect();
                 bars += 1;
                 backbeat += usize::from(hits.contains(&4) && hits.contains(&12));
             }
@@ -309,13 +373,26 @@ fn le_backbeat_des_sous_styles_a_charleston_est_a_la_caisse_claire_sur_deux_et_q
 #[test]
 fn l_arc_retombe_sur_une_batterie_au_timekeeper_et_un_stop_time() -> TestResult {
     for seed in [1u64, 2, 3, 17] {
-        let flow = stream_of(profile()?, seed, TUNE, 1, None, &[("sous_style", "contemporary"), ("arc", "defaut")])?;
+        let flow = stream_of(
+            profile()?,
+            seed,
+            TUNE,
+            1,
+            None,
+            &[("sous_style", "contemporary"), ("arc", "defaut")],
+        )?;
         let last = &flow[3 * CHORUS..];
         // Retombée : niveau 0, charleston seule (aucune grosse caisse) ; stop-time sur les deux dernières mesures.
-        assert!(last.iter().all(|s| percussion(s).iter().all(|n| TIMEKEEPERS.contains(&n.pitch))), "graine {seed} : retombée au timekeeper");
+        assert!(
+            last.iter().all(|s| percussion(s).iter().all(|n| TIMEKEEPERS.contains(&n.pitch))),
+            "graine {seed} : retombée au timekeeper"
+        );
         for snap in &last[CHORUS - 2..] {
             assert!(
-                snap.notes.iter().filter(|n| n.track == CHORDS || n.track == BASS).all(|n| n.start_step == 0),
+                snap.notes
+                    .iter()
+                    .filter(|n| n.track == CHORDS || n.track == BASS)
+                    .all(|n| n.start_step == 0),
                 "graine {seed} : stop-time"
             );
         }
@@ -333,7 +410,9 @@ fn le_profil_rejoue_la_meme_graine_a_l_identique_et_seize_graines_different() ->
     for seed in 1..=16u64 {
         let flow = stream_of(profile()?, seed, 32, 1, None, &[])?;
         subs.insert(drawn(&flow[0], "sous_style"));
-        runs.insert(serde_json::to_string(&flow.iter().map(|s| s.notes.clone()).collect::<Vec<_>>())?);
+        runs.insert(serde_json::to_string(
+            &flow.iter().map(|s| s.notes.clone()).collect::<Vec<_>>(),
+        )?);
     }
     assert_eq!(runs.len(), 16, "{} suites de notes distinctes sur 16 graines", runs.len());
     assert!(subs.len() >= 3, "{} sous-styles sur 16 graines : {subs:?}", subs.len());
