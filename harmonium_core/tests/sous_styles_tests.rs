@@ -568,3 +568,193 @@ fn les_noms_inconnus_de_l_imposition_sont_refuses() -> TestResult {
     assert_eq!(g.forced_session_variants().len(), 1);
     Ok(())
 }
+
+// ---------------------------------------------------------------------------
+// Changement à chaud (E19) et `when`
+// ---------------------------------------------------------------------------
+
+/// Blues de douze mesures de `grille_habillage` : la frontière de chorus qui suit la mesure 11.
+const HOT_BOUNDARY: usize = 13;
+const HOT_BARS: usize = 30;
+
+/// `grille_habillage` (arc de profil) habillée de deux groupes : `feel` (calme, vif), dont dépend
+/// `kit` (balais seulement calme, power seulement vif, jazz les deux).
+fn feel_profile() -> TestResult<StyleProfile> {
+    with_session(
+        &load("grille_habillage")?,
+        "exposed = [\"feel\"]\n\
+         [[variants]]\ngroup = \"feel\"\nname = \"calme\"\n\
+         [[variants]]\ngroup = \"feel\"\nname = \"vif\"\n\
+         [[variants]]\ngroup = \"kit\"\nname = \"balais\"\nwhen = { feel = [\"calme\"] }\n\
+         instruments = { percussion_program = 40 }\n\
+         [[variants]]\ngroup = \"kit\"\nname = \"jazz\"\nwhen = { feel = [\"calme\", \"vif\"] }\n\
+         instruments = { percussion_program = 32 }\n\
+         [[variants]]\ngroup = \"kit\"\nname = \"power\"\nwhen = { feel = [\"vif\"] }\n\
+         instruments = { percussion_program = 16 }\n",
+    )
+}
+
+fn compose_bars(
+    g: &mut TuneGenerator,
+    rng: &mut ChaCha8Rng,
+    bars: std::ops::RangeInclusive<usize>,
+) -> Vec<MeasureSnapshot> {
+    bars.map(|bar| MeasureSnapshot::from_measure(&g.generate_measure(bar, rng))).collect()
+}
+
+/// Séance `seed` jusqu'à la mesure 14, puis le changement `apply` demandé depuis la mesure 11 ;
+/// renvoie la frontière et le flux recomposé jusqu'à `HOT_BARS`, comme l'hôte le fait.
+fn hot_swap(
+    p: &StyleProfile,
+    forced: &[(&str, &str)],
+    seed: u64,
+    apply: impl FnOnce(&mut TuneGenerator) -> Result<usize, String>,
+) -> TestResult<(usize, Vec<MeasureSnapshot>, Vec<MeasureSnapshot>)> {
+    let mut g = generator(p, forced)?;
+    let mut rng = ChaCha8Rng::seed_from_u64(seed);
+    let linear = compose_bars(
+        &mut generator(p, forced)?,
+        &mut ChaCha8Rng::seed_from_u64(seed),
+        1..=HOT_BARS,
+    );
+    let mut heard = compose_bars(&mut g, &mut rng, 1..=14);
+    let boundary = apply(&mut g)?;
+    heard.truncate(boundary - 1);
+    heard.extend(compose_bars(&mut g, &mut rng, boundary..=HOT_BARS));
+    Ok((boundary, heard, linear))
+}
+
+/// Le kit `kit` est permis par le `feel` donné.
+fn kit_fits(feel: &str, kit: &str) -> bool {
+    match kit {
+        "balais" => feel == "calme",
+        "power" => feel == "vif",
+        _ => true,
+    }
+}
+
+#[test]
+fn un_changement_a_chaud_retire_les_groupes_qui_dependent_du_groupe_change() -> TestResult {
+    let p = feel_profile()?;
+    let mut removed = 0;
+    for seed in SEEDS {
+        let first = stream(&p, &[], seed, 1)?;
+        let (before, kit) = (drawn(&first[0], "feel"), drawn(&first[0], "kit"));
+        let target = if before == "calme" { "vif" } else { "calme" };
+        let (boundary, heard, linear) =
+            hot_swap(&p, &[], seed, |g| g.force_session_variant_named_at("feel", target, 11))?;
+        assert_eq!(boundary, HOT_BOUNDARY);
+        for (changed, original) in heard.iter().zip(&linear) {
+            let bar = changed.index;
+            if bar < boundary {
+                assert_eq!(drawn(changed, "feel"), before, "graine {seed}, mesure {bar}");
+                assert_eq!(drawn(changed, "kit"), drawn(original, "kit"), "mesure {bar}");
+            } else {
+                assert_eq!(drawn(changed, "feel"), target, "graine {seed}, mesure {bar}");
+                let after = drawn(changed, "kit");
+                assert!(
+                    kit_fits(target, &after),
+                    "graine {seed}, mesure {bar} : {after} / {target}"
+                );
+                removed += usize::from(after != kit);
+            }
+        }
+    }
+    assert!(removed > 0, "au moins un kit hors condition a été retiré");
+    Ok(())
+}
+
+#[test]
+fn un_changement_a_chaud_rend_le_tirage_d_un_rejeu_depuis_la_mesure_1() -> TestResult {
+    // Même modèle que `ForceSessionVariantNamed` : le groupe dépendant retiré est celui que la
+    // graine donne avec la variante imposée.
+    let p = feel_profile()?;
+    for seed in SEEDS {
+        let first = stream(&p, &[], seed, 1)?;
+        let target = if drawn(&first[0], "feel") == "calme" { "vif" } else { "calme" };
+        let (boundary, heard, _) =
+            hot_swap(&p, &[], seed, |g| g.force_session_variant_named_at("feel", target, 11))?;
+        let replay = stream(&p, &[("feel", target)], seed, HOT_BARS)?;
+        assert_eq!(
+            drawn(&heard[boundary - 1], "kit"),
+            drawn(&replay[boundary - 1], "kit"),
+            "graine {seed}"
+        );
+    }
+    Ok(())
+}
+
+#[test]
+fn un_groupe_deja_impose_garde_sa_variante_quand_le_groupe_cite_change() -> TestResult {
+    let p = feel_profile()?;
+    let seed = SEEDS
+        .into_iter()
+        .find(|&seed| {
+            stream(&p, &[], seed, 1).is_ok_and(|first| drawn(&first[0], "feel") == "calme")
+        })
+        .ok_or("une graine au feel calme")?;
+    // `balais` est imposé (hors condition une fois le feel vif) : il l'emporte.
+    let (boundary, heard, _) = hot_swap(&p, &[("kit", "balais")], seed, |g| {
+        g.force_session_variant_named_at("feel", "vif", 11)
+    })?;
+    for changed in &heard {
+        assert_eq!(drawn(changed, "kit"), "balais", "mesure {}", changed.index);
+        assert_eq!(drawn(changed, "feel"), if changed.index < boundary { "calme" } else { "vif" });
+    }
+    Ok(())
+}
+
+#[test]
+fn un_groupe_dont_depend_un_groupe_lie_au_tempo_ne_se_change_pas_a_chaud() -> TestResult {
+    // `sous_style` conditionne `tempo` : le retirer déplacerait le tempo.
+    let p = fixture()?;
+    let mut g = generator(&p, &[])?;
+    let mut rng = ChaCha8Rng::seed_from_u64(7);
+    compose_bars(&mut g, &mut rng, 1..=3);
+    let error = g.force_session_variant_named_at("sous_style", "bolero", 2).err().ok_or("refus")?;
+    assert!(error.contains("sous_style") && error.contains("tempo"), "{error}");
+    assert!(g.forced_session_variants().is_empty(), "rien n'est imposé après un refus");
+    // `clave`, `energie` et `kit` ne conditionnent aucun groupe lié au temps : ils se changent.
+    g.force_session_variant_named_at("clave", "trois_deux", 2)?;
+    g.force_session_variant_named_at("energie", "normale", 2)?;
+    Ok(())
+}
+
+#[test]
+fn un_nouveau_tirage_ne_retire_que_des_variantes_permises_et_garde_ce_qui_regle_le_temps()
+-> TestResult {
+    let p = fixture()?;
+    // Conditions de la fixture : énergie « douce » avec un sous-style bolero/son et un tempo
+    // lent/moyen, « forte » avec mambo/son ; kit « balais » avec un tempo lent.
+    let fits = |sous_style: &str, tempo: &str, energie: &str, kit: &str| {
+        let energie = match energie {
+            "douce" => {
+                ["bolero", "son"].contains(&sous_style) && ["lent", "moyen"].contains(&tempo)
+            }
+            "forte" => ["mambo", "son"].contains(&sous_style),
+            _ => true,
+        };
+        energie && (kit != "balais" || tempo == "lent")
+    };
+    let mut changed = 0;
+    for seed in SEEDS {
+        let (boundary, heard, linear) =
+            hot_swap(&p, &[], seed, |g| g.redraw_session_variants_at(&[], 11))?;
+        for (now, original) in heard.iter().zip(&linear).filter(|(s, _)| s.index >= boundary) {
+            for pinned in ["sous_style", "tempo"] {
+                assert_eq!(drawn(now, pinned), drawn(original, pinned), "graine {seed} : {pinned}");
+            }
+            let [sous_style, tempo] = ["sous_style", "tempo"].map(|g| drawn(now, g));
+            assert!(
+                fits(&sous_style, &tempo, &drawn(now, "energie"), &drawn(now, "kit")),
+                "graine {seed}, mesure {} : {sous_style} {tempo} {} {}",
+                now.index,
+                drawn(now, "energie"),
+                drawn(now, "kit")
+            );
+            changed += usize::from(drawn(now, "energie") != drawn(original, "energie"));
+        }
+    }
+    assert!(changed > 0, "l'énergie est retirée quand une autre variante est permise");
+    Ok(())
+}

@@ -14,11 +14,13 @@ arousal_intensity = [[0.0, 0.0], [0.5, 0.5], [1.0, 1.0]]
 tension_intensity = [[0.0, -0.03], [0.3, 0.0], [1.0, 0.10]]
 tempo_offset = [[0.0, -10.0], [0.5, 0.0], [1.0, 15.0]]
 # Mix : le violon mène à toutes les intensités. Au maximum, la guitare joue
-# plus de coups mais plus doucement ; le violon gagne en force sans raccourcir
-# ses notes au point de perdre son corps (écoute 2026-10-21 : guitare +13 dB
-# au-dessus du violon au pic, rejeté).
+# plus de coups et un peu plus fort (jamais plus doux qu'à la Normale : une
+# courbe de vélocité ne décroît pas avec l'énergie, E18) ; le violon gagne bien
+# plus en force (×1,35 contre ×1,10) sans raccourcir ses notes au point de
+# perdre son corps (écoute 2026-10-21 : guitare +13 dB au-dessus du violon au
+# pic, rejeté).
 melody_velocity = [[0.0, 0.72], [0.5, 1.0], [1.0, 1.35]]
-chords_velocity = [[0.0, 0.65], [0.5, 1.0], [1.0, 0.80]]
+chords_velocity = [[0.0, 0.65], [0.5, 1.0], [1.0, 1.10]]
 bass_velocity = [[0.0, 0.80], [0.5, 1.0], [1.0, 1.0]]
 percussion_velocity = [[0.0, 0.60], [0.5, 1.0], [1.0, 1.65]]
 percussion_intensity = [[0.0, -1.0], [0.5, 0.0], [1.0, 1.0]]

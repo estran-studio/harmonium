@@ -72,6 +72,7 @@ const GROUP_STREAM: u64 = 0x5345_4752;
 const TEMPO_STREAM: u64 = 0x5345_5450;
 /// Nombre maximal de combinaisons des variantes des groupes cités par les `when` d'un groupe.
 pub const MAX_WHEN_COMBINATIONS: usize = 1024;
+const REDRAW_STREAM: u64 = 0x5345_5244;
 
 const DEFAULT_GROUP: &str = "main";
 
@@ -231,8 +232,8 @@ pub struct SessionVariant {
     /// Multiplicateur de base de la densité rythmique.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub density: Option<f32>,
-    /// Niveau de densité de batterie (`0..=2`) imposé à la session ; celui du chorus de l'arc,
-    /// s'il en déclare un, passe devant.
+    /// Niveau de densité de batterie (`0..=2`) imposé à la session, décalé du réglage de batterie
+    /// de l'hôte comme celui de l'arc ; celui du chorus de l'arc, s'il en déclare un, passe devant.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub percussion_density: Option<u8>,
     /// Condition de tirage : `{ groupe = ["nom", …] }`, la variante n'est tirable que si chaque
@@ -399,6 +400,13 @@ impl SessionDraw {
         self.seed
     }
 
+    /// Variantes tirées sous forme `(groupe, indice)`, comme [`ProfileSession::draw_forced`] les
+    /// reçoit : de quoi refaire ce tirage à l'identique ou n'en changer qu'un groupe.
+    #[must_use]
+    pub fn forced_indices(&self) -> Vec<(String, usize)> {
+        self.drawn.iter().map(|variant| (variant.group.clone(), variant.index)).collect()
+    }
+
     /// Tempo tiré (BPM), s'il est réglé par une variante.
     #[must_use]
     pub const fn tempo(&self) -> Option<f32> {
@@ -553,6 +561,180 @@ impl ProfileSession {
                 )
             }
         })
+    }
+
+    /// Ce qui empêche de changer le groupe `group` sans repartir de la mesure 1, `None` s'il se
+    /// change à chaud : une variante du groupe qui règle le tempo, la tonalité, l'arc ou les
+    /// zones Odin lie le groupe à la ligne du temps ou à un état que le callback ne reçoit pas
+    /// par mesure. Le test porte sur le groupe entier, pas sur la variante en vigueur : « quelle
+    /// variante tient le tempo » ne doit pas décider si le groupe se change.
+    #[must_use]
+    pub fn hot_swap_blocker(&self, group: &str) -> Option<&'static str> {
+        let members = || self.variants.iter().filter(|variant| variant.group == group);
+        if members().any(|variant| variant.bpm.is_some()) {
+            Some("le tempo")
+        } else if members().any(|variant| variant.tonality.is_some()) {
+            Some("la tonalité")
+        } else if members().any(|variant| variant.arc.is_some()) {
+            Some("l'arc")
+        } else if members().any(|variant| !variant.odin.is_empty()) {
+            Some("les presets Odin")
+        } else {
+            None
+        }
+    }
+
+    /// Groupes, dans l'ordre d'apparition, dont une variante a un `when` qui cite `group`, ou un
+    /// groupe lui-même dépendant : ce que le changement de `group` oblige à retirer.
+    fn dependents_of(&self, group: &str) -> Vec<&str> {
+        let mut changed = vec![group];
+        let mut dependents = Vec::new();
+        for candidate in self.groups() {
+            let cites =
+                self.variants.iter().filter(|variant| variant.group == candidate).any(|variant| {
+                    variant.when.keys().any(|cited| changed.contains(&cited.as_str()))
+                });
+            if cites {
+                changed.push(candidate);
+                dependents.push(candidate);
+            }
+        }
+        dependents
+    }
+
+    /// Premier groupe qui dépend de `group` (`when`, de proche en proche) et ne se change pas à
+    /// chaud, avec la raison ([`Self::hot_swap_blocker`]) : changer `group` obligerait à le
+    /// retirer, donc à déplacer le tempo, la tonalité, l'arc ou les presets Odin.
+    fn hot_swap_pin(&self, group: &str) -> Option<(&str, &'static str)> {
+        self.dependents_of(group)
+            .into_iter()
+            .find_map(|dependent| self.hot_swap_blocker(dependent).map(|what| (dependent, what)))
+    }
+
+    /// Vérifie que `group` existe et se change à chaud (voir [`Self::hot_swap_blocker`]) : il ne
+    /// règle ni le tempo, ni la tonalité, ni l'arc, ni les presets Odin, et aucun groupe qui le
+    /// cite par `when` ne le fait non plus (le changer retirerait ce dernier).
+    ///
+    /// # Errors
+    /// Groupe inconnu, groupe qui règle le tempo, la tonalité, l'arc ou les presets Odin, ou
+    /// dont dépend (`when`) un tel groupe.
+    pub fn check_hot_swap(&self, group: &str) -> Result<(), String> {
+        if !self.variants.iter().any(|variant| variant.group == group) {
+            return Err(format!("groupe « {group} » inconnu"));
+        }
+        if let Some(what) = self.hot_swap_blocker(group) {
+            return Err(format!(
+                "le groupe « {group} » règle {what} : il ne se change pas sans repartir de la \
+                 mesure 1 (ForceSessionVariantNamed)"
+            ));
+        }
+        match self.hot_swap_pin(group) {
+            None => Ok(()),
+            Some((dependent, what)) => Err(format!(
+                "le groupe « {group} » conditionne (`when`) le groupe « {dependent} », qui règle \
+                 {what} : il ne se change pas sans repartir de la mesure 1 \
+                 (ForceSessionVariantNamed)"
+            )),
+        }
+    }
+
+    /// Tirage où `group` prend la variante `index`, tout le reste du tirage `current` tenant : la
+    /// graine de session est gardée, donc aucun autre flux (tempo de plage compris) ne bouge. Même
+    /// modèle que `ForceSessionVariant*` : la variante imposée l'emporte, même hors de son
+    /// `when` ; les groupes qui en dépendent (`when`, de proche en proche) sont retirés depuis la
+    /// graine parmi leurs variantes tirables, sauf ceux de `imposed` (variantes imposées par
+    /// l'hôte, `(groupe, indice)`), qui gardent leur variante.
+    ///
+    /// # Errors
+    /// Indice inconnu, variante d'un autre groupe, ou groupe qui ne se change pas à chaud.
+    pub fn draw_with(
+        &self,
+        profile: &StyleProfile,
+        current: &SessionDraw,
+        group: &str,
+        index: usize,
+        imposed: &[(String, usize)],
+    ) -> Result<SessionDraw, String> {
+        self.check_forced(group, index)?;
+        self.check_hot_swap(group)?;
+        let dependents = self.dependents_of(group);
+        let mut forced = current.forced_indices();
+        forced.retain(|(name, _)| {
+            name != group
+                && (!dependents.contains(&name.as_str())
+                    || imposed.iter().any(|(held, _)| held == name))
+        });
+        forced.push((group.to_owned(), index));
+        Ok(self.draw_forced(profile, current.seed(), &forced))
+    }
+
+    /// Nouveau tirage au hasard des groupes d'habillage, hors `keep` : ceux-là, et tout groupe qui
+    /// ne se change pas à chaud ([`Self::hot_swap_blocker`], ou cité par le `when` d'un groupe qui
+    /// ne s'y prête pas) ou n'a qu'une variante, gardent la leur. Un groupe retiré change
+    /// toujours de variante (le tirage exclut celle en vigueur, pondéré par les poids des
+    /// autres), parmi celles que son `when` permet avec les variantes déjà retenues ; un groupe
+    /// de `keep` garde la sienne même si le tirage d'un groupe qu'il cite la rend hors condition
+    /// (comme une variante imposée). La graine de session est gardée ; `draw_index` (rang de
+    /// ce tirage dans la séance) dérive le flux : la même suite de commandes redonne la même suite
+    /// de tirages.
+    ///
+    /// # Errors
+    /// Groupe de `keep` inconnu, ou aucun groupe à retirer (rien ne changerait).
+    pub fn redraw(
+        &self,
+        profile: &StyleProfile,
+        current: &SessionDraw,
+        keep: &[String],
+        draw_index: u64,
+    ) -> Result<SessionDraw, String> {
+        let groups = self.groups();
+        if let Some(unknown) = keep.iter().find(|name| !groups.contains(&name.as_str())) {
+            return Err(format!("groupe « {unknown} » inconnu : {}", groups.join(", ")));
+        }
+        let mut forced = current.forced_indices();
+        let mut retained: HashMap<&str, usize> = HashMap::new();
+        let mut redrawn = 0;
+        for (group_index, group) in groups.into_iter().enumerate() {
+            let Some(&(_, held)) = forced.iter().find(|(name, _)| name == group) else { continue };
+            retained.insert(group, held);
+            if keep.iter().any(|name| name == group)
+                || self.hot_swap_blocker(group).is_some()
+                || self.hot_swap_pin(group).is_some()
+            {
+                continue;
+            }
+            let permitted = |index: &usize| self.permits(&self.variants[*index], &retained);
+            let others: Vec<(usize, u32)> = self
+                .variants
+                .iter()
+                .enumerate()
+                .filter(|(index, variant)| {
+                    variant.group == group && *index != held && permitted(index)
+                })
+                .map(|(index, variant)| (index, variant.weight))
+                .collect();
+            if others.is_empty() {
+                // Variante unique, ou seule permise par le `when` (un profil validé en garde
+                // toujours une, qui est alors celle en vigueur).
+                continue;
+            }
+            let weights: Vec<u32> = others.iter().map(|&(_, weight)| weight).collect();
+            let stream =
+                mix(mix(mix(current.seed(), REDRAW_STREAM), draw_index), group_index as u64);
+            let (picked, _) = others[pick(&weights, stream)];
+            forced.retain(|(name, _)| name != group);
+            forced.push((group.to_owned(), picked));
+            retained.insert(group, picked);
+            redrawn += 1;
+        }
+        if redrawn == 0 {
+            return Err(
+                "aucun groupe à retirer : tous sont gardés, liés au tempo, à la tonalité, \
+                        à l'arc ou aux presets Odin, ou n'ont qu'une variante"
+                    .to_owned(),
+            );
+        }
+        Ok(self.draw_forced(profile, current.seed(), &forced))
     }
 
     /// Comme [`Self::draw`], avec des variantes imposées `(groupe, indice)` : le groupe garde la

@@ -292,6 +292,17 @@ fn report(command: &EngineCommand, host: &LiveHost) {
         EngineCommand::ForceSessionVariantNamed { group, name } => {
             print_success_msg(&format!("Groupe « {group} » : variante « {name} » imposée"));
         }
+        EngineCommand::ForceSessionVariantNamedAtBoundary { group, name } => {
+            print_success_msg(&format!(
+                "Groupe « {group} » : variante « {name} » à la prochaine frontière de chorus"
+            ));
+        }
+        EngineCommand::RedrawSessionVariants { keep_groups } => {
+            print_success_msg(&format!(
+                "Nouvelles variantes à la prochaine frontière de chorus (gardés : {})",
+                if keep_groups.is_empty() { "aucun".to_owned() } else { keep_groups.join(", ") }
+            ));
+        }
         EngineCommand::ClearSessionVariants => {
             print_success_msg("Variantes de session : retour au tirage de la graine");
         }
@@ -325,6 +336,13 @@ fn report(command: &EngineCommand, host: &LiveHost) {
                 params.swing_ratio
             ));
         }
+        EngineCommand::ClearSwing => print_success_msg(&format!(
+            "Swing rendu au profil (rapport {:.2} au tempo de base ; effet à la prochaine mesure)",
+            params.swing_ratio
+        )),
+        EngineCommand::SetDensity(value) => print_success_msg(&format!(
+            "Densité de texture {value:.2} : effet à la prochaine mesure"
+        )),
         EngineCommand::SetPercussionDensity(density) => print_success_msg(&format!(
             "Densité de la percussion réglée à {density} (prend effet à la prochaine mesure)"
         )),
@@ -763,6 +781,21 @@ mod tests {
         assert_eq!(host.musical_params().swing_ratio, SWING_MAX);
         assert_eq!(host.musical_params().percussion_density, 2);
         assert!((host.musical_params().intensity - 0.8).abs() < 0.0001);
+        Ok(())
+    }
+
+    #[test]
+    fn density_and_clear_swing_reach_the_composer() -> Result<()> {
+        let mut state = repl()?;
+        handle_command("set density 0.9", &mut state)?;
+        handle_command("swing 0.66", &mut state)?;
+        {
+            let host = state.host()?;
+            assert!((host.musical_params().rhythm_density - 0.9).abs() < 0.0001);
+            assert!(host.musical_params().swing_explicit);
+        }
+        handle_command("swing clear", &mut state)?;
+        assert!(!state.host()?.musical_params().swing_explicit);
         Ok(())
     }
 

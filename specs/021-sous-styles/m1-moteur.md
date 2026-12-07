@@ -87,3 +87,20 @@ Fixture `tests/fixtures/profiles/grille_sous_styles/` (grille 4/4 de `grille_cla
   (`session.variants` filtrées par `group`) ; imposer par `ForceSessionVariantNamed { group, name }` ;
   un groupe exposé dépendant d'un autre s'impose seul sans erreur, imposer le groupe cité d'abord
   garde la combinaison cohérente.
+
+## Fusion avec E19 : changer une variante à chaud et `when` (I2, 2026-12-07)
+
+E19 (`main`, PR #34) change une variante à la frontière de chorus (`ForceSessionVariantNamedAtBoundary`,
+`RedrawSessionVariants`) en repartant du tirage en vigueur, **tous groupes figés** : un dépendant par `when`
+aurait gardé une variante devenue hors condition. Décision : le modèle de `ForceSessionVariant*`.
+
+| Cas | Règle |
+|---|---|
+| changement nommé (`draw_with`) | la variante nommée l'emporte, même hors condition ; les groupes dont un `when` cite le groupe changé, **de proche en proche**, se retirent depuis la graine parmi leurs variantes tirables (comme un rejeu depuis la mesure 1) ; les groupes déjà imposés par l'hôte (`forced_variants`) gardent la leur ; tout le reste tient |
+| groupe dont dépend un groupe lié au tempo, à la tonalité, à l'arc ou à Odin | **refusé** (message : le groupe conditionne `<dépendant>` qui règle `<quoi>`), car le retrait déplacerait ce champ : `sous_style` de `gmd_afrocuban` et de `gmd_country` ne se change qu'avec `ForceSessionVariantNamed`, depuis la mesure 1 ; `clave`, `kit`, `energie`, `voicing`… se changent à chaud |
+| nouveau tirage (`redraw`) | groupes parcourus dans l'ordre : un groupe retiré ne prend qu'une variante **permise par son `when`** avec les variantes déjà retenues dans ce tirage ; un groupe de `keep_groups` garde sa variante (comme une imposition, même si elle sort de sa condition) ; un groupe cité par un groupe lié au temps n'est pas retiré |
+| clave de variante | lue à chaque mesure composée (`session_clave`, tirage en vigueur à la mesure) : un changement à chaud de ce groupe prend effet à la frontière de chorus |
+
+Code : `ProfileSession::{dependents_of, hot_swap_pin, check_hot_swap, draw_with(…, imposed), redraw}` (`session.rs`),
+`TuneGenerator::session_clave` sur `session()` (`generator.rs`). Tests : `harmonium_core/tests/sous_styles_tests.rs`
+(changement à chaud d'un groupe conditionné, refus du groupe lié au tempo, tirage qui respecte les `when`).

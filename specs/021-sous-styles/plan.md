@@ -46,9 +46,10 @@ air que l'hôte ne peut pas choisir (`t1-usage-training.md` § 2, lignes ✗ et 
   clave). Demande rédigée dans `training-demande.md` et spec côté `harmonium_training`.
 - **D7 — `TUNING_VERSION` 37** pour la phase (35 est pris par E16 sur `main` ; les réservations 35–38 de la
   vague 2 de 020 sont caduques et à refaire). Décision d'intégration (I1, 2026-12-06) : P1 avait pris 36 et Q1 37 ;
-  aucune version 36 n'ayant été publiée, la phase ne fait qu'**une seule rupture, 37** (sous-styles de `gmd_afrocuban`,
-  profil `gmd_country`, corrections de données Q1 et Q2). Les comptes rendus `p1-afrocubain.md` et `q1-corrections.md`
-  parlent encore de 36 pour P1 : lire 37.
+  la phase ne fait qu'**une seule rupture** (sous-styles de `gmd_afrocuban`, profil `gmd_country`, corrections de
+  données Q1 et Q2). Les comptes rendus `p1-afrocubain.md` et `q1-corrections.md` parlent encore de 36 pour P1 :
+  lire 37. Fusion avec `main` (I2, 2026-12-07) : E18 (PR #35) a publié **36** ; la phase reste **37**, au-dessus,
+  et reprend E18 sur `gmd_afrocuban` et `gmd_country` (leurs courbes de vélocité ne décroissent pas déjà).
 
 ## Pilote `gmd_afrocuban`
 

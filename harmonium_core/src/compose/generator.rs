@@ -20,6 +20,7 @@ use super::{
     mode::Mode,
     percussion::{
         PercussionPattern, PercussionPatternPlan, draw_percussion_humanize, percussion_notes,
+        percussion_notes_with_extra,
     },
     phrase::{Clave, Slot, Window},
     plan::{BarRole, ImposedRole, TunePlan},
@@ -35,7 +36,7 @@ use crate::{
         rewrite::{GrammarStyle, SteedmanGrammar},
     },
     ornaments::BarContext,
-    params::MusicalParams,
+    params::{MusicalParams, NEUTRAL_PERCUSSION_DENSITY},
     theory::{
         PitchClass,
         chord::Chord,
@@ -86,10 +87,42 @@ fn phrasing_frame(
 /// Accompagnement joué : celui que la variante de session tirée a habillé (famille de voicings),
 /// sinon celui du profil.
 fn dressed<'a>(
-    session: &'a Option<Arc<SessionDraw>>,
+    session: Option<&'a SessionDraw>,
     profile: &'a Option<AccompanimentParams>,
 ) -> Option<&'a AccompanimentParams> {
-    session.as_deref().and_then(SessionDraw::accompaniment).or(profile.as_ref())
+    session.and_then(SessionDraw::accompaniment).or(profile.as_ref())
+}
+
+/// Tirage de session en vigueur à la mesure `bar` : le dernier changement à chaud (voir
+/// [`TuneGenerator::force_session_variant_named_at`]) dont la mesure est atteinte, sinon le
+/// tirage de la graine. Fonction libre sur les champs pour rester empruntable à côté d'autres.
+fn session_arc_for_bar<'a>(
+    base: &'a Option<Arc<SessionDraw>>,
+    epochs: &'a [SessionEpoch],
+    bar: usize,
+) -> Option<&'a Arc<SessionDraw>> {
+    epochs
+        .iter()
+        .rev()
+        .find(|epoch| epoch.from_bar <= bar)
+        .map(|epoch| &epoch.draw)
+        .or(base.as_ref())
+}
+
+/// [`session_arc_for_bar`] sans le compteur de références.
+fn session_for_bar<'a>(
+    base: &'a Option<Arc<SessionDraw>>,
+    epochs: &'a [SessionEpoch],
+    bar: usize,
+) -> Option<&'a SessionDraw> {
+    session_arc_for_bar(base, epochs, bar).map(Arc::as_ref)
+}
+
+/// Tirage de session qui prend effet à une mesure et le reste jusqu'au changement suivant.
+#[derive(Clone, Debug)]
+struct SessionEpoch {
+    from_bar: usize,
+    draw: Arc<SessionDraw>,
 }
 
 /// Arc en vigueur : celui que la variante de session nomme, sinon `[arc]`.
@@ -214,6 +247,11 @@ pub struct TuneGenerator {
     /// Variantes de session imposées par l'hôte, `(groupe, indice)` ; le tirage de la graine
     /// ne les touche pas.
     forced_variants: Vec<(String, usize)>,
+    /// Changements de variantes à chaud, par mesure de départ croissante ; le premier couvre la
+    /// mesure 1 (copie du tirage que le changement a remplacé). Vide tant que l'hôte n'en a
+    /// demandé aucun. Survit au rejeu (`reset_to_initial`) : le seek revoit les mesures d'avant le
+    /// changement avec les variantes d'avant. Voir [`Self::force_session_variant_named_at`].
+    session_epochs: Vec<SessionEpoch>,
 }
 
 impl TuneGenerator {
@@ -231,6 +269,7 @@ impl TuneGenerator {
             current_bar: 0,
             session: None,
             forced_variants: Vec::new(),
+            session_epochs: Vec::new(),
             ending_tune,
         }
     }
@@ -300,8 +339,9 @@ impl TuneGenerator {
             self.tunes.clear();
             self.sets.clear();
             self.session = None;
-            // Les indices imposés visaient les variantes de l'ancien profil.
+            // Les indices imposés et les changements à chaud visaient l'ancien profil.
             self.forced_variants.clear();
+            self.session_epochs.clear();
         }
     }
 
@@ -314,6 +354,7 @@ impl TuneGenerator {
         self.profile.session.check_forced(group, index)?;
         self.forced_variants.retain(|(name, _)| name != group);
         self.forced_variants.push((group.to_owned(), index));
+        self.session_epochs.clear();
         self.session = None;
         Ok(())
     }
@@ -331,7 +372,127 @@ impl TuneGenerator {
     /// Rend tous les groupes au tirage de la graine.
     pub fn clear_forced_session_variants(&mut self) {
         self.forced_variants.clear();
+        self.session_epochs.clear();
         self.session = None;
+    }
+
+    /// Oublie les changements à chaud : la séance repart d'un tirage neuf (nouvelle graine,
+    /// `Reset`, variante imposée depuis la mesure 1). Les variantes imposées (`forced_variants`)
+    /// restent. Pas appelée par le seek, qui rejoue les mêmes changements.
+    pub fn forget_session_changes(&mut self) {
+        self.session_epochs.clear();
+    }
+
+    /// Première mesure après `after_bar` où commence un chorus (une passe de la forme) ou un air
+    /// (son intro comprise) : là où un changement de variante à chaud prend effet. Une mesure
+    /// d'un air pas encore composé n'a pas de chorus connu : la frontière est alors la mesure
+    /// suivante, ou le début de l'air s'il est plus loin.
+    #[must_use]
+    pub fn session_boundary_after(&self, after_bar: usize) -> usize {
+        let tour_bars = self.profile.form.bars_per_tour();
+        let tours = self.tuning.profile.arrangement.tours_per_tune;
+        let mut offset = 0usize;
+        for tune_index in 0.. {
+            let Some(tune) = self.tunes.get(&tune_index) else {
+                return (after_bar + 1).max(offset + 1);
+            };
+            let intro_bars = tune.intro_info.intro_bars;
+            let body = offset + 1 + intro_bars;
+            let boundaries = std::iter::once(offset + 1)
+                .chain((0..tours).map(|tour| body + tour * tour_bars))
+                .chain(std::iter::once(body + tour_bars * tours));
+            if let Some(boundary) = boundaries.into_iter().find(|&bar| bar > after_bar) {
+                return boundary;
+            }
+            offset = body - 1 + tour_bars * tours;
+        }
+        unreachable!("la boucle ne se termine que par un return")
+    }
+
+    fn require_session_variants(&self) -> Result<(), String> {
+        if self.profile.session.variants.is_empty() {
+            return Err("le profil n'a pas de variantes de session".to_owned());
+        }
+        Ok(())
+    }
+
+    /// Tirage en vigueur à la mesure `bar`, base d'un changement à chaud qui y prendrait effet.
+    fn session_in_force(&self, bar: usize) -> Result<Arc<SessionDraw>, String> {
+        self.require_session_variants()?;
+        session_arc_for_bar(&self.session, &self.session_epochs, bar).cloned().ok_or_else(|| {
+            "aucune mesure composée : les variantes ne sont pas encore tirées \
+             (ForceSessionVariantNamed depuis la mesure 1)"
+                .to_owned()
+        })
+    }
+
+    /// Installe `draw` à partir de la mesure `boundary` : les changements prévus plus tard sont
+    /// remplacés, le tirage remplacé couvre les mesures d'avant. Les mesures déjà composées à
+    /// partir de `boundary` sont à jeter par l'appelant ; les airs gardent leur mélodie, leur
+    /// harmonie et leurs graines, seul l'habillage change.
+    fn install_session_at(&mut self, boundary: usize, draw: SessionDraw) {
+        if self.session_epochs.is_empty()
+            && let Some(base) = &self.session
+        {
+            self.session_epochs.push(SessionEpoch { from_bar: 1, draw: Arc::clone(base) });
+        }
+        self.session_epochs.retain(|epoch| epoch.from_bar < boundary);
+        self.session_epochs.push(SessionEpoch { from_bar: boundary, draw: Arc::new(draw) });
+    }
+
+    /// Change à chaud la variante du groupe `group` (désignée par son nom), à la frontière de
+    /// chorus qui suit `playhead_bar` ; renvoie la mesure où elle prend effet. Les mesures
+    /// d'avant, la tête de lecture, le tempo, la tonalité et les graines des airs ne bougent pas :
+    /// pas de rejeu depuis la mesure 1 (à la différence de [`Self::force_session_variant_named`],
+    /// dont le choix reste aussi imposé aux prochaines graines). Le tirage en vigueur à la
+    /// frontière (changements déjà prévus compris) sert de base.
+    ///
+    /// # Errors
+    /// Nom ou groupe inconnu, groupe qui règle le tempo, la tonalité, l'arc ou des presets Odin,
+    /// profil sans variantes, ou aucune mesure encore composée.
+    pub fn force_session_variant_named_at(
+        &mut self,
+        group: &str,
+        name: &str,
+        playhead_bar: usize,
+    ) -> Result<usize, String> {
+        self.require_session_variants()?;
+        let index = self.profile.session.resolve_named(group, name)?;
+        let boundary = self.session_boundary_after(playhead_bar);
+        let current = self.session_in_force(boundary)?;
+        let draw = self.profile.session.draw_with(
+            &self.profile,
+            &current,
+            group,
+            index,
+            &self.forced_variants,
+        )?;
+        self.forced_variants.retain(|(held, _)| held != group);
+        self.forced_variants.push((group.to_owned(), index));
+        self.install_session_at(boundary, draw);
+        Ok(boundary)
+    }
+
+    /// Retire au hasard, à la frontière de chorus qui suit `playhead_bar`, la variante de chaque
+    /// groupe d'habillage hors `keep` ; renvoie la mesure où le tirage prend effet. Mêmes
+    /// garanties que [`Self::force_session_variant_named_at`] ; les groupes qui règlent le tempo,
+    /// la tonalité, l'arc ou des presets Odin ne sont jamais retirés. Le tirage ne devient pas
+    /// une variante imposée : une nouvelle graine le retire.
+    ///
+    /// # Errors
+    /// Groupe de `keep` inconnu, aucun groupe à retirer, profil sans variantes, ou aucune mesure
+    /// encore composée.
+    pub fn redraw_session_variants_at(
+        &mut self,
+        keep: &[String],
+        playhead_bar: usize,
+    ) -> Result<usize, String> {
+        let boundary = self.session_boundary_after(playhead_bar);
+        let current = self.session_in_force(boundary)?;
+        let draw_index = self.session_epochs.len() as u64;
+        let draw = self.profile.session.redraw(&self.profile, &current, keep, draw_index)?;
+        self.install_session_at(boundary, draw);
+        Ok(boundary)
     }
 
     /// Variantes imposées `(groupe, indice)`.
@@ -344,23 +505,25 @@ impl TuneGenerator {
     /// quand elle en règle un. Sert au comping, à la batterie et aux phrases de la session.
     fn session_clave(&self) -> Option<Clave> {
         self.profile.clave.map(|clave| Clave {
-            direction: self
-                .session
-                .as_deref()
-                .and_then(SessionDraw::clave)
-                .unwrap_or(clave.direction),
+            direction: self.session().and_then(SessionDraw::clave).unwrap_or(clave.direction),
         })
     }
 
-    /// Variantes de session tirées pour la graine ; `None` tant qu'aucune mesure n'est générée
-    /// et pour un profil sans `[[session.variants]]`.
+    /// Variantes de session en vigueur à la dernière mesure composée ; `None` tant qu'aucune
+    /// mesure n'est générée et pour un profil sans `[[session.variants]]`.
     #[must_use]
     pub fn session(&self) -> Option<&SessionDraw> {
-        self.session.as_deref()
+        self.session_at(self.current_bar)
+    }
+
+    /// Variantes de session en vigueur à la mesure `bar`.
+    #[must_use]
+    pub fn session_at(&self, bar: usize) -> Option<&SessionDraw> {
+        session_for_bar(&self.session, &self.session_epochs, bar)
     }
 
     fn chorus_arc(&self) -> Option<&ChorusArc> {
-        chorus_arc_of(&self.profile, self.session.as_deref())
+        chorus_arc_of(&self.profile, self.session())
     }
 
     /// Tire les variantes de session avant le premier air : deux entiers de 32 bits du RNG
@@ -528,8 +691,7 @@ impl TuneGenerator {
         }
         // Tempo de la variante de session : base de la courbe de `dynamics` à la place du
         // tempo nominal du profil ; le tempo direct de l'hôte (ci-dessus) gagne.
-        let nominal =
-            self.session.as_ref().and_then(|session| session.tempo()).unwrap_or(params.bpm);
+        let nominal = self.session().and_then(SessionDraw::tempo).unwrap_or(params.bpm);
         let dynamics = &self.profile.dynamics;
         let game_tempo = dynamics.tempo_for(nominal, params.intensity);
         let Some((ramp, progress)) = self.ramp_progress(tune_index) else {
@@ -597,7 +759,7 @@ impl TuneGenerator {
         measure.position = Some(position);
         let swing = self.swing_for(tempo);
         measure.swing_ratio = swing.grid;
-        if let Some(session) = &self.session {
+        if let Some(session) = self.session() {
             measure.session = session.variants().to_vec();
         }
         measure.state_snapshot = StateSnapshot {
@@ -630,7 +792,7 @@ impl TuneGenerator {
         // L'arc ne touche ni l'intro ni la mesure de clôture, dont les programmes restent ceux
         // de leur chorus. Le profil et la session sont clonés (un compteur de références) pour
         // que l'état de l'arc ne garde pas `self` emprunté.
-        let session = self.session.clone();
+        let session = session_arc_for_bar(&self.session, &self.session_epochs, bar_index).cloned();
         let arc_profile = Arc::clone(&self.profile);
         let chorus_arc = chorus_arc_of(&arc_profile, session.as_deref());
         let base = session.as_deref().and_then(SessionDraw::base);
@@ -851,8 +1013,7 @@ impl TuneGenerator {
         if params.swing_explicit {
             return crate::swing::ResolvedSwing::uniform(params.swing_ratio);
         }
-        let ratio =
-            self.session.as_ref().and_then(|session| session.swing()).unwrap_or(params.swing_ratio);
+        let ratio = self.session().and_then(SessionDraw::swing).unwrap_or(params.swing_ratio);
         match &self.profile.swing {
             Some(curves) => curves.resolve(tempo, ratio, self.profile.meter.default_swing_ratio),
             None => crate::swing::ResolvedSwing::uniform(ratio),
@@ -932,7 +1093,7 @@ impl TuneGenerator {
         if !accompaniment.bass.uses_plan() || !accompaniment.bass.has_tags() {
             return Cow::Borrowed(&tune.bass_plan);
         }
-        let session = self.session.as_deref();
+        let session = self.session();
         let base = session.and_then(SessionDraw::base);
         let chorus = position.tune_in_set.saturating_sub(1) * position.tours
             + bar / self.profile.form.bars_per_tour()
@@ -1150,9 +1311,10 @@ impl TuneGenerator {
                         id
                     };
                     let mut played = false;
-                    if let Some(accompaniment) =
-                        dressed(&self.session, &tuning.profile.accompaniment)
-                    {
+                    if let Some(accompaniment) = dressed(
+                        session_for_bar(&self.session, &self.session_epochs, self.current_bar),
+                        &tuning.profile.accompaniment,
+                    ) {
                         let mut chord_player = ChordPlayer::new();
                         for note in chord_player.chord_bar(
                             &chords,
@@ -1526,6 +1688,147 @@ impl TuneGenerator {
         }
     }
 
+    /// Niveau de batterie imposé par l'arc ou la session, décalé du réglage de l'hôte : le niveau
+    /// neutre de l'hôte laisse celui de l'arc, un cran de plus ou de moins le déplace d'autant
+    /// (borné à `0..=2`). Sans ce décalage, le cadran de l'hôte ne s'entendrait pas pendant les
+    /// chorus qui fixent leur niveau.
+    fn shifted_percussion_level(&self, arc_level: u8) -> u8 {
+        let host = i16::from(self.musical_params.percussion_density);
+        let shifted = i16::from(arc_level) + host - i16::from(NEUTRAL_PERCUSSION_DENSITY);
+        shifted.clamp(0, 2) as u8
+    }
+
+    /// Notes de percussion (grave, aiguë) de la mesure au niveau `density`, **distinctes** de
+    /// celles du niveau inférieur : quand un niveau rendrait la mesure à l'identique (ses coups
+    /// en plus sont probabilistes et le tirage de la mesure les laisse tomber), le coup
+    /// probabiliste le plus probable du pattern sonne. Un changement de cran de l'hôte
+    /// s'entend ainsi à la mesure recomposée, sur tous les profils.
+    fn audible_percussion_bar(
+        &self,
+        tune: &ActiveTune,
+        position: &TunePosition,
+        steps: usize,
+        arc: Option<&ArcBar<'_>>,
+        density: u8,
+        active: [bool; 2],
+    ) -> (Vec<TimelineNote>, Vec<TimelineNote>) {
+        // Seules les voix qui sonnent comptent pour décider que deux niveaux se confondent.
+        let heard = |(low, high): (Vec<TimelineNote>, Vec<TimelineNote>)| {
+            (if active[0] { low } else { Vec::new() }, if active[1] { high } else { Vec::new() })
+        };
+        let plain = self.percussion_bar(tune, position, steps, arc, density, false);
+        if density == 0 {
+            return plain;
+        }
+        let below = self.audible_percussion_bar(tune, position, steps, arc, density - 1, active);
+        if heard(plain.clone()) != heard(below) {
+            return plain;
+        }
+        self.percussion_bar(tune, position, steps, arc, density, true)
+    }
+
+    /// Notes de percussion (grave, aiguë) de la mesure au niveau `density` : phrase de la table,
+    /// relance, puis pattern de l'arc ou du plan. `with_extra` : voir `percussion_notes_with_extra`.
+    fn percussion_bar(
+        &self,
+        tune: &ActiveTune,
+        position: &TunePosition,
+        steps: usize,
+        arc: Option<&ArcBar<'_>>,
+        density: u8,
+        with_extra: bool,
+    ) -> (Vec<TimelineNote>, Vec<TimelineNote>) {
+        let slot = self.profile.form.unique_offset(position.part.0) + position.bar_in_part - 1;
+        let humanize = &tune.percussion_humanize[slot];
+        let is_cadence = self.profile.form.phrase_end(
+            position.part.0,
+            position.bar_in_part - 1,
+            tune.plan.bar_role(self.performed_bar(position)).role,
+        );
+        let table = &self.tuning.profile.percussion;
+        let render = if with_extra { percussion_notes_with_extra } else { percussion_notes };
+        let tags = arc.map_or(&[][..], ArcBar::percussion_tags);
+        let form = &self.profile.form;
+        // Phrases de batterie de la passe de la partie et relance de fin de phrase : tirées
+        // sans état depuis la graine d'accompagnement (la mesure se rejoue après un seek).
+        let performed = self.performed_bar(position);
+        let (window, rank, part) = phrasing_frame(
+            form,
+            self.session_clave().as_ref(),
+            tune.accompaniment_seed,
+            performed,
+            PERCUSSION_PHRASES,
+        );
+        let tiling = if table.is_phrased() {
+            table.phrase_tiling(window, &form.parts[part].name, density, tags)
+        } else {
+            Vec::new()
+        };
+        let has_fills = table.has_fills(density);
+        // Une relance de la forme (fin de phrase du profil) mesure la distance à la fin de
+        // phrase précédente ; elle ne sert qu'aux mesures hors des phrases de la table.
+        let form_phrase_end = |end: usize| {
+            form.phrase_end(part, end, tune.plan.bar_role(performed - rank + end).role)
+        };
+        let fill = has_fills
+            .then(|| {
+                table.fill_covering(window, rank, density, tags, &tiling, |end| {
+                    form_phrase_end(end).then(|| {
+                        let start =
+                            (0..end).rev().find(|&e| form_phrase_end(e)).map_or(0, |e| e + 1);
+                        end + 1 - start
+                    })
+                })
+            })
+            .flatten();
+        // Une mesure de cadence garde son pattern ; ailleurs la phrase de la table, puis
+        // l'arc (patterns de ses tags), puis le choix ordinaire. Une banque de relances
+        // remplace le pattern de cadence de la densité.
+        let cadence_pattern = is_cadence && !has_fills;
+        let replaced = cadence_pattern && table.has_cadence_pattern(density);
+        let phrased = tiling
+            .get(rank)
+            .copied()
+            .flatten()
+            .filter(|_| !replaced)
+            .map(|slot| table.phrase_pattern(slot));
+        let tagged = arc.filter(|_| !replaced && phrased.is_none()).and_then(|arc| {
+            table.tagged_pattern(
+                &form.parts[position.part.0].name,
+                density,
+                arc.percussion_tags(),
+                arc.percussion_seed(position.part.0, density.min(2)),
+            )
+        });
+        let pattern = phrased.or(tagged).unwrap_or_else(|| {
+            tune.percussion_plan.pattern(
+                table,
+                position.part.0,
+                position.tour,
+                density,
+                cadence_pattern,
+            )
+        });
+        let chance = chance_seed(tune.accompaniment_seed, performed as u64);
+        let (mut percussion_low_notes, mut percussion_high_notes) =
+            render(table, pattern, steps, humanize, chance);
+        if let Some((fill, bar)) = fill {
+            // La relance reprend le pattern à son pas de départ (première mesure) ou le
+            // remplace (mesures suivantes).
+            let from = if bar == 0 { fill.start_step } else { 0 };
+            let overlay = PercussionPattern::new(density, fill.bars[bar].hits.clone());
+            let (low, high) = render(table, &overlay, steps, humanize, chance);
+            for (notes, played) in
+                [(&mut percussion_low_notes, low), (&mut percussion_high_notes, high)]
+            {
+                notes.retain(|note| note.start_step < from);
+                notes.extend(played);
+                notes.sort_by_key(|note| note.start_step);
+            }
+        }
+        (percussion_low_notes, percussion_high_notes)
+    }
+
     fn fill_percussion(
         &mut self,
         tune: &ActiveTune,
@@ -1537,100 +1840,23 @@ impl TuneGenerator {
         let percussion_low_active = self.track_active(TrackId::PercussionLow, position);
         let percussion_high_active = self.track_active(TrackId::PercussionHigh, position);
         if percussion_low_active || percussion_high_active {
-            let slot = self.profile.form.unique_offset(position.part.0) + position.bar_in_part - 1;
-            let humanize = &tune.percussion_humanize[slot];
-            let is_cadence = self.profile.form.phrase_end(
-                position.part.0,
-                position.bar_in_part - 1,
-                tune.plan.bar_role(self.performed_bar(position)).role,
+            let density = arc
+                .and_then(ArcBar::percussion_level)
+                .map(|level| self.shifted_percussion_level(level))
+                .unwrap_or_else(|| {
+                    self.percussion_density(
+                        self.arc_intensity(position.tune_index, arc),
+                        self.arc_density(arc),
+                    )
+                });
+            let (percussion_low_notes, percussion_high_notes) = self.audible_percussion_bar(
+                tune,
+                position,
+                measure.steps,
+                arc,
+                density,
+                [percussion_low_active, percussion_high_active],
             );
-            let table = &self.tuning.profile.percussion;
-            let density = arc.and_then(ArcBar::percussion_level).unwrap_or_else(|| {
-                self.percussion_density(
-                    self.arc_intensity(position.tune_index, arc),
-                    self.arc_density(arc),
-                )
-            });
-            let tags = arc.map_or(&[][..], ArcBar::percussion_tags);
-            let form = &self.profile.form;
-            // Phrases de batterie de la passe de la partie et relance de fin de phrase : tirées
-            // sans état depuis la graine d'accompagnement (la mesure se rejoue après un seek).
-            let performed = self.performed_bar(position);
-            let (window, rank, part) = phrasing_frame(
-                form,
-                self.session_clave().as_ref(),
-                tune.accompaniment_seed,
-                performed,
-                PERCUSSION_PHRASES,
-            );
-            let tiling = if table.is_phrased() {
-                table.phrase_tiling(window, &form.parts[part].name, density, tags)
-            } else {
-                Vec::new()
-            };
-            let has_fills = table.has_fills(density);
-            // Une relance de la forme (fin de phrase du profil) mesure la distance à la fin de
-            // phrase précédente ; elle ne sert qu'aux mesures hors des phrases de la table.
-            let form_phrase_end = |end: usize| {
-                form.phrase_end(part, end, tune.plan.bar_role(performed - rank + end).role)
-            };
-            let fill = has_fills
-                .then(|| {
-                    table.fill_covering(window, rank, density, tags, &tiling, |end| {
-                        form_phrase_end(end).then(|| {
-                            let start =
-                                (0..end).rev().find(|&e| form_phrase_end(e)).map_or(0, |e| e + 1);
-                            end + 1 - start
-                        })
-                    })
-                })
-                .flatten();
-            // Une mesure de cadence garde son pattern ; ailleurs la phrase de la table, puis
-            // l'arc (patterns de ses tags), puis le choix ordinaire. Une banque de relances
-            // remplace le pattern de cadence de la densité.
-            let cadence_pattern = is_cadence && !has_fills;
-            let replaced = cadence_pattern && table.has_cadence_pattern(density);
-            let phrased = tiling
-                .get(rank)
-                .copied()
-                .flatten()
-                .filter(|_| !replaced)
-                .map(|slot| table.phrase_pattern(slot));
-            let tagged = arc.filter(|_| !replaced && phrased.is_none()).and_then(|arc| {
-                table.tagged_pattern(
-                    &form.parts[position.part.0].name,
-                    density,
-                    arc.percussion_tags(),
-                    arc.percussion_seed(position.part.0, density.min(2)),
-                )
-            });
-            let pattern = phrased.or(tagged).unwrap_or_else(|| {
-                tune.percussion_plan.pattern(
-                    table,
-                    position.part.0,
-                    position.tour,
-                    density,
-                    cadence_pattern,
-                )
-            });
-            let chance = chance_seed(tune.accompaniment_seed, performed as u64);
-            let (mut percussion_low_notes, mut percussion_high_notes) =
-                percussion_notes(table, pattern, measure.steps, humanize, chance);
-            if let Some((fill, bar)) = fill {
-                // La relance reprend le pattern à son pas de départ (première mesure) ou le
-                // remplace (mesures suivantes).
-                let from = if bar == 0 { fill.start_step } else { 0 };
-                let overlay = PercussionPattern::new(density, fill.bars[bar].hits.clone());
-                let (low, high) =
-                    percussion_notes(table, &overlay, measure.steps, humanize, chance);
-                for (notes, played) in
-                    [(&mut percussion_low_notes, low), (&mut percussion_high_notes, high)]
-                {
-                    notes.retain(|note| note.start_step < from);
-                    notes.extend(played);
-                    notes.sort_by_key(|note| note.start_step);
-                }
-            }
             if percussion_low_active {
                 for mut note in percussion_low_notes {
                     note.id = self.alloc_note_id();
@@ -1918,7 +2144,10 @@ impl TuneGenerator {
     ) -> Vec<TimelineNote> {
         let (_, _, offset) = self.profile.form.position(bar_in_tour);
         let part_pass_start = bar_in_tour - offset;
-        let Some(harmony) = dressed(&self.session, &self.tuning.profile.accompaniment) else {
+        let Some(harmony) = dressed(
+            session_for_bar(&self.session, &self.session_epochs, self.current_bar),
+            &self.tuning.profile.accompaniment,
+        ) else {
             return Vec::new();
         };
         let d = &self.tuning.profile.dynamics;
@@ -2287,7 +2516,7 @@ impl TuneGenerator {
         // donc une grille utilisateur transposée par lui) gagne : la variante est ignorée.
         if tune_index == 0
             && self.tuning.profile.fixed_tonality.is_none()
-            && let Some(tonality) = self.session.as_ref().and_then(|session| session.tonality())
+            && let Some(tonality) = self.session().and_then(SessionDraw::tonality)
         {
             return (tonality.key, tonality.mode);
         }

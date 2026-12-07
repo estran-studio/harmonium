@@ -393,6 +393,10 @@ impl LiveHost {
                 self.composer.set_swing_ratio(ratio);
                 self.invalidate_future()
             }
+            EngineCommand::ClearSwing => {
+                self.composer.clear_swing();
+                self.invalidate_future()
+            }
             EngineCommand::EnableRhythm(enabled) => {
                 self.composer.enable_rhythm(enabled);
                 self.invalidate_future()
@@ -421,6 +425,10 @@ impl LiveHost {
                 self.composer.set_intensity(intensity);
                 self.invalidate_future()
             }
+            EngineCommand::SetDensity(density) => {
+                self.composer.set_rhythm_density(density);
+                self.invalidate_future()
+            }
             EngineCommand::Reset => {
                 // Defaults of the active profile, no loop, no imposed audible
                 // tempo, back to bar 1 with the same seed.
@@ -446,6 +454,18 @@ impl LiveHost {
             EngineCommand::ClearSessionVariants => {
                 self.composer.clear_session_variants();
                 self.restart_session()
+            }
+            EngineCommand::ForceSessionVariantNamedAtBoundary { group, name } => {
+                self.composer.force_session_variant_named_at_boundary(&group, &name)?;
+                self.publish()?;
+                self.stage_after_seek();
+                Ok(())
+            }
+            EngineCommand::RedrawSessionVariants { keep_groups } => {
+                self.composer.redraw_session_variants(&keep_groups)?;
+                self.publish()?;
+                self.stage_after_seek();
+                Ok(())
             }
             EngineCommand::NewMelody => {
                 self.composer.new_melody();

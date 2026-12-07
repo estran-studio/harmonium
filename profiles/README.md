@@ -776,6 +776,14 @@ copie sa référence, tire un motif d'une mesure ou conserve la tranche finale.
 rythmiques mélodiques ne transforment pas la basse : écrire ses variantes
 dans la banque pondérée. Aucun deuxième moteur de variation mélodique.
 
+Densité de texture : `SetDensity(0..=1)` (REPL `set density`) pose `rhythm_density`, lue par
+`density_chords`, `density_percussion` et `density_tracks`, sans mode émotions ni écriture de
+l'intensité ; audible à la mesure recomposée suivante, rendue à 0,5 par `SetStyleProfile` et
+`Reset`. Sur les 32 profils distribués (une graine, 24 mesures), `SetDensity(1)` ne donne
+jamais moins d'attaques de comping, de basse ou de percussion que `SetDensity(0)` ; elle ne
+change rien sur `gmd_funk`, `gmd_jazz_waltz` et `wjazzd_ballad` (courbes plates, aucun seuil de piste).
+Contrat : `harmonium_host/tests/density_swing_commands_tests.rs`.
+
 Émotions : arrangement et seuils `density_tracks` gardent le contrôle de
 la piste ; `bass_velocity` et `[performance.tracks.Bass]` s'appliquent aux
 notes publiées. La densité ne retire pas d'attaques du riff écrit, et l'arousal
@@ -1895,7 +1903,11 @@ points = [[150.0, 0.7021], [299.3089, 0.5934]]
   du tempo : seek, export MIDI et plan partagé le reproduisent.
 - **Priorité de l'hôte** : `SetSwing` (REPL, `--swing`, API `MusicComposer::set_swing_ratio`)
   pose `MusicalParams::swing_explicit` : le rapport demandé s'applique à **toutes** les pistes et
-  **la courbe est ignorée**, jusqu'à `reset` ou au chargement d'un profil. Sans commande directe,
+  **la courbe est ignorée**, jusqu'à `ClearSwing` (REPL : `swing clear`), `reset` ou au
+  chargement d'un profil. `ClearSwing` rend le rapport par défaut du profil et retire la commande
+  directe : la courbe (ou le swing de la variante de session) décide de nouveau à la mesure
+  recomposée suivante, sans `Seek` ; les mesures sont celles d'une séance qui n'a jamais reçu
+  `SetSwing`, à graine égale. Sans commande directe,
   l'écart entre le rapport demandé (`MusicalParams::swing_ratio`) et `meter.default_swing_ratio`
   décale toutes les courbes (un dosage tiré par graine, A2, passe par là). Un seul point d'entrée :
   `SwingByTempo::resolve`, appelé par `TuneGenerator::swing_for`.
@@ -2081,7 +2093,7 @@ sont ceux de la variante. Côté hôte : `TuneGenerator::session()` et `MusicCom
 |---|---|---|
 | tempo | celui de la variante (base de la courbe `tempo`) | `SetBpm` / `ScoreCommand::Tempo` : exactement la valeur de l'hôte, sur chaque mesure ; la rampe de set et la variante n'y touchent plus. `SetAudibleTempo` passe encore par-dessus au rendu |
 | tonalité et mode | ceux de la variante, au premier air | `[fixed_tonality]` du profil de l'hôte (donc une grille utilisateur transposée par lui) : la variante est **ignorée**, même si son mode n'est pas atteignable |
-| swing | celui de la variante | `SetSwing` (`MusicalParams::set_swing_ratio`, `swing_explicit`) jusqu'au prochain profil ou `Reset` |
+| swing | celui de la variante | `SetSwing` (`MusicalParams::set_swing_ratio`, `swing_explicit`) jusqu'à `ClearSwing`, au prochain profil ou `Reset` |
 | programmes, voicings, registre, tags, arc, intensité, densité, Odin | ceux de la variante | aucune commande : un hôte qui ne veut pas d'une variante installe un profil sans `[session]` |
 
 **Programmes jusqu'au rendu.** Le playhead n'émet rien de plus : le playback copie
@@ -2248,6 +2260,35 @@ nom : tempo, kit et arc d'une variante de groupe que `SetBpm` seul n'impose pas,
 `wjazzd_swing`) et `ClearSessionVariants` ; REPL : `variant <groupe> <indice|nom>`, `variant clear`. Le groupe garde la variante imposée quelle que soit la
 graine ; les autres groupes gardent leur tirage (flux dérivés par groupe) ; rejeu depuis la mesure 1.
 Un changement de profil retire les variantes imposées.
+
+**Changer une variante à chaud** (E19) : `ForceSessionVariantNamedAtBoundary { group, name }` et
+`RedrawSessionVariants { keep_groups }` ; REPL : `variant next <groupe> <nom>`, `variant redraw [groupe…]`. Le
+changement prend effet à la première mesure qui ouvre un chorus (une passe de la forme) ou un air après la tête de
+lecture, **sans rejeu** : la tête, la graine, le tempo, la tonalité et les mesures d'avant la frontière ne bougent
+pas ; les mesures déjà composées à partir de la frontière sont jetées (`DropFrom`, nouvelle époque) et recomposées
+avec le nouvel habillage, sur les mêmes airs (mélodie, harmonie et graines gardées, RNG intacte). Le seek rejoue le
+changement à la même mesure. `RedrawSessionVariants` retire au hasard chaque groupe hors `keep_groups` (une variante
+autre que celle en vigueur, graine de session gardée) ; un groupe dont une variante règle `bpm`, `tonality`, `arc`
+ou des zones `odin` n'est jamais retiré et est **refusé** par la commande nommée (il se change avec
+`ForceSessionVariantNamed`, depuis la mesure 1). Refus (rien n'est changé) : groupe ou nom inconnu, groupe couplé,
+aucun groupe à retirer, profil sans variantes, aucune mesure encore composée. Le choix nommé reste imposé aux
+prochaines graines (comme `ForceSessionVariantNamed`) ; un tirage au hasard n'est pas imposé. Un nouveau changement
+à la même frontière part du tirage en vigueur (les changements se cumulent) ; un changement plus proche remplace
+ceux prévus plus loin. Compte rendu : `specs/019-bibliotheque-accompagnements/e19-variante-a-chaud.md`.
+
+**Changer une variante à chaud et `when`** (E19 × 021) : même modèle que `ForceSessionVariant*`. La variante nommée
+**l'emporte**, même hors de sa condition ; les groupes dont un `when` cite le groupe changé (de proche en proche)
+se **retirent** depuis la graine de session, parmi leurs variantes tirables, comme un rejeu depuis la mesure 1
+le ferait, sauf ceux déjà imposés par l'hôte (`ForceSessionVariant*`, `…AtBoundary`) qui gardent la leur ; tous
+les autres groupes gardent la variante en vigueur. Un groupe dont dépend (`when`) un groupe qui règle `bpm`,
+`tonality`, `arc` ou des zones `odin` est **refusé** comme ce dernier (le retirer déplacerait le tempo, la
+tonalité, l'arc ou les presets) : sur `gmd_afrocuban` et `gmd_country`, `sous_style` ne se change pas à chaud
+(`ForceSessionVariantNamed`, depuis la mesure 1), alors que `clave`, `kit`, `voicing`, `energie`… se changent.
+`RedrawSessionVariants` respecte les mêmes conditions : un groupe retiré ne prend qu'une variante que son `when`
+permet avec les variantes déjà retenues ce tirage-ci, un groupe cité par un groupe lié au tempo, à la tonalité,
+à l'arc ou à Odin reste en vigueur, et un groupe de `keep_groups` garde sa variante même si le retrait d'un groupe
+qu'il cite la rend hors condition (comme une variante imposée). La clave de variante (`clave = …`) se lit au
+moment de composer chaque mesure : un changement à chaud de ce groupe prend effet à la frontière de chorus.
 
 ## Difficulté de la mélodie (`[melody.difficulty]`, phase 019 E10)
 

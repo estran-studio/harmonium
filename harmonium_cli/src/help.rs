@@ -39,6 +39,10 @@ pub fn print_help() {
             ("beat", "Métronome visuel calé sur BeatInfo (Entrée/Échap/q/Ctrl+C pour sortir)"),
             ("swing <0.5-0.75>", "Swing des croches (0.5 = droit ; effet à la prochaine mesure)"),
             (
+                "swing clear",
+                "Rend le swing au profil (courbe selon le tempo) ; effet à la prochaine mesure",
+            ),
+            (
                 "tempo <bpm> [pulses]",
                 "Rampe vers le tempo audible (défaut : saut, moteur borné à 40–300)",
             ),
@@ -55,6 +59,10 @@ pub fn print_help() {
                 "Densité de percussion (0 = grave seule ; 1 = standard ; 2 = ornée)",
             ),
             (
+                "set density <0..1>",
+                "Densité de texture (accords, basse, percussion selon le profil) ; effet à la prochaine mesure",
+            ),
+            (
                 "intensity <0..1>",
                 "Énergie, articulation, percussion et accords ; effet à la prochaine mesure",
             ),
@@ -63,6 +71,14 @@ pub fn print_help() {
                 "Impose la variante de session (indice ou nom dans [[session.variants]]) au groupe, quelle que soit la graine",
             ),
             ("variant clear", "Rend les groupes de session au tirage de la graine"),
+            (
+                "variant next <groupe> <nom>",
+                "Change la variante du groupe à la prochaine frontière de chorus, sans repartir de la mesure 1",
+            ),
+            (
+                "variant redraw [groupe…]",
+                "Retire au hasard les groupes d'habillage (sauf ceux listés) à la prochaine frontière de chorus",
+            ),
             ("seed <u64>", "Fixe le seed de session et régénère depuis la mesure 1"),
             ("seed new", "Tire un nouveau seed au hasard et repart de la mesure 1"),
         ],
@@ -165,6 +181,10 @@ pub fn print_command_help(command: &str) {
                 "transport".green()
             );
             println!("  {}  - Writehead lookahead in bars (minimum 4)", "lookahead".green());
+            println!(
+                "  {}  - Texture density (0-1), read by the profile's density curves",
+                "density".green()
+            );
             println!("  {}  - Session seed (see also: seed new)", "seed".green());
         }
 
@@ -172,6 +192,9 @@ pub fn print_command_help(command: &str) {
             println!("variant <groupe> <indice|nom> : impose la variante `indice` (ou de ce nom) de [[session.variants]] au groupe,");
             println!("quelle que soit la graine ; les autres groupes gardent leur tirage. Rejoue depuis la mesure 1.");
             println!("variant clear : rend tous les groupes au tirage de la graine.");
+            println!("variant next <groupe> <nom> : change la variante à la prochaine frontière de chorus, sans rejeu ;");
+            println!("refusé si le groupe règle le tempo, la tonalité, l'arc ou des presets Odin.");
+            println!("variant redraw [groupe…] : retire au hasard les groupes d'habillage, sauf ceux listés, à la même frontière.");
         }
 
         "intensity" => {
@@ -233,12 +256,17 @@ pub fn print_command_help(command: &str) {
             println!();
             println!("{}", "SYNTAX:".bold());
             println!("  swing <0.5-0.75>");
+            println!("  swing clear");
             println!();
             println!("0.5 = droit, 0.6 ≈ swing marqué. Hors plage : borné et signalé.");
             println!("Prend effet à la prochaine mesure générée.");
             println!(
                 "Le rapport demandé vaut pour toutes les pistes et l'emporte sur la courbe de swing \
-                 selon le tempo du profil (jusqu'à `reset` ou à un autre profil)."
+                 selon le tempo du profil (jusqu'à `swing clear`, `reset` ou à un autre profil)."
+            );
+            println!(
+                "`swing clear` rend le swing au profil (courbe selon le tempo, ou rapport de la \
+                 variante de session), sans repartir de la mesure 1."
             );
             println!();
             println!("{}", "EXAMPLES:".bold());

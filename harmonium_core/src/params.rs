@@ -396,8 +396,11 @@ pub struct MusicalParams {
 const fn default_master_volume() -> f32 {
     1.0
 }
+/// Niveau de batterie de l'hôte qui laisse intact celui du profil, de l'arc et de la session ;
+/// valeur par défaut de [`MusicalParams::percussion_density`].
+pub const NEUTRAL_PERCUSSION_DENSITY: u8 = 1;
 const fn default_percussion_density() -> u8 {
-    1
+    NEUTRAL_PERCUSSION_DENSITY
 }
 /// Swing par défaut : droit (0.5). Partagé par `MusicalParams` et
 /// `MeasureSnapshot` (serde `default`), d'où sa visibilité `pub`.
@@ -554,8 +557,7 @@ impl MusicalParams {
         let meter = &profile.meter;
         self.bpm = meter.default_bpm;
         self.bpm_explicit = false;
-        self.set_swing_ratio(meter.default_swing_ratio);
-        self.swing_explicit = false;
+        self.clear_swing(meter.default_swing_ratio);
         self.time_signature = meter.time_signature;
         self.pulse = Some(meter.pulse_spec());
     }
@@ -604,9 +606,29 @@ impl MusicalParams {
         self.swing_ratio = ratio.clamp(0.5, 0.75);
     }
 
+    /// Rend le swing au profil : rapport par défaut `default_ratio` (`meter.default_swing_ratio`),
+    /// plus de commande directe, donc la courbe selon le tempo et le swing de la variante de
+    /// session décident de nouveau.
+    pub fn clear_swing(&mut self, default_ratio: f32) {
+        self.set_swing_ratio(default_ratio);
+        self.swing_explicit = false;
+    }
+
     /// Définit la densité de percussion, bornée à `0..=2`.
     pub fn set_percussion_density(&mut self, density: u8) {
         self.percussion_density = density.min(2);
+    }
+
+    /// Définit la densité de texture ; comme l'énergie, une entrée non finie revient au point
+    /// neutre.
+    pub fn set_rhythm_density(&mut self, density: f32) {
+        self.rhythm_density =
+            if density.is_finite() { density.clamp(0.0, 1.0) } else { default_density() };
+    }
+
+    /// Rend la densité de texture à son défaut (celui de `MusicalParams::default`).
+    pub fn reset_rhythm_density(&mut self) {
+        self.rhythm_density = default_density();
     }
 
     /// Définit l'énergie ; une entrée non finie revient au point neutre.

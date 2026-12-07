@@ -41,7 +41,12 @@ premier air non (`specs/019-bibliotheque-accompagnements/s0-graine-accompagnemen
 publie l'accord joué (qualité, notes de l'accord, gammes si le profil les demande) comme une
 mesure de forme, au lieu de la seule tonique sans qualité ; sans piste `Chords`, le contexte de la
 tonique reste. Les notes ne changent pas.
-`TUNING_VERSION = 37` (021, une seule rupture pour la phase ; aucune version 36 publiée) : `gmd_afrocuban`
+`TUNING_VERSION = 36` (E18) : la vélocité des accords ne baisse plus au-delà de la Normale sur les 14
+profils dont la courbe retombait (9 traditionnels, `isaac_*`, `nt_desert`) ; le niveau de batterie
+de l'arc ou de la session est relatif au réglage de l'hôte ; un niveau qui rendrait la mesure à
+l'identique du niveau inférieur fait sonner le coup probabiliste le plus probable du pattern
+(`specs/019-bibliotheque-accompagnements/e18-energie-batterie.md`).
+`TUNING_VERSION = 37` (021, une seule rupture pour la phase) : `gmd_afrocuban`
 joue cinq sous-styles (`son`, `cha_cha`, `bolero`, `mambo`, `songo`) et une clave imposable, groupes de
 session exposés (`session.exposed`) et couplés par `when` (P1) ; nouveau profil `gmd_country` (N1) ;
 données de douze profils rapprochées des mesures du labo (Q1 et Q2 : vélocités de batterie par voix,

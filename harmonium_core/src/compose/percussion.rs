@@ -1321,37 +1321,77 @@ pub fn percussion_notes(
     humanize: &[i8],
     chance_seed: u64,
 ) -> (Vec<TimelineNote>, Vec<TimelineNote>) {
+    render_pattern(table, pattern, steps, humanize, chance_seed, false)
+}
+
+/// Comme [`percussion_notes`], mais fait sonner le coup probabiliste le plus probable du pattern
+/// que le tirage de la mesure laissait tomber. Sert à distinguer un niveau de densité du niveau
+/// inférieur quand les deux rendraient la mesure à l'identique ; sans coup probabiliste muet, le
+/// rendu est celui de [`percussion_notes`].
+pub(crate) fn percussion_notes_with_extra(
+    table: &PercussionTable,
+    pattern: &PercussionPattern,
+    steps: usize,
+    humanize: &[i8],
+    chance_seed: u64,
+) -> (Vec<TimelineNote>, Vec<TimelineNote>) {
+    render_pattern(table, pattern, steps, humanize, chance_seed, true)
+}
+
+/// Piste, vélocité de base et hauteur d'un coup ; `None` pour une piste qui n'est pas une percussion.
+fn resolve_hit(table: &PercussionTable, hit: &PercussionHit) -> Option<(TrackId, u8, u8)> {
+    if let Some(voice_name) = &hit.voice {
+        Some(if let Some(v) = table.voices.iter().find(|v| v.name == *voice_name) {
+            (v.track.unwrap_or(hit.track), v.velocity, hit.note.unwrap_or(v.note))
+        } else {
+            (hit.track, table.high_velocity, hit.note.unwrap_or(table.high_note))
+        })
+    } else {
+        let (base, note) = match hit.track {
+            TrackId::PercussionLow => (table.low_velocity, table.low_note),
+            TrackId::PercussionHigh => (table.high_velocity, table.high_note),
+            _ => return None,
+        };
+        Some((hit.track, base, hit.note.unwrap_or(note)))
+    }
+}
+
+fn render_pattern(
+    table: &PercussionTable,
+    pattern: &PercussionPattern,
+    steps: usize,
+    humanize: &[i8],
+    chance_seed: u64,
+    with_extra: bool,
+) -> (Vec<TimelineNote>, Vec<TimelineNote>) {
     debug_assert_eq!(humanize.len(), steps);
 
     let hits = &pattern.hits;
+    // Un coup probabiliste que le tirage de la mesure laisse tomber.
+    let muted = |hit: &PercussionHit| {
+        let (track, _, pitch) = resolve_hit(table, hit)?;
+        let probability = hit.probability?;
+        Some(!hit_plays(chance_seed, hit.step, pitch, track, probability))
+    };
+    // Le coup muet le plus probable (le premier à égalité) : celui que le niveau ajoute.
+    let extra = with_extra
+        .then(|| {
+            hits.iter()
+                .enumerate()
+                .filter(|(_, hit)| muted(hit) == Some(true))
+                .max_by_key(|(index, hit)| (hit.probability, std::cmp::Reverse(*index)))
+                .map(|(index, _)| index)
+        })
+        .flatten();
 
     let mut percussion_low_notes = Vec::new();
     let mut percussion_high_notes = Vec::new();
 
-    for hit in hits {
-        let (track, base_velocity, pitch) = if let Some(voice_name) = &hit.voice {
-            if let Some(v) = table.voices.iter().find(|v| v.name == *voice_name) {
-                (v.track.unwrap_or(hit.track), v.velocity, hit.note.unwrap_or(v.note))
-            } else {
-                (hit.track, table.high_velocity, hit.note.unwrap_or(table.high_note))
-            }
-        } else {
-            let base = match hit.track {
-                TrackId::PercussionLow => table.low_velocity,
-                TrackId::PercussionHigh => table.high_velocity,
-                _ => continue,
-            };
-            let p = hit.note.unwrap_or(match hit.track {
-                TrackId::PercussionLow => table.low_note,
-                TrackId::PercussionHigh => table.high_note,
-                _ => continue,
-            });
-            (hit.track, base, p)
+    for (index, hit) in hits.iter().enumerate() {
+        let Some((track, base_velocity, pitch)) = resolve_hit(table, hit) else {
+            continue;
         };
-
-        if let Some(probability) = hit.probability
-            && !hit_plays(chance_seed, hit.step, pitch, track, probability)
-        {
+        if muted(hit) == Some(true) && extra != Some(index) {
             continue;
         }
         let target_vec = match track {
