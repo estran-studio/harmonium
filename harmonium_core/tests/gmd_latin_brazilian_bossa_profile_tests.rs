@@ -43,9 +43,10 @@ const SHAKER: u8 = 82;
 const BARS: usize = 16;
 const CHORUSES: usize = 5;
 const SEEDS: [u64; 4] = [1, 2, 3, 17];
-/// Fenêtre de la fondamentale de basse (`low..=high` du profil) et étendue des notes jouées (WJazzD LATIN : 28 à 53).
-const ROOT_WINDOW: (u8, u8) = (34, 45);
-const BASS_RANGE: (u8, u8) = (28, 53);
+/// Fenêtre de la fondamentale de basse (`low..=high` du profil) et étendue des notes jouées (WJazzD LATIN : 28 à 53 ; la
+/// fondamentale du temps 3 à l'octave, Q2, monte jusqu'à 54).
+const ROOT_WINDOW: (u8, u8) = (31, 42);
+const BASS_RANGE: (u8, u8) = (28, 54);
 /// Plages de BPM des trois variantes de tempo (`session.toml`).
 const TEMPOS: [(&str, f32, f32); 3] =
     [("lent", 104.0, 112.0), ("medium", 122.0, 132.0), ("vif", 152.0, 180.0)];
@@ -330,7 +331,10 @@ fn la_basse_arrive_sur_la_basse_publiee_a_chaque_changement_dans_la_fenetre_du_p
                     arrival.pitch % 12
                 );
                 assert!(
-                    (ROOT_WINDOW.0..=ROOT_WINDOW.1).contains(&arrival.pitch),
+                    // Au temps 3, la fondamentale peut être à l'octave (Q2 : gabarit 1).
+                    (ROOT_WINDOW.0..=ROOT_WINDOW.1).contains(&arrival.pitch)
+                        || (change.start_step == 8
+                            && (ROOT_WINDOW.0..=ROOT_WINDOW.1).contains(&(arrival.pitch - 12))),
                     "{ctx} pas {} : arrivée {} hors de {}..={}",
                     change.start_step,
                     arrival.pitch,
@@ -469,17 +473,8 @@ fn le_comping_ne_joue_que_des_notes_de_l_accord_publie_ou_de_sa_mesure_suivante_
                     anticipated += 1;
                 }
                 colored += usize::from(!strict(sounding));
-                // Notes guides, shell et sans fondamentale ne jouent jamais la fondamentale ; le drop 2 (accord serré) et la
-                // structure supérieure (triade bâtie sur un autre degré, qui peut contenir la fondamentale) le peuvent.
-                if !["drop_2", "structure_superieure"].contains(&voicing.as_str()) {
-                    assert!(
-                        !played.contains(&sounding.root_pc),
-                        "{ctx} : fondamentale jouée : {pitches:?} sur {} {:?} (mesure suivante : {:?})",
-                        sounding.chord_name,
-                        sounding.pitch_classes,
-                        next.map(|c| &c.chord_name)
-                    );
-                }
+                // Aucune famille tirée ne garantit l'absence de fondamentale depuis Q2 (triades serrées, quartes, structure
+                // supérieure et drop 2 la contiennent ou peuvent la contenir) : on ne contrôle que les notes de l'accord.
                 assert!(
                     i16::from(pitches[0]) >= window.0
                         && i16::from(pitches[pitches.len() - 1]) <= window.1,

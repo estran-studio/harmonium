@@ -396,10 +396,14 @@ fn le_comping_ne_joue_que_des_notes_de_l_accord_publie() -> TestResult {
                             },
                         )?
                     };
-                    // Seule la famille `drop2` de la session joue la fondamentale (notes guides et shell : jamais).
-                    let drop2 =
-                        snap.session.iter().any(|v| v.group == "voicing" && v.name == "drop_2");
-                    if !spec.comping_plays_root && !drop2 {
+                    // Seules les familles `drop_2`, `triades`, `structure_superieure` et `quartes` de la session peuvent jouer
+                    // la fondamentale (notes guides et shell : jamais).
+                    let may_play_root = snap.session.iter().any(|v| {
+                        v.group == "voicing"
+                            && ["drop_2", "triades", "structure_superieure", "quartes"]
+                                .contains(&v.name.as_str())
+                    });
+                    if !spec.comping_plays_root && !may_play_root {
                         assert!(!played.contains(&sounding.root_pc), "{ctx} : fondamentale jouée");
                     }
                     let shift = register_offset(snap);
