@@ -462,6 +462,7 @@ impl MusicComposer {
         self.musical_params = MusicalParams::default();
         self.controls = GameControls::new(tuning.profile.meter.default_bpm);
         self.set_tuning(tuning);
+        self.generator.forget_session_changes();
         self.writehead.reset();
         self.clear_staged();
         self.seek(1);
@@ -555,6 +556,7 @@ impl MusicComposer {
         let new_seed: u64 = rand::thread_rng().r#gen();
         log::info(&format!("New melody with seed {new_seed}"));
         self.apply_seed(new_seed);
+        self.generator.forget_session_changes();
         self.writehead.reset();
         self.clear_staged();
         self.seek(1);
@@ -564,6 +566,7 @@ impl MusicComposer {
     pub fn set_seed(&mut self, seed: u64) {
         log::info(&format!("Set seed to {seed}"));
         self.apply_seed(seed);
+        self.generator.forget_session_changes();
         self.writehead.reset();
         self.clear_staged();
         self.seek(1);
@@ -593,6 +596,48 @@ impl MusicComposer {
         self.clear_staged();
         self.seek(1);
         Ok(())
+    }
+
+    /// Change à chaud la variante nommée du groupe `group` à la frontière de chorus qui suit la
+    /// tête de lecture, sans rejouer : voir [`TuneGenerator::force_session_variant_named_at`].
+    /// Renvoie la mesure où le changement prend effet ; les mesures déjà composées à partir de
+    /// celle-ci sont jetées (`take_pending_drop`) et recomposées par le prochain `generate_ahead`.
+    ///
+    /// # Errors
+    /// Voir [`TuneGenerator::force_session_variant_named_at`] ; rien n'est alors changé.
+    pub fn force_session_variant_named_at_boundary(
+        &mut self,
+        group: &str,
+        name: &str,
+    ) -> Result<usize, String> {
+        let playhead_bar = self.playhead().0;
+        let boundary = self.generator.force_session_variant_named_at(group, name, playhead_bar)?;
+        self.recompose_from(boundary);
+        Ok(boundary)
+    }
+
+    /// Retire au hasard les groupes d'habillage hors `keep_groups`, à la même frontière et sans
+    /// rejouer : voir [`TuneGenerator::redraw_session_variants_at`]. Renvoie la mesure où le
+    /// tirage prend effet.
+    ///
+    /// # Errors
+    /// Voir [`TuneGenerator::redraw_session_variants_at`] ; rien n'est alors changé.
+    pub fn redraw_session_variants(&mut self, keep_groups: &[String]) -> Result<usize, String> {
+        let playhead_bar = self.playhead().0;
+        let boundary = self.generator.redraw_session_variants_at(keep_groups, playhead_bar)?;
+        self.recompose_from(boundary);
+        Ok(boundary)
+    }
+
+    /// Jette les mesures composées à partir de `bar` pour les recomposer (nouvelle époque : les
+    /// boîtes déjà postées sont périmées, voir `take_pending_drop`). Contrairement à
+    /// [`Self::invalidate_future`], le générateur garde ses airs (mélodie, harmonie, graines) et
+    /// sa RNG n'avance pas : seul ce que la session habille change. Les mesures d'avant `bar`,
+    /// dont celle sous la tête de lecture, restent telles qu'elles sont.
+    fn recompose_from(&mut self, bar: usize) {
+        self.writehead.timeline.invalidate_from(bar);
+        self.writehead.current_bar = self.writehead.current_bar.min(bar);
+        self.bump_epoch(bar);
     }
 
     /// Rend tous les groupes au tirage de la graine et rejoue depuis la mesure 1.

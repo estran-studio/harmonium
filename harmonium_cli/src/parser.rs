@@ -303,10 +303,20 @@ fn parse_percussion_command(tokens: &[&str]) -> Result<EngineCommand> {
     Ok(EngineCommand::SetPercussionDensity(density))
 }
 
-/// Parse `variant <groupe> <indice>` (impose une variante de session) ou `variant clear`.
+/// Parse `variant <groupe> <indice>` (impose une variante de session), `variant clear`,
+/// `variant next <groupe> <nom>` ou `variant redraw [groupe…]` (à chaud, à la frontière de chorus).
 fn parse_variant_command(tokens: &[&str]) -> Result<EngineCommand> {
     match tokens {
         ["clear"] => Ok(EngineCommand::ClearSessionVariants),
+        ["next", group, name] => Ok(EngineCommand::ForceSessionVariantNamedAtBoundary {
+            group: (*group).to_owned(),
+            name: (*name).to_owned(),
+        }),
+        ["redraw", keep @ ..] => Ok(EngineCommand::RedrawSessionVariants {
+            keep_groups: keep.iter().map(|group| (*group).to_owned()).collect(),
+        }),
+        // `next` est réservé : `variant next kit` (nom manquant) est une erreur, pas le groupe « next ».
+        ["next", ..] => Err(anyhow!("Usage: variant next <groupe> <nom>")),
         [group, variant] => Ok(match variant.parse::<usize>() {
             Ok(index) => EngineCommand::ForceSessionVariant { group: (*group).to_owned(), index },
             Err(_) => EngineCommand::ForceSessionVariantNamed {
@@ -314,7 +324,7 @@ fn parse_variant_command(tokens: &[&str]) -> Result<EngineCommand> {
                 name: (*variant).to_owned(),
             },
         }),
-        _ => Err(anyhow!("Usage: variant <groupe> <indice|nom> | variant clear")),
+        _ => Err(anyhow!("Usage: variant <groupe> <indice|nom> | variant clear | variant next <groupe> <nom> | variant redraw [groupe…]")),
     }
 }
 
@@ -519,6 +529,24 @@ mod tests {
         );
         assert_eq!(parse_command("variant clear").ok(), Some(EngineCommand::ClearSessionVariants));
         assert!(parse_command("variant kit").is_err());
+        assert_eq!(
+            parse_command("variant next kit balais").ok(),
+            Some(EngineCommand::ForceSessionVariantNamedAtBoundary {
+                group: "kit".into(),
+                name: "balais".into()
+            })
+        );
+        assert_eq!(
+            parse_command("variant redraw comping basse").ok(),
+            Some(EngineCommand::RedrawSessionVariants {
+                keep_groups: vec!["comping".into(), "basse".into()]
+            })
+        );
+        assert_eq!(
+            parse_command("variant redraw").ok(),
+            Some(EngineCommand::RedrawSessionVariants { keep_groups: Vec::new() })
+        );
+        assert!(parse_command("variant next kit").is_err());
         assert_eq!(
             parse_command("variant kit balais").ok(),
             Some(EngineCommand::ForceSessionVariantNamed {

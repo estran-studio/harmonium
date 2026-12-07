@@ -292,6 +292,17 @@ fn report(command: &EngineCommand, host: &LiveHost) {
         EngineCommand::ForceSessionVariantNamed { group, name } => {
             print_success_msg(&format!("Groupe « {group} » : variante « {name} » imposée"));
         }
+        EngineCommand::ForceSessionVariantNamedAtBoundary { group, name } => {
+            print_success_msg(&format!(
+                "Groupe « {group} » : variante « {name} » à la prochaine frontière de chorus"
+            ));
+        }
+        EngineCommand::RedrawSessionVariants { keep_groups } => {
+            print_success_msg(&format!(
+                "Nouvelles variantes à la prochaine frontière de chorus (gardés : {})",
+                if keep_groups.is_empty() { "aucun".to_owned() } else { keep_groups.join(", ") }
+            ));
+        }
         EngineCommand::ClearSessionVariants => {
             print_success_msg("Variantes de session : retour au tirage de la graine");
         }

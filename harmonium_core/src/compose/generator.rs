@@ -86,10 +86,42 @@ fn phrasing_frame(
 /// Accompagnement joué : celui que la variante de session tirée a habillé (famille de voicings),
 /// sinon celui du profil.
 fn dressed<'a>(
-    session: &'a Option<Arc<SessionDraw>>,
+    session: Option<&'a SessionDraw>,
     profile: &'a Option<AccompanimentParams>,
 ) -> Option<&'a AccompanimentParams> {
-    session.as_deref().and_then(SessionDraw::accompaniment).or(profile.as_ref())
+    session.and_then(SessionDraw::accompaniment).or(profile.as_ref())
+}
+
+/// Tirage de session en vigueur à la mesure `bar` : le dernier changement à chaud (voir
+/// [`TuneGenerator::force_session_variant_named_at`]) dont la mesure est atteinte, sinon le
+/// tirage de la graine. Fonction libre sur les champs pour rester empruntable à côté d'autres.
+fn session_arc_for_bar<'a>(
+    base: &'a Option<Arc<SessionDraw>>,
+    epochs: &'a [SessionEpoch],
+    bar: usize,
+) -> Option<&'a Arc<SessionDraw>> {
+    epochs
+        .iter()
+        .rev()
+        .find(|epoch| epoch.from_bar <= bar)
+        .map(|epoch| &epoch.draw)
+        .or(base.as_ref())
+}
+
+/// [`session_arc_for_bar`] sans le compteur de références.
+fn session_for_bar<'a>(
+    base: &'a Option<Arc<SessionDraw>>,
+    epochs: &'a [SessionEpoch],
+    bar: usize,
+) -> Option<&'a SessionDraw> {
+    session_arc_for_bar(base, epochs, bar).map(Arc::as_ref)
+}
+
+/// Tirage de session qui prend effet à une mesure et le reste jusqu'au changement suivant.
+#[derive(Clone, Debug)]
+struct SessionEpoch {
+    from_bar: usize,
+    draw: Arc<SessionDraw>,
 }
 
 /// Arc en vigueur : celui que la variante de session nomme, sinon `[arc]`.
@@ -214,6 +246,11 @@ pub struct TuneGenerator {
     /// Variantes de session imposées par l'hôte, `(groupe, indice)` ; le tirage de la graine
     /// ne les touche pas.
     forced_variants: Vec<(String, usize)>,
+    /// Changements de variantes à chaud, par mesure de départ croissante ; le premier couvre la
+    /// mesure 1 (copie du tirage que le changement a remplacé). Vide tant que l'hôte n'en a
+    /// demandé aucun. Survit au rejeu (`reset_to_initial`) : le seek revoit les mesures d'avant le
+    /// changement avec les variantes d'avant. Voir [`Self::force_session_variant_named_at`].
+    session_epochs: Vec<SessionEpoch>,
 }
 
 impl TuneGenerator {
@@ -231,6 +268,7 @@ impl TuneGenerator {
             current_bar: 0,
             session: None,
             forced_variants: Vec::new(),
+            session_epochs: Vec::new(),
             ending_tune,
         }
     }
@@ -300,8 +338,9 @@ impl TuneGenerator {
             self.tunes.clear();
             self.sets.clear();
             self.session = None;
-            // Les indices imposés visaient les variantes de l'ancien profil.
+            // Les indices imposés et les changements à chaud visaient l'ancien profil.
             self.forced_variants.clear();
+            self.session_epochs.clear();
         }
     }
 
@@ -314,6 +353,7 @@ impl TuneGenerator {
         self.profile.session.check_forced(group, index)?;
         self.forced_variants.retain(|(name, _)| name != group);
         self.forced_variants.push((group.to_owned(), index));
+        self.session_epochs.clear();
         self.session = None;
         Ok(())
     }
@@ -331,7 +371,121 @@ impl TuneGenerator {
     /// Rend tous les groupes au tirage de la graine.
     pub fn clear_forced_session_variants(&mut self) {
         self.forced_variants.clear();
+        self.session_epochs.clear();
         self.session = None;
+    }
+
+    /// Oublie les changements à chaud : la séance repart d'un tirage neuf (nouvelle graine,
+    /// `Reset`, variante imposée depuis la mesure 1). Les variantes imposées (`forced_variants`)
+    /// restent. Pas appelée par le seek, qui rejoue les mêmes changements.
+    pub fn forget_session_changes(&mut self) {
+        self.session_epochs.clear();
+    }
+
+    /// Première mesure après `after_bar` où commence un chorus (une passe de la forme) ou un air
+    /// (son intro comprise) : là où un changement de variante à chaud prend effet. Une mesure
+    /// d'un air pas encore composé n'a pas de chorus connu : la frontière est alors la mesure
+    /// suivante, ou le début de l'air s'il est plus loin.
+    #[must_use]
+    pub fn session_boundary_after(&self, after_bar: usize) -> usize {
+        let tour_bars = self.profile.form.bars_per_tour();
+        let tours = self.tuning.profile.arrangement.tours_per_tune;
+        let mut offset = 0usize;
+        for tune_index in 0.. {
+            let Some(tune) = self.tunes.get(&tune_index) else {
+                return (after_bar + 1).max(offset + 1);
+            };
+            let intro_bars = tune.intro_info.intro_bars;
+            let body = offset + 1 + intro_bars;
+            let boundaries = std::iter::once(offset + 1)
+                .chain((0..tours).map(|tour| body + tour * tour_bars))
+                .chain(std::iter::once(body + tour_bars * tours));
+            if let Some(boundary) = boundaries.into_iter().find(|&bar| bar > after_bar) {
+                return boundary;
+            }
+            offset = body - 1 + tour_bars * tours;
+        }
+        unreachable!("la boucle ne se termine que par un return")
+    }
+
+    fn require_session_variants(&self) -> Result<(), String> {
+        if self.profile.session.variants.is_empty() {
+            return Err("le profil n'a pas de variantes de session".to_owned());
+        }
+        Ok(())
+    }
+
+    /// Tirage en vigueur à la mesure `bar`, base d'un changement à chaud qui y prendrait effet.
+    fn session_in_force(&self, bar: usize) -> Result<Arc<SessionDraw>, String> {
+        self.require_session_variants()?;
+        session_arc_for_bar(&self.session, &self.session_epochs, bar).cloned().ok_or_else(|| {
+            "aucune mesure composée : les variantes ne sont pas encore tirées \
+             (ForceSessionVariantNamed depuis la mesure 1)"
+                .to_owned()
+        })
+    }
+
+    /// Installe `draw` à partir de la mesure `boundary` : les changements prévus plus tard sont
+    /// remplacés, le tirage remplacé couvre les mesures d'avant. Les mesures déjà composées à
+    /// partir de `boundary` sont à jeter par l'appelant ; les airs gardent leur mélodie, leur
+    /// harmonie et leurs graines, seul l'habillage change.
+    fn install_session_at(&mut self, boundary: usize, draw: SessionDraw) {
+        if self.session_epochs.is_empty()
+            && let Some(base) = &self.session
+        {
+            self.session_epochs.push(SessionEpoch { from_bar: 1, draw: Arc::clone(base) });
+        }
+        self.session_epochs.retain(|epoch| epoch.from_bar < boundary);
+        self.session_epochs.push(SessionEpoch { from_bar: boundary, draw: Arc::new(draw) });
+    }
+
+    /// Change à chaud la variante du groupe `group` (désignée par son nom), à la frontière de
+    /// chorus qui suit `playhead_bar` ; renvoie la mesure où elle prend effet. Les mesures
+    /// d'avant, la tête de lecture, le tempo, la tonalité et les graines des airs ne bougent pas :
+    /// pas de rejeu depuis la mesure 1 (à la différence de [`Self::force_session_variant_named`],
+    /// dont le choix reste aussi imposé aux prochaines graines). Le tirage en vigueur à la
+    /// frontière (changements déjà prévus compris) sert de base.
+    ///
+    /// # Errors
+    /// Nom ou groupe inconnu, groupe qui règle le tempo, la tonalité, l'arc ou des presets Odin,
+    /// profil sans variantes, ou aucune mesure encore composée.
+    pub fn force_session_variant_named_at(
+        &mut self,
+        group: &str,
+        name: &str,
+        playhead_bar: usize,
+    ) -> Result<usize, String> {
+        self.require_session_variants()?;
+        let index = self.profile.session.resolve_named(group, name)?;
+        let boundary = self.session_boundary_after(playhead_bar);
+        let current = self.session_in_force(boundary)?;
+        let draw = self.profile.session.draw_with(&self.profile, &current, group, index)?;
+        self.forced_variants.retain(|(held, _)| held != group);
+        self.forced_variants.push((group.to_owned(), index));
+        self.install_session_at(boundary, draw);
+        Ok(boundary)
+    }
+
+    /// Retire au hasard, à la frontière de chorus qui suit `playhead_bar`, la variante de chaque
+    /// groupe d'habillage hors `keep` ; renvoie la mesure où le tirage prend effet. Mêmes
+    /// garanties que [`Self::force_session_variant_named_at`] ; les groupes qui règlent le tempo,
+    /// la tonalité, l'arc ou des presets Odin ne sont jamais retirés. Le tirage ne devient pas
+    /// une variante imposée : une nouvelle graine le retire.
+    ///
+    /// # Errors
+    /// Groupe de `keep` inconnu, aucun groupe à retirer, profil sans variantes, ou aucune mesure
+    /// encore composée.
+    pub fn redraw_session_variants_at(
+        &mut self,
+        keep: &[String],
+        playhead_bar: usize,
+    ) -> Result<usize, String> {
+        let boundary = self.session_boundary_after(playhead_bar);
+        let current = self.session_in_force(boundary)?;
+        let draw_index = self.session_epochs.len() as u64;
+        let draw = self.profile.session.redraw(&self.profile, &current, keep, draw_index)?;
+        self.install_session_at(boundary, draw);
+        Ok(boundary)
     }
 
     /// Variantes imposées `(groupe, indice)`.
@@ -340,15 +494,21 @@ impl TuneGenerator {
         &self.forced_variants
     }
 
-    /// Variantes de session tirées pour la graine ; `None` tant qu'aucune mesure n'est générée
-    /// et pour un profil sans `[[session.variants]]`.
+    /// Variantes de session en vigueur à la dernière mesure composée ; `None` tant qu'aucune
+    /// mesure n'est générée et pour un profil sans `[[session.variants]]`.
     #[must_use]
     pub fn session(&self) -> Option<&SessionDraw> {
-        self.session.as_deref()
+        self.session_at(self.current_bar)
+    }
+
+    /// Variantes de session en vigueur à la mesure `bar`.
+    #[must_use]
+    pub fn session_at(&self, bar: usize) -> Option<&SessionDraw> {
+        session_for_bar(&self.session, &self.session_epochs, bar)
     }
 
     fn chorus_arc(&self) -> Option<&ChorusArc> {
-        chorus_arc_of(&self.profile, self.session.as_deref())
+        chorus_arc_of(&self.profile, self.session())
     }
 
     /// Tire les variantes de session avant le premier air : deux entiers de 32 bits du RNG
@@ -516,8 +676,7 @@ impl TuneGenerator {
         }
         // Tempo de la variante de session : base de la courbe de `dynamics` à la place du
         // tempo nominal du profil ; le tempo direct de l'hôte (ci-dessus) gagne.
-        let nominal =
-            self.session.as_ref().and_then(|session| session.tempo()).unwrap_or(params.bpm);
+        let nominal = self.session().and_then(SessionDraw::tempo).unwrap_or(params.bpm);
         let dynamics = &self.profile.dynamics;
         let game_tempo = dynamics.tempo_for(nominal, params.intensity);
         let Some((ramp, progress)) = self.ramp_progress(tune_index) else {
@@ -585,7 +744,7 @@ impl TuneGenerator {
         measure.position = Some(position);
         let swing = self.swing_for(tempo);
         measure.swing_ratio = swing.grid;
-        if let Some(session) = &self.session {
+        if let Some(session) = self.session() {
             measure.session = session.variants().to_vec();
         }
         measure.state_snapshot = StateSnapshot {
@@ -618,7 +777,7 @@ impl TuneGenerator {
         // L'arc ne touche ni l'intro ni la mesure de clôture, dont les programmes restent ceux
         // de leur chorus. Le profil et la session sont clonés (un compteur de références) pour
         // que l'état de l'arc ne garde pas `self` emprunté.
-        let session = self.session.clone();
+        let session = session_arc_for_bar(&self.session, &self.session_epochs, bar_index).cloned();
         let arc_profile = Arc::clone(&self.profile);
         let chorus_arc = chorus_arc_of(&arc_profile, session.as_deref());
         let base = session.as_deref().and_then(SessionDraw::base);
@@ -839,8 +998,7 @@ impl TuneGenerator {
         if params.swing_explicit {
             return crate::swing::ResolvedSwing::uniform(params.swing_ratio);
         }
-        let ratio =
-            self.session.as_ref().and_then(|session| session.swing()).unwrap_or(params.swing_ratio);
+        let ratio = self.session().and_then(SessionDraw::swing).unwrap_or(params.swing_ratio);
         match &self.profile.swing {
             Some(curves) => curves.resolve(tempo, ratio, self.profile.meter.default_swing_ratio),
             None => crate::swing::ResolvedSwing::uniform(ratio),
@@ -920,7 +1078,7 @@ impl TuneGenerator {
         if !accompaniment.bass.uses_plan() || !accompaniment.bass.has_tags() {
             return Cow::Borrowed(&tune.bass_plan);
         }
-        let session = self.session.as_deref();
+        let session = self.session();
         let base = session.and_then(SessionDraw::base);
         let chorus = position.tune_in_set.saturating_sub(1) * position.tours
             + bar / self.profile.form.bars_per_tour()
@@ -1138,9 +1296,10 @@ impl TuneGenerator {
                         id
                     };
                     let mut played = false;
-                    if let Some(accompaniment) =
-                        dressed(&self.session, &tuning.profile.accompaniment)
-                    {
+                    if let Some(accompaniment) = dressed(
+                        session_for_bar(&self.session, &self.session_epochs, self.current_bar),
+                        &tuning.profile.accompaniment,
+                    ) {
                         let mut chord_player = ChordPlayer::new();
                         for note in chord_player.chord_bar(
                             &chords,
@@ -1906,7 +2065,10 @@ impl TuneGenerator {
     ) -> Vec<TimelineNote> {
         let (_, _, offset) = self.profile.form.position(bar_in_tour);
         let part_pass_start = bar_in_tour - offset;
-        let Some(harmony) = dressed(&self.session, &self.tuning.profile.accompaniment) else {
+        let Some(harmony) = dressed(
+            session_for_bar(&self.session, &self.session_epochs, self.current_bar),
+            &self.tuning.profile.accompaniment,
+        ) else {
             return Vec::new();
         };
         let d = &self.tuning.profile.dynamics;
@@ -2275,7 +2437,7 @@ impl TuneGenerator {
         // donc une grille utilisateur transposée par lui) gagne : la variante est ignorée.
         if tune_index == 0
             && self.tuning.profile.fixed_tonality.is_none()
-            && let Some(tonality) = self.session.as_ref().and_then(|session| session.tonality())
+            && let Some(tonality) = self.session().and_then(SessionDraw::tonality)
         {
             return (tonality.key, tonality.mode);
         }
