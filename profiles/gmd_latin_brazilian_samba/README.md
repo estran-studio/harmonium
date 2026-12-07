@@ -230,3 +230,12 @@ Compte rendu, mesures avant / après et limites : `specs/020-qualite-des-styles/
 - **Mise en place** : basse sur les décalages de la grosse caisse (A6, par pas), accords sur la moyenne caisse claire / timekeeper ; `jitter` basse 0,02 et accords 0,02 pas (celui de la batterie est déjà mesuré) ; égrenage ancré sur la première corde quand le profil en a un (`anchor = 0`).
 
 <!-- q0:fin -->
+
+## Corrections Q2 (phase 021, `TUNING_VERSION` 37)
+
+Compte rendu, sources et tableaux avant / après (banque agrandie) : `specs/021-sous-styles/q1-corrections.md`, section Q2. Données seulement.
+
+- **Voicings du comping** : groupe `voicing` : structure supérieure 3, drop 2 2, quartes 2, sans fondamentale 1, triades serrées 1 (avant : notes guides 2, drop 2 1, sans fondamentale 1, coquille 1) ; tierce + septième 0,76 → 0,51 (cible 0,33). Distance du comping 1,69 → 1,65.
+- **Registre de la basse** : `bass.low/high/walk_low` 35/46/33 → 32/43/30 : médiane 40 → 38 (37) ; étendue (12 contre 14–16) inchangée. Distance de la basse 1,25 → 1,20.
+
+<!-- q2:fin -->

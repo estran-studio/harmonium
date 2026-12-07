@@ -253,3 +253,12 @@ Compte rendu, sources et mesures avant / après : `specs/021-sous-styles/q1-corr
 - **Crash** : voix `crash` (note 49, vélocité 85, moyenne du GMD) et coups probabilistes aux pas 0 (0,17), 4 (0,08), 8 (0,06), 10 (0,05), 12 (0,06) et 14 (0,07) de tous les patterns de densité 1 et 2 (probabilités par pas du GMD rock 4/4 droit ; la densité 0 reste le timekeeper seul). Mesuré par le labo : 0 → 0,32 coup par mesure (GMD 0,55, LMD 0,55, RWC 0,74) ; vélocité 82 (85 / 93 / 99). Écart à la banque 3,7 → 1,9 ; distance de la batterie 1,42 → 1,39. Les pas faibles du GMD viennent aussi des relances, que la table ne peut pas placer : le nombre reste sous la cible.
 
 <!-- q1:fin -->
+
+## Corrections Q2 (phase 021, `TUNING_VERSION` 37)
+
+Compte rendu, sources et tableaux avant / après (banque agrandie) : `specs/021-sous-styles/q1-corrections.md`, section Q2. Données seulement.
+
+- **Registre de la basse** : `bass.low/high` 28/39 → 31/42 et poids des deux motifs denses à octave et quinte 2 → 6 : étendue p5–p95 10 → 16 (références 14–23), médiane 33 → 38 (36–38). Distance de la basse 1,26 → 1,10 (labo corrigé : l'accord de puissance « 5 » est lu, ce qui a d'abord fait passer cette distance de 1,19 à 1,26).
+- **Comping** : la tension (0,32) et la tierce (0,62) du rock mesurées avant ce correctif du labo étaient un artefact (accord « 5 » sauté) ; mesurées juste, tension 0,04 et tierce 0,50 sont dans les références (0,09 et 0,47). Non touché. Reste la fondamentale (0,98 contre 0,64).
+
+<!-- q2:fin -->

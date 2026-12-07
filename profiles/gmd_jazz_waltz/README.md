@@ -85,3 +85,12 @@ Compte rendu, sources et mesures avant / après : `specs/021-sous-styles/q1-corr
 - **Vélocité de la charleston pédale** : voix `pedal` de `percussion.toml` 58 → 83. Mesuré par le labo : 54 → 78 ; cible LMD (seule source de la couche) 105, donc **moitié de l'écart** (LMD est séquencé). Écart à la banque 4,0 → 2,5 ; distance de la batterie 2,38 → 2,29.
 
 <!-- q1:fin -->
+
+## Corrections Q2 (phase 021, `TUNING_VERSION` 37)
+
+Compte rendu, sources et tableaux avant / après (banque agrandie) : `specs/021-sous-styles/q1-corrections.md`, section Q2. Données seulement.
+
+- **Voicings du comping** : groupe `voicing` : structure supérieure 6, quartes 3, triades serrées 2, sans fondamentale 1, notes guides 1 (avant : sans fondamentale 3, drop 2 2, spread 1, notes guides 1) ; `chords.color.none_weight` 3 → 8. Tierce + septième 0,76 → 0,55 (cible 0,15), étendue 12 → 9 (3). Distance du comping 1,69 → 1,60.
+- **Basse** : étendue p5–p95 11 (références 20) **non corrigée** (marche de jazz : voir `wjazzd_swing`).
+
+<!-- q2:fin -->

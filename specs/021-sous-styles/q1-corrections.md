@@ -145,3 +145,127 @@ Les profils changent de notes à graine égale (tirage de la graine d'accompagne
 - `harmonium_determinism/scripts/run.sh` (CLI `wasm-bindgen` 0.2.108 du cache de `wasm-pack`) : natif = wasm, 195 / 195 fichiers identiques.
 - `cargo +nightly fmt --all --check` : propre. `cargo clippy -p harmonium_core --tests` : aucun avertissement sur les lignes modifiées.
 - Distance : voir les tableaux ; le labo n'est pas modifié (worktree `q1-mesure` sans commit, `target/q1-distance*` hors dépôt).
+
+# Q2 — voicings du comping et registre de la basse sur la banque agrandie (phase 021)
+
+**Statut** : livrée le 2026-12-06 sur la même branche, même `TUNING_VERSION` 37 (branche non fusionnée). Données seulement. Rien n'a été écouté.
+
+## Mesure et échelle
+
+Les chiffres de la section Q1 sont **sur l'ancienne banque et l'ancienne échelle** ; ceux-ci ne leur sont pas comparables. Le labo (worktree `~/orca/workspaces/harmonium_lab/q1-mesure`, branche `wquintal/021-q1-mesure`) est rebasé sur son `main` `8853b14` (banque agrandie par L2, accord du pas quantifié, échelle par paires de styles) et reçoit le correctif de L3 `b6a7704` (cherry-pick `7202d91`) : **l'accord de puissance « 5 » n'était pas lu** (`ChordParseError`, accord sauté, mesure jugée contre l'accord précédent) ; il touche les ~50 % de mesures en « 5 » du rock. Le correctif seul, sans toucher le profil, fait passer le comping du rock de tierce 0,62 → 0,50, tension 0,32 → 0,04 (fondamentale 0,76 → 0,98), la moyenne du rock de 1,10 à 1,11 et sa basse de 1,19 à 1,26 : la tension du rock n'était pas un défaut du profil, et aucune correction de couleur n'a été faite pour lui.
+
+« Avant » = les profils de la fin de Q1 (`73d21a7`, `git archive`), « après » = la branche, même binaire, même labo, 16 graines × 48 mesures, grille par défaut (`engine_report --profiles-dir`). Cibles : **médiane des sources à étiquette fine** (hors XMIDI, PDMX, MidiCaps : confiance plafonnée à 0,60 par le vote de L2) ; la banque restreinte à la confiance ≥ 0,90 n'est pas versionnée (≈ 20 min de calcul sur des corpus absents ici), on exclut donc ces trois sources à la main dans la lecture, et la distance elle-même est celle de la banque entière.
+
+Critère : chaque changement réduit la distance de la couche visée sans qu'aucune couche d'aucun des 12 profils, sous aucune des deux grilles, ne s'éloigne de plus de 0,05. Pire cas mesuré : **+0,002** (`gmd_rock`, mise en place).
+
+## Distance avant → après, par style et par couche (banque agrandie)
+
+| style | profil | basse | comping | batterie | mise en place | moyenne |
+|---|---|---|---|---|---|---|
+| `swing` | `wjazzd_swing` | 0,87 | 1,78 → **1,70** | 1,28 | 0,98 | 1,23 → **1,21** |
+| `ballad` | `wjazzd_ballad` | 1,46 | 1,64 → **1,52** | 1,67 | 1,19 | 1,49 → **1,46** |
+| `jazz_waltz` | `gmd_jazz_waltz` | 1,02 | 1,69 → **1,60** | 1,88 | 0,88 | 1,37 → **1,35** |
+| `bossa` | `gmd_latin_brazilian_bossa` | 1,02 → **0,91** | 1,20 → **1,03** | 2,14 | 0,81 → **0,79** | 1,29 → **1,22** |
+| `samba` | `gmd_latin_brazilian_samba` | 1,25 → **1,20** | 1,69 → **1,65** | 1,41 | 1,10 | 1,36 → **1,34** |
+| `baiao` | `gmd_latin_brazilian_baiao` | 1,68 | 1,98 → **1,87** | 1,71 | 0,87 | 1,56 → **1,53** |
+| `funk` | `gmd_funk` | 1,43 | 1,46 → **1,26** | 1,43 | 0,73 | 1,26 → **1,21** |
+| `soul` | `gmd_soul` | 1,30 | 1,23 → **1,18** | 1,22 | 0,45 | 1,05 → **1,04** |
+| `reggae` | `gmd_reggae` | 1,50 | 1,66 | 1,40 | 1,01 | 1,39 |
+| `rock` | `gmd_rock` | 1,26 → **1,10** | 1,00 | 1,42 | 0,76 | 1,11 → **1,07** |
+| `pop` | `gmd_pop` | 1,14 | 1,33 | 1,46 | 0,81 | 1,19 |
+| `blues_shuffle` | `gmd_blues_shuffle` | 1,29 | 1,33 → **1,23** | 1,62 | 0,47 | 1,18 → **1,15** |
+
+Grille utilisateur de training (moyenne) : swing 1,15 → 1,13 ; ballad 1,51 → 1,47 ; valse 1,32 → 1,29 ; bossa 1,29 → 1,20 ; samba 1,37 → 1,34 ; baião 1,58 → 1,55 ; funk 1,29 → 1,23 ; soul 1,05 → 1,03 ; blues 1,15 → 1,12 ; rock 1,14 → 1,11 ; reggae et pop inchangés.
+
+## Étape 1 — voicings du comping (constats 1 et 2)
+
+Champs : `profiles/<id>/session.toml` (variantes du groupe `voicing`) et `profile.toml` → `accompaniment.chords.color`. Rien d'autre ne change : `voicing` par défaut, `spread`, motifs et phrases sont intacts.
+
+**Sondage.** Chaque famille de voicings, seule (groupe `voicing` retiré, `chords.voicing` fixé), a été rendue pour chaque style ; la couche comping est mesurée à chaque fois. Sur ces grilles (accords de septième partout sauf pop, reggae, rock) :
+
+| famille | tierce | septième | fondamentale | tierce + septième | tension | étendue |
+|---|---|---|---|---|---|---|
+| `close_triad` | 0,7–0,96 | 0,55–0,94 | 0,70–0,99 | 0,40–0,90 | 0,01–0,17 | 4–9 |
+| `guide_tones`, `shell` | 0,80–0,99 | 0,54–0,99 | 0,00–0,04 | 0,54–0,99 | 0,01–0,60 | 6–7 |
+| `drop2`, `open` | 0,71–0,95 | 0,62–0,95 | 0,63–0,95 | 0,60–0,91 | 0,04–0,63 | 7–22 |
+| `rootless` | 0,80–0,94 | 0,67–0,81 | 0,09–0,12 | 0,65–0,81 | 0,29–0,50 | 12 |
+| `upper_structure` | 0,65–0,83 | 0,52–0,82 | 0,12–0,34 | 0,33–0,66 | 0,06–0,46 | 6–12 |
+| `fourths` | 0,45–0,75 | 0,00–0,53 | 0,08–0,44 | 0,00–0,36 | 0,72–1,00 | 5–15 |
+
+(Plages sur les styles sondés ; sources, médiane fine, tous styles : tierce 0,41–0,66, septième 0,29–0,49, fondamentale 0,45–0,64, tierce + septième 0,15–0,38, tension 0,06–0,38, étendue 3–8.) Aucune famille ne descend à 0,2 de « tierce + septième » : les références contiennent des attaques d'une ou deux notes que les voicings à quatre sons ne produisent pas. Les familles « riches » qui s'en approchent le plus sont `fourths` et `upper_structure`, qui sont aussi des voicings de jazz moderne ; les plus larges (`drop2`, `open`, `drop3` : 12 à 22 demi-tons contre 3 à 8) et les deux à tierce + septième dans toutes les attaques (`shell`, `guide_tones`) sont celles que l'on réduit. La tension se règle surtout par `color.none_weight` (les familles `fourths`, `upper_structure`, `rootless`, `drop2` en portent par construction ; `close_triad` et `shell` presque jamais).
+
+**Mélange retenu** (poids du groupe `voicing`) ; chaque candidat a été rendu à 16 graines, on garde celui dont la couche comping est la plus basse ; les graines tirent les familles une fois par air, donc le mélange réalisé sur 16 graines est irrégulier (écart de ±0,02 entre deux poids voisins) :
+
+| profil | avant | après | `color.none_weight` |
+|---|---|---|---|
+| `wjazzd_swing` | sans fondamentale 4, notes guides 2, drop 2 2, drop 3 1, quartes 1, coquille 1 | structure supérieure 10, sans fondamentale 2, notes guides 2, coquille 2, quartes 1 | 2 → 8 |
+| `wjazzd_ballad` | drop 2 3, spread 3, sans fondamentale 2, structure supérieure 1 | structure supérieure 6, quartes 3, triades serrées 2, sans fondamentale 1 | 2 → 8 |
+| `gmd_jazz_waltz` | sans fondamentale 3, drop 2 2, spread 1, notes guides 1 | structure supérieure 6, quartes 3, triades serrées 2, sans fondamentale 1, notes guides 1 | 3 → 8 |
+| `gmd_latin_brazilian_bossa` | notes guides, drop 2, coquille, structure supérieure, sans fondamentale (1 chacune) | triades serrées 3, quartes 2, structure supérieure 2, drop 2 1 | inchangé (2) |
+| `gmd_latin_brazilian_samba` | notes guides 2, drop 2 1, sans fondamentale 1, coquille 1 | structure supérieure 3, drop 2 2, quartes 2, sans fondamentale 1, triades serrées 1 | pas de `color` |
+| `gmd_latin_brazilian_baiao` | serré, drop 2, coquille, spread (1 chacune) | coquille 2, notes guides 2, serré 1 | pas de `color` |
+| `gmd_funk` | notes guides 3, coquille 2, drop 2 1 | triades serrées 4, structure supérieure 3, drop 2 1 | inchangé (2) |
+| `gmd_soul` | drop 2 3, coquille, notes guides, spread (1 chacune) | triades serrées 3, quartes 2, structure supérieure 2, drop 2 1 | inchangé (2) |
+| `gmd_blues_shuffle` | notes guides 3, coquille 2, drop 2 1, sans fondamentale 1 | triades serrées 5, structure supérieure 3, notes guides 1 | inchangé (4) |
+
+**Jazz** : les voicings riches sont gardés (structure supérieure, quartes, sans fondamentale) et dominent encore ; ce sont drop 2, drop 3 et spread (les plus larges) qui partent. Les sources jazz concordent avec ce choix : McKenzie (piano jazz, source de swing, ballade et valse) donne tierce + septième 0,13–0,19, étendue 0 à 4, tension 0,28–0,34, c'est-à-dire plus mince et plus colorée que le générateur ; on a gardé la couleur en `none_weight` 8 (tension 0,55 → 0,28 en swing) sans la retirer. Le « tierce + septième » du jazz reste à 0,47–0,57 (cible 0,15–0,24) : aucun voicing à quatre sons ne l'atteint.
+
+Voicings (généré, banque agrandie, avant → après ; cibles = médiane des sources à étiquette fine) :
+
+| style | tierce (cible) | septième | fondamentale | tierce + 7e | tension | étendue |
+|---|---|---|---|---|---|---|
+| `swing` | 0,80 → 0,73 (0,51) | 0,65 → 0,58 (0,34) | 0,27 → 0,28 (0,54) | 0,59 → 0,47 (0,24) | 0,55 → 0,28 (0,19) | 12 → 8 (7) |
+| `ballad` | 0,93 → 0,83 (0,56) | 0,81 → 0,67 (0,34) | 0,77 → 0,39 (0,53) | 0,80 → 0,57 (0,19) | 0,57 → 0,49 (0,16) | 15 → 11 (7) |
+| `jazz_waltz` | 0,95 → 0,88 (0,41) | 0,77 → 0,62 (0,29) | 0,43 → 0,29 (0,45) | 0,76 → 0,55 (0,15) | 0,50 → 0,46 (0,28) | 12 → 9 (3) |
+| `bossa` | 0,85 → 0,69 (0,46) | 0,79 → 0,66 (0,36) | 0,25 → 0,51 (0,58) | 0,72 → 0,51 (0,26) | 0,34 → 0,29 (0,16) | 7 → 8 (6) |
+| `samba` | 0,90 → 0,69 (0,53) | 0,78 → 0,65 (0,45) | 0,15 → 0,39 (0,47) | 0,76 → 0,51 (0,33) | 0,07 → 0,20 (0,38) | 6 → 7 (20) |
+| `baiao` | 0,96 (0,56) | 0,55 → 0,54 (0,45) | 0,86 → 0,26 (0,45) | 0,54 (0,29) | 0,04 (0,06) | 15 → 6 (3) |
+| `funk` | 0,87 → 0,68 (0,55) | 0,90 → 0,71 (0,46) | 0,17 → 0,52 (0,59) | 0,80 → 0,48 (0,34) | 0,32 → 0,17 (0,30) | 6 → 7 (8) |
+| `soul` | 0,95 → 0,88 (0,59) | 0,94 → 0,83 (0,49) | 0,67 → 0,67 (0,60) | 0,91 → 0,73 (0,38) | 0,56 → 0,36 (0,12) | 15 → 9 (8,5) |
+| `blues_shuffle` | 0,95 → 0,84 (0,66) | 0,96 → 0,86 (0,44) | 0,27 → 0,62 (0,61) | 0,92 → 0,72 (0,34) | 0,38 → 0,18 (0,10) | 9 → 8 (7,5) |
+
+Réserves : le baião n'a qu'une référence de comping (Groove2Groove, 4 pièces) ; sa correction (étendue 15 → 6, fondamentale 0,86 → 0,26) est de faible confiance. La samba compare une étendue de 20 (RWC) et une de 6 (Groove2Groove) : on n'a pas cherché l'étendue. La tension de la ballade et de la valse reste haute (0,46–0,49 contre 0,16–0,28) : `fourths` (0,93–1,00 par construction) et `upper_structure` (0,3) pèsent dans le mélange ; `none_weight` 8 au lieu de 2 la baisse de 0,1 en swing seulement.
+
+**Non touchés** : `gmd_pop`, `gmd_reggae` (grilles de triades : tierce + septième 0,00 contre 0,09–0,13 ; l'écart est de la septième trop rare, pas trop fréquente) ; `gmd_rock` (voir la mesure ci-dessus : les écarts de comping du rock venaient du labo ; reste la fondamentale 0,98 contre 0,64, accords de puissance = fondamentale + quinte, non réglée).
+
+## Étape 2 — registre de la basse (constat 7)
+
+Champs : `accompaniment.bass.{low,high,walk_low}` et motifs ou gabarits de `profile.toml`. `place_in_range` place la fondamentale dans une fenêtre `low..low+11` quel que soit `high` : élargir `high` ne change rien (vérifié sur le rock : étendue 10 pour `high` 43, 45, 48). L'étendue ne vient que des motifs (octaves, quintes) : on en augmente le poids ou on les ajoute.
+
+| profil | champ | avant → après | étendue p5–p95 (cible : médiane fine) | médiane |
+|---|---|---|---|---|
+| `gmd_rock` | `bass.low/high` 28/39 → 31/42 ; poids des deux motifs denses à octave et quinte 2 → 6 | | 10 → 16 (20 ; écart 2,5 → 1,6) | 33 → 38 (36 ; écart 1,0 → 0,3) |
+| `gmd_latin_brazilian_bossa` | `bass.low/high` 34/45 → 31/42 ; fondamentale du temps 3 des trois versions du gabarit 1 à l'octave (`octave = 1`) | | 11 → 17 (18 ; 1,2 → 0,5) | 40 → 36 (36 ; 0,9 → 0,2) |
+| `gmd_latin_brazilian_samba` | `bass.low/high/walk_low` 35/46/33 → 32/43/30 | | 12 → 12 (15) | 40 → 38 (37 ; 0,8 → 0,3) |
+
+Distance de la couche basse : rock 1,26 → 1,10 ; bossa 1,02 → 0,91 ; samba 1,25 → 1,20. Rock : le rock comparé aux sources a une étendue de 14 (G2G) à 23 (PDMX), médiane 20 : le gain est partiel.
+
+**Non corrigé : les marches de jazz** (swing, ballade, valse : étendue 11 contre 14–21, WJazzD 15, FiloBass 21). La ligne de marche reste dans les douze demi-tons de la fenêtre des fondamentales : `walk_low` / `walk_high` de 28/55 et `keep_direction_weight` 4 ne changent pas l'étendue (11 aux trois essais). Il faut un changement du moteur (marche sur plus d'une fenêtre), hors périmètre des données.
+
+Baião (étendue 16 contre 21, une seule source de 4 pièces), soul (19 contre 15 et 41), blues (18 contre 15 et 31) : sources trop éloignées entre elles ; non touchés.
+
+## Étape 3 — durée médiane de la basse en ballade : **non touchée**
+
+Généré 2,0 temps ; références 0,31 (LMD), 0,47 (McKenzie), 0,50 (XMIDI, étiquette faible), 0,73 (Groove2Groove) ; p75 0,98–1,12 et p90 1,5–2,0 partout. Vérification avant de toucher :
+
+- WJazzD n'a pas de durées (basse) : la durée vient des quatre autres sources, dont **aucune n'est un contrebassiste de ballade** (LMD et XMIDI séquencés, McKenzie = main gauche de piano, Groove2Groove = Band-in-a-Box ; FiloBass n'a pas de ballade).
+- La valeur 2,0 est la frontière d'une distribution bimodale : sur chaque graine, 64 noires et 64 blanches (deux temps de l'exposition et de la retombée, marche du corps) ; la médiane des notes poolées tombe sur l'un ou l'autre (1,0 à 2,0 selon la graine ; 1,5 sur 128 notes de la graine 3). Les 48 mesures de la mesure sont un chorus et demi : l'exposition à deux temps occupe 32 mesures sur 48.
+- Essais : poids de l'arc `deux_temps_tenu` 2 → 1 (et `marche_tot` 1 → 3), variante d'exposition de `arc.toml` à la marche : la médiane reste 2,0 (notes par mesure 2,4 → 2,6 : le deux-temps reste majoritaire), distance de la basse 1,458 → 1,41–1,45.
+
+Conclusion : en partie un effet de fenêtre et de médiane sur une distribution bimodale, en partie réel (la moitié des notes est tenue 2 temps, les sources en tiennent 10 %), mais les sources ne sont pas celles d'une ballade de contrebasse et le deux-temps est un choix de métier documenté du profil (exposition et retombée). Non modifié ; à reprendre si une source de contrebasse de ballade entre dans la banque.
+
+## À écouter (liens pour William ; non ouverts par l'agent)
+
+| profil | à écouter | liens |
+|---|---|---|
+| `gmd_funk` | comping en triades serrées et structures supérieures au lieu de notes guides et coquilles (le plus gros gain : comping 1,46 → 1,26) | `harmonium://open?profile=gmd_funk&seed=3`, `harmonium://open?profile=gmd_funk&seed=5` |
+| `gmd_latin_brazilian_bossa` | comping en triades et quartes ; basse à l'octave au temps 3, plus grave (fenêtre 31..42) | `harmonium://open?profile=gmd_latin_brazilian_bossa&seed=3`, `harmonium://open?profile=gmd_latin_brazilian_bossa&seed=5` |
+| `gmd_rock` | basse plus grave et plus mobile (motifs à octave et quinte plus fréquents en chorus denses) | `harmonium://open?profile=gmd_rock&seed=3`, `harmonium://open?profile=gmd_rock&seed=13` |
+| `wjazzd_swing` | voicings en structures supérieures, plus étroits ; moins de tensions | `harmonium://open?profile=wjazzd_swing&seed=3`, `harmonium://open?profile=wjazzd_swing&seed=5` |
+| `wjazzd_ballad` | structures supérieures et quartes à la place de drop 2 et spread | `harmonium://open?profile=wjazzd_ballad&seed=3`, `harmonium://open?profile=wjazzd_ballad&seed=5` |
+| `gmd_jazz_waltz` | idem | `harmonium://open?profile=gmd_jazz_waltz&seed=3`, `harmonium://open?profile=gmd_jazz_waltz&seed=5` |
+| `gmd_latin_brazilian_samba`, `gmd_soul`, `gmd_blues_shuffle`, `gmd_latin_brazilian_baiao` | comping plus étroit (triades, structures supérieures, quartes) ; le baião est de faible confiance (4 pièces) | graines 3 et 5 de chacun : `harmonium://open?profile=<id>&seed=3` |
+
+## Vérifications exécutées (Q2)
+
+À compléter.

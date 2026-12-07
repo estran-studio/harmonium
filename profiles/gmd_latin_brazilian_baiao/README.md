@@ -213,3 +213,11 @@ Compte rendu, sources et mesures avant / après : `specs/021-sous-styles/q1-corr
 - Distance de la batterie 1,36 → 1,19.
 
 <!-- q1:fin -->
+
+## Corrections Q2 (phase 021, `TUNING_VERSION` 37)
+
+Compte rendu, sources et tableaux avant / après (banque agrandie) : `specs/021-sous-styles/q1-corrections.md`, section Q2. Données seulement.
+
+- **Voicings du comping** : groupe `voicing` : coquille 2, notes guides 2, serré 1 (avant : serré, drop 2, coquille, spread, 1 chacun). Étendue 15 → 6 (cible 3), fondamentale 0,86 → 0,26 (0,45). Distance du comping 1,98 → 1,87. **Faible confiance** : une seule référence (Groove2Groove, 4 pièces).
+
+<!-- q2:fin -->

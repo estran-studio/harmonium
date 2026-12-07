@@ -233,3 +233,12 @@ Compte rendu, sources et mesures avant / après : `specs/021-sous-styles/q1-corr
 - **Vélocité du tom** : voix `tom` de `percussion.toml` 40 → 84. Vélocité moyenne des toms mesurée par le labo (distance généré ↔ banque) : 36 → 78 ; cible 80 (médiane de GMD 87, LMD 78, RWC 80) ; écart à la banque 4,0 → 0,33 (distance de la batterie 1,51 → 1,32).
 
 <!-- q1:fin -->
+
+## Corrections Q2 (phase 021, `TUNING_VERSION` 37)
+
+Compte rendu, sources et tableaux avant / après (banque agrandie) : `specs/021-sous-styles/q1-corrections.md`, section Q2. Données seulement.
+
+- **Voicings du comping** : groupe `voicing` de `session.toml` : structure supérieure 10, sans fondamentale 2, notes guides 2, coquille 2, quartes 1 (avant : sans fondamentale 4, notes guides 2, drop 2 2, drop 3 1, quartes 1, coquille 1) ; `chords.color.none_weight` 2 → 8. Tierce + septième 0,59 → 0,47 (cible 0,24), tension 0,55 → 0,28 (0,19), étendue 12 → 8 (7). Distance du comping 1,78 → 1,70. Les voicings larges (drop 2, drop 3) partent ; les voicings riches (structure supérieure, quartes, sans fondamentale) restent.
+- **Basse** : étendue p5–p95 11 (références 15–21) **non corrigée** : la marche reste dans la fenêtre des fondamentales (`walk_low`/`walk_high` et poids de direction sans effet), un changement du moteur serait nécessaire.
+
+<!-- q2:fin -->

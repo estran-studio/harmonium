@@ -195,3 +195,11 @@ Compte rendu, sources et mesures avant / après : `specs/021-sous-styles/q1-corr
 - **Vélocité des toms et de la charleston ouverte** : voix `tom_high` 48 → 108, `tom_low` 60 → 120, `open` 54 → 118 de `percussion.toml` (les toms ne jouent que dans les relances, aux deltas de -32 à 0 ; la charleston ouverte aux deltas de -19 à -1). Mesuré par le labo : toms 37 → 94, charleston ouverte 34 → 91 ; cibles : toms GMD 105 / LMD 90, charleston ouverte GMD 98 / LMD 92 / RWC 99. Écart à la banque : toms 4,0 → 0,73, charleston ouverte 4,0 → 0,44 ; distance de la batterie 1,56 → 1,34.
 
 <!-- q1:fin -->
+
+## Corrections Q2 (phase 021, `TUNING_VERSION` 37)
+
+Compte rendu, sources et tableaux avant / après (banque agrandie) : `specs/021-sous-styles/q1-corrections.md`, section Q2. Données seulement.
+
+- **Voicings du comping** : groupe `voicing` : triades serrées 4, structure supérieure 3, drop 2 1 (avant : notes guides 3, coquille 2, drop 2 1). Tierce + septième 0,80 → 0,48 (cible 0,34), fondamentale 0,17 → 0,52 (0,59), tension 0,32 → 0,17 (0,30). Distance du comping 1,46 → 1,26.
+
+<!-- q2:fin -->
