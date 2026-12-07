@@ -147,7 +147,14 @@ fn drum_steps(s: &MeasureSnapshot, pitch: u8) -> BTreeSet<usize> {
 }
 
 fn played(flow: &[MeasureSnapshot], pitches: &[u8]) -> usize {
-    flow.iter().map(|s| s.notes.iter().filter(|n| pitches.contains(&n.pitch) && PERCUSSION.contains(&n.track)).count()).sum()
+    flow.iter()
+        .map(|s| {
+            s.notes
+                .iter()
+                .filter(|n| pitches.contains(&n.pitch) && PERCUSSION.contains(&n.track))
+                .count()
+        })
+        .sum()
 }
 
 #[test]
@@ -171,10 +178,18 @@ fn chaque_sous_style_impose_regle_tempo_kit_energie_et_arc_dans_ses_plages() -> 
         for seed in 1..=16u64 {
             let flow = stream(seed, BARS, &[("sous_style", sub)])?;
             let first = &flow[0];
-            assert_eq!(drawn(first, "sous_style"), sub, "graine {seed} : `session` doit publier le sous-style");
-            let (kit, energy, arc) = (drawn(first, "kit"), drawn(first, "energie"), drawn(first, "arc"));
+            assert_eq!(
+                drawn(first, "sous_style"),
+                sub,
+                "graine {seed} : `session` doit publier le sous-style"
+            );
+            let (kit, energy, arc) =
+                (drawn(first, "kit"), drawn(first, "energie"), drawn(first, "arc"));
             assert!(rules.kits.contains(&kit.as_str()), "{sub} graine {seed} : kit {kit} interdit");
-            assert!(rules.energies.contains(&energy.as_str()), "{sub} graine {seed} : énergie {energy} interdite");
+            assert!(
+                rules.energies.contains(&energy.as_str()),
+                "{sub} graine {seed} : énergie {energy} interdite"
+            );
             assert!(rules.arcs.contains(&arc.as_str()), "{sub} graine {seed} : arc {arc} interdit");
             for s in &flow {
                 assert!(
@@ -200,7 +215,11 @@ fn le_bolero_impose_sur_seize_graines_reste_dans_la_plage_du_bolero() -> TestRes
     for seed in 1..=16u64 {
         let flow = stream(seed, BARS, &[("sous_style", "bolero")])?;
         for s in &flow {
-            assert!((80.0..=110.5).contains(&s.tempo), "graine {seed} : tempo {} hors 80–110", s.tempo);
+            assert!(
+                (80.0..=110.5).contains(&s.tempo),
+                "graine {seed} : tempo {} hors 80–110",
+                s.tempo
+            );
             assert!(s.composition_bpm >= 79.5 && s.composition_bpm <= 110.5);
         }
         let kit = drawn(&flow[0], "kit");
@@ -220,7 +239,10 @@ fn sans_imposition_le_son_domine_et_les_cinq_sous_styles_sortent() -> TestResult
     }
     assert_eq!(counts.len(), 5, "les cinq sous-styles sortent sur 64 graines : {counts:?}");
     let son = counts["son"];
-    assert!(counts.iter().all(|(name, n)| name == "son" || *n < son), "`son` majoritaire : {counts:?}");
+    assert!(
+        counts.iter().all(|(name, n)| name == "son" || *n < son),
+        "`son` majoritaire : {counts:?}"
+    );
     assert!(son >= 30, "`son` pèse 6 sur 10 : {son} sur 64");
     Ok(())
 }
@@ -242,7 +264,11 @@ fn la_clave_imposee_decide_du_cote_des_phrases_quelle_que_soit_la_graine() -> Te
     for (name, first_is_three) in [("trois_deux", true), ("deux_trois", false)] {
         for seed in 1..=16u64 {
             let flow = stream(seed, CHORUSES * BARS, &[("sous_style", "son"), ("clave", name)])?;
-            assert_eq!(drawn(&flow[0], "clave"), name, "graine {seed} : `session` doit publier la clave");
+            assert_eq!(
+                drawn(&flow[0], "clave"),
+                name,
+                "graine {seed} : `session` doit publier la clave"
+            );
             for (i, s) in flow.iter().enumerate() {
                 let expected = if i % 2 == 0 { first_is_three } else { !first_is_three };
                 assert_eq!(
@@ -255,8 +281,11 @@ fn la_clave_imposee_decide_du_cote_des_phrases_quelle_que_soit_la_graine() -> Te
                 // Comping : une mesure qui joue autre chose que le un est d'un seul côté de la clave.
                 let comping = attacks(s, CHORDS);
                 if comping.iter().any(|&step| step != 0) {
-                    let (mine, other) =
-                        if expected { (&MONTUNO_THREE, &MONTUNO_TWO) } else { (&MONTUNO_TWO, &MONTUNO_THREE) };
+                    let (mine, other) = if expected {
+                        (&MONTUNO_THREE, &MONTUNO_TWO)
+                    } else {
+                        (&MONTUNO_TWO, &MONTUNO_THREE)
+                    };
                     let fits = |family: &[Montuno]| {
                         family.iter().any(|(all, required)| {
                             comping.iter().all(|step| all.contains(step))
@@ -283,10 +312,18 @@ fn seul_le_son_joue_la_clave_et_au_hasard_tire_les_deux_sens() -> TestResult {
         firsts.insert(clave_side(&flow[0]));
         for sub in SUB_STYLES.iter().filter(|s| **s != "son") {
             let other = stream(seed, BARS, &[("sous_style", sub)])?;
-            assert_eq!(played(&other, &[CLAVES]), 0, "{sub} graine {seed} : pas de clave dans ce sous-style");
+            assert_eq!(
+                played(&other, &[CLAVES]),
+                0,
+                "{sub} graine {seed} : pas de clave dans ce sous-style"
+            );
         }
     }
-    assert_eq!(firsts, BTreeSet::from([Some(true), Some(false)]), "3-2 et 2-3 sortent sur 16 graines");
+    assert_eq!(
+        firsts,
+        BTreeSet::from([Some(true), Some(false)]),
+        "3-2 et 2-3 sortent sur 16 graines"
+    );
     Ok(())
 }
 
@@ -296,7 +333,11 @@ fn chaque_sous_style_joue_ses_figures_de_percussion_et_sa_basse() -> TestResult 
     let figures: [(&str, &[u8], &[usize]); 4] = [
         ("cha_cha", &[GUIRO_SHORT, COWBELL], &[0, 4, 6, 8, 12, 14]),
         ("bolero", &[BONGO_LOW, MARACAS], &[0, 6, 8, 12, 14]),
-        ("mambo", &[GUIRO_LONG, CONGAS[0], CONGAS[1], CONGAS[2]], &[0, 1, 2, 3, 4, 6, 8, 10, 11, 12, 14]),
+        (
+            "mambo",
+            &[GUIRO_LONG, CONGAS[0], CONGAS[1], CONGAS[2]],
+            &[0, 1, 2, 3, 4, 6, 8, 10, 11, 12, 14],
+        ),
         ("songo", &[GUIRO_LONG, COWBELL], &[0, 2, 3, 4, 6, 7, 8, 10, 11, 12, 14]),
     ];
     for (sub, pitches, bass_steps) in figures {
@@ -308,8 +349,10 @@ fn chaque_sous_style_joue_ses_figures_de_percussion_et_sa_basse() -> TestResult 
                 for note in track(s, BASS) {
                     // Une note de passage (`passing`) tombe deux ou quatre pas avant l'attaque qu'elle approche.
                     // La dernière double croche approche l'accord de la mesure suivante.
-                    let approach = [2, 4].iter().any(|lead| bass_steps.contains(&(note.start_step + lead)));
-                    if !bass_steps.contains(&note.start_step) && !approach && note.start_step != 15 {
+                    let approach =
+                        [2, 4].iter().any(|lead| bass_steps.contains(&(note.start_step + lead)));
+                    if !bass_steps.contains(&note.start_step) && !approach && note.start_step != 15
+                    {
                         *outside.entry(note.start_step).or_insert(0usize) += 1;
                     }
                 }

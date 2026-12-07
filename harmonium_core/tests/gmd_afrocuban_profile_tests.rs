@@ -367,7 +367,8 @@ fn le_tempo_reste_dans_la_plage_mesuree_de_la_source_et_de_chaque_variante() -> 
         for intensity in [0.0f32, 0.5, 1.0] {
             let flow = stream(seed, BARS, intensity, 1)?;
             let name = drawn(&flow[0], "tempo");
-            let (low, high) = *by_name.get(name.as_str()).ok_or_else(|| format!("variante {name}"))?;
+            let (low, high) =
+                *by_name.get(name.as_str()).ok_or_else(|| format!("variante {name}"))?;
             for s in &flow {
                 assert!(
                     (low - 4.0..=high + 4.0).contains(&s.tempo),
