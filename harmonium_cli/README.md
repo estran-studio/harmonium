@@ -137,6 +137,10 @@ cargo run -p harmonium-cli --release -- --export --bars 64 \
 
 - `--bars N` borne la durée en mesures ; `--duration N` la borne en secondes.
 - `--seed`, `--percussion 0|1|2|off`, `--swing`, `--tours` et `--intensity` règlent le rendu.
+- `--force-variant <groupe>=<nom>` (répétable) impose une variante de session, par exemple un sous-style :
+  `--style gmd_afrocuban --force-variant sous_style=bolero --force-variant clave=deux_trois`. Groupe ou
+  nom inconnu : erreur qui liste les noms du groupe. Les groupes exposés d'un profil sont ceux de
+  `session.exposed`.
 - `--automation <fichier.toml>` applique les courbes par mesure.
 - `--record-truth <fichier.json>` écrit un objet `{sample_rate, rendered_frames,
   bar_start_frames, measures, reports}` : `measures` porte les snapshots complets

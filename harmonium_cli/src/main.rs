@@ -88,6 +88,12 @@ struct Args {
     /// Tours AABB joués par air avant d'en tirer un nouveau (défaut : `arrangement.toml`)
     #[arg(long, value_name = "N")]
     tours: Option<usize>,
+
+    /// Impose la variante `<nom>` du groupe de session `<groupe>` (sous-style, clave…) ; répétable,
+    /// un groupe par drapeau (export seulement). Groupe ou nom inconnu : erreur qui liste les noms.
+    #[arg(long, value_name = "GROUPE=NOM", requires = "export", value_parser = parse_force_variant)]
+    force_variant: Vec<(String, String)>,
+
     /// Record WAV output to file
     #[arg(long, value_name = "PATH")]
     record_wav: Option<String>,
@@ -103,6 +109,16 @@ struct Args {
     /// Record engine state snapshots to JSON file (ground truth for testing)
     #[arg(long, value_name = "PATH")]
     record_truth: Option<String>,
+}
+
+/// `groupe=nom` d'un `--force-variant`, les deux côtés non vides.
+fn parse_force_variant(raw: &str) -> Result<(String, String), String> {
+    match raw.split_once('=') {
+        Some((group, name)) if !group.trim().is_empty() && !name.trim().is_empty() => {
+            Ok((group.trim().to_owned(), name.trim().to_owned()))
+        }
+        _ => Err(format!("« {raw} » : attendu GROUPE=NOM (ex. sous_style=bolero)")),
+    }
 }
 
 fn main() -> Result<()> {
@@ -185,6 +201,7 @@ fn main() -> Result<()> {
             parsed_percussion,
             args.swing,
             args.tours,
+            &args.force_variant,
             args.automation,
             record_wav,
             args.record_midi,
