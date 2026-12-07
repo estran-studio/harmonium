@@ -175,6 +175,71 @@ fn chaque_sous_style_impose_publie_sa_variante_et_joue_dans_sa_plage_de_tempo() 
     Ok(())
 }
 
+/// Variantes interdites par sous-style (couplage `when` du groupe), règles de métier de `n1/generer.py` : kit, énergie, comping.
+const FORBIDDEN: [(&str, [(&str, &[&str]); 3]); 5] = [
+    (
+        "contemporary",
+        [("kit", &["balais"]), ("energie", &[]), ("comping", &["banjo"])],
+    ),
+    ("two_step", [("kit", &["power"]), ("energie", &[]), ("comping", &[])]),
+    (
+        "ballad",
+        [("kit", &["power"]), ("energie", &["fort"]), ("comping", &["banjo"])],
+    ),
+    (
+        "bluegrass",
+        [("kit", &["balais", "power"]), ("energie", &[]), ("comping", &[])],
+    ),
+    (
+        "train_beat",
+        [("kit", &["balais", "power"]), ("energie", &[]), ("comping", &[])],
+    ),
+];
+
+#[test]
+fn le_groupe_sous_style_est_expose_et_couple_le_kit_l_energie_et_le_banjo() -> TestResult {
+    let p = profile()?;
+    assert_eq!(p.session.exposed, ["sous_style"]);
+    for (sub, rules) in FORBIDDEN {
+        let mut seen = BTreeSet::new();
+        for seed in 1..=64u64 {
+            let flow = stream_of(profile()?, seed, 1, 1, None, &[("sous_style", sub)])?;
+            let first = &flow[0];
+            assert_eq!(drawn(first, "sous_style").as_deref(), Some(sub), "{sub} graine {seed}");
+            for (group, banned) in rules {
+                let name = drawn(first, group).ok_or("groupe publié")?;
+                assert!(
+                    !banned.contains(&name.as_str()),
+                    "{sub} graine {seed} : {group} = {name} interdit par `when`"
+                );
+                seen.insert((group, name));
+            }
+        }
+        // Les variantes permises restent tirables : le couplage ne vide aucun groupe.
+        for group in ["kit", "energie", "comping"] {
+            let n = seen.iter().filter(|(g, _)| *g == group).count();
+            assert!(n >= 2, "{sub} : {group} varie d'une graine à l'autre ({seen:?})");
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn une_variante_imposee_par_l_hote_l_emporte_sur_la_condition_du_sous_style() -> TestResult {
+    let flow = stream_of(
+        profile()?,
+        3,
+        2,
+        1,
+        None,
+        &[("sous_style", "ballad"), ("kit", "power"), ("energie", "fort")],
+    )?;
+    assert_eq!(drawn(&flow[0], "sous_style").as_deref(), Some("ballad"));
+    assert_eq!(drawn(&flow[0], "kit").as_deref(), Some("power"));
+    assert_eq!(drawn(&flow[0], "energie").as_deref(), Some("fort"));
+    Ok(())
+}
+
 #[test]
 fn la_basse_joue_la_fondamentale_et_la_quinte_de_l_accord_publie_sur_son_premier_temps()
 -> TestResult {

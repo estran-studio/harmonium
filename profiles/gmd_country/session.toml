@@ -1,16 +1,19 @@
-# Habillage par graine de `gmd_country` (A2) : un tirage par groupe, les groupes se combinent (151200 habillages possibles). GÉNÉRÉ par
+# Habillage par graine de `gmd_country` (A2) : un tirage par groupe, les groupes se combinent (au plus 151200 habillages, moins avec les `when`). GÉNÉRÉ par
 # `specs/021-sous-styles/n1/generer.py`.
 #
-# Groupe `sous_style` (celui à exposer à l'hôte après la fusion de 021, avec `exposed = ["sous_style"]` ; ici variantes ordinaires
-# nommées, base `main`) : tempo (centiles 10 et 90 des tempos nominaux des styles Band-in-a-Box du groupe) et étiquettes de basse,
-# de comping et de batterie. Les autres groupes sont indépendants (manque connu : un kit « power » peut tomber sur une ballade ;
-# le couplage `when` de 021/M1 les rendra conditionnels).
+# Groupe `sous_style`, exposé à l'hôte (`exposed`) : tempo (centiles 10 et 90 des tempos nominaux des styles Band-in-a-Box du
+# groupe) et étiquettes de basse, de comping et de batterie. Les groupes `comping` (banjo), `kit` (balais, power) et `energie`
+# (fort) dépendent du sous-style par `when` (règles de métier, `WHEN` du générateur) : pas de kit power sur une ballade, pas
+# d'énergie haute en ballade, balais seulement en ballade et two-step, banjo seulement aux sous-styles qui le portent. Une variante
+# imposée par l'hôte l'emporte même hors de sa condition. Le tempo n'est pas un groupe : il est porté par `sous_style`.
 #
 # Mesuré : les plages de tempo, les poids de `sous_style` (parts de pièces de la banque, relevées pour les petits groupes).
 # Règles de métier : tonalités courantes du country à la guitare, programmes (GeneralUser GS, banque 0, tous vérifiés dans le `phdr` :
 # 25 acier, 27 claire, 0 piano, 3 honky-tonk, 105 banjo ; basses 32, 33, 34 ; kits 0 standard, 8 room, 40 balais, 16 power),
 # kits, voicings, registre, énergie, arcs. Aucune zone Odin. Le tempo de l'hôte (`SetBpm`), son swing et son `[fixed_tonality]`
 # gagnent sur la variante.
+
+exposed = ["sous_style"]
 
 [[variants]]
 group = "sous_style"
@@ -127,6 +130,7 @@ instruments = { chords_program = 3 }
 group = "comping"
 name = "banjo"
 weight = 1
+when = { sous_style = ["two_step", "bluegrass", "train_beat"] }
 instruments = { chords_program = 105 }
 
 [[variants]]
@@ -163,12 +167,14 @@ instruments = { percussion_bank = 128, percussion_program = 8 }
 group = "kit"
 name = "balais"
 weight = 2
+when = { sous_style = ["two_step", "ballad"] }
 instruments = { percussion_bank = 128, percussion_program = 40 }
 
 [[variants]]
 group = "kit"
 name = "power"
 weight = 1
+when = { sous_style = ["contemporary"] }
 instruments = { percussion_bank = 128, percussion_program = 16 }
 
 [[variants]]
@@ -213,6 +219,7 @@ weight = 2
 [[variants]]
 group = "energie"
 name = "fort"
+when = { sous_style = ["contemporary", "two_step", "bluegrass", "train_beat"] }
 intensity = 1.15
 density = 1.1
 

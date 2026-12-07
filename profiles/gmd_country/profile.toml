@@ -11,8 +11,8 @@
 # feels ternaires du country (honky-tonk, two-beat swing, 12/8 : 24 % de la banque Band-in-a-Box) changent le nombre de pas par
 # mesure et relèvent d'un autre profil (décision D1 de la phase 021).
 #
-# Sous-styles (groupe de session `sous_style`, variantes nommées ; le groupe à exposer à l'hôte après la fusion de 021 est
-# `sous_style`) : `contemporary`, `two_step`, `ballad`, `bluegrass`, `train_beat`. Chacun règle le tempo et les étiquettes (`tag`)
+# Sous-styles (groupe de session `sous_style`, exposé à l'hôte par `exposed` ; les groupes `comping`, `kit` et `energie` en
+# dépendent par `when`) : `contemporary`, `two_step`, `ballad`, `bluegrass`, `train_beat`. Chacun règle le tempo et les étiquettes (`tag`)
 # de la basse, du comping et de la batterie : les gabarits, rythmes et patterns de chaque étiquette sont ceux de son groupe.
 
 [files]

@@ -81,6 +81,22 @@ TOP_BASS, TOP_COMP, TOP_DRUM = 10, 12, 6
 MIN_SHARE = 0.008
 
 # --- Règles de métier (non mesurées) --------------------------------------------------------------------------------
+# Couplage au sous-style (`when`, 021/M1) : une variante absente de ce tableau reste tirable avec tous les sous-styles. Règles de
+# métier (principe VII : aucune mesure ne dit quel kit va avec quelle ballade) pour éviter les mariages douteux : pas de kit power
+# sur une ballade, balais seulement pour les sous-styles lents ou à deux temps, banjo dans les sous-styles à banjo, énergie haute
+# interdite pour la ballade. Chaque groupe garde au moins une variante tirable par sous-style (vérifié au chargement du profil).
+WHEN: dict[str, dict[str, list[str]]] = {
+    "comping": {"banjo": ["two_step", "bluegrass", "train_beat"]},
+    "kit": {"balais": ["two_step", "ballad"], "power": ["contemporary"]},
+    "energie": {"fort": ["contemporary", "two_step", "bluegrass", "train_beat"]},
+}
+
+
+def when_line(group: str, name: str) -> list[str]:
+    names = WHEN.get(group, {}).get(name)
+    return [] if names is None else ["when = { sous_style = [" + ", ".join(f'"{n}"' for n in names) + "] }"]
+
+
 KEYS = [("sol", 7, 3), ("do", 0, 3), ("re", 2, 3), ("la", 9, 3), ("mi", 4, 2), ("fa", 5, 1), ("sib", 10, 1)]
 COMPING = [("acier", 25, 4), ("claire", 27, 3), ("piano", 0, 2), ("honky_tonk", 3, 1), ("banjo", 105, 1)]
 BASSES = [("acoustique", 32, 3), ("doigts", 33, 3), ("mediator", 34, 2)]
@@ -379,8 +395,8 @@ def profile_toml(ctx: dict[str, Any]) -> str:
 # feels ternaires du country (honky-tonk, two-beat swing, 12/8 : 24 % de la banque Band-in-a-Box) changent le nombre de pas par
 # mesure et relèvent d'un autre profil (décision D1 de la phase 021).
 #
-# Sous-styles (groupe de session `sous_style`, variantes nommées ; le groupe à exposer à l'hôte après la fusion de 021 est
-# `sous_style`) : `contemporary`, `two_step`, `ballad`, `bluegrass`, `train_beat`. Chacun règle le tempo et les étiquettes (`tag`)
+# Sous-styles (groupe de session `sous_style`, exposé à l'hôte par `exposed` ; les groupes `comping`, `kit` et `energie` en
+# dépendent par `when`) : `contemporary`, `two_step`, `ballad`, `bluegrass`, `train_beat`. Chacun règle le tempo et les étiquettes (`tag`)
 # de la basse, du comping et de la batterie : les gabarits, rythmes et patterns de chaque étiquette sont ceux de son groupe.""")
     out.append("")
     out += ["[files]", 'cells = "cells.toml"', 'percussion = "percussion.toml"', 'arrangement = "arrangement.toml"',
@@ -604,19 +620,22 @@ def session_toml(ctx: dict[str, Any]) -> str:
     groups = [len(SUBS), len(KEYS), len(COMPING), len(BASSES), len(KITS), len(VOICINGS), 2, 3, 4]
     for g in groups:
         n_dress *= g
-    out = [f"""# Habillage par graine de `{ID}` (A2) : un tirage par groupe, les groupes se combinent ({n_dress} habillages possibles). GÉNÉRÉ par
+    out = [f"""# Habillage par graine de `{ID}` (A2) : un tirage par groupe, les groupes se combinent (au plus {n_dress} habillages, moins avec les `when`). GÉNÉRÉ par
 # `specs/021-sous-styles/n1/generer.py`.
 #
-# Groupe `sous_style` (celui à exposer à l'hôte après la fusion de 021, avec `exposed = ["sous_style"]` ; ici variantes ordinaires
-# nommées, base `main`) : tempo (centiles 10 et 90 des tempos nominaux des styles Band-in-a-Box du groupe) et étiquettes de basse,
-# de comping et de batterie. Les autres groupes sont indépendants (manque connu : un kit « power » peut tomber sur une ballade ;
-# le couplage `when` de 021/M1 les rendra conditionnels).
+# Groupe `sous_style`, exposé à l'hôte (`exposed`) : tempo (centiles 10 et 90 des tempos nominaux des styles Band-in-a-Box du
+# groupe) et étiquettes de basse, de comping et de batterie. Les groupes `comping` (banjo), `kit` (balais, power) et `energie`
+# (fort) dépendent du sous-style par `when` (règles de métier, `WHEN` du générateur) : pas de kit power sur une ballade, pas
+# d'énergie haute en ballade, balais seulement en ballade et two-step, banjo seulement aux sous-styles qui le portent. Une variante
+# imposée par l'hôte l'emporte même hors de sa condition. Le tempo n'est pas un groupe : il est porté par `sous_style`.
 #
 # Mesuré : les plages de tempo, les poids de `sous_style` (parts de pièces de la banque, relevées pour les petits groupes).
 # Règles de métier : tonalités courantes du country à la guitare, programmes (GeneralUser GS, banque 0, tous vérifiés dans le `phdr` :
 # 25 acier, 27 claire, 0 piano, 3 honky-tonk, 105 banjo ; basses 32, 33, 34 ; kits 0 standard, 8 room, 40 balais, 16 power),
 # kits, voicings, registre, énergie, arcs. Aucune zone Odin. Le tempo de l'hôte (`SetBpm`), son swing et son `[fixed_tonality]`
 # gagnent sur la variante.
+
+exposed = ["sous_style"]
 """]
     for s in SUBS:
         out += ["[[variants]]", 'group = "sous_style"', f'name = "{s["name"]}"', f"weight = {s['weight']}", f"bpm = [{s['bpm'][0]}, {s['bpm'][1]}]",
@@ -624,18 +643,18 @@ def session_toml(ctx: dict[str, Any]) -> str:
     for name, key, w in KEYS:
         out += ["[[variants]]", 'group = "tonalite"', f'name = "{name}_ionian"', f"weight = {w}", f'tonality = {{ key = {key}, mode = "ionian" }}', ""]
     for name, prog, w in COMPING:
-        out += ["[[variants]]", 'group = "comping"', f'name = "{name}"', f"weight = {w}", f"instruments = {{ chords_program = {prog} }}", ""]
+        out += ["[[variants]]", 'group = "comping"', f'name = "{name}"', f"weight = {w}", *when_line("comping", name), f"instruments = {{ chords_program = {prog} }}", ""]
     for name, prog, w in BASSES:
         out += ["[[variants]]", 'group = "basse"', f'name = "{name}"', f"weight = {w}", f"instruments = {{ bass_program = {prog} }}", ""]
     for name, prog, w in KITS:
-        out += ["[[variants]]", 'group = "kit"', f'name = "{name}"', f"weight = {w}", f"instruments = {{ percussion_bank = 128, percussion_program = {prog} }}", ""]
+        out += ["[[variants]]", 'group = "kit"', f'name = "{name}"', f"weight = {w}", *when_line("kit", name), f"instruments = {{ percussion_bank = 128, percussion_program = {prog} }}", ""]
     for name, voicing, w in VOICINGS:
         out += ["[[variants]]", 'group = "voicing"', f'name = "{name}"', f"weight = {w}", f'voicing = "{voicing}"', ""]
     out += ["[[variants]]", 'group = "registre"', 'name = "normal"', "weight = 4", "",
             "[[variants]]", 'group = "registre"', 'name = "haut"', "register_octaves = { Chords = 1 }", "",
             "[[variants]]", 'group = "energie"', 'name = "doux"', "intensity = 0.85", "density = 0.85", "",
             "[[variants]]", 'group = "energie"', 'name = "normal"', "weight = 2", "",
-            "[[variants]]", 'group = "energie"', 'name = "fort"', "intensity = 1.15", "density = 1.1", "",
+            "[[variants]]", 'group = "energie"', 'name = "fort"', *when_line("energie", "fort"), "intensity = 1.15", "density = 1.1", "",
             "[[variants]]", 'group = "arc"', 'name = "defaut"', "weight = 3", "",
             "[[variants]]", 'group = "arc"', 'name = "orchestre"', "weight = 2", 'arc = "orchestre"', "",
             "[[variants]]", 'group = "arc"', 'name = "direct"', 'arc = "direct"', "",
