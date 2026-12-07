@@ -64,7 +64,7 @@ const STYLES: [Spec; 7] = [
             [8, 10, 0, 0, 8, 10, 0, 0],
         ],
         bass_intervals: &[0, 7],
-        bass_window: (28, 39),
+        bass_window: (31, 42),
         fills: true,
         loud_timekeeper: Some(51),
         distinct: (14, 10, 10),
