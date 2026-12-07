@@ -101,3 +101,25 @@
 - `mambo` (afro-cubain) et `train_beat` (country) ne passent pas le critère de distance ; ils sont livrés tels quels pour l'écoute de William, pas retouchés (hors périmètre de l'intégration).
 - Les feels ternaires du country ne sont pas couverts (décision D1 de N1).
 - Le tableau « avant » des styles vient du rapport du labo à `18764f4` ; celui des sous-styles afro-cubains d'une exécution de cette tâche avec ce même binaire.
+
+## Acceptation (branche intégrée, 2026-12-06)
+
+Machine très chargée (charge de 10 à 30) ; commandes lancées en arrière-plan, sorties dans `/tmp/i1-accept/`.
+
+| Commande | Résultat |
+|---|---|
+| `cargo test --workspace -q --no-fail-fast` | **vert** après la seconde fusion de Q1/Q2. Premier passage : 4 cibles rouges (`gmd_styles_profile_tests`, `gmd_latin_brazilian_bossa_profile_tests`, `gmd_latin_brazilian_samba_profile_tests`, `gmd_funk_neworleans_profile_tests`) : des tests de profil qui codaient les anciennes fenêtres de basse et familles de voicings de Q2 ; corrigés par Q1 (`71eafbc`, fusionné), les cinq cibles concernées (avec `gmd_country_profile_tests`, 12 tests) rejouées vertes. `seek_to_bar_64_under_50ms` est passé dans ce passage ; `profile_d2_main_note_reference` aussi, sans régénération |
+| `cargo test -p harmonium --features odin` | vert (`exit 0`) |
+| `cargo test -p harmonium_bevy` | vert |
+| `cargo check -p harmonium_studio` | vert |
+| `harmonium_determinism/scripts/run.sh` (`WASM_BINDGEN` = 0.2.108 du cache wasm-pack) | natif = wasm : 201 / 201 fichiers identiques |
+| `cargo +nightly fmt --all --check` | vert après `cargo +nightly fmt` sur `gmd_country_profile_tests.rs` (mon test) |
+| `cargo clippy --workspace --all-targets` | `exit 0` ; 864 lignes `warning` dans le journal (essentiellement `unwrap`/`expect` des tests, lint du dépôt). **Aucun avertissement sur une ligne modifiée par la branche** (rapprochement des positions d'avertissement avec `git diff -U0` depuis la base de `main`) sauf un, `type_complexity` dans mon test, corrigé (alias de type). [INFERENCE] « sans avertissement nouveau par rapport à `main` » n'est pas mesuré par un second passage de clippy sur `main` (pas de second répertoire `target`, disque : 11 Go libres) |
+
+Profils autres que `gmd_afrocuban`, `gmd_country` et les douze de Q1/Q2 : mêmes notes que `main` (dumps du harnais de déterminisme et `profile_d2_main.json` inchangés par l'intégration).
+
+## Reste à faire (non traité ici)
+
+- Écoute de William : `gmd_afrocuban` (cinq sous-styles, clave), `gmd_country` (liens dans `n1-country.md`), profils de Q1/Q2 (liens dans `q1-corrections.md`).
+- `mambo` afro-cubain et `train_beat` country hors critère de distance (voir Lecture).
+- Training : clés i18n `styles.gmd_country.variants.sous_style.<nom>` et ligne country de la table iReal (`n1-country.md`) à ajouter sur `harmonium_training` `feat/021-sous-styles`.

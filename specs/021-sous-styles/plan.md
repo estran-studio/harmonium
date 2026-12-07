@@ -97,12 +97,17 @@ Observable :
 
 ## État
 
+Mis à jour par I1 (2026-12-06). Branche d'intégration moteur : `feat/021-sous-styles` (M1, P1, Q1/Q2, N1 fusionnés ;
+`TUNING_VERSION` 37, une seule rupture pour la phase, cf. D7) ; rien n'est poussé ni fusionné dans `main`.
+
 | Tâche | État |
 |---|---|
-| M1 | lancée (2026-12-06) |
-| L1 | lancée (2026-12-06) |
-| L2 | lancée (2026-12-06) |
-| L3 | lancée (2026-12-06) |
-| P1 | livrée sur `feat/021-sous-styles` (2026-12-06), `TUNING_VERSION` 36 ; compte rendu `p1-afrocubain.md` ; écoute de William en attente |
-| Q1 | livrée sur `feat/021-q1-corrections`, `TUNING_VERSION` 37, compte rendu `q1-corrections.md` |
-| T1 | en attente de M1 et P1 |
+| M1 | livrée (`m1-moteur.md`), sur `feat/021-sous-styles` |
+| L1 | livrée côté labo (références afro-cubaines par sous-style, branche `wquintal/021-l1-afrocubain`, fusionnée dans le `main` du labo) |
+| L2 | livrée côté labo (banque agrandie et classée, fusionnée dans le `main` du labo) |
+| L3 | livrée côté labo (distance par style, accord de puissance lu ; fusionnée dans le `main` du labo) |
+| P1 | livrée et fusionnée dans la branche d'intégration, `TUNING_VERSION` 37 (cf. D7) ; compte rendu `p1-afrocubain.md` ; **écoute de William en attente** |
+| Q1/Q2 | livrées et fusionnées (douze profils, données seulement), `TUNING_VERSION` 37 ; compte rendu `q1-corrections.md` ; écoute en attente |
+| N1 | livrée et fusionnée : profil `gmd_country`, mis sur le schéma 021 par I1 (`exposed`, `when`) ; compte rendu `n1-country.md` ; écoute en attente |
+| T1 | côté training : branche `feat/021-sous-styles` de `harmonium_training` (sélecteur « Variante », groupes exposés, grille iReal → profil et variante ; dernier commit `a4a2261`, `make quality` vert d'après son compte rendu), non fusionnée dans `master` ; ne couvre pas `gmd_country` ni les clés i18n de ses sous-styles |
+| I1 | livrée : fusions, `gmd_country` sur le schéma 021, distance avant/après (`i1-integration.md`), acceptation complète |
