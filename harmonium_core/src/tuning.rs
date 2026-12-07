@@ -10,7 +10,12 @@ use crate::{
     style_profile::StyleProfile,
 };
 
-/// Version du contrat : 35 (E16) publie l'accord réellement joué par une mesure d'intro (vamp) ou
+/// Version du contrat : 36 (E18) ne baisse plus la vélocité des accords des 14 profils dont la courbe
+/// retombait au-delà de la Normale (les 9 traditionnels, `isaac_*`, `nt_desert`), rend le niveau de
+/// batterie de l'arc ou de la session relatif au réglage de l'hôte (`gmd_rock`) et fait sonner, quand
+/// un niveau de densité de batterie rendrait la mesure à l'identique du niveau inférieur, le coup
+/// probabiliste le plus probable du pattern (`hiphop`, `blues_shuffle`, `disco`, `afrobeat`… : le
+/// cadran Batterie s'entend à la mesure recomposée). 35 (E16) publie l'accord réellement joué par une mesure d'intro (vamp) ou
 /// de clôture qui joue la piste `Chords` (qualité, notes de l'accord, gammes) au lieu de la seule
 /// tonique ; les notes ne changent pas. 34 (020, Q0) retire le swing léger du rock et du hip-hop,
 /// accentue comping et basse des 13 accompagnements prioritaires, tient les grooves
@@ -30,7 +35,7 @@ use crate::{
 /// probabilistes. S0 (26) tire la graine d'accompagnement une fois par air après la mélodie ;
 /// R1 (25) intègre P1/P2 aux profils `nt_desert`, `isaac_basement`, `isaac_burning` et
 /// `isaac_downpour`.
-pub const TUNING_VERSION: u32 = 35;
+pub const TUNING_VERSION: u32 = 36;
 
 /// Paramètres de réalisation de la mélodie du profil.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]

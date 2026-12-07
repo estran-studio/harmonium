@@ -345,7 +345,7 @@ fn le_feel_a_trois_pulsations_ne_joue_qu_une_attaque_par_mesure() -> TestResult 
 }
 
 #[test]
-fn le_niveau_de_densite_de_l_arc_remplace_celui_du_jeu() -> TestResult {
+fn le_niveau_de_densite_de_l_arc_est_decale_par_le_reglage_de_l_hote() -> TestResult {
     let level = |density: u8| {
         edited(&fixture()?, |v| {
             set(
@@ -357,15 +357,25 @@ fn le_niveau_de_densite_de_l_arc_remplace_celui_du_jeu() -> TestResult {
             )
         })
     };
-    // Quel que soit le niveau demandé par l'hôte, celui de l'arc décide.
+    // Le réglage neutre de l'hôte (1) laisse le niveau de l'arc : le niveau 2 sonne plus que le 0.
     let mut counts = Vec::new();
     for density in [0, 1, 2] {
-        let a = percussion_notes(&stream_with(&level(density)?, 4, 2 * BLUES, 0)?);
-        let b = percussion_notes(&stream_with(&level(density)?, 4, 2 * BLUES, 2)?);
-        assert_eq!(a, b, "niveau {density} : l'hôte ne décide plus");
-        counts.push(a);
+        counts.push(percussion_notes(&stream_with(&level(density)?, 4, 2 * BLUES, 1)?));
     }
-    assert!(counts[0] < counts[2], "{counts:?}");
+    assert!(
+        counts[0] <= counts[1] && counts[1] <= counts[2] && counts[0] < counts[2],
+        "{counts:?}"
+    );
+    // Un cran de l'hôte déplace le niveau de l'arc d'autant, borné à 0..=2 : le cadran s'entend
+    // pendant les chorus qui fixent leur niveau.
+    for (arc, host, shifted) in [(1, 0, 0), (1, 2, 2), (0, 2, 1), (2, 0, 1), (0, 0, 0), (2, 2, 2)] {
+        let a = percussion_notes(&stream_with(&level(arc)?, 4, 2 * BLUES, host)?);
+        assert_eq!(
+            a,
+            percussion_notes(&stream_with(&level(shifted)?, 4, 2 * BLUES, 1)?),
+            "arc {arc}, hôte {host} : niveau {shifted}"
+        );
+    }
     let bad = edited(&fixture()?, |v| {
         set(
             v,

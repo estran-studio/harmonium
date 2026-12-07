@@ -180,7 +180,9 @@ pub struct ArcVariant {
     pub density: f32,
     /// Niveau de densité de la batterie (`0`, `1` ou `2`) du chorus, qui **remplace** l'arrondi
     /// de la densité du jeu, de `percussion_intensity` et de `density_percussion` : il choisit
-    /// directement les patterns, phrases et relances de ce niveau. Omis : le niveau calculé.
+    /// les patterns, phrases et relances de ce niveau, décalé du réglage de batterie de l'hôte
+    /// (un cran de plus ou de moins, borné à `0..=2` ; le réglage neutre le laisse tel quel).
+    /// Omis : le niveau calculé.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub percussion_density: Option<u8>,
     /// Feel de la basse ; exige `accompaniment.bass.walking`.

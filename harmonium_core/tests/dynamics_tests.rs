@@ -166,3 +166,22 @@ fn style_curves_reject_invalid_profiles_and_interpolate() {
     }
     assert!(dynamics.validate().unwrap_err().contains("poids total nul"));
 }
+
+#[test]
+fn une_courbe_de_velocite_qui_baisse_avec_l_intensite_est_refusee() {
+    for name in ["melody_velocity", "chords_velocity", "bass_velocity", "percussion_velocity"] {
+        let mut dynamics = StyleDynamics::default();
+        let curve = Curve(vec![[0.0, 0.65], [0.5, 1.0], [1.0, 0.8]]);
+        match name {
+            "melody_velocity" => dynamics.melody_velocity = curve,
+            "chords_velocity" => dynamics.chords_velocity = curve,
+            "bass_velocity" => dynamics.bass_velocity = curve,
+            _ => dynamics.percussion_velocity = curve,
+        }
+        let error = dynamics.validate().unwrap_err();
+        assert!(error.contains(name) && error.contains("non décroissante"), "{name}: {error}");
+    }
+    let mut flat_on_top = StyleDynamics::default();
+    flat_on_top.chords_velocity = Curve(vec![[0.0, 0.65], [0.5, 1.0], [1.0, 1.0]]);
+    flat_on_top.validate().unwrap();
+}

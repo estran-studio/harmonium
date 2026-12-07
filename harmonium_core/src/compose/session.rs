@@ -218,8 +218,8 @@ pub struct SessionVariant {
     /// Multiplicateur de base de la densité rythmique.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub density: Option<f32>,
-    /// Niveau de densité de batterie (`0..=2`) imposé à la session ; celui du chorus de l'arc,
-    /// s'il en déclare un, passe devant.
+    /// Niveau de densité de batterie (`0..=2`) imposé à la session, décalé du réglage de batterie
+    /// de l'hôte comme celui de l'arc ; celui du chorus de l'arc, s'il en déclare un, passe devant.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub percussion_density: Option<u8>,
 }
