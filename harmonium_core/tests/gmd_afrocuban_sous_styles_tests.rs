@@ -377,7 +377,8 @@ fn la_percussion_latine_du_son_et_du_songo_suit_les_figures_mesurees() -> TestRe
         let (mut velocities, mut bars_without_bell) = (Vec::new(), 0usize);
         for seed in 1..=16u64 {
             for s in stream(seed, CHORUSES * BARS, &[("sous_style", sub)])? {
-                let congas: BTreeSet<usize> = CONGAS.iter().flat_map(|&c| drum_steps(&s, c)).collect();
+                let congas: BTreeSet<usize> =
+                    CONGAS.iter().flat_map(|&c| drum_steps(&s, c)).collect();
                 // Une relance de fin de chorus reprend la main au pas 13 : elle retire le coup du pas 14.
                 assert!(
                     congas.iter().all(|step| conga_steps.contains(step)),
@@ -390,7 +391,10 @@ fn la_percussion_latine_du_son_et_du_songo_suit_les_figures_mesurees() -> TestRe
                     s.index
                 );
                 let bell = drum_steps(&s, COWBELL);
-                assert!(bell.iter().all(|step| bell_steps.contains(step)), "{sub} : cloche aux pas {bell:?}");
+                assert!(
+                    bell.iter().all(|step| bell_steps.contains(step)),
+                    "{sub} : cloche aux pas {bell:?}"
+                );
                 bars_without_bell += usize::from(!(bell.contains(&0) && bell.contains(&8)));
                 velocities.extend(
                     s.notes

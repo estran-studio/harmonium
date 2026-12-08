@@ -586,8 +586,16 @@ fn la_batterie_reste_dans_le_kit_les_voix_latines_sont_sur_leurs_pistes_et_la_cl
                 .count()
         };
         for n in 1..=5 {
-            assert_eq!(cowbell_steps(n), BARS, "graine {seed} chorus {n} : cowbell sur les temps 1 et 3");
-            assert_eq!(ride_bell_pushes(n), 0, "graine {seed} chorus {n} : cloche de ride aux temps 2 et 3");
+            assert_eq!(
+                cowbell_steps(n),
+                BARS,
+                "graine {seed} chorus {n} : cowbell sur les temps 1 et 3"
+            );
+            assert_eq!(
+                ride_bell_pushes(n),
+                0,
+                "graine {seed} chorus {n} : cloche de ride aux temps 2 et 3"
+            );
         }
         let four_beats = |n: usize| {
             chorus(&flow, n)
@@ -600,7 +608,11 @@ fn la_batterie_reste_dans_le_kit_les_voix_latines_sont_sur_leurs_pistes_et_la_cl
         };
         assert_eq!(four_beats(4), BARS, "graine {seed} : cowbell sur les quatre temps au sommet");
         for n in [1, 2, 3, 5] {
-            assert_eq!(four_beats(n), 0, "graine {seed} chorus {n} : cowbell réservé aux temps 1 et 3");
+            assert_eq!(
+                four_beats(n),
+                0,
+                "graine {seed} chorus {n} : cowbell réservé aux temps 1 et 3"
+            );
         }
     }
     Ok(())
