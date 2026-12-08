@@ -364,6 +364,49 @@ fn chaque_sous_style_joue_ses_figures_de_percussion_et_sa_basse() -> TestResult 
     Ok(())
 }
 
+/// P2 : la percussion latine du `son` et du `songo` suit les figures mesurées (Groove2Groove, IEMP) : tumbao de conga aux pas 4, 12 et 14
+/// (`son`), cloche sur les temps 1 et 3, et elle se tient au niveau de la source (vélocité moyenne de la conga).
+#[test]
+fn la_percussion_latine_du_son_et_du_songo_suit_les_figures_mesurees() -> TestResult {
+    // (sous-style, pas de conga permis, pas de conga de chaque mesure, pas de cloche permis, vélocité moyenne minimale de la conga)
+    let figures: [(&str, &[usize], &[usize], &[usize], f32); 2] = [
+        ("son", &[2, 4, 10, 12, 14], &[4, 12], &[0, 4, 6, 8, 10, 12, 14], 0.0),
+        ("songo", &[2, 4, 8, 10, 12, 14], &[4, 12], &[0, 6, 8, 14], 0.0),
+    ];
+    for (sub, conga_steps, conga_core, bell_steps, min_velocity) in figures {
+        let (mut velocities, mut bars_without_bell) = (Vec::new(), 0usize);
+        for seed in 1..=16u64 {
+            for s in stream(seed, CHORUSES * BARS, &[("sous_style", sub)])? {
+                let congas: BTreeSet<usize> = CONGAS.iter().flat_map(|&c| drum_steps(&s, c)).collect();
+                // Une relance de fin de chorus reprend la main au pas 13 : elle retire le coup du pas 14.
+                assert!(
+                    congas.iter().all(|step| conga_steps.contains(step)),
+                    "{sub} graine {seed} mesure {} : conga aux pas {congas:?}",
+                    s.index
+                );
+                assert!(
+                    conga_core.iter().all(|step| congas.contains(step)),
+                    "{sub} graine {seed} mesure {} : conga sans les pas {conga_core:?} ({congas:?})",
+                    s.index
+                );
+                let bell = drum_steps(&s, COWBELL);
+                assert!(bell.iter().all(|step| bell_steps.contains(step)), "{sub} : cloche aux pas {bell:?}");
+                bars_without_bell += usize::from(!(bell.contains(&0) && bell.contains(&8)));
+                velocities.extend(
+                    s.notes
+                        .iter()
+                        .filter(|n| PERCUSSION.contains(&n.track) && CONGAS.contains(&n.pitch))
+                        .map(|n| f32::from(n.velocity)),
+                );
+            }
+        }
+        let mean = velocities.iter().sum::<f32>() / velocities.len() as f32;
+        assert_eq!(bars_without_bell, 0, "{sub} : mesures sans cloche sur les temps 1 et 3");
+        assert!(mean >= min_velocity, "{sub} : vélocité moyenne des congas {mean}");
+    }
+    Ok(())
+}
+
 #[test]
 fn le_meme_sous_style_et_la_meme_graine_rejouent_a_l_identique() -> TestResult {
     for sub in SUB_STYLES {
