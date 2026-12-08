@@ -46,6 +46,9 @@ profils dont la courbe retombait (9 traditionnels, `isaac_*`, `nt_desert`) ; le 
 de l'arc ou de la session est relatif au réglage de l'hôte ; un niveau qui rendrait la mesure à
 l'identique du niveau inférieur fait sonner le coup probabiliste le plus probable du pattern
 (`specs/019-bibliotheque-accompagnements/e18-energie-batterie.md`).
+`TUNING_VERSION = 38` (021, P2) : la percussion latine du `son` et du `songo` de `gmd_afrocuban` (conga, cloche, güiro, bongo,
+niveau) et leur kit changent ; les autres sous-styles et les autres profils gardent leurs notes
+(`specs/021-sous-styles/p2-percussions-latines.md`).
 `TUNING_VERSION = 37` (021, une seule rupture pour la phase) : `gmd_afrocuban`
 joue cinq sous-styles (`son`, `cha_cha`, `bolero`, `mambo`, `songo`) et une clave imposable, groupes de
 session exposés (`session.exposed`) et couplés par `when` (P1) ; nouveau profil `gmd_country` (N1) ;

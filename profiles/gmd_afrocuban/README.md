@@ -161,6 +161,17 @@ propriétaire pour les sources NC.
 sous-style est plus proche de sa référence que de celle du `son`, sauf `mambo` (mêmes données restreintes à Groove2Groove : oui) ;
 le profil sans imposition passe de 1,53 à 1,40 de `afrocuban.json` (labo `8853b14`).
 
+## Percussions latines du `son` et du `songo` (phase 021, P2, `TUNING_VERSION` 38)
+
+Compte rendu, mesures avant / après (juge L4, distance L3) et limites : `specs/021-sous-styles/p2-percussions-latines.md`. Écrit par `specs/021-sous-styles/p1/construire.py`
+(`SON`, `LATIN["songo"]`, `VELOCITY_G2G`, `LEVEL_SCALE`, `KIT_DELTA`) ; **ce qui précède sur le tumbao de conga, la cloche de ride et le shaker du `son` est remplacé par ce qui suit**.
+
+- **`son`** : conga aux pas 4, 12 (sourde) et 14 (ouverte) (G2G `....x.......x.x.` 42 % ; IEMP .84, .86, .78), plus 2 et 10 (ouverte, probabilité 0,75 : IEMP .61 à .88) au corps ; cloche = **cowbell** (touche 56) sur les temps 1 et 3 dès l'exposition
+  (G2G 88 %, IEMP .72 à .89), la cloche de ride (53) de 019 est retirée ; güiro `x...x.x.x...x.x.` (G2G 96 %) et bongo martillo `x.x...x.x.x.....` (33 %) au corps ; au sommet : cowbell sur les quatre temps et le pas accentué par la clave (métier), bongo, maracas, timbales (métier) ; shaker retiré (aucune source).
+- **`songo`** : conga 2, 4, 8, 10, 12, 14 (G2G : probabilités par pas ≥ 0,5), cloche 0 et 8 (mesure B : + 6 et 14, 33 %), güiro `x..xx..xx..xx..x`, shaker `x.x.x.x.x.x.x.x.` (90 %) au corps ; bongo `x.x...x.........` et maracas `x.x.xx.x........` au sommet.
+- **Niveau** : vélocités moyennes de G2G par famille, ramenées au budget du mixage natif (`LEVEL_SCALE`), couche latine à −4 dB du mix dans le rendu du juge (avant −9,3 et −13,5 dB) ; kit baissé dessous (`son` −18, `songo` −8). Réglages de mixage, non mesures de corpus.
+- Contrat : `harmonium_core/tests/gmd_afrocuban_sous_styles_tests.rs` (figures et vélocité des congas), `gmd_afrocuban_profile_tests.rs` (cloche).
+
 ## Mixage mesuré
 
 Réglé sur le LUFS intégré en solo de chaque piste (graines 1 et 2, 48 mesures, arc du profil), pas à l'oreille :
