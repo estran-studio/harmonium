@@ -1,4 +1,7 @@
-use std::sync::{Arc, Mutex, atomic::AtomicU64};
+use std::{
+    sync::{Arc, Mutex, atomic::AtomicU64},
+    time::Duration,
+};
 
 use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
 use harmonium_audio::backend::{
@@ -167,6 +170,62 @@ fn build_recorder(
     (backend, Some(worker))
 }
 
+/// Delay between a frame handed to the output device and its sound, as the device reports it
+/// (latency and safety offset). The stream timestamps of cpal only count the buffer, so
+/// without it the transport clock runs ahead of what is heard: by a few milliseconds on
+/// built-in speakers, by about 180 ms on a Bluetooth headset.
+#[cfg(target_os = "macos")]
+fn output_device_latency(device: &cpal::Device) -> Duration {
+    use coreaudio::{
+        audio_unit::{
+            Element, Scope,
+            macos_helpers::{
+                audio_unit_from_device_id, get_audio_device_ids_for_scope, get_device_name,
+            },
+        },
+        sys::{
+            kAudioDevicePropertyLatency, kAudioDevicePropertyNominalSampleRate,
+            kAudioDevicePropertySafetyOffset,
+        },
+    };
+
+    let Ok(name) = device.name() else {
+        return Duration::ZERO;
+    };
+    // An input and an output device may share a name (a headset with a microphone): only the
+    // output one yields an output unit.
+    let unit = get_audio_device_ids_for_scope(Scope::Output)
+        .unwrap_or_default()
+        .into_iter()
+        .filter(|id| get_device_name(*id).is_ok_and(|n| n == name))
+        .find_map(|id| audio_unit_from_device_id(id, false).ok());
+    let Some(unit) = unit else {
+        log::warn(&format!("Output latency of '{name}' unknown: device not found"));
+        return Duration::ZERO;
+    };
+    let frames = |property| unit.get_property::<u32>(property, Scope::Output, Element::Output);
+    let rate = unit.get_property::<f64>(
+        kAudioDevicePropertyNominalSampleRate,
+        Scope::Global,
+        Element::Output,
+    );
+    match (frames(kAudioDevicePropertyLatency), frames(kAudioDevicePropertySafetyOffset), rate) {
+        (Ok(latency), Ok(safety), Ok(rate)) if rate > 0.0 => {
+            Duration::from_secs_f64(f64::from(latency + safety) / rate)
+        }
+        _ => {
+            log::warn(&format!("Output latency of '{name}' unknown: device did not answer"));
+            Duration::ZERO
+        }
+    }
+}
+
+/// Other platforms: the stream timestamps already carry the delay of the device.
+#[cfg(not(target_os = "macos"))]
+fn output_device_latency(_device: &cpal::Device) -> Duration {
+    Duration::ZERO
+}
+
 /// Create a decoupled timeline stream for real-time playback: the engine
 /// graph of [`build_engine`] with its playback engine moved into a `cpal`
 /// output stream (already playing).
@@ -191,7 +250,13 @@ pub fn create_timeline_stream(
         stream_config.buffer_size = cpal::BufferSize::Fixed(frames);
     }
 
-    log::info(&format!("Decoupled Engine - Sample rate: {}, Channels: {}", sample_rate, channels));
+    let device_latency = output_device_latency(&device);
+    log::info(&format!(
+        "Decoupled Engine - Sample rate: {}, Channels: {}, device latency: {:.0} ms",
+        sample_rate,
+        channels,
+        device_latency.as_secs_f64() * 1000.0
+    ));
 
     // Playback engine: moved into the CPAL closure.
     let (controls, mut playback) = build_engine(
@@ -209,13 +274,14 @@ pub fn create_timeline_stream(
             &stream_config,
             move |data: &mut [f32], info: &cpal::OutputCallbackInfo| {
                 // Audible instant of this buffer's first frame: callback
-                // entry time + (playback − callback) device latency. Falls
-                // back to no offset when the timestamps don't line up
-                // (documented degraded path, never silent).
-                let now = Instant::now();
+                // entry time + (playback − callback) buffer delay + the delay
+                // of the device. Falls back to the device delay alone when the
+                // timestamps don't line up (documented degraded path, never
+                // silent).
+                let heard = Instant::now() + device_latency;
                 let ts = info.timestamp();
                 let buffer_start_instant =
-                    ts.playback.duration_since(&ts.callback).map_or(now, |offset| now + offset);
+                    ts.playback.duration_since(&ts.callback).map_or(heard, |offset| heard + offset);
                 playback.process_buffer(data, channels, buffer_start_instant);
             },
             err_fn,
