@@ -3317,6 +3317,7 @@ name = "harmonium"
 version = "0.1.0"
 dependencies = [
  "arrayvec",
+ "coreaudio-rs",
  "cpal",
  "getrandom 0.2.17",
  "harmonium_audio",
