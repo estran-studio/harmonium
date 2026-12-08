@@ -315,14 +315,24 @@ def kit_hits(vectors: dict[str, list[float]], density: int) -> list[dict]:
 
 # Niveau de la couche latine (P2, `specs/021-sous-styles/p2-percussions-latines.md`) : vélocité moyenne mesurée par famille de voix
 # dans Groove2Groove (`son` : 20 pièces ; `songo` : 12 pièces ; L1 § 6), appliquée par un décalage `delta_velocity` à la vélocité de base de
-# chaque voix (celle de 019). Une famille absente de la table garde la vélocité de 019 (shaker du `son`, maracas, timbales : aucune mesure directe).
+# chaque voix (celle de 019). Une famille absente de la table garde la vélocité de 019 (maracas et timbales du `son`, tom : aucune mesure directe ; G2G n'a ni maracas ni timbale pour le `son`).
 VOICE_FAMILY = {"conga_low": "conga", "conga_open": "conga", "conga_mute": "conga", "bongo_hi": "bongo", "bongo_lo": "bongo",
                 "timbale_hi": "timbale", "timbale_low": "timbale", "guiro_long": "guiro", "guiro_short": "guiro",
                 "cowbell": "cloche", "claves": "claves", "maracas": "maracas", "shaker": "shaker"}
-VELOCITY_G2G: dict[str, dict[str, int]] = {}  # (sous-style → famille → vélocité moyenne mesurée) : voir l'étape « niveau » de P2
-LEVEL_SCALE: dict[str, dict[str, float]] = {}  # échelle par famille ; 1 par défaut
-KIT_DELTA: dict[str, int] = {}
-VELOCITY_TARGET = {sub: {fam: round(v * LEVEL_SCALE.get(sub, {}).get(fam, 1.0)) for fam, v in fams.items()} for sub, fams in VELOCITY_G2G.items()}
+VELOCITY_G2G = {
+    "son": {"conga": 96, "cloche": 99, "bongo": 78, "guiro": 90, "claves": 89},
+    "songo": {"conga": 77, "cloche": 70, "guiro": 75, "timbale": 77, "bongo": 59, "maracas": 78, "shaker": 52},
+}
+# Budget du mixage (P2, mesures dans `specs/021-sous-styles/p2-percussions-latines.md`) : à la vélocité de G2G, la couche latine du `son`
+# fait monter le mix natif de 2,6 LU et sa crête vraie à +4 dBFS (base : -0,5), car le mixage de 019 est réglé sur les accords, la basse et
+# un kit qui joue en continu. `LEVEL_SCALE` ramène la vélocité mesurée par famille : la conga garde l'échelle 1 (sa piste a de la marge,
+# crête -3 dBFS, et c'est la voix dont dépend le juge L4 : la couper fait tomber P(cible) de 4,8 % à 0,7 %) ; la cloche, le bongo, le güiro
+# et les claves, dont les attaques tombent ensemble sur les temps 1 et 3 et font la crête du mix natif, sont baissés (couper la cloche ou
+# le bongo ne change pas P(cible)). `KIT_DELTA` baisse le kit sous la couche latine : le `son` de G2G n'a presque pas de kit (grosse
+# caisse 0,56 par mesure, aucun dans IEMP) et le juge L4 monte quand le kit baisse (kit ×0,5 : P(cible) ×1,4 pour le `son`, ×1,7 pour le `songo`).
+LEVEL_SCALE = {"son": {"conga": 1.0, "cloche": 0.6, "bongo": 0.7, "guiro": 0.85, "claves": 0.8}, "songo": {}}  # échelle par famille ; 1 par défaut
+KIT_DELTA = {"son": -18, "songo": -8}
+VELOCITY_TARGET = {sub: {fam: round(v * LEVEL_SCALE[sub].get(fam, 1.0)) for fam, v in fams.items()} for sub, fams in VELOCITY_G2G.items()}
 
 
 def voice_velocities(path: Path) -> dict[str, int]:

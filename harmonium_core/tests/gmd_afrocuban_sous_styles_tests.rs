@@ -370,8 +370,8 @@ fn chaque_sous_style_joue_ses_figures_de_percussion_et_sa_basse() -> TestResult 
 fn la_percussion_latine_du_son_et_du_songo_suit_les_figures_mesurees() -> TestResult {
     // (sous-style, pas de conga permis, pas de conga de chaque mesure, pas de cloche permis, vélocité moyenne minimale de la conga)
     let figures: [(&str, &[usize], &[usize], &[usize], f32); 2] = [
-        ("son", &[2, 4, 10, 12, 14], &[4, 12], &[0, 4, 6, 8, 10, 12, 14], 0.0),
-        ("songo", &[2, 4, 8, 10, 12, 14], &[4, 12], &[0, 6, 8, 14], 0.0),
+        ("son", &[2, 4, 10, 12, 14], &[4, 12], &[0, 4, 6, 8, 10, 12, 14], 60.0),
+        ("songo", &[2, 4, 8, 10, 12, 14], &[4, 12], &[0, 6, 8, 14], 50.0),
     ];
     for (sub, conga_steps, conga_core, bell_steps, min_velocity) in figures {
         let (mut velocities, mut bars_without_bell) = (Vec::new(), 0usize);
