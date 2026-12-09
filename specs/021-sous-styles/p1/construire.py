@@ -22,6 +22,7 @@ import argparse
 import json
 import re
 import statistics
+import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -229,15 +230,37 @@ LATIN = {
         "dense": [("maracas", "xxxxxxxxxxxxxxxx", {"delta_velocity": -12}), ("timbale_hi", "..........x...x.", {}),
                   ("bongo_lo", "x.x.....x.x.....", {"delta_velocity": -4}), ("timbale_low", "....x.......x...", {"probability": 0.5})],
     },
-    "songo": {  # GMD/G2G : conga `x.x.x.x.x.x.x.x.` 32 %, cloche `x.......x.......` 38 %, güiro `x..xx..xx..xx..x` 88 %, timbale `......x...x.x.x.` 20 %
-        "sparse": [("cowbell", "x.......x.......", {"delta_velocity": -4}), ("conga_mute", "x.x.x.x.x.x.x.x.", {"delta_velocity": -6})],
-        "medium": [("guiro_long", "x..xx..xx..xx..x", {"delta_velocity": -4}), ("conga_low", "x.......x.......", {})],
-        "dense": [("timbale_hi", "......x...x.x.x.", {"delta_velocity": -2}), ("bongo_hi", "x.x.....x.x.....", {"delta_velocity": -8}),
-                  ("maracas", "..x...x...x...x.", {"delta_velocity": -10})],
+    "songo": {  # G2G (12 pièces) : conga pas 2 (.76), 4 (.54), 8 (.52), 10 (.63), 12 (.85), 14 (.93), cloche `x.......x.......` 38 %, güiro `x..xx..xx..xx..x` 88 %,
+        # shaker `x.x.x.x.x.x.x.x.` 90 %, timbale `......x...x.x.x.` 20 %, bongo `x.x...x.........` 29 %, maracas `x.x.xx.x........` 42 %
+        "sparse": [("cowbell", "x.......x.......", {}), ("conga_mute", "....x.......x...", {}),
+                   ("conga_open", "..x.......x...x.", {}), ("conga_low", "........x.......", {})],
+        "medium": [("guiro_long", "x..xx..xx..xx..x", {}), ("shaker", "x.x.x.x.x.x.x.x.", {})],
+        "dense": [("timbale_hi", "......x...x.x.x.", {}), ("bongo_hi", "x.x...x.........", {}),
+                  ("maracas", "x.x.xx.x........", {})],
     },
 }
+# `son` : côté « three » (clave aux pas 0, 6, 12) ou « two » (4, 8) ; mêmes figures des deux côtés, la clave seule change de côté.
+# G2G (20 pièces) : conga `....x.......x.x.` 42 % (pas 4 et 12 : .96, 14 : .67 ; IEMP, jeu humain : 4 .84/.93, 12 .86/.86, 14 .78/.82, et 2
+# .75/.61, 10 .84/.88), cloche `x.......x.......` 88 % (IEMP : temps 1 et 3 de chaque mesure .72 à .89), güiro `x...x.x.x...x.x.` 96 %, bongo martillo
+# `x.x...x.x.x.....` 33 % ; la cloche de ride (touche 53) des figures de 019 devient la cloche (cowbell, 56), le seul timbre de cloche des sources.
+SON = {
+    "sparse": [("conga_mute", "....x.......x...", {}), ("conga_open", "..............x.", {}), ("cowbell", "x.......x.......", {})],
+    "medium": [("conga_open", "..x.......x.....", {"probability": 0.75}), ("guiro_long", "x.......x.......", {}),
+               ("guiro_short", "....x.x.....x.x.", {}), ("bongo_lo", "x.......x.......", {}), ("bongo_hi", "..x...x...x.....", {})],
+    "dense": {  # cloche de 019 conservée au sommet (métier : les temps, plus le pas accentué par la clave), bongo, maracas, timbales
+        "three": [("cowbell", "....x.x...x.x...", {}), ("bongo_hi", "..............x.", {"delta_velocity": -8}),
+                  ("maracas", "....x.......x...", {"delta_velocity": -6}), ("timbale_hi", "..........x.....", {"probability": 0.35}),
+                  ("timbale_low", "...............x", {"probability": 0.3})],
+        "two": [("cowbell", "....x.....x.x.x.", {}), ("bongo_hi", "..............x.", {"delta_velocity": -8}),
+                ("maracas", "....x.......x...", {"delta_velocity": -6}), ("timbale_hi", "..x.............", {"probability": 0.35}),
+                ("timbale_low", "...............x", {"probability": 0.3})],
+    },
+}
+SON_CLAVE = {"three": [0, 6, 12], "two": [4, 8]}
 # Variante B : une attaque de la première figure déplacée d'une double croche (la phrase respire d'une mesure à l'autre).
-B_SHIFT = {"cha_cha": ("guiro_short", 12, 14), "bolero": ("maracas", 12, 13), "mambo": ("cowbell", 14, 15), "songo": ("cowbell", 8, 10)}
+B_SHIFT = {"cha_cha": ("guiro_short", 12, 14), "bolero": ("maracas", 12, 13), "mambo": ("cowbell", 14, 15)}
+# `songo` : la cloche de la mesure B ajoute les pas 6 et 14 (G2G : `x.....x.x.....x.` 33 % des mesures, contre `x.......x.......` 38 %).
+B_ADD = {"songo": ("cowbell", [6, 14])}
 
 # Kit : rôle de la banque → voix du profil ; seuils de probabilité par pas selon la densité (réglages de service)
 KIT_VOICE = {"kick": "kick", "hat_pedal": "hat_pedal", "hat_closed": "hat_closed", "hat_open": "hat_open", "ride": "ride",
@@ -290,32 +313,133 @@ def kit_hits(vectors: dict[str, list[float]], density: int) -> list[dict]:
     return hits
 
 
-def latin_hits(sub: str, level: str, bar: str) -> list[dict]:
+# Niveau de la couche latine (P2, `specs/021-sous-styles/p2-percussions-latines.md`) : vélocité moyenne mesurée par famille de voix
+# dans Groove2Groove (`son` : 20 pièces ; `songo` : 12 pièces ; L1 § 6), appliquée par un décalage `delta_velocity` à la vélocité de base de
+# chaque voix (celle de 019). Une famille absente de la table garde la vélocité de 019 (maracas et timbales du `son`, tom : aucune mesure directe ; G2G n'a ni maracas ni timbale pour le `son`).
+VOICE_FAMILY = {"conga_low": "conga", "conga_open": "conga", "conga_mute": "conga", "bongo_hi": "bongo", "bongo_lo": "bongo",
+                "timbale_hi": "timbale", "timbale_low": "timbale", "guiro_long": "guiro", "guiro_short": "guiro",
+                "cowbell": "cloche", "claves": "claves", "maracas": "maracas", "shaker": "shaker"}
+VELOCITY_G2G = {
+    "son": {"conga": 96, "cloche": 99, "bongo": 78, "guiro": 90, "claves": 89},
+    "songo": {"conga": 77, "cloche": 70, "guiro": 75, "timbale": 77, "bongo": 59, "maracas": 78, "shaker": 52},
+}
+# Budget du mixage (P2, mesures dans `specs/021-sous-styles/p2-percussions-latines.md`) : à la vélocité de G2G, la couche latine du `son`
+# fait monter le mix natif de 2,6 LU et sa crête vraie à +4 dBFS (base : -0,5), car le mixage de 019 est réglé sur les accords, la basse et
+# un kit qui joue en continu. `LEVEL_SCALE` ramène la vélocité mesurée par famille : la conga garde l'échelle 1 (sa piste a de la marge,
+# crête -3 dBFS, et c'est la voix dont dépend le juge L4 : la couper fait tomber P(cible) de 4,8 % à 0,7 %) ; la cloche, le bongo, le güiro
+# et les claves, dont les attaques tombent ensemble sur les temps 1 et 3 et font la crête du mix natif, sont baissés (couper la cloche ou
+# le bongo ne change pas P(cible)). `KIT_DELTA` baisse le kit sous la couche latine : le `son` de G2G n'a presque pas de kit (grosse
+# caisse 0,56 par mesure, aucun dans IEMP) et le juge L4 monte quand le kit baisse (kit ×0,5 : P(cible) ×1,4 pour le `son`, ×1,7 pour le `songo`).
+LEVEL_SCALE = {"son": {"conga": 1.0, "cloche": 0.6, "bongo": 0.7, "guiro": 0.85, "claves": 0.8}, "songo": {}}  # échelle par famille ; 1 par défaut
+KIT_DELTA = {"son": -18, "songo": -8}
+VELOCITY_TARGET = {sub: {fam: round(v * LEVEL_SCALE[sub].get(fam, 1.0)) for fam, v in fams.items()} for sub, fams in VELOCITY_G2G.items()}
+
+
+def voice_velocities(path: Path) -> dict[str, int]:
+    return {v["name"]: v["velocity"] for v in tomllib.loads(path.read_text(encoding="utf-8"))["voices"]}
+
+
+def with_levels(sub: str, hits: list[dict], base: dict[str, int]) -> list[dict]:
+    """Ajoute à chaque coup latin le décalage qui amène sa voix à la vélocité mesurée de sa famille (`VELOCITY_TARGET`)."""
+    out = []
+    for hit in hits:
+        hit = dict(hit)
+        target = VELOCITY_TARGET.get(sub, {}).get(VOICE_FAMILY.get(hit["voice"], ""))
+        if target is not None:
+            delta = target - base[hit["voice"]] + hit.pop("delta_velocity", 0)
+            if delta:
+                hit["delta_velocity"] = delta
+        out.append(hit)
+    return out
+
+
+def latin_hits(sub: str, level: str, bar: str, base: dict[str, int]) -> list[dict]:
     hits = []
     for lv in LEVELS[: LEVELS.index(level) + 1]:
         for voice, pattern, opts in LATIN[sub][lv]:
             for step in steps(pattern):
                 hits.append(dict(step=step, voice=voice, **opts))
     if bar == "B":
-        voice, old, new = B_SHIFT[sub]
-        for hit in hits:
-            if hit["voice"] == voice and hit["step"] == old:
-                hit["step"] = new
-                break
-    return hits
+        if sub in B_ADD:
+            voice, extra = B_ADD[sub]
+            hits += [dict(step=step, voice=voice) for step in extra]
+        else:
+            voice, old, new = B_SHIFT[sub]
+            for hit in hits:
+                if hit["voice"] == voice and hit["step"] == old:
+                    hit["step"] = new
+                    break
+    return with_levels(sub, hits, base)
 
 
-def percussion_block(refs: Path) -> str:
+def son_latin_hits(level: str, side: str, base: dict[str, int]) -> list[dict]:
+    hits = [dict(step=step, voice="claves") for step in SON_CLAVE[side]]
+    for lv in LEVELS[: LEVELS.index(level) + 1]:
+        figures = SON[lv][side] if isinstance(SON[lv], dict) else SON[lv]
+        for voice, pattern, opts in figures:
+            hits += [dict(step=step, voice=voice, **opts) for step in steps(pattern)]
+    return with_levels("son", hits, base)
+
+
+KIT_VELOCITY_MIN = 4  # vélocité effective minimale d'un coup de kit (le moteur refuse une vélocité négative)
+
+
+def with_kit_delta(sub: str, hits: list[dict], base: dict[str, int]) -> list[dict]:
+    out = []
+    for hit in hits:
+        hit = dict(hit)
+        delta = hit.pop("delta_velocity", 0) + KIT_DELTA.get(sub, 0)
+        assert base[hit["voice"]] + delta >= KIT_VELOCITY_MIN, f"kit de {sub} : {hit['voice']} sous la vélocité minimale"
+        if delta:
+            hit["delta_velocity"] = delta
+        out.append(hit)
+    return out
+
+
+# Patterns 0 à 35 (`son`, 019) : la batterie (kit GMD, déjà retouchée par Q0 : voix du kit, y compris la cloche de ride PROBABILISTE du
+# kit) est conservée ligne pour ligne, plus `KIT_DELTA` ; la couche latine (claves, congas, cloche, bongos, güiro, shaker, maracas,
+# timbales, et la cloche de ride de 019 sans probabilité) est réécrite depuis `SON`. Le décalage de kit déjà appliqué est écrit dans
+# l'en-tête du pattern (`Batterie P2 : décalage n.`) : le relire retire l'ancien avant d'appliquer le nouveau (idempotent).
+SON_KIT_VOICES = {"kick", "hat_pedal", "hat_closed", "ride", "snare", "sidestick", "tom_high", "tom_low"}
+SON_HEADER = re.compile(r"^(# (\d+) : densité (\d), (sparse|medium|dense), kit « \w+ », mesure « (three|two) »\.)(?: Batterie P2 : décalage (-?\d+)\.)?"
+                        r"(\n\[\[patterns\]\]\n(?:.*\n){3}hits = \[\n)((?:  \{.*\n)*)", re.M)
+HIT_LINE = re.compile(r'^  \{ step = (\d+), voice = "(\w+)"')
+DELTA = re.compile(r", delta_velocity = (-?\d+)")
+
+
+def rewrite_son(text: str, base: dict[str, int]) -> str:
+    def block(m: re.Match) -> str:
+        level, side, applied = m.group(4), m.group(5), int(m.group(6) or 0)
+        shift = KIT_DELTA.get("son", 0)
+        kept = []
+        for line in m.group(8).splitlines(keepends=True):
+            step, voice = HIT_LINE.match(line).groups()
+            if voice in SON_KIT_VOICES or (voice == "ride_bell" and "probability" in line):
+                d = DELTA.search(line)
+                original = (int(d.group(1)) if d else 0) - applied
+                delta = original + shift
+                assert base[voice] + delta >= KIT_VELOCITY_MIN, f"kit du son : {voice} sous la vélocité minimale"
+                line = DELTA.sub("", line).replace(" },", (f", delta_velocity = {delta}" if delta else "") + " },")
+                kept.append(((int(step), voice), line))
+        latin = [((h["step"], h["voice"]), "  " + inline(**h) + ",\n") for h in son_latin_hits(level, side, base)]
+        header = m.group(1) + (f" Batterie P2 : décalage {shift}." if shift else "") + m.group(7)
+        return header + "".join(line for _, line in sorted(kept + latin, key=lambda kl: kl[0]))
+    text, n = SON_HEADER.subn(block, text)
+    assert n == 36, f"patterns du son : {n} blocs lus au lieu de 36"
+    return text
+
+
+def percussion_block(refs: Path, base: dict[str, int]) -> str:
     out = [f'[[voices]]\nname = "{name}"\nnote = {note}\nvelocity = {vel}\ntrack = "PercussionHigh"\n' for name, note, vel in NEW_VOICES]
     index = {}
     n = 36  # patterns existants : 0 à 35
     for sub in SUBS:
         vectors = kit_vectors(refs, sub)
         for density in range(3):
-            kit = kit_hits(vectors, density)
+            kit = with_kit_delta(sub, kit_hits(vectors, density), base)
             for level in LEVELS:
                 for bar in "AB":
-                    hits = latin_hits(sub, level, bar) + kit
+                    hits = latin_hits(sub, level, bar, base) + kit
                     hits.sort(key=lambda h: (h["step"], h["voice"]))
                     index[sub, density, level, bar] = n
                     out.append(f"# {n} : {sub}, densité {density}, {level}, mesure {bar}.\n[[patterns]]\ndensity = {density}\n"
@@ -686,8 +810,9 @@ def main() -> None:
 
     # 4. percussion
     perc = PROFIL / "percussion.toml"
-    splice(perc, "patterns", PERCUSSION_HEADER + percussion_block(args.refs), at_end=True)
-    text = perc.read_text(encoding="utf-8")
+    base = voice_velocities(perc)
+    splice(perc, "patterns", PERCUSSION_HEADER + percussion_block(args.refs, base), at_end=True)
+    text = rewrite_son(perc.read_text(encoding="utf-8"), base)
     extra = [f"{s}_{lv}" for s in SUBS for lv in ("medium", "dense")]
     text = re.sub(r'(\[\[fills\]\]\ndensity = \d\ntag = "(medium|dense)"\n)(?:tags = .*\n)?',
                   lambda m: m.group(1) + "tags = " + scalar([t for t in extra if t.endswith(m.group(2))]) + "\n", text)

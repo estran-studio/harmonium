@@ -327,17 +327,14 @@ fn le_comping_et_la_batterie_jouent_du_meme_cote_que_la_clave() -> TestResult {
                 );
                 checked += 1;
             }
-            // Batterie : la cloche porte l'asymétrie des deux côtés (pas 6 côté « trois », pas 14
-            // côté « deux »), cloche de ride 53 dans le corps, cowbell 56 au sommet.
-            for bell in [RIDE_BELL, COWBELL] {
-                let steps = drum_steps(s, bell);
-                if bell == RIDE_BELL && !steps.contains(&6) && !steps.contains(&14) {
-                    continue;
-                }
-                if bell == COWBELL && steps.is_empty() {
-                    continue;
-                }
-                cowbells += usize::from(bell == COWBELL);
+            // Batterie : la cloche (cowbell 56) joue les temps 1 et 3 partout (G2G et IEMP, P2) ; au sommet elle prend aussi
+            // les temps 2 et 4 et un pas accentué par la clave (pas 6 côté « trois », pas 14 côté « deux »).
+            let steps = drum_steps(s, COWBELL);
+            if steps.is_empty() {
+                continue;
+            }
+            cowbells += 1;
+            if steps.len() > 2 {
                 let (here, there) = match side {
                     Side::Three => (6, 14),
                     Side::Two => (14, 6),
@@ -346,7 +343,7 @@ fn le_comping_et_la_batterie_jouent_du_meme_cote_que_la_clave() -> TestResult {
                 let filled = chorus_of(s).1 == BARS - 1;
                 assert!(
                     (steps.contains(&here) || filled) && !steps.contains(&there),
-                    "{ctx} : cloche {bell} aux pas {steps:?}, côté {side:?}"
+                    "{ctx} : cloche aux pas {steps:?}, côté {side:?}"
                 );
             }
         }
@@ -568,40 +565,55 @@ fn la_batterie_reste_dans_le_kit_les_voix_latines_sont_sur_leurs_pistes_et_la_cl
         }
         assert!(kick * 100 >= flow.len() * 90, "graine {seed} : grosse caisse sur {kick} mesures");
         assert_eq!(congas, flow.len(), "graine {seed} : congas sur chaque mesure");
-        // Arc : pas de cloche à l'exposition, cloche de ride au corps, cowbell au sommet.
-        let bell_at = |n: usize, note: u8| {
-            chorus(&flow, n).iter().filter(|s| !drum_steps(s, note).is_empty()).count()
+        // Cloche : le cowbell joue les temps 1 et 3 à chaque mesure ; la cloche de ride de 019 ne joue plus les temps 2 et 3 ;
+        // au sommet le cowbell prend aussi les temps 2 et 4.
+        let cowbell_steps = |n: usize| {
+            chorus(&flow, n)
+                .iter()
+                .filter(|s| {
+                    let steps = drum_steps(s, COWBELL);
+                    steps.contains(&0) && steps.contains(&8)
+                })
+                .count()
         };
         let ride_bell_pushes = |n: usize| {
             chorus(&flow, n)
                 .iter()
                 .filter(|s| {
-                    // La cloche de ride du corps frappe les temps 2 et 3 (le kit mesuré n'y joue pas de cloche).
                     let steps = drum_steps(s, RIDE_BELL);
                     steps.contains(&4) && steps.contains(&8)
                 })
                 .count()
         };
-        assert_eq!(
-            bell_at(1, COWBELL) + ride_bell_pushes(1),
-            0,
-            "graine {seed} : cloche à l'exposition"
-        );
-        for n in [2, 3] {
-            assert_eq!(bell_at(n, COWBELL), 0, "graine {seed} chorus {n} : cowbell au corps");
+        for n in 1..=5 {
+            assert_eq!(
+                cowbell_steps(n),
+                BARS,
+                "graine {seed} chorus {n} : cowbell sur les temps 1 et 3"
+            );
             assert_eq!(
                 ride_bell_pushes(n),
-                BARS,
-                "graine {seed} chorus {n} : cloche de ride au corps"
+                0,
+                "graine {seed} chorus {n} : cloche de ride aux temps 2 et 3"
             );
         }
-        assert_eq!(bell_at(4, COWBELL), BARS, "graine {seed} : cowbell au sommet");
-        assert_eq!(ride_bell_pushes(4), 0, "graine {seed} : plus de cloche de ride au sommet");
-        assert_eq!(
-            bell_at(5, COWBELL) + ride_bell_pushes(5),
-            0,
-            "graine {seed} : cloche à la retombée"
-        );
+        let four_beats = |n: usize| {
+            chorus(&flow, n)
+                .iter()
+                .filter(|s| {
+                    let steps = drum_steps(s, COWBELL);
+                    steps.contains(&4) && steps.contains(&12)
+                })
+                .count()
+        };
+        assert_eq!(four_beats(4), BARS, "graine {seed} : cowbell sur les quatre temps au sommet");
+        for n in [1, 2, 3, 5] {
+            assert_eq!(
+                four_beats(n),
+                0,
+                "graine {seed} chorus {n} : cowbell réservé aux temps 1 et 3"
+            );
+        }
     }
     Ok(())
 }
