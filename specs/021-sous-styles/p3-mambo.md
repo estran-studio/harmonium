@@ -46,7 +46,7 @@ L3, `make style-check PROFILE=gmd_afrocuban ALL_EXPOSED=1` contre `main` (réfé
 que le `son` n'a pas, pèsent la moitié de la distance du mambo ; les deux sources s'accordent encore sur des écarts structurels (comping à quatre notes plaquées contre 1 à 3 notes : tierce et septième, voicing ; micro-timing du comping −14 ms commun à tout le profil ; vélocités de kit) hors du périmètre des données du sous-style.
 `son`, `cha_cha`, `bolero`, `songo` : delta L3 0,000 partout ; MIDI identiques (4 sous-styles × 16 graines × 32 mesures, 9 autres profils × 3 graines, profil sans imposition).
 
-L4, P(cible) moyenne (16 graines × 32 mesures) : mambo 0,14 % → 0,22 % (rang 166 → hors ablation), **non concluant** (références au rang 100/400) ; son 6,7 %, cha_cha 10,7 %, bolero 0,4 %, songo 2,8 % inchangés. La probabilité de la famille (cible + proches) du mambo baisse
+L4, P(cible) moyenne (16 graines × 32 mesures) : mambo 0,14 % → 0,22 %, **non concluant** (références au rang 100/400) ; son 6,7 %, cha_cha 10,7 %, bolero 0,4 %, songo 2,8 % inchangés. La probabilité de la famille (cible + proches) du mambo baisse
 (4,4 % → 1,0 %, 16 graines, intervalle large) : non concluant, noté.
 
 ## 5. À écouter (William)
