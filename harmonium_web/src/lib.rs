@@ -70,9 +70,11 @@ impl Moteur {
         })
     }
 
-    /// Joue le profil `id` depuis sa mesure 1 (le prochain bloc rendu en est le premier temps),
-    /// à la graine donnée, une pulsation du profil durant `secondes_par_pulsation`, aux émotions
-    /// `[arousal, valence, densité, tension]`.
+    /// Joue le profil `id` (le prochain bloc rendu en est le premier temps), à la graine donnée, une
+    /// pulsation du profil durant `secondes_par_pulsation`, aux émotions `[arousal, valence,
+    /// densité, tension]`. Il commence à la mesure `1 + sautees` : les airs ouvrent sur une mesure
+    /// presque muette, qui ferait un trou à chaque changement de thème ; `sautees` la passe (une
+    /// mesure de jeu, pour rester sur un premier temps).
     ///
     /// # Errors
     /// Profil inconnu, tempo hors de 40 à 300 BPM, file de commandes pleine.
@@ -81,6 +83,7 @@ impl Moteur {
         id: &str,
         graine: u64,
         secondes_par_pulsation: f64,
+        sautees: usize,
         emotions: [f32; 4],
     ) -> Result<(), String> {
         let profil = StyleProfile::named(id).map_err(|e| e.to_string())?;
@@ -95,7 +98,11 @@ impl Moteur {
             density: emotions[2],
             tension: emotions[3],
         })?;
-        self.host.apply(EngineCommand::SetSeed(graine))
+        self.host.apply(EngineCommand::SetSeed(graine))?;
+        if sautees > 0 {
+            self.host.apply(EngineCommand::Seek(1 + sautees))?;
+        }
+        Ok(())
     }
 
     /// Les quatre émotions (0..1, valence −1..1) ; le tempo reste celui du jeu. Elles s'entendent

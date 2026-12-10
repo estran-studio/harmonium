@@ -31,7 +31,7 @@ fn main() -> Result<(), String> {
     let cadence = 48_000.0;
     let mut m = Moteur::nouveau(Some(&banque), None, cadence)?;
     let temps = 60.0 / tpm;
-    m.theme(&a[0], 1, temps * tpp, groupes[0])?;
+    m.theme(&a[0], 1, temps * tpp, 0, groupes[0])?;
     let total = (secondes * cadence) as usize;
     let bloc = 4800;
     let mut spec = hound::WavSpec { channels: 2, sample_rate: 48_000, bits_per_sample: 16, sample_format: hound::SampleFormat::Int };

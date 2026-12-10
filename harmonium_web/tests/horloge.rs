@@ -12,11 +12,11 @@ fn banque() -> Option<Vec<u8>> {
     std::fs::read(chemin).ok()
 }
 
-fn verifier(profil: &str, temps_par_pulsation: f64) -> Result<(), String> {
+fn verifier(profil: &str, temps_par_pulsation: f64, sautees: usize) -> Result<(), String> {
     let temps = 60.0 / 129.0;
     let periode = temps * temps_par_pulsation * CADENCE;
     let mut m = Moteur::nouveau(banque().as_deref(), None, CADENCE)?;
-    m.theme(profil, 1, temps * temps_par_pulsation, [0.5, 0.3, 0.5, 0.2])?;
+    m.theme(profil, 1, temps * temps_par_pulsation, sautees, [0.5, 0.3, 0.5, 0.2])?;
     let mut debuts: Vec<u64> = Vec::new();
     let mut bloc = 0;
     while m.rendues() < (300.0 * CADENCE) as u64 {
@@ -48,15 +48,15 @@ fn verifier(profil: &str, temps_par_pulsation: f64) -> Result<(), String> {
 
 #[test]
 fn gigue_tient_le_temps() -> Result<(), String> {
-    verifier("gigue_quebecoise", 1.0)
+    verifier("gigue_quebecoise", 1.0, 2)
 }
 
 #[test]
 fn reel_tient_le_temps() -> Result<(), String> {
-    verifier("reel_quebecois", 1.0)
+    verifier("reel_quebecois", 1.0, 2)
 }
 
 #[test]
 fn marche_tient_le_temps() -> Result<(), String> {
-    verifier("marche_britannique_coloniale", 2.0)
+    verifier("marche_britannique_coloniale", 2.0, 1)
 }

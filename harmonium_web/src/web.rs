@@ -37,6 +37,7 @@ impl Musique {
         id: &str,
         graine: u32,
         secondes_par_pulsation: f64,
+        sautees: usize,
         arousal: f32,
         valence: f32,
         densite: f32,
@@ -47,6 +48,7 @@ impl Musique {
                 id,
                 u64::from(graine),
                 secondes_par_pulsation,
+                sautees,
                 [arousal, valence, densite, tension],
             )
             .map_err(erreur)
