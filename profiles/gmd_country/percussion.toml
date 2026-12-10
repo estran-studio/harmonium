@@ -5,7 +5,7 @@
 #    sur 2 et 4 avec notes fantômes, charleston fermée sur les contretemps ;
 #  - `contemporary`, `two_step`, `ballad`, `train_beat` : motifs d'une mesure (grosse caisse, caisse claire ou cross-stick, charleston ou ride) mesurés
 #    dans les styles Band-in-a-Box du groupe (Groove2Groove ; poids = part des mesures du groupe ; vus dans ≥ 2 styles, 1 pour `train_beat` qui n'en a que deux ; les motifs sans timekeeper ou de moins de quatre attaques sont écartés ;
-#    `train_beat` : la caisse claire en croches ou doubles croches est le timekeeper, à la vélocité mesurée du motif (≈ 45, jeu aux balais séquencé), sans coup fantôme aléatoire : la banque répète la même mesure),
+#    `train_beat` : la caisse claire en croches ou doubles croches est le timekeeper, à la vélocité mesurée du motif (≈ 45, jeu aux balais séquencé), coups fantômes seulement au niveau 2 : la banque répète la même mesure),
 #    sur trois niveaux : 0 timekeeper, 1 + grosse caisse et caisse claire, 2 + charleston ouverte à la fréquence mesurée par pas (`probability`) ;
 #  - `bluegrass` : couples grosse caisse / caisse claire mesurés (part ≥ 3 %) sur une charleston en croches, et la mesure sans coup (7 %) ; batterie légère.
 # Les vélocités des patterns de la banque sont celles des voix (`delta_velocity` 0) : la banque est séquencée (vélocités de style), non mesurable en nuances.
@@ -2745,14 +2745,22 @@ weight = 442
 hits = [
   { step = 0, voice = "hat" },
   { step = 0, voice = "snare", delta_velocity = -51 },
+  { step = 1, voice = "snare", delta_velocity = -51, probability = 0.23 },
   { step = 2, voice = "snare", delta_velocity = -51 },
+  { step = 3, voice = "snare", delta_velocity = -51, probability = 0.4 },
   { step = 4, voice = "snare", delta_velocity = -51 },
+  { step = 5, voice = "snare", delta_velocity = -51, probability = 0.31 },
   { step = 6, voice = "snare", delta_velocity = -51 },
+  { step = 7, voice = "snare", delta_velocity = -51, probability = 0.08 },
   { step = 8, voice = "hat" },
   { step = 8, voice = "snare", delta_velocity = -51 },
+  { step = 9, voice = "snare", delta_velocity = -51, probability = 0.16 },
   { step = 10, voice = "snare", delta_velocity = -51 },
+  { step = 11, voice = "snare", delta_velocity = -51, probability = 0.24 },
   { step = 12, voice = "snare", delta_velocity = -51 },
+  { step = 13, voice = "snare", delta_velocity = -51, probability = 0.47 },
   { step = 14, voice = "snare", delta_velocity = -51 },
+  { step = 15, voice = "snare", delta_velocity = -51, probability = 0.48 },
 ]
 
 # 126 : train_beat:straight : K................|Sxxxxxxx...xxxxxx|H................|R................
@@ -2810,6 +2818,9 @@ hits = [
   { step = 4, voice = "snare", delta_velocity = -57 },
   { step = 5, voice = "snare", delta_velocity = -57 },
   { step = 6, voice = "snare", delta_velocity = -57 },
+  { step = 7, voice = "snare", delta_velocity = -57, probability = 0.08 },
+  { step = 8, voice = "snare", delta_velocity = -57, probability = 0.47 },
+  { step = 9, voice = "snare", delta_velocity = -57, probability = 0.16 },
   { step = 10, voice = "snare", delta_velocity = -57 },
   { step = 11, voice = "snare", delta_velocity = -57 },
   { step = 12, voice = "snare", delta_velocity = -57 },
@@ -2861,9 +2872,15 @@ tag = "train_beat"
 weight = 82
 hits = [
   { step = 0, voice = "snare", delta_velocity = -45 },
+  { step = 1, voice = "snare", delta_velocity = -45, probability = 0.23 },
   { step = 2, voice = "snare", delta_velocity = -45 },
   { step = 3, voice = "snare", delta_velocity = -45 },
+  { step = 4, voice = "snare", delta_velocity = -45, probability = 0.86 },
+  { step = 5, voice = "snare", delta_velocity = -45, probability = 0.31 },
   { step = 6, voice = "snare", delta_velocity = -45 },
+  { step = 7, voice = "snare", delta_velocity = -45, probability = 0.08 },
+  { step = 8, voice = "snare", delta_velocity = -45, probability = 0.47 },
+  { step = 9, voice = "snare", delta_velocity = -45, probability = 0.16 },
   { step = 10, voice = "snare", delta_velocity = -45 },
   { step = 11, voice = "snare", delta_velocity = -45 },
   { step = 12, voice = "snare", delta_velocity = -45 },
@@ -2916,14 +2933,19 @@ density = 2
 tag = "train_beat"
 weight = 79
 hits = [
+  { step = 0, voice = "snare", delta_velocity = -50, probability = 0.78 },
   { step = 1, voice = "snare", delta_velocity = -50 },
   { step = 2, voice = "snare", delta_velocity = -50 },
   { step = 3, voice = "snare", delta_velocity = -50 },
   { step = 4, voice = "snare", delta_velocity = -50 },
   { step = 5, voice = "snare", delta_velocity = -50 },
   { step = 6, voice = "snare", delta_velocity = -50 },
+  { step = 7, voice = "snare", delta_velocity = -50, probability = 0.08 },
+  { step = 8, voice = "snare", delta_velocity = -50, probability = 0.47 },
   { step = 9, voice = "snare", delta_velocity = -50 },
   { step = 10, voice = "snare", delta_velocity = -50 },
+  { step = 11, voice = "snare", delta_velocity = -50, probability = 0.24 },
+  { step = 12, voice = "snare", delta_velocity = -50, probability = 0.86 },
   { step = 13, voice = "snare", delta_velocity = -50 },
   { step = 14, voice = "snare", delta_velocity = -50 },
   { step = 15, voice = "snare", delta_velocity = -50 },
@@ -2967,10 +2989,18 @@ density = 2
 tag = "train_beat"
 weight = 79
 hits = [
+  { step = 0, voice = "snare", delta_velocity = -38, probability = 0.78 },
+  { step = 1, voice = "snare", delta_velocity = -38, probability = 0.23 },
   { step = 2, voice = "snare", delta_velocity = -38 },
+  { step = 3, voice = "snare", delta_velocity = -38, probability = 0.4 },
   { step = 4, voice = "snare", delta_velocity = -38 },
+  { step = 5, voice = "snare", delta_velocity = -38, probability = 0.31 },
   { step = 6, voice = "snare", delta_velocity = -38 },
+  { step = 7, voice = "snare", delta_velocity = -38, probability = 0.08 },
+  { step = 8, voice = "snare", delta_velocity = -38, probability = 0.47 },
+  { step = 9, voice = "snare", delta_velocity = -38, probability = 0.16 },
   { step = 10, voice = "snare", delta_velocity = -38 },
+  { step = 11, voice = "snare", delta_velocity = -38, probability = 0.24 },
   { step = 12, voice = "snare", delta_velocity = -38 },
   { step = 13, voice = "snare", delta_velocity = -38 },
   { step = 14, voice = "snare", delta_velocity = -38 },
@@ -3026,14 +3056,17 @@ tag = "train_beat"
 weight = 76
 hits = [
   { step = 0, voice = "snare", delta_velocity = -58 },
+  { step = 1, voice = "snare", delta_velocity = -58, probability = 0.23 },
   { step = 2, voice = "snare", delta_velocity = -58 },
   { step = 3, voice = "snare", delta_velocity = -58 },
   { step = 4, voice = "snare", delta_velocity = -58 },
   { step = 5, voice = "snare", delta_velocity = -58 },
   { step = 6, voice = "snare", delta_velocity = -58 },
   { step = 7, voice = "snare", delta_velocity = -58 },
+  { step = 8, voice = "snare", delta_velocity = -58, probability = 0.47 },
   { step = 9, voice = "snare", delta_velocity = -58 },
   { step = 10, voice = "snare", delta_velocity = -58 },
+  { step = 11, voice = "snare", delta_velocity = -58, probability = 0.24 },
   { step = 12, voice = "snare", delta_velocity = -58 },
   { step = 13, voice = "snare", delta_velocity = -58 },
   { step = 14, voice = "snare", delta_velocity = -58 },
@@ -3083,15 +3116,23 @@ weight = 10
 hits = [
   { step = 0, voice = "hat" },
   { step = 0, voice = "snare", delta_velocity = -51 },
+  { step = 1, voice = "snare", delta_velocity = -51, probability = 0.23 },
   { step = 2, voice = "snare", delta_velocity = -51 },
+  { step = 3, voice = "snare", delta_velocity = -51, probability = 0.4 },
   { step = 4, voice = "snare", delta_velocity = -51 },
+  { step = 5, voice = "snare", delta_velocity = -51, probability = 0.31 },
   { step = 6, voice = "snare", delta_velocity = -51 },
+  { step = 7, voice = "snare", delta_velocity = -51, probability = 0.08 },
   { step = 8, voice = "hat" },
   { step = 8, voice = "snare", delta_velocity = -51 },
+  { step = 9, voice = "snare", delta_velocity = -51, probability = 0.16 },
   { step = 10, voice = "snare", delta_velocity = -51 },
+  { step = 11, voice = "snare", delta_velocity = -51, probability = 0.24 },
   { step = 12, voice = "snare", delta_velocity = -51 },
+  { step = 13, voice = "snare", delta_velocity = -51, probability = 0.47 },
   { step = 14, voice = "ride", delta_velocity = 22 },
   { step = 14, voice = "snare", delta_velocity = -51 },
+  { step = 15, voice = "snare", delta_velocity = -51, probability = 0.48 },
 ]
 
 [[phrases]]

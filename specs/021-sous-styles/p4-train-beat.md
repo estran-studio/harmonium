@@ -45,8 +45,8 @@ Motifs de la banque pour `train_beat` : aucun avant P4 (le groupe « Boom Chick 
 ## 3. Changements (un commit par étape)
 
 1. **Batterie** (`generer.py`, `percussion.toml`) : motifs du groupe « Train Beat » ; la **caisse claire est le timekeeper** (comme dans le fichier du GMD) et passe au niveau 0, la charleston (1 et 3) et le ride au niveau 1 ;
-   **vélocité = moyenne mesurée du rôle dans le motif** (≈ 45, 0,47 du niveau de la voix ; charleston 70) au lieu de 1,0 ; **pas de coup fantôme aléatoire** pour ce sous-style (la banque répète la même mesure :
-   couverture 0,98, retard 1 : 0,64 ; des fantômes tirés au sort donnaient 0,14 et 0,25) ; le train beat du **GMD est retiré** de `train_beat` (ses relances restent) ; les patterns de la banque passent avant ceux du GMD
+   **vélocité = moyenne mesurée du rôle dans le motif** (≈ 45, 0,47 du niveau de la voix ; charleston 70) au lieu de 1,0 ; **coups fantômes seulement au niveau de densité 2** pour ce sous-style (`ghost_density`; la banque répète la même mesure :
+   couverture 0,98, retard 1 : 0,64 ; des fantômes tirés au sort au niveau 1 donnaient 0,14 et 0,25 ; le cadran de l'hôte attend que le niveau 2 joue plus que le 1, le test `le_cadran_batterie…` l'a révélé) ; le train beat du **GMD est retiré** de `train_beat` (ses relances restent) ; les patterns de la banque passent avant ceux du GMD
    dans la liste, défaut de l'alternance de phrases (« motif 1, motif 1, motif 2, motif 1 » prend les deux premiers patterns d'une étiquette : le GMD s'y glissait trois mesures sur quatre malgré un poids de 1 ‰).
 2. **Comping** du même groupe (1,68 → 1,34). **Basse inchangée** (groupe `Boom Chick`) : calée sur le groupe « Train Beat » elle s'éloigne (0,67 → 0,76 : durées, vélocités), ce que la règle des 0,05 refuse.
 3. `TUNING_VERSION` 40 ; `profile_d2_main.json` : seule l'étiquette change ; `contemporary`, `two_step`, `ballad`, `bluegrass` : **MIDI identiques octet pour octet** (16 graines × 32 mesures, binaire de `main` contre ce binaire) ; aucun autre profil touché.
@@ -145,3 +145,7 @@ si le kit `standard` ou `room` rend assez « balais » à la vélocité 45 (le k
 - Le juge ne reconnaît pas ses propres références comme du Country : verdict à lire comme un sens, non une mesure absolue.
 - Course dans `make styles-distance` : deux tâches du même profil réécrivent `usergrid/<profil>` en parallèle (`OSError: Directory not empty`) ; contournée avec `STYLES_DIST_JOBS=1` (non corrigée : hors périmètre).
 - Reproduire : `<labo>/.venv/bin/python specs/021-sous-styles/n1/generer.py --lab <labo P4>` (labo sur `wquintal/021-p4-train-beat`) ; `make style-check PROFILE=gmd_country ALL_EXPOSED=1 ENGINE_DIR=<ce worktree> ENGINE_BIN=<ce worktree>/target/release/harmonium-cli PROFILES_DIR=<ce worktree>/profiles`.
+
+## 10. Correction après la CI
+
+La CI a refusé deux tests de `gmd_country_profile_tests.rs` que ma vérification locale n'avait pas vus (mon dépouillement du journal était incomplet : erreur de ma part) : (1) le contrat « train beat = grosse caisse sur les quatre temps et caisse claire en doubles croches » décrivait le fichier du GMD : réécrit en `le_train_beat_joue_la_caisse_claire_continue_a_vitesse_de_balais_sans_grosse_caisse` (≥ 90 % des mesures de caisse claire continue sans grosse caisse, vélocité moyenne 35–60) ; (2) le cadran de densité (`le_cadran_batterie_de_l_hote…`) exigeait que le niveau 2 joue plus que le niveau 1, ce que le train beat sans coups fantômes ne faisait pas (623, 702, 702) : les coups fantômes de caisse claire reviennent **au niveau 2 seulement** (aux fréquences par pas de la banque ≥ 0,08). L3 inchangé (la mesure est au niveau 1 : batterie 0,40, comping 1,34, basse 0,67), `TUNING_VERSION` 40.

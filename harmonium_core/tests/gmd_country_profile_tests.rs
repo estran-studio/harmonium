@@ -387,7 +387,7 @@ fn la_batterie_monte_du_timekeeper_a_l_ossature_puis_aux_notes_fantomes() -> Tes
                     let ctx = format!("{name} graine {seed} densité {density} mesure {}", bar + 1);
                     assert!(notes.iter().all(|n| n.start_step < STEPS), "{ctx}");
                     if density == 0 {
-                        // Densité 0 = timekeeper seul : la charleston ou le ride ; la caisse claire du train beat (GMD) en est le timekeeper.
+                        // Densité 0 = timekeeper seul : la charleston ou le ride ; la caisse claire du train beat (banque) en est le timekeeper.
                         let allowed: &[u8] =
                             if name == "train_beat" { &[38, 42, 46, 51] } else { &TIMEKEEPERS };
                         assert!(
@@ -409,28 +409,31 @@ fn la_batterie_monte_du_timekeeper_a_l_ossature_puis_aux_notes_fantomes() -> Tes
 }
 
 #[test]
-fn le_train_beat_joue_la_grosse_caisse_sur_les_quatre_temps_et_la_caisse_claire_en_doubles_croches()
+fn le_train_beat_joue_la_caisse_claire_continue_a_vitesse_de_balais_sans_grosse_caisse()
 -> TestResult {
-    // Mesuré dans le fichier GMD country à 114 BPM (73 mesures) : grosse caisse aux pas 0, 4, 8, 12 (≥ 96 % des mesures) et caisse
-    // claire à presque chaque pas. Hors relances, hors breaks.
-    let mut full = 0;
-    let mut bars = 0;
+    // Mesuré dans les styles Band-in-a-Box « Train Beat » (`C_VINCE`, `C_VINCE2` ; 021/P4) : caisse claire en croches ou en doubles
+    // croches (9,1 coups par mesure), vélocité moyenne 44,5, aucune grosse caisse. Hors relances (qui viennent du GMD, grosse caisse
+    // comprise), hors breaks.
+    let (mut bars, mut kickless, mut velocities) = (0, 0, Vec::new());
     for seed in 1..=6u64 {
         let flow = plain_stream("train_beat", seed, 1)?;
         for snap in &flow {
             let notes = percussion(snap);
-            let kicks: BTreeSet<usize> =
-                notes.iter().filter(|n| n.pitch == 36).map(|n| n.start_step).collect();
-            let snares: BTreeSet<usize> =
-                notes.iter().filter(|n| n.pitch == 38).map(|n| n.start_step).collect();
-            if snares.len() >= 12 {
+            let snares: Vec<_> = notes.iter().filter(|n| n.pitch == 38).collect();
+            if snares.len() >= 6 {
                 bars += 1;
-                full += usize::from([0usize, 4, 8, 12].iter().all(|s| kicks.contains(s)));
+                kickless += usize::from(notes.iter().all(|n| n.pitch != 36));
+                velocities.extend(snares.iter().map(|n| usize::from(n.velocity)));
             }
         }
     }
     assert!(bars >= 6 * TUNE / 2, "{bars} mesures de train beat sur {}", 6 * TUNE);
-    assert!(full * 10 >= bars * 9, "{full} mesures à quatre temps de grosse caisse sur {bars}");
+    assert!(kickless * 10 >= bars * 9, "{kickless} mesures sans grosse caisse sur {bars}");
+    let mean = velocities.iter().sum::<usize>() / velocities.len();
+    assert!(
+        (35..=60).contains(&mean),
+        "vélocité moyenne de la caisse claire {mean} (banque : 44,5)"
+    );
     Ok(())
 }
 

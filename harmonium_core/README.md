@@ -47,7 +47,7 @@ de l'arc ou de la session est relatif au réglage de l'hôte ; un niveau qui ren
 l'identique du niveau inférieur fait sonner le coup probabiliste le plus probable du pattern
 (`specs/019-bibliotheque-accompagnements/e18-energie-batterie.md`).
 `TUNING_VERSION = 40` (021, P4) : le sous-style `train_beat` de `gmd_country` change (batterie : caisse claire en croches ou
-doubles croches, niveau mesuré, sans grosse caisse ni coup fantôme aléatoire ; comping) ; les autres sous-styles et les autres
+doubles croches, niveau mesuré, sans grosse caisse, coups fantômes au niveau 2 seulement ; comping) ; les autres sous-styles et les autres
 profils gardent leurs notes (`specs/021-sous-styles/p4-train-beat.md`).
 `TUNING_VERSION = 38` (021, P2) : la percussion latine du `son` et du `songo` de `gmd_afrocuban` (conga, cloche, güiro, bongo,
 niveau) et leur kit changent ; les autres sous-styles et les autres profils gardent leurs notes

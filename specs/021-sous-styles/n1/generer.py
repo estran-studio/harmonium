@@ -62,9 +62,9 @@ SUBS: list[dict[str, Any]] = [
     # 165 sort du « 110-135 » de la table iReal et du fichier du GMD).
     {"name": "train_beat", "group": "train_beat:straight", "bass_group": "boom_chick:straight", "weight": 1, "bpm": (110.0, 135.0),
      "label": "train beat (styles « Train Beat » de la banque, GMD `country` 114 BPM)",
-     # `no_ghosts` : la banque répète la MÊME mesure (couverture des motifs 0,98 ; retard 1 : 0,64) ; des coups fantômes tirés au hasard la détruiraient
-     # (0,14 ; 0,25) : les variantes de la caisse claire sont déjà des motifs de la banque.
-     "snare_keeper": True, "bank_velocity": True, "no_ghosts": True},
+     # `ghost_density` 2 : la banque répète la MÊME mesure (couverture des motifs 0,98 ; retard 1 : 0,64) ; des coups fantômes tirés au sort au niveau 1
+     # la détruiraient (0,14 ; 0,25) : ils ne viennent qu'au niveau 2, celui que le cadran de l'hôte demande pour les « notes fantômes ».
+     "snare_keeper": True, "bank_velocity": True, "ghost_density": 2},
 ]
 MIN_BPM, DEFAULT_BPM, MAX_BPM = 70.0, 115.0, 165.0
 
@@ -282,7 +282,7 @@ def bank_drum_patterns(sub: dict[str, Any], motifs: dict[str, Any], stats: dict[
                 if sub.get("snare_keeper"):
                     hits += [{"step": s, "role": "hat_closed", "note": 42, "rel": rel("hat_closed")} for s in parts["H"]]
                     hits += [{"step": s, "role": "ride", "note": 51, "rel": rel("ride")} for s in parts["R"]]
-            if density >= 1 and not sub.get("no_ghosts"):
+            if density >= sub.get("ghost_density", 1):
                 # Coups probabilistes (A6) : un pas absent du pattern où la grosse caisse, la caisse claire ou le cross-stick du groupe joue
                 # avec une fréquence mesurée (par pas, sur toutes les mesures du groupe) d'au moins `GHOST_FLOOR[density]`.
                 taken = {(h["step"], h["role"]) for h in hits}
@@ -779,7 +779,7 @@ def percussion_header(data: dict[str, Any]) -> str:
         "#    sur 2 et 4 avec notes fantômes, charleston fermée sur les contretemps ;",
         "#  - `contemporary`, `two_step`, `ballad`, `train_beat` : motifs d'une mesure (grosse caisse, caisse claire ou cross-stick, charleston ou ride) mesurés",
         "#    dans les styles Band-in-a-Box du groupe (Groove2Groove ; poids = part des mesures du groupe ; vus dans ≥ 2 styles, 1 pour `train_beat` qui n'en a que deux ; les motifs sans timekeeper ou de moins de quatre attaques sont écartés ;",
-        "#    `train_beat` : la caisse claire en croches ou doubles croches est le timekeeper, à la vélocité mesurée du motif (≈ 45, jeu aux balais séquencé), sans coup fantôme aléatoire : la banque répète la même mesure),",
+        "#    `train_beat` : la caisse claire en croches ou doubles croches est le timekeeper, à la vélocité mesurée du motif (≈ 45, jeu aux balais séquencé), coups fantômes seulement au niveau 2 : la banque répète la même mesure),",
         "#    sur trois niveaux : 0 timekeeper, 1 + grosse caisse et caisse claire, 2 + charleston ouverte à la fréquence mesurée par pas (`probability`) ;",
         "#  - `bluegrass` : couples grosse caisse / caisse claire mesurés (part ≥ 3 %) sur une charleston en croches, et la mesure sans coup (7 %) ; batterie légère.",
         "# Les vélocités des patterns de la banque sont celles des voix (`delta_velocity` 0) : la banque est séquencée (vélocités de style), non mesurable en nuances.",
