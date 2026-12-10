@@ -10,7 +10,9 @@ use crate::{
     style_profile::StyleProfile,
 };
 
-/// Version du contrat : 39 (021, P3) refait le mambo de `gmd_afrocuban` (kit tiré de la référence corrigée, basse à étendue et
+/// Version du contrat : 41 (021, H2) donne au profil `gmd_afrocuban` une banque de boucles d'accords par sous-style (une boucle
+/// tirée à chaque chorus sous les étiquettes d'harmonie de la variante `sous_style`) ; les autres profils gardent leurs notes (40 est
+/// réservé au train beat, P4). 39 (021, P3) refait le mambo de `gmd_afrocuban` (kit tiré de la référence corrigée, basse à étendue et
 /// accents mesurés, comping plus dense, maracas et timbale dès le niveau `medium`) ; les autres sous-styles et les autres profils gardent leurs notes. 38 (021, P2) refait la percussion latine du `son` et du `songo` de `gmd_afrocuban` (tumbao de
 /// conga, cloche, güiro, bongo, niveau de la couche latine et du kit d'après Groove2Groove et IEMP) ; les autres sous-styles
 /// et les autres profils gardent leurs notes. 37 (021) donne au profil `gmd_afrocuban` des sous-styles (son, cha-cha,
@@ -44,7 +46,7 @@ use crate::{
 /// probabilistes. S0 (26) tire la graine d'accompagnement une fois par air après la mélodie ;
 /// R1 (25) intègre P1/P2 aux profils `nt_desert`, `isaac_basement`, `isaac_burning` et
 /// `isaac_downpour`.
-pub const TUNING_VERSION: u32 = 39;
+pub const TUNING_VERSION: u32 = 41;
 
 /// Paramètres de réalisation de la mélodie du profil.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
