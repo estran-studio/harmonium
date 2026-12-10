@@ -1,11 +1,11 @@
 # Batterie du profil `gmd_country` (phase 021, N1) : GÉNÉRÉE par `specs/021-sous-styles/n1/generer.py`. Quatre origines, dites ici :
-#  - `train_beat` : GMD v1.0.0 (Google LLC, CC BY 4.0 ; Gillick, Roberts, Engel, Eck, Bamman, ICML 2019), style `country`, fichier à 114 BPM
-#    (73 mesures, un batteur) : grosse caisse sur les quatre temps, caisse claire en doubles croches (fantômes ~40, accents ~85-95 sur les
-#    contretemps), charleston au pied sur les contretemps ; seuils de probabilité par pas comme `gmd_pop` (certain ≥ 0,5, sinon `probability`) ;
+#  - `train_beat` : motifs de la banque seulement (styles Band-in-a-Box « Train Beat », voir plus bas) ; le train beat du GMD v1.0.0 (fichier à 114 BPM, un batteur)
+#    n'y est plus joué depuis P4 (grosse caisse sur les quatre temps, caisse claire à ~96 : aucune des deux dans la référence) ; ses relances restent ;
 #  - `ballad` (une part) : GMD `country`, fichier à 78 BPM (47 mesures, un autre batteur) : grosse caisse sur le 1, backbeat à la caisse claire
 #    sur 2 et 4 avec notes fantômes, charleston fermée sur les contretemps ;
 #  - `contemporary`, `two_step`, `ballad`, `train_beat` : motifs d'une mesure (grosse caisse, caisse claire ou cross-stick, charleston ou ride) mesurés
-#    dans les styles Band-in-a-Box du groupe (Groove2Groove ; poids = part des mesures du groupe ; vus dans ≥ 2 styles ; les motifs sans timekeeper ou de moins de quatre attaques sont écartés),
+#    dans les styles Band-in-a-Box du groupe (Groove2Groove ; poids = part des mesures du groupe ; vus dans ≥ 2 styles, 1 pour `train_beat` qui n'en a que deux ; les motifs sans timekeeper ou de moins de quatre attaques sont écartés ;
+#    `train_beat` : la caisse claire en croches ou doubles croches est le timekeeper, à la vélocité mesurée du motif (≈ 45, jeu aux balais séquencé), sans coup fantôme aléatoire : la banque répète la même mesure),
 #    sur trois niveaux : 0 timekeeper, 1 + grosse caisse et caisse claire, 2 + charleston ouverte à la fréquence mesurée par pas (`probability`) ;
 #  - `bluegrass` : couples grosse caisse / caisse claire mesurés (part ≥ 3 %) sur une charleston en croches, et la mesure sans coup (7 %) ; batterie légère.
 # Les vélocités des patterns de la banque sont celles des voix (`delta_velocity` 0) : la banque est séquencée (vélocités de style), non mesurable en nuances.
@@ -47,12 +47,6 @@ velocity = 76
 track = "PercussionHigh"
 
 [[voices]]
-name = "pedal"
-note = 44
-velocity = 62
-track = "PercussionHigh"
-
-[[voices]]
 name = "ride"
 note = 51
 velocity = 74
@@ -88,96 +82,7 @@ note = 47
 velocity = 92
 track = "PercussionHigh"
 
-# 0 : GMD country, fichier à 114 BPM (train beat, 73 mesures)
-[[patterns]]
-density = 0
-tag = "train_beat"
-weight = 1
-hits = [
-  { step = 0, voice = "snare", delta_velocity = -3 },
-  { step = 1, voice = "snare", delta_velocity = -19 },
-  { step = 2, voice = "snare", delta_velocity = 31 },
-  { step = 3, voice = "snare", delta_velocity = -9 },
-  { step = 4, voice = "snare", delta_velocity = -20 },
-  { step = 5, voice = "snare", delta_velocity = 31 },
-  { step = 6, voice = "snare", delta_velocity = 31 },
-  { step = 7, voice = "snare", delta_velocity = -7 },
-  { step = 8, voice = "snare", delta_velocity = -1 },
-  { step = 9, voice = "snare", delta_velocity = -7 },
-  { step = 10, voice = "snare", delta_velocity = 31 },
-  { step = 11, voice = "snare", delta_velocity = 4 },
-  { step = 12, voice = "snare", delta_velocity = -3 },
-  { step = 13, voice = "snare", delta_velocity = 31 },
-  { step = 14, voice = "snare", delta_velocity = 31 },
-  { step = 15, voice = "snare", delta_velocity = -10 },
-]
-
-# 1 : GMD country, fichier à 114 BPM (train beat, 73 mesures)
-[[patterns]]
-density = 1
-tag = "train_beat"
-weight = 1
-hits = [
-  { step = 0, voice = "kick", delta_velocity = 24 },
-  { step = 0, voice = "snare", delta_velocity = -3 },
-  { step = 1, voice = "snare", delta_velocity = -19 },
-  { step = 2, voice = "pedal" },
-  { step = 2, voice = "snare", delta_velocity = 31 },
-  { step = 3, voice = "snare", delta_velocity = -9 },
-  { step = 4, voice = "kick", delta_velocity = 5 },
-  { step = 4, voice = "snare", delta_velocity = -20 },
-  { step = 5, voice = "snare", delta_velocity = 31 },
-  { step = 6, voice = "pedal", delta_velocity = 1 },
-  { step = 6, voice = "snare", delta_velocity = 31 },
-  { step = 7, voice = "snare", delta_velocity = -7 },
-  { step = 8, voice = "kick", delta_velocity = 9 },
-  { step = 8, voice = "snare", delta_velocity = -1 },
-  { step = 9, voice = "snare", delta_velocity = -7 },
-  { step = 10, voice = "pedal", delta_velocity = -1 },
-  { step = 10, voice = "snare", delta_velocity = 31 },
-  { step = 11, voice = "snare", delta_velocity = 4 },
-  { step = 12, voice = "kick", delta_velocity = 2 },
-  { step = 12, voice = "snare", delta_velocity = -3 },
-  { step = 13, voice = "snare", delta_velocity = 31 },
-  { step = 14, voice = "pedal", delta_velocity = 1 },
-  { step = 14, voice = "snare", delta_velocity = 31 },
-  { step = 15, voice = "snare", delta_velocity = -10 },
-]
-
-# 2 : GMD country, fichier à 114 BPM (train beat, 73 mesures)
-[[patterns]]
-density = 2
-tag = "train_beat"
-weight = 1
-hits = [
-  { step = 0, voice = "kick", delta_velocity = 24 },
-  { step = 0, voice = "snare", delta_velocity = -3 },
-  { step = 1, voice = "snare", delta_velocity = -19 },
-  { step = 2, voice = "pedal" },
-  { step = 2, voice = "snare", delta_velocity = 31 },
-  { step = 3, voice = "snare", delta_velocity = -9 },
-  { step = 4, voice = "kick", delta_velocity = 5 },
-  { step = 4, voice = "snare", delta_velocity = -20 },
-  { step = 5, voice = "snare", delta_velocity = 31 },
-  { step = 6, voice = "pedal", delta_velocity = 1 },
-  { step = 6, voice = "snare", delta_velocity = 31 },
-  { step = 7, voice = "snare", delta_velocity = -7 },
-  { step = 8, voice = "kick", delta_velocity = 9 },
-  { step = 8, voice = "snare", delta_velocity = -1 },
-  { step = 9, voice = "snare", delta_velocity = -7 },
-  { step = 10, voice = "pedal", delta_velocity = -1 },
-  { step = 10, voice = "snare", delta_velocity = 31 },
-  { step = 11, voice = "snare", delta_velocity = 4 },
-  { step = 12, voice = "kick", delta_velocity = 2 },
-  { step = 12, voice = "snare", delta_velocity = -3 },
-  { step = 13, voice = "snare", delta_velocity = 31 },
-  { step = 14, voice = "kick", delta_velocity = 24, probability = 0.08 },
-  { step = 14, voice = "pedal", delta_velocity = 1 },
-  { step = 14, voice = "snare", delta_velocity = 31 },
-  { step = 15, voice = "snare", delta_velocity = -10 },
-]
-
-# 3 : GMD country, fichier à 78 BPM (backbeat lent, 47 mesures)
+# 0 : GMD country, fichier à 78 BPM (backbeat lent, 47 mesures)
 [[patterns]]
 density = 0
 tag = "ballad"
@@ -189,7 +94,7 @@ hits = [
   { step = 14, voice = "hat", delta_velocity = 4 },
 ]
 
-# 4 : GMD country, fichier à 78 BPM (backbeat lent, 47 mesures)
+# 1 : GMD country, fichier à 78 BPM (backbeat lent, 47 mesures)
 [[patterns]]
 density = 1
 tag = "ballad"
@@ -210,7 +115,7 @@ hits = [
   { step = 15, voice = "snare", delta_velocity = -12 },
 ]
 
-# 5 : GMD country, fichier à 78 BPM (backbeat lent, 47 mesures)
+# 2 : GMD country, fichier à 78 BPM (backbeat lent, 47 mesures)
 [[patterns]]
 density = 2
 tag = "ballad"
@@ -237,7 +142,7 @@ hits = [
   { step = 15, voice = "snare", delta_velocity = -12 },
 ]
 
-# 6 : contemporary:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 3 : contemporary:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "contemporary"
@@ -253,7 +158,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 7 : contemporary:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 4 : contemporary:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "contemporary"
@@ -273,7 +178,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 8 : contemporary:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 5 : contemporary:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "contemporary"
@@ -304,7 +209,7 @@ hits = [
   { step = 14, voice = "open", probability = 0.21 },
 ]
 
-# 9 : contemporary:straight : Kx.......x.x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 6 : contemporary:straight : Kx.......x.x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "contemporary"
@@ -320,7 +225,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 10 : contemporary:straight : Kx.......x.x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 7 : contemporary:straight : Kx.......x.x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "contemporary"
@@ -341,7 +246,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 11 : contemporary:straight : Kx.......x.x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 8 : contemporary:straight : Kx.......x.x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "contemporary"
@@ -369,7 +274,7 @@ hits = [
   { step = 14, voice = "open", probability = 0.21 },
 ]
 
-# 12 : contemporary:straight : Kx.......x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 9 : contemporary:straight : Kx.......x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "contemporary"
@@ -385,7 +290,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 13 : contemporary:straight : Kx.......x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 10 : contemporary:straight : Kx.......x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "contemporary"
@@ -405,7 +310,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 14 : contemporary:straight : Kx.......x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 11 : contemporary:straight : Kx.......x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "contemporary"
@@ -434,7 +339,7 @@ hits = [
   { step = 14, voice = "open", probability = 0.21 },
 ]
 
-# 15 : contemporary:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 12 : contemporary:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "contemporary"
@@ -450,7 +355,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 16 : contemporary:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 13 : contemporary:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "contemporary"
@@ -471,7 +376,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 17 : contemporary:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 14 : contemporary:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "contemporary"
@@ -499,7 +404,7 @@ hits = [
   { step = 14, voice = "open", probability = 0.21 },
 ]
 
-# 18 : contemporary:straight : Kx.......x.x...x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 15 : contemporary:straight : Kx.......x.x...x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "contemporary"
@@ -515,7 +420,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 19 : contemporary:straight : Kx.......x.x...x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 16 : contemporary:straight : Kx.......x.x...x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "contemporary"
@@ -537,7 +442,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 20 : contemporary:straight : Kx.......x.x...x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 17 : contemporary:straight : Kx.......x.x...x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "contemporary"
@@ -564,7 +469,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 21 : contemporary:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.xx|R................
+# 18 : contemporary:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.xx|R................
 [[patterns]]
 density = 0
 tag = "contemporary"
@@ -581,7 +486,7 @@ hits = [
   { step = 15, voice = "hat" },
 ]
 
-# 22 : contemporary:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.xx|R................
+# 19 : contemporary:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.xx|R................
 [[patterns]]
 density = 1
 tag = "contemporary"
@@ -602,7 +507,7 @@ hits = [
   { step = 15, voice = "hat" },
 ]
 
-# 23 : contemporary:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.xx|R................
+# 20 : contemporary:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.xx|R................
 [[patterns]]
 density = 2
 tag = "contemporary"
@@ -634,7 +539,7 @@ hits = [
   { step = 15, voice = "hat" },
 ]
 
-# 24 : contemporary:straight : Kx.......x.....x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 21 : contemporary:straight : Kx.......x.....x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "contemporary"
@@ -650,7 +555,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 25 : contemporary:straight : Kx.......x.....x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 22 : contemporary:straight : Kx.......x.....x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "contemporary"
@@ -671,7 +576,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 26 : contemporary:straight : Kx.......x.....x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 23 : contemporary:straight : Kx.......x.....x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "contemporary"
@@ -699,7 +604,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 27 : contemporary:straight : Kx......xx.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 24 : contemporary:straight : Kx......xx.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "contemporary"
@@ -715,7 +620,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 28 : contemporary:straight : Kx......xx.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 25 : contemporary:straight : Kx......xx.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "contemporary"
@@ -736,7 +641,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 29 : contemporary:straight : Kx......xx.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 26 : contemporary:straight : Kx......xx.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "contemporary"
@@ -766,7 +671,7 @@ hits = [
   { step = 14, voice = "open", probability = 0.21 },
 ]
 
-# 30 : contemporary:straight : K................|S....x.......x...|H................|Rx.x.x.x.x.x.x.x.
+# 27 : contemporary:straight : K................|S....x.......x...|H................|Rx.x.x.x.x.x.x.x.
 [[patterns]]
 density = 0
 tag = "contemporary"
@@ -782,7 +687,7 @@ hits = [
   { step = 14, voice = "ride" },
 ]
 
-# 31 : contemporary:straight : K................|S....x.......x...|H................|Rx.x.x.x.x.x.x.x.
+# 28 : contemporary:straight : K................|S....x.......x...|H................|Rx.x.x.x.x.x.x.x.
 [[patterns]]
 density = 1
 tag = "contemporary"
@@ -802,7 +707,7 @@ hits = [
   { step = 14, voice = "ride" },
 ]
 
-# 32 : contemporary:straight : K................|S....x.......x...|H................|Rx.x.x.x.x.x.x.x.
+# 29 : contemporary:straight : K................|S....x.......x...|H................|Rx.x.x.x.x.x.x.x.
 [[patterns]]
 density = 2
 tag = "contemporary"
@@ -825,7 +730,7 @@ hits = [
   { step = 14, voice = "ride" },
 ]
 
-# 33 : contemporary:straight : Kx.......x.x.....|S....x.......x...|Hx.x.x.x.x.x...x.|R................
+# 30 : contemporary:straight : Kx.......x.x.....|S....x.......x...|Hx.x.x.x.x.x...x.|R................
 [[patterns]]
 density = 0
 tag = "contemporary"
@@ -840,7 +745,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 34 : contemporary:straight : Kx.......x.x.....|S....x.......x...|Hx.x.x.x.x.x...x.|R................
+# 31 : contemporary:straight : Kx.......x.x.....|S....x.......x...|Hx.x.x.x.x.x...x.|R................
 [[patterns]]
 density = 1
 tag = "contemporary"
@@ -860,7 +765,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 35 : contemporary:straight : Kx.......x.x.....|S....x.......x...|Hx.x.x.x.x.x...x.|R................
+# 32 : contemporary:straight : Kx.......x.x.....|S....x.......x...|Hx.x.x.x.x.x...x.|R................
 [[patterns]]
 density = 2
 tag = "contemporary"
@@ -888,7 +793,7 @@ hits = [
   { step = 14, voice = "open", probability = 0.21 },
 ]
 
-# 36 : contemporary:straight : Kx.....x...x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 33 : contemporary:straight : Kx.....x...x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "contemporary"
@@ -904,7 +809,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 37 : contemporary:straight : Kx.....x...x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 34 : contemporary:straight : Kx.....x...x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "contemporary"
@@ -926,7 +831,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 38 : contemporary:straight : Kx.....x...x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 35 : contemporary:straight : Kx.....x...x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "contemporary"
@@ -954,7 +859,7 @@ hits = [
   { step = 14, voice = "open", probability = 0.21 },
 ]
 
-# 39 : contemporary:straight : Kx.....x.........|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 36 : contemporary:straight : Kx.....x.........|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "contemporary"
@@ -970,7 +875,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 40 : contemporary:straight : Kx.....x.........|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 37 : contemporary:straight : Kx.....x.........|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "contemporary"
@@ -991,7 +896,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 41 : contemporary:straight : Kx.....x.........|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 38 : contemporary:straight : Kx.....x.........|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "contemporary"
@@ -1020,7 +925,7 @@ hits = [
   { step = 14, voice = "open", probability = 0.21 },
 ]
 
-# 42 : classic:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 39 : classic:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "two_step"
@@ -1036,7 +941,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 43 : classic:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 40 : classic:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "two_step"
@@ -1058,7 +963,7 @@ hits = [
   { step = 14, voice = "snare", delta_velocity = -53, probability = 0.32 },
 ]
 
-# 44 : classic:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 41 : classic:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "two_step"
@@ -1085,7 +990,7 @@ hits = [
   { step = 14, voice = "snare", delta_velocity = -53, probability = 0.32 },
 ]
 
-# 45 : classic:straight : K................|S..x...x...x...x.|Hx.x.x.x.x.x.x.x.|R................
+# 42 : classic:straight : K................|S..x...x...x...x.|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "two_step"
@@ -1101,7 +1006,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 46 : classic:straight : K................|S..x...x...x...x.|Hx.x.x.x.x.x.x.x.|R................
+# 43 : classic:straight : K................|S..x...x...x...x.|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "two_step"
@@ -1123,7 +1028,7 @@ hits = [
   { step = 14, voice = "snare" },
 ]
 
-# 47 : classic:straight : K................|S..x...x...x...x.|Hx.x.x.x.x.x.x.x.|R................
+# 44 : classic:straight : K................|S..x...x...x...x.|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "two_step"
@@ -1152,7 +1057,7 @@ hits = [
   { step = 14, voice = "snare" },
 ]
 
-# 48 : classic:straight : Kx.......x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 45 : classic:straight : Kx.......x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "two_step"
@@ -1168,7 +1073,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 49 : classic:straight : Kx.......x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 46 : classic:straight : Kx.......x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "two_step"
@@ -1192,7 +1097,7 @@ hits = [
   { step = 14, voice = "snare", delta_velocity = -53, probability = 0.32 },
 ]
 
-# 50 : classic:straight : Kx.......x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 47 : classic:straight : Kx.......x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "two_step"
@@ -1219,7 +1124,7 @@ hits = [
   { step = 14, voice = "snare", delta_velocity = -53, probability = 0.32 },
 ]
 
-# 51 : classic:straight : K................|S..x...x...x...x.|H................|Rx.xxx.xxx.xxx.xx
+# 48 : classic:straight : K................|S..x...x...x...x.|H................|Rx.xxx.xxx.xxx.xx
 [[patterns]]
 density = 0
 tag = "two_step"
@@ -1239,7 +1144,7 @@ hits = [
   { step = 15, voice = "ride" },
 ]
 
-# 52 : classic:straight : K................|S..x...x...x...x.|H................|Rx.xxx.xxx.xxx.xx
+# 49 : classic:straight : K................|S..x...x...x...x.|H................|Rx.xxx.xxx.xxx.xx
 [[patterns]]
 density = 1
 tag = "two_step"
@@ -1265,7 +1170,7 @@ hits = [
   { step = 15, voice = "ride" },
 ]
 
-# 53 : classic:straight : K................|S..x...x...x...x.|H................|Rx.xxx.xxx.xxx.xx
+# 50 : classic:straight : K................|S..x...x...x...x.|H................|Rx.xxx.xxx.xxx.xx
 [[patterns]]
 density = 2
 tag = "two_step"
@@ -1297,7 +1202,7 @@ hits = [
   { step = 15, voice = "ride" },
 ]
 
-# 54 : classic:straight : K................|S....x.......x...|Hx...x.x.x...x.x.|R................
+# 51 : classic:straight : K................|S....x.......x...|Hx...x.x.x...x.x.|R................
 [[patterns]]
 density = 0
 tag = "two_step"
@@ -1311,7 +1216,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 55 : classic:straight : K................|S....x.......x...|Hx...x.x.x...x.x.|R................
+# 52 : classic:straight : K................|S....x.......x...|Hx...x.x.x...x.x.|R................
 [[patterns]]
 density = 1
 tag = "two_step"
@@ -1331,7 +1236,7 @@ hits = [
   { step = 14, voice = "snare", delta_velocity = -53, probability = 0.32 },
 ]
 
-# 56 : classic:straight : K................|S....x.......x...|Hx...x.x.x...x.x.|R................
+# 53 : classic:straight : K................|S....x.......x...|Hx...x.x.x...x.x.|R................
 [[patterns]]
 density = 2
 tag = "two_step"
@@ -1356,7 +1261,7 @@ hits = [
   { step = 14, voice = "snare", delta_velocity = -53, probability = 0.32 },
 ]
 
-# 57 : classic:straight : mesure sans coup
+# 54 : classic:straight : mesure sans coup
 [[patterns]]
 density = 0
 tag = "two_step"
@@ -1364,7 +1269,7 @@ weight = 22
 hits = [
 ]
 
-# 58 : classic:straight : mesure sans coup
+# 55 : classic:straight : mesure sans coup
 [[patterns]]
 density = 1
 tag = "two_step"
@@ -1372,7 +1277,7 @@ weight = 22
 hits = [
 ]
 
-# 59 : classic:straight : mesure sans coup
+# 56 : classic:straight : mesure sans coup
 [[patterns]]
 density = 2
 tag = "two_step"
@@ -1380,7 +1285,7 @@ weight = 22
 hits = [
 ]
 
-# 60 : classic:straight : K................|S....x.......x...|H..x...x...x...x.|R................
+# 57 : classic:straight : K................|S....x.......x...|H..x...x...x...x.|R................
 [[patterns]]
 density = 0
 tag = "two_step"
@@ -1392,7 +1297,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 61 : classic:straight : K................|S....x.......x...|H..x...x...x...x.|R................
+# 58 : classic:straight : K................|S....x.......x...|H..x...x...x...x.|R................
 [[patterns]]
 density = 1
 tag = "two_step"
@@ -1410,7 +1315,7 @@ hits = [
   { step = 14, voice = "snare", delta_velocity = -53, probability = 0.32 },
 ]
 
-# 62 : classic:straight : K................|S....x.......x...|H..x...x...x...x.|R................
+# 59 : classic:straight : K................|S....x.......x...|H..x...x...x...x.|R................
 [[patterns]]
 density = 2
 tag = "two_step"
@@ -1433,7 +1338,7 @@ hits = [
   { step = 14, voice = "snare", delta_velocity = -53, probability = 0.32 },
 ]
 
-# 63 : classic:straight : K................|S........x.......|Hx...x.x.x...x.x.|R................
+# 60 : classic:straight : K................|S........x.......|Hx...x.x.x...x.x.|R................
 [[patterns]]
 density = 0
 tag = "two_step"
@@ -1447,7 +1352,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 64 : classic:straight : K................|S........x.......|Hx...x.x.x...x.x.|R................
+# 61 : classic:straight : K................|S........x.......|Hx...x.x.x...x.x.|R................
 [[patterns]]
 density = 1
 tag = "two_step"
@@ -1468,7 +1373,7 @@ hits = [
   { step = 14, voice = "snare", delta_velocity = -53, probability = 0.32 },
 ]
 
-# 65 : classic:straight : K................|S........x.......|Hx...x.x.x...x.x.|R................
+# 62 : classic:straight : K................|S........x.......|Hx...x.x.x...x.x.|R................
 [[patterns]]
 density = 2
 tag = "two_step"
@@ -1495,7 +1400,7 @@ hits = [
   { step = 14, voice = "snare", delta_velocity = -53, probability = 0.32 },
 ]
 
-# 66 : classic:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 63 : classic:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "two_step"
@@ -1511,7 +1416,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 67 : classic:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 64 : classic:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "two_step"
@@ -1536,7 +1441,7 @@ hits = [
   { step = 14, voice = "snare", delta_velocity = -53, probability = 0.32 },
 ]
 
-# 68 : classic:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 65 : classic:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "two_step"
@@ -1564,7 +1469,7 @@ hits = [
   { step = 14, voice = "snare", delta_velocity = -53, probability = 0.32 },
 ]
 
-# 69 : classic:straight : K................|S..x...x...x...x.|Hx...x.xxx.x.x.xx|R................
+# 66 : classic:straight : K................|S..x...x...x...x.|Hx...x.xxx.x.x.xx|R................
 [[patterns]]
 density = 0
 tag = "two_step"
@@ -1581,7 +1486,7 @@ hits = [
   { step = 15, voice = "hat" },
 ]
 
-# 70 : classic:straight : K................|S..x...x...x...x.|Hx...x.xxx.x.x.xx|R................
+# 67 : classic:straight : K................|S..x...x...x...x.|Hx...x.xxx.x.x.xx|R................
 [[patterns]]
 density = 1
 tag = "two_step"
@@ -1604,7 +1509,7 @@ hits = [
   { step = 15, voice = "hat" },
 ]
 
-# 71 : classic:straight : K................|S..x...x...x...x.|Hx...x.xxx.x.x.xx|R................
+# 68 : classic:straight : K................|S..x...x...x...x.|Hx...x.xxx.x.x.xx|R................
 [[patterns]]
 density = 2
 tag = "two_step"
@@ -1634,7 +1539,7 @@ hits = [
   { step = 15, voice = "hat" },
 ]
 
-# 72 : classic:straight : K................|S....x.......x...|Hx.x.x.xxx.x.x.x.|R................
+# 69 : classic:straight : K................|S....x.......x...|Hx.x.x.xxx.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "two_step"
@@ -1651,7 +1556,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 73 : classic:straight : K................|S....x.......x...|Hx.x.x.xxx.x.x.x.|R................
+# 70 : classic:straight : K................|S....x.......x...|Hx.x.x.xxx.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "two_step"
@@ -1674,7 +1579,7 @@ hits = [
   { step = 14, voice = "snare", delta_velocity = -53, probability = 0.32 },
 ]
 
-# 74 : classic:straight : K................|S....x.......x...|Hx.x.x.xxx.x.x.x.|R................
+# 71 : classic:straight : K................|S....x.......x...|Hx.x.x.xxx.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "two_step"
@@ -1702,7 +1607,7 @@ hits = [
   { step = 14, voice = "snare", delta_velocity = -53, probability = 0.32 },
 ]
 
-# 75 : ballad:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 72 : ballad:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "ballad"
@@ -1718,7 +1623,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 76 : ballad:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 73 : ballad:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "ballad"
@@ -1738,7 +1643,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 77 : ballad:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 74 : ballad:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "ballad"
@@ -1762,7 +1667,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 78 : ballad:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 75 : ballad:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "ballad"
@@ -1778,7 +1683,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 79 : ballad:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 76 : ballad:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "ballad"
@@ -1799,7 +1704,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 80 : ballad:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 77 : ballad:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "ballad"
@@ -1823,7 +1728,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 81 : ballad:straight : Kx.......x.x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 78 : ballad:straight : Kx.......x.x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "ballad"
@@ -1839,7 +1744,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 82 : ballad:straight : Kx.......x.x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 79 : ballad:straight : Kx.......x.x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "ballad"
@@ -1860,7 +1765,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 83 : ballad:straight : Kx.......x.x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 80 : ballad:straight : Kx.......x.x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "ballad"
@@ -1884,7 +1789,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 84 : ballad:straight : Kx.......x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 81 : ballad:straight : Kx.......x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "ballad"
@@ -1900,7 +1805,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 85 : ballad:straight : Kx.......x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 82 : ballad:straight : Kx.......x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "ballad"
@@ -1920,7 +1825,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 86 : ballad:straight : Kx.......x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 83 : ballad:straight : Kx.......x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "ballad"
@@ -1944,7 +1849,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 87 : ballad:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.xx|R................
+# 84 : ballad:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.xx|R................
 [[patterns]]
 density = 0
 tag = "ballad"
@@ -1961,7 +1866,7 @@ hits = [
   { step = 15, voice = "hat" },
 ]
 
-# 88 : ballad:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.xx|R................
+# 85 : ballad:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.xx|R................
 [[patterns]]
 density = 1
 tag = "ballad"
@@ -1982,7 +1887,7 @@ hits = [
   { step = 15, voice = "hat" },
 ]
 
-# 89 : ballad:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.xx|R................
+# 86 : ballad:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.xx|R................
 [[patterns]]
 density = 2
 tag = "ballad"
@@ -2007,7 +1912,7 @@ hits = [
   { step = 15, voice = "hat" },
 ]
 
-# 90 : ballad:straight : Kx.......x.......|S............x...|Hx.x.x.x.x.x.x.x.|R................
+# 87 : ballad:straight : Kx.......x.......|S............x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "ballad"
@@ -2023,7 +1928,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 91 : ballad:straight : Kx.......x.......|S............x...|Hx.x.x.x.x.x.x.x.|R................
+# 88 : ballad:straight : Kx.......x.......|S............x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "ballad"
@@ -2044,7 +1949,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 92 : ballad:straight : Kx.......x.......|S............x...|Hx.x.x.x.x.x.x.x.|R................
+# 89 : ballad:straight : Kx.......x.......|S............x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "ballad"
@@ -2069,7 +1974,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 93 : ballad:straight : K................|S................|Hx.x.x.x.x.x.x.x.|R................
+# 90 : ballad:straight : K................|S................|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "ballad"
@@ -2085,7 +1990,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 94 : ballad:straight : K................|S................|Hx.x.x.x.x.x.x.x.|R................
+# 91 : ballad:straight : K................|S................|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "ballad"
@@ -2107,7 +2012,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 95 : ballad:straight : K................|S................|Hx.x.x.x.x.x.x.x.|R................
+# 92 : ballad:straight : K................|S................|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "ballad"
@@ -2133,7 +2038,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 96 : ballad:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x...x.|R................
+# 93 : ballad:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x...x.|R................
 [[patterns]]
 density = 0
 tag = "ballad"
@@ -2148,7 +2053,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 97 : ballad:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x...x.|R................
+# 94 : ballad:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x...x.|R................
 [[patterns]]
 density = 1
 tag = "ballad"
@@ -2168,7 +2073,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 98 : ballad:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x...x.|R................
+# 95 : ballad:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x...x.|R................
 [[patterns]]
 density = 2
 tag = "ballad"
@@ -2191,7 +2096,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 99 : ballad:straight : Kx......xx.x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 96 : ballad:straight : Kx......xx.x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "ballad"
@@ -2207,7 +2112,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 100 : ballad:straight : Kx......xx.x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 97 : ballad:straight : Kx......xx.x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "ballad"
@@ -2229,7 +2134,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 101 : ballad:straight : Kx......xx.x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 98 : ballad:straight : Kx......xx.x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "ballad"
@@ -2254,7 +2159,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 102 : ballad:straight : K................|S....x.......x...|H..x.x.x.x.x.x.x.|R................
+# 99 : ballad:straight : K................|S....x.......x...|H..x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "ballad"
@@ -2269,7 +2174,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 103 : ballad:straight : K................|S....x.......x...|H..x.x.x.x.x.x.x.|R................
+# 100 : ballad:straight : K................|S....x.......x...|H..x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "ballad"
@@ -2288,7 +2193,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 104 : ballad:straight : K................|S....x.......x...|H..x.x.x.x.x.x.x.|R................
+# 101 : ballad:straight : K................|S....x.......x...|H..x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "ballad"
@@ -2311,7 +2216,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 105 : bluegrass:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 102 : bluegrass:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "bluegrass"
@@ -2327,7 +2232,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 106 : bluegrass:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 103 : bluegrass:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "bluegrass"
@@ -2348,7 +2253,7 @@ hits = [
   { step = 14, voice = "snare", delta_velocity = -53, probability = 0.28 },
 ]
 
-# 107 : bluegrass:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 104 : bluegrass:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "bluegrass"
@@ -2384,7 +2289,7 @@ hits = [
   { step = 15, voice = "snare", delta_velocity = -53, probability = 0.14 },
 ]
 
-# 108 : bluegrass:straight : K................|S..x...x...x...x.|Hx.x.x.x.x.x.x.x.|R................
+# 105 : bluegrass:straight : K................|S..x...x...x...x.|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "bluegrass"
@@ -2400,7 +2305,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 109 : bluegrass:straight : K................|S..x...x...x...x.|Hx.x.x.x.x.x.x.x.|R................
+# 106 : bluegrass:straight : K................|S..x...x...x...x.|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "bluegrass"
@@ -2423,7 +2328,7 @@ hits = [
   { step = 14, voice = "snare" },
 ]
 
-# 110 : bluegrass:straight : K................|S..x...x...x...x.|Hx.x.x.x.x.x.x.x.|R................
+# 107 : bluegrass:straight : K................|S..x...x...x...x.|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "bluegrass"
@@ -2460,7 +2365,7 @@ hits = [
   { step = 15, voice = "snare", delta_velocity = -53, probability = 0.14 },
 ]
 
-# 111 : bluegrass:straight : mesure sans coup
+# 108 : bluegrass:straight : mesure sans coup
 [[patterns]]
 density = 0
 tag = "bluegrass"
@@ -2468,7 +2373,7 @@ weight = 72
 hits = [
 ]
 
-# 112 : bluegrass:straight : mesure sans coup
+# 109 : bluegrass:straight : mesure sans coup
 [[patterns]]
 density = 1
 tag = "bluegrass"
@@ -2476,7 +2381,7 @@ weight = 72
 hits = [
 ]
 
-# 113 : bluegrass:straight : mesure sans coup
+# 110 : bluegrass:straight : mesure sans coup
 [[patterns]]
 density = 2
 tag = "bluegrass"
@@ -2484,7 +2389,7 @@ weight = 72
 hits = [
 ]
 
-# 114 : bluegrass:straight : K................|S.xxx.xxx.xxx.xxx|Hx.x.x.x.x.x.x.x.|R................
+# 111 : bluegrass:straight : K................|S.xxx.xxx.xxx.xxx|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "bluegrass"
@@ -2500,7 +2405,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 115 : bluegrass:straight : K................|S.xxx.xxx.xxx.xxx|Hx.x.x.x.x.x.x.x.|R................
+# 112 : bluegrass:straight : K................|S.xxx.xxx.xxx.xxx|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "bluegrass"
@@ -2531,7 +2436,7 @@ hits = [
   { step = 15, voice = "snare" },
 ]
 
-# 116 : bluegrass:straight : K................|S.xxx.xxx.xxx.xxx|Hx.x.x.x.x.x.x.x.|R................
+# 113 : bluegrass:straight : K................|S.xxx.xxx.xxx.xxx|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "bluegrass"
@@ -2572,7 +2477,7 @@ hits = [
   { step = 15, voice = "snare" },
 ]
 
-# 117 : bluegrass:straight : Kx.....x.x.......|S............x...|Hx.x.x.x.x.x.x.x.|R................
+# 114 : bluegrass:straight : Kx.....x.x.......|S............x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "bluegrass"
@@ -2588,7 +2493,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 118 : bluegrass:straight : Kx.....x.x.......|S............x...|Hx.x.x.x.x.x.x.x.|R................
+# 115 : bluegrass:straight : Kx.....x.x.......|S............x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "bluegrass"
@@ -2611,7 +2516,7 @@ hits = [
   { step = 14, voice = "snare", delta_velocity = -53, probability = 0.28 },
 ]
 
-# 119 : bluegrass:straight : Kx.....x.x.......|S............x...|Hx.x.x.x.x.x.x.x.|R................
+# 116 : bluegrass:straight : Kx.....x.x.......|S............x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "bluegrass"
@@ -2647,7 +2552,7 @@ hits = [
   { step = 15, voice = "snare", delta_velocity = -53, probability = 0.14 },
 ]
 
-# 120 : bluegrass:straight : K................|Sx...............|Hx.x.x.x.x.x.x.x.|R................
+# 117 : bluegrass:straight : K................|Sx...............|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "bluegrass"
@@ -2663,7 +2568,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 121 : bluegrass:straight : K................|Sx...............|Hx.x.x.x.x.x.x.x.|R................
+# 118 : bluegrass:straight : K................|Sx...............|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "bluegrass"
@@ -2685,7 +2590,7 @@ hits = [
   { step = 14, voice = "snare", delta_velocity = -53, probability = 0.28 },
 ]
 
-# 122 : bluegrass:straight : K................|Sx...............|Hx.x.x.x.x.x.x.x.|R................
+# 119 : bluegrass:straight : K................|Sx...............|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "bluegrass"
@@ -2723,7 +2628,7 @@ hits = [
   { step = 15, voice = "snare", delta_velocity = -53, probability = 0.14 },
 ]
 
-# 123 : bluegrass:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 120 : bluegrass:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "bluegrass"
@@ -2739,7 +2644,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 124 : bluegrass:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 121 : bluegrass:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "bluegrass"
@@ -2762,7 +2667,7 @@ hits = [
   { step = 14, voice = "snare", delta_velocity = -53, probability = 0.28 },
 ]
 
-# 125 : bluegrass:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 122 : bluegrass:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "bluegrass"
@@ -2796,690 +2701,1087 @@ hits = [
   { step = 14, voice = "open", probability = 0.08 },
   { step = 14, voice = "snare", delta_velocity = -53, probability = 0.28 },
   { step = 15, voice = "snare", delta_velocity = -53, probability = 0.14 },
+]
+
+# 123 : train_beat:straight : K................|Sx.x.x.x.x.x.x.x.|Hx.......x.......|R................
+[[patterns]]
+density = 0
+tag = "train_beat"
+weight = 442
+hits = [
+  { step = 0, voice = "snare", delta_velocity = -51 },
+  { step = 2, voice = "snare", delta_velocity = -51 },
+  { step = 4, voice = "snare", delta_velocity = -51 },
+  { step = 6, voice = "snare", delta_velocity = -51 },
+  { step = 8, voice = "snare", delta_velocity = -51 },
+  { step = 10, voice = "snare", delta_velocity = -51 },
+  { step = 12, voice = "snare", delta_velocity = -51 },
+  { step = 14, voice = "snare", delta_velocity = -51 },
+]
+
+# 124 : train_beat:straight : K................|Sx.x.x.x.x.x.x.x.|Hx.......x.......|R................
+[[patterns]]
+density = 1
+tag = "train_beat"
+weight = 442
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "snare", delta_velocity = -51 },
+  { step = 2, voice = "snare", delta_velocity = -51 },
+  { step = 4, voice = "snare", delta_velocity = -51 },
+  { step = 6, voice = "snare", delta_velocity = -51 },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "snare", delta_velocity = -51 },
+  { step = 10, voice = "snare", delta_velocity = -51 },
+  { step = 12, voice = "snare", delta_velocity = -51 },
+  { step = 14, voice = "snare", delta_velocity = -51 },
+]
+
+# 125 : train_beat:straight : K................|Sx.x.x.x.x.x.x.x.|Hx.......x.......|R................
+[[patterns]]
+density = 2
+tag = "train_beat"
+weight = 442
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "snare", delta_velocity = -51 },
+  { step = 2, voice = "snare", delta_velocity = -51 },
+  { step = 4, voice = "snare", delta_velocity = -51 },
+  { step = 6, voice = "snare", delta_velocity = -51 },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "snare", delta_velocity = -51 },
+  { step = 10, voice = "snare", delta_velocity = -51 },
+  { step = 12, voice = "snare", delta_velocity = -51 },
+  { step = 14, voice = "snare", delta_velocity = -51 },
+]
+
+# 126 : train_beat:straight : K................|Sxxxxxxx...xxxxxx|H................|R................
+[[patterns]]
+density = 0
+tag = "train_beat"
+weight = 146
+hits = [
+  { step = 0, voice = "snare", delta_velocity = -57 },
+  { step = 1, voice = "snare", delta_velocity = -57 },
+  { step = 2, voice = "snare", delta_velocity = -57 },
+  { step = 3, voice = "snare", delta_velocity = -57 },
+  { step = 4, voice = "snare", delta_velocity = -57 },
+  { step = 5, voice = "snare", delta_velocity = -57 },
+  { step = 6, voice = "snare", delta_velocity = -57 },
+  { step = 10, voice = "snare", delta_velocity = -57 },
+  { step = 11, voice = "snare", delta_velocity = -57 },
+  { step = 12, voice = "snare", delta_velocity = -57 },
+  { step = 13, voice = "snare", delta_velocity = -57 },
+  { step = 14, voice = "snare", delta_velocity = -57 },
+  { step = 15, voice = "snare", delta_velocity = -57 },
+]
+
+# 127 : train_beat:straight : K................|Sxxxxxxx...xxxxxx|H................|R................
+[[patterns]]
+density = 1
+tag = "train_beat"
+weight = 146
+hits = [
+  { step = 0, voice = "snare", delta_velocity = -57 },
+  { step = 1, voice = "snare", delta_velocity = -57 },
+  { step = 2, voice = "snare", delta_velocity = -57 },
+  { step = 3, voice = "snare", delta_velocity = -57 },
+  { step = 4, voice = "snare", delta_velocity = -57 },
+  { step = 5, voice = "snare", delta_velocity = -57 },
+  { step = 6, voice = "snare", delta_velocity = -57 },
+  { step = 10, voice = "snare", delta_velocity = -57 },
+  { step = 11, voice = "snare", delta_velocity = -57 },
+  { step = 12, voice = "snare", delta_velocity = -57 },
+  { step = 13, voice = "snare", delta_velocity = -57 },
+  { step = 14, voice = "snare", delta_velocity = -57 },
+  { step = 15, voice = "snare", delta_velocity = -57 },
+]
+
+# 128 : train_beat:straight : K................|Sxxxxxxx...xxxxxx|H................|R................
+[[patterns]]
+density = 2
+tag = "train_beat"
+weight = 146
+hits = [
+  { step = 0, voice = "snare", delta_velocity = -57 },
+  { step = 1, voice = "snare", delta_velocity = -57 },
+  { step = 2, voice = "snare", delta_velocity = -57 },
+  { step = 3, voice = "snare", delta_velocity = -57 },
+  { step = 4, voice = "snare", delta_velocity = -57 },
+  { step = 5, voice = "snare", delta_velocity = -57 },
+  { step = 6, voice = "snare", delta_velocity = -57 },
+  { step = 10, voice = "snare", delta_velocity = -57 },
+  { step = 11, voice = "snare", delta_velocity = -57 },
+  { step = 12, voice = "snare", delta_velocity = -57 },
+  { step = 13, voice = "snare", delta_velocity = -57 },
+  { step = 14, voice = "snare", delta_velocity = -57 },
+  { step = 15, voice = "snare", delta_velocity = -57 },
+]
+
+# 129 : train_beat:straight : K................|Sx.xx..x...xxxxxx|H................|R................
+[[patterns]]
+density = 0
+tag = "train_beat"
+weight = 82
+hits = [
+  { step = 0, voice = "snare", delta_velocity = -45 },
+  { step = 2, voice = "snare", delta_velocity = -45 },
+  { step = 3, voice = "snare", delta_velocity = -45 },
+  { step = 6, voice = "snare", delta_velocity = -45 },
+  { step = 10, voice = "snare", delta_velocity = -45 },
+  { step = 11, voice = "snare", delta_velocity = -45 },
+  { step = 12, voice = "snare", delta_velocity = -45 },
+  { step = 13, voice = "snare", delta_velocity = -45 },
+  { step = 14, voice = "snare", delta_velocity = -45 },
+  { step = 15, voice = "snare", delta_velocity = -45 },
+]
+
+# 130 : train_beat:straight : K................|Sx.xx..x...xxxxxx|H................|R................
+[[patterns]]
+density = 1
+tag = "train_beat"
+weight = 82
+hits = [
+  { step = 0, voice = "snare", delta_velocity = -45 },
+  { step = 2, voice = "snare", delta_velocity = -45 },
+  { step = 3, voice = "snare", delta_velocity = -45 },
+  { step = 6, voice = "snare", delta_velocity = -45 },
+  { step = 10, voice = "snare", delta_velocity = -45 },
+  { step = 11, voice = "snare", delta_velocity = -45 },
+  { step = 12, voice = "snare", delta_velocity = -45 },
+  { step = 13, voice = "snare", delta_velocity = -45 },
+  { step = 14, voice = "snare", delta_velocity = -45 },
+  { step = 15, voice = "snare", delta_velocity = -45 },
+]
+
+# 131 : train_beat:straight : K................|Sx.xx..x...xxxxxx|H................|R................
+[[patterns]]
+density = 2
+tag = "train_beat"
+weight = 82
+hits = [
+  { step = 0, voice = "snare", delta_velocity = -45 },
+  { step = 2, voice = "snare", delta_velocity = -45 },
+  { step = 3, voice = "snare", delta_velocity = -45 },
+  { step = 6, voice = "snare", delta_velocity = -45 },
+  { step = 10, voice = "snare", delta_velocity = -45 },
+  { step = 11, voice = "snare", delta_velocity = -45 },
+  { step = 12, voice = "snare", delta_velocity = -45 },
+  { step = 13, voice = "snare", delta_velocity = -45 },
+  { step = 14, voice = "snare", delta_velocity = -45 },
+  { step = 15, voice = "snare", delta_velocity = -45 },
+]
+
+# 132 : train_beat:straight : K................|S.xxxxxx..xx..xxx|H................|R................
+[[patterns]]
+density = 0
+tag = "train_beat"
+weight = 79
+hits = [
+  { step = 1, voice = "snare", delta_velocity = -50 },
+  { step = 2, voice = "snare", delta_velocity = -50 },
+  { step = 3, voice = "snare", delta_velocity = -50 },
+  { step = 4, voice = "snare", delta_velocity = -50 },
+  { step = 5, voice = "snare", delta_velocity = -50 },
+  { step = 6, voice = "snare", delta_velocity = -50 },
+  { step = 9, voice = "snare", delta_velocity = -50 },
+  { step = 10, voice = "snare", delta_velocity = -50 },
+  { step = 13, voice = "snare", delta_velocity = -50 },
+  { step = 14, voice = "snare", delta_velocity = -50 },
+  { step = 15, voice = "snare", delta_velocity = -50 },
+]
+
+# 133 : train_beat:straight : K................|S.xxxxxx..xx..xxx|H................|R................
+[[patterns]]
+density = 1
+tag = "train_beat"
+weight = 79
+hits = [
+  { step = 1, voice = "snare", delta_velocity = -50 },
+  { step = 2, voice = "snare", delta_velocity = -50 },
+  { step = 3, voice = "snare", delta_velocity = -50 },
+  { step = 4, voice = "snare", delta_velocity = -50 },
+  { step = 5, voice = "snare", delta_velocity = -50 },
+  { step = 6, voice = "snare", delta_velocity = -50 },
+  { step = 9, voice = "snare", delta_velocity = -50 },
+  { step = 10, voice = "snare", delta_velocity = -50 },
+  { step = 13, voice = "snare", delta_velocity = -50 },
+  { step = 14, voice = "snare", delta_velocity = -50 },
+  { step = 15, voice = "snare", delta_velocity = -50 },
+]
+
+# 134 : train_beat:straight : K................|S.xxxxxx..xx..xxx|H................|R................
+[[patterns]]
+density = 2
+tag = "train_beat"
+weight = 79
+hits = [
+  { step = 1, voice = "snare", delta_velocity = -50 },
+  { step = 2, voice = "snare", delta_velocity = -50 },
+  { step = 3, voice = "snare", delta_velocity = -50 },
+  { step = 4, voice = "snare", delta_velocity = -50 },
+  { step = 5, voice = "snare", delta_velocity = -50 },
+  { step = 6, voice = "snare", delta_velocity = -50 },
+  { step = 9, voice = "snare", delta_velocity = -50 },
+  { step = 10, voice = "snare", delta_velocity = -50 },
+  { step = 13, voice = "snare", delta_velocity = -50 },
+  { step = 14, voice = "snare", delta_velocity = -50 },
+  { step = 15, voice = "snare", delta_velocity = -50 },
+]
+
+# 135 : train_beat:straight : K................|S..x.x.x...x.xxxx|H................|R................
+[[patterns]]
+density = 0
+tag = "train_beat"
+weight = 79
+hits = [
+  { step = 2, voice = "snare", delta_velocity = -38 },
+  { step = 4, voice = "snare", delta_velocity = -38 },
+  { step = 6, voice = "snare", delta_velocity = -38 },
+  { step = 10, voice = "snare", delta_velocity = -38 },
+  { step = 12, voice = "snare", delta_velocity = -38 },
+  { step = 13, voice = "snare", delta_velocity = -38 },
+  { step = 14, voice = "snare", delta_velocity = -38 },
+  { step = 15, voice = "snare", delta_velocity = -38 },
+]
+
+# 136 : train_beat:straight : K................|S..x.x.x...x.xxxx|H................|R................
+[[patterns]]
+density = 1
+tag = "train_beat"
+weight = 79
+hits = [
+  { step = 2, voice = "snare", delta_velocity = -38 },
+  { step = 4, voice = "snare", delta_velocity = -38 },
+  { step = 6, voice = "snare", delta_velocity = -38 },
+  { step = 10, voice = "snare", delta_velocity = -38 },
+  { step = 12, voice = "snare", delta_velocity = -38 },
+  { step = 13, voice = "snare", delta_velocity = -38 },
+  { step = 14, voice = "snare", delta_velocity = -38 },
+  { step = 15, voice = "snare", delta_velocity = -38 },
+]
+
+# 137 : train_beat:straight : K................|S..x.x.x...x.xxxx|H................|R................
+[[patterns]]
+density = 2
+tag = "train_beat"
+weight = 79
+hits = [
+  { step = 2, voice = "snare", delta_velocity = -38 },
+  { step = 4, voice = "snare", delta_velocity = -38 },
+  { step = 6, voice = "snare", delta_velocity = -38 },
+  { step = 10, voice = "snare", delta_velocity = -38 },
+  { step = 12, voice = "snare", delta_velocity = -38 },
+  { step = 13, voice = "snare", delta_velocity = -38 },
+  { step = 14, voice = "snare", delta_velocity = -38 },
+  { step = 15, voice = "snare", delta_velocity = -38 },
+]
+
+# 138 : train_beat:straight : K................|Sx.xxxxxx.xx.xxxx|H................|R................
+[[patterns]]
+density = 0
+tag = "train_beat"
+weight = 76
+hits = [
+  { step = 0, voice = "snare", delta_velocity = -58 },
+  { step = 2, voice = "snare", delta_velocity = -58 },
+  { step = 3, voice = "snare", delta_velocity = -58 },
+  { step = 4, voice = "snare", delta_velocity = -58 },
+  { step = 5, voice = "snare", delta_velocity = -58 },
+  { step = 6, voice = "snare", delta_velocity = -58 },
+  { step = 7, voice = "snare", delta_velocity = -58 },
+  { step = 9, voice = "snare", delta_velocity = -58 },
+  { step = 10, voice = "snare", delta_velocity = -58 },
+  { step = 12, voice = "snare", delta_velocity = -58 },
+  { step = 13, voice = "snare", delta_velocity = -58 },
+  { step = 14, voice = "snare", delta_velocity = -58 },
+  { step = 15, voice = "snare", delta_velocity = -58 },
+]
+
+# 139 : train_beat:straight : K................|Sx.xxxxxx.xx.xxxx|H................|R................
+[[patterns]]
+density = 1
+tag = "train_beat"
+weight = 76
+hits = [
+  { step = 0, voice = "snare", delta_velocity = -58 },
+  { step = 2, voice = "snare", delta_velocity = -58 },
+  { step = 3, voice = "snare", delta_velocity = -58 },
+  { step = 4, voice = "snare", delta_velocity = -58 },
+  { step = 5, voice = "snare", delta_velocity = -58 },
+  { step = 6, voice = "snare", delta_velocity = -58 },
+  { step = 7, voice = "snare", delta_velocity = -58 },
+  { step = 9, voice = "snare", delta_velocity = -58 },
+  { step = 10, voice = "snare", delta_velocity = -58 },
+  { step = 12, voice = "snare", delta_velocity = -58 },
+  { step = 13, voice = "snare", delta_velocity = -58 },
+  { step = 14, voice = "snare", delta_velocity = -58 },
+  { step = 15, voice = "snare", delta_velocity = -58 },
+]
+
+# 140 : train_beat:straight : K................|Sx.xxxxxx.xx.xxxx|H................|R................
+[[patterns]]
+density = 2
+tag = "train_beat"
+weight = 76
+hits = [
+  { step = 0, voice = "snare", delta_velocity = -58 },
+  { step = 2, voice = "snare", delta_velocity = -58 },
+  { step = 3, voice = "snare", delta_velocity = -58 },
+  { step = 4, voice = "snare", delta_velocity = -58 },
+  { step = 5, voice = "snare", delta_velocity = -58 },
+  { step = 6, voice = "snare", delta_velocity = -58 },
+  { step = 7, voice = "snare", delta_velocity = -58 },
+  { step = 9, voice = "snare", delta_velocity = -58 },
+  { step = 10, voice = "snare", delta_velocity = -58 },
+  { step = 12, voice = "snare", delta_velocity = -58 },
+  { step = 13, voice = "snare", delta_velocity = -58 },
+  { step = 14, voice = "snare", delta_velocity = -58 },
+  { step = 15, voice = "snare", delta_velocity = -58 },
+]
+
+# 141 : train_beat:straight : K................|Sx.x.x.x.x.x.x.x.|Hx.......x.......|R..............x.
+[[patterns]]
+density = 0
+tag = "train_beat"
+weight = 10
+hits = [
+  { step = 0, voice = "snare", delta_velocity = -51 },
+  { step = 2, voice = "snare", delta_velocity = -51 },
+  { step = 4, voice = "snare", delta_velocity = -51 },
+  { step = 6, voice = "snare", delta_velocity = -51 },
+  { step = 8, voice = "snare", delta_velocity = -51 },
+  { step = 10, voice = "snare", delta_velocity = -51 },
+  { step = 12, voice = "snare", delta_velocity = -51 },
+  { step = 14, voice = "snare", delta_velocity = -51 },
+]
+
+# 142 : train_beat:straight : K................|Sx.x.x.x.x.x.x.x.|Hx.......x.......|R..............x.
+[[patterns]]
+density = 1
+tag = "train_beat"
+weight = 10
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "snare", delta_velocity = -51 },
+  { step = 2, voice = "snare", delta_velocity = -51 },
+  { step = 4, voice = "snare", delta_velocity = -51 },
+  { step = 6, voice = "snare", delta_velocity = -51 },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "snare", delta_velocity = -51 },
+  { step = 10, voice = "snare", delta_velocity = -51 },
+  { step = 12, voice = "snare", delta_velocity = -51 },
+  { step = 14, voice = "ride", delta_velocity = 22 },
+  { step = 14, voice = "snare", delta_velocity = -51 },
+]
+
+# 143 : train_beat:straight : K................|Sx.x.x.x.x.x.x.x.|Hx.......x.......|R..............x.
+[[patterns]]
+density = 2
+tag = "train_beat"
+weight = 10
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "snare", delta_velocity = -51 },
+  { step = 2, voice = "snare", delta_velocity = -51 },
+  { step = 4, voice = "snare", delta_velocity = -51 },
+  { step = 6, voice = "snare", delta_velocity = -51 },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "snare", delta_velocity = -51 },
+  { step = 10, voice = "snare", delta_velocity = -51 },
+  { step = 12, voice = "snare", delta_velocity = -51 },
+  { step = 14, voice = "ride", delta_velocity = 22 },
+  { step = 14, voice = "snare", delta_velocity = -51 },
 ]
 
 [[phrases]]
 density = 0
 tag = "contemporary"
 weight = 196
+patterns = [3, 3, 3, 3]
+
+[[phrases]]
+density = 0
+tag = "contemporary"
+weight = 85
 patterns = [6, 6, 6, 6]
 
 [[phrases]]
 density = 0
 tag = "contemporary"
-weight = 85
+weight = 63
 patterns = [9, 9, 9, 9]
 
 [[phrases]]
 density = 0
 tag = "contemporary"
-weight = 63
+weight = 30
 patterns = [12, 12, 12, 12]
 
 [[phrases]]
 density = 0
 tag = "contemporary"
-weight = 30
+weight = 23
 patterns = [15, 15, 15, 15]
 
 [[phrases]]
 density = 0
 tag = "contemporary"
-weight = 23
+weight = 21
 patterns = [18, 18, 18, 18]
 
 [[phrases]]
 density = 0
 tag = "contemporary"
-weight = 21
+weight = 20
 patterns = [21, 21, 21, 21]
 
 [[phrases]]
 density = 0
 tag = "contemporary"
-weight = 20
+weight = 16
 patterns = [24, 24, 24, 24]
 
 [[phrases]]
 density = 0
 tag = "contemporary"
-weight = 16
+weight = 14
 patterns = [27, 27, 27, 27]
 
 [[phrases]]
 density = 0
 tag = "contemporary"
-weight = 14
+weight = 12
 patterns = [30, 30, 30, 30]
 
 [[phrases]]
 density = 0
 tag = "contemporary"
-weight = 12
+weight = 11
 patterns = [33, 33, 33, 33]
 
 [[phrases]]
 density = 0
 tag = "contemporary"
-weight = 11
+weight = 10
 patterns = [36, 36, 36, 36]
 
 [[phrases]]
 density = 0
 tag = "contemporary"
-weight = 10
-patterns = [39, 39, 39, 39]
-
-[[phrases]]
-density = 0
-tag = "contemporary"
 weight = 85
-patterns = [6, 6, 9, 6]
+patterns = [3, 3, 6, 3]
 
 [[phrases]]
 density = 1
 tag = "contemporary"
 weight = 196
+patterns = [4, 4, 4, 4]
+
+[[phrases]]
+density = 1
+tag = "contemporary"
+weight = 85
 patterns = [7, 7, 7, 7]
 
 [[phrases]]
 density = 1
 tag = "contemporary"
-weight = 85
+weight = 63
 patterns = [10, 10, 10, 10]
 
 [[phrases]]
 density = 1
 tag = "contemporary"
-weight = 63
+weight = 30
 patterns = [13, 13, 13, 13]
 
 [[phrases]]
 density = 1
 tag = "contemporary"
-weight = 30
+weight = 23
 patterns = [16, 16, 16, 16]
 
 [[phrases]]
 density = 1
 tag = "contemporary"
-weight = 23
+weight = 21
 patterns = [19, 19, 19, 19]
 
 [[phrases]]
 density = 1
 tag = "contemporary"
-weight = 21
+weight = 20
 patterns = [22, 22, 22, 22]
 
 [[phrases]]
 density = 1
 tag = "contemporary"
-weight = 20
+weight = 16
 patterns = [25, 25, 25, 25]
 
 [[phrases]]
 density = 1
 tag = "contemporary"
-weight = 16
+weight = 14
 patterns = [28, 28, 28, 28]
 
 [[phrases]]
 density = 1
 tag = "contemporary"
-weight = 14
+weight = 12
 patterns = [31, 31, 31, 31]
 
 [[phrases]]
 density = 1
 tag = "contemporary"
-weight = 12
+weight = 11
 patterns = [34, 34, 34, 34]
 
 [[phrases]]
 density = 1
 tag = "contemporary"
-weight = 11
+weight = 10
 patterns = [37, 37, 37, 37]
 
 [[phrases]]
 density = 1
 tag = "contemporary"
-weight = 10
-patterns = [40, 40, 40, 40]
-
-[[phrases]]
-density = 1
-tag = "contemporary"
 weight = 85
-patterns = [7, 7, 10, 7]
+patterns = [4, 4, 7, 4]
 
 [[phrases]]
 density = 2
 tag = "contemporary"
 weight = 196
+patterns = [5, 5, 5, 5]
+
+[[phrases]]
+density = 2
+tag = "contemporary"
+weight = 85
 patterns = [8, 8, 8, 8]
 
 [[phrases]]
 density = 2
 tag = "contemporary"
-weight = 85
+weight = 63
 patterns = [11, 11, 11, 11]
 
 [[phrases]]
 density = 2
 tag = "contemporary"
-weight = 63
+weight = 30
 patterns = [14, 14, 14, 14]
 
 [[phrases]]
 density = 2
 tag = "contemporary"
-weight = 30
+weight = 23
 patterns = [17, 17, 17, 17]
 
 [[phrases]]
 density = 2
 tag = "contemporary"
-weight = 23
+weight = 21
 patterns = [20, 20, 20, 20]
 
 [[phrases]]
 density = 2
 tag = "contemporary"
-weight = 21
+weight = 20
 patterns = [23, 23, 23, 23]
 
 [[phrases]]
 density = 2
 tag = "contemporary"
-weight = 20
+weight = 16
 patterns = [26, 26, 26, 26]
 
 [[phrases]]
 density = 2
 tag = "contemporary"
-weight = 16
+weight = 14
 patterns = [29, 29, 29, 29]
 
 [[phrases]]
 density = 2
 tag = "contemporary"
-weight = 14
+weight = 12
 patterns = [32, 32, 32, 32]
 
 [[phrases]]
 density = 2
 tag = "contemporary"
-weight = 12
+weight = 11
 patterns = [35, 35, 35, 35]
 
 [[phrases]]
 density = 2
 tag = "contemporary"
-weight = 11
+weight = 10
 patterns = [38, 38, 38, 38]
 
 [[phrases]]
 density = 2
 tag = "contemporary"
-weight = 10
-patterns = [41, 41, 41, 41]
-
-[[phrases]]
-density = 2
-tag = "contemporary"
 weight = 85
-patterns = [8, 8, 11, 8]
+patterns = [5, 5, 8, 5]
 
 [[phrases]]
 density = 0
 tag = "two_step"
 weight = 159
+patterns = [39, 39, 39, 39]
+
+[[phrases]]
+density = 0
+tag = "two_step"
+weight = 39
 patterns = [42, 42, 42, 42]
 
 [[phrases]]
 density = 0
 tag = "two_step"
-weight = 39
+weight = 25
 patterns = [45, 45, 45, 45]
 
 [[phrases]]
 density = 0
 tag = "two_step"
-weight = 25
+weight = 24
 patterns = [48, 48, 48, 48]
 
 [[phrases]]
 density = 0
 tag = "two_step"
-weight = 24
+weight = 23
 patterns = [51, 51, 51, 51]
 
 [[phrases]]
 density = 0
 tag = "two_step"
-weight = 23
+weight = 22
 patterns = [54, 54, 54, 54]
 
 [[phrases]]
 density = 0
 tag = "two_step"
-weight = 22
+weight = 20
 patterns = [57, 57, 57, 57]
 
 [[phrases]]
 density = 0
 tag = "two_step"
-weight = 20
+weight = 19
 patterns = [60, 60, 60, 60]
 
 [[phrases]]
 density = 0
 tag = "two_step"
-weight = 19
+weight = 16
 patterns = [63, 63, 63, 63]
 
 [[phrases]]
 density = 0
 tag = "two_step"
-weight = 16
+weight = 13
 patterns = [66, 66, 66, 66]
 
 [[phrases]]
 density = 0
 tag = "two_step"
-weight = 13
+weight = 9
 patterns = [69, 69, 69, 69]
 
 [[phrases]]
 density = 0
 tag = "two_step"
-weight = 9
-patterns = [72, 72, 72, 72]
-
-[[phrases]]
-density = 0
-tag = "two_step"
 weight = 39
-patterns = [42, 42, 45, 42]
+patterns = [39, 39, 42, 39]
 
 [[phrases]]
 density = 1
 tag = "two_step"
 weight = 159
+patterns = [40, 40, 40, 40]
+
+[[phrases]]
+density = 1
+tag = "two_step"
+weight = 39
 patterns = [43, 43, 43, 43]
 
 [[phrases]]
 density = 1
 tag = "two_step"
-weight = 39
+weight = 25
 patterns = [46, 46, 46, 46]
 
 [[phrases]]
 density = 1
 tag = "two_step"
-weight = 25
+weight = 24
 patterns = [49, 49, 49, 49]
 
 [[phrases]]
 density = 1
 tag = "two_step"
-weight = 24
+weight = 23
 patterns = [52, 52, 52, 52]
 
 [[phrases]]
 density = 1
 tag = "two_step"
-weight = 23
+weight = 22
 patterns = [55, 55, 55, 55]
 
 [[phrases]]
 density = 1
 tag = "two_step"
-weight = 22
+weight = 20
 patterns = [58, 58, 58, 58]
 
 [[phrases]]
 density = 1
 tag = "two_step"
-weight = 20
+weight = 19
 patterns = [61, 61, 61, 61]
 
 [[phrases]]
 density = 1
 tag = "two_step"
-weight = 19
+weight = 16
 patterns = [64, 64, 64, 64]
 
 [[phrases]]
 density = 1
 tag = "two_step"
-weight = 16
+weight = 13
 patterns = [67, 67, 67, 67]
 
 [[phrases]]
 density = 1
 tag = "two_step"
-weight = 13
+weight = 9
 patterns = [70, 70, 70, 70]
 
 [[phrases]]
 density = 1
 tag = "two_step"
-weight = 9
-patterns = [73, 73, 73, 73]
-
-[[phrases]]
-density = 1
-tag = "two_step"
 weight = 39
-patterns = [43, 43, 46, 43]
+patterns = [40, 40, 43, 40]
 
 [[phrases]]
 density = 2
 tag = "two_step"
 weight = 159
+patterns = [41, 41, 41, 41]
+
+[[phrases]]
+density = 2
+tag = "two_step"
+weight = 39
 patterns = [44, 44, 44, 44]
 
 [[phrases]]
 density = 2
 tag = "two_step"
-weight = 39
+weight = 25
 patterns = [47, 47, 47, 47]
 
 [[phrases]]
 density = 2
 tag = "two_step"
-weight = 25
+weight = 24
 patterns = [50, 50, 50, 50]
 
 [[phrases]]
 density = 2
 tag = "two_step"
-weight = 24
+weight = 23
 patterns = [53, 53, 53, 53]
 
 [[phrases]]
 density = 2
 tag = "two_step"
-weight = 23
+weight = 22
 patterns = [56, 56, 56, 56]
 
 [[phrases]]
 density = 2
 tag = "two_step"
-weight = 22
+weight = 20
 patterns = [59, 59, 59, 59]
 
 [[phrases]]
 density = 2
 tag = "two_step"
-weight = 20
+weight = 19
 patterns = [62, 62, 62, 62]
 
 [[phrases]]
 density = 2
 tag = "two_step"
-weight = 19
+weight = 16
 patterns = [65, 65, 65, 65]
 
 [[phrases]]
 density = 2
 tag = "two_step"
-weight = 16
+weight = 13
 patterns = [68, 68, 68, 68]
 
 [[phrases]]
 density = 2
 tag = "two_step"
-weight = 13
+weight = 9
 patterns = [71, 71, 71, 71]
 
 [[phrases]]
 density = 2
 tag = "two_step"
-weight = 9
-patterns = [74, 74, 74, 74]
-
-[[phrases]]
-density = 2
-tag = "two_step"
 weight = 39
-patterns = [44, 44, 47, 44]
+patterns = [41, 41, 44, 41]
 
 [[phrases]]
 density = 0
 tag = "ballad"
 weight = 107
-patterns = [3, 3, 3, 3]
+patterns = [0, 0, 0, 0]
 
 [[phrases]]
 density = 0
 tag = "ballad"
 weight = 166
+patterns = [72, 72, 72, 72]
+
+[[phrases]]
+density = 0
+tag = "ballad"
+weight = 86
 patterns = [75, 75, 75, 75]
 
 [[phrases]]
 density = 0
 tag = "ballad"
-weight = 86
+weight = 47
 patterns = [78, 78, 78, 78]
 
 [[phrases]]
 density = 0
 tag = "ballad"
-weight = 47
+weight = 35
 patterns = [81, 81, 81, 81]
 
 [[phrases]]
 density = 0
 tag = "ballad"
-weight = 35
+weight = 27
 patterns = [84, 84, 84, 84]
 
 [[phrases]]
 density = 0
 tag = "ballad"
-weight = 27
+weight = 20
 patterns = [87, 87, 87, 87]
 
 [[phrases]]
 density = 0
 tag = "ballad"
-weight = 20
+weight = 18
 patterns = [90, 90, 90, 90]
 
 [[phrases]]
 density = 0
 tag = "ballad"
-weight = 18
+weight = 11
 patterns = [93, 93, 93, 93]
 
 [[phrases]]
 density = 0
 tag = "ballad"
-weight = 11
+weight = 9
 patterns = [96, 96, 96, 96]
 
 [[phrases]]
 density = 0
 tag = "ballad"
-weight = 9
+weight = 8
 patterns = [99, 99, 99, 99]
 
 [[phrases]]
 density = 0
 tag = "ballad"
-weight = 8
-patterns = [102, 102, 102, 102]
-
-[[phrases]]
-density = 0
-tag = "ballad"
 weight = 166
-patterns = [3, 3, 75, 3]
+patterns = [0, 0, 72, 0]
 
 [[phrases]]
 density = 1
 tag = "ballad"
 weight = 107
-patterns = [4, 4, 4, 4]
+patterns = [1, 1, 1, 1]
 
 [[phrases]]
 density = 1
 tag = "ballad"
 weight = 166
+patterns = [73, 73, 73, 73]
+
+[[phrases]]
+density = 1
+tag = "ballad"
+weight = 86
 patterns = [76, 76, 76, 76]
 
 [[phrases]]
 density = 1
 tag = "ballad"
-weight = 86
+weight = 47
 patterns = [79, 79, 79, 79]
 
 [[phrases]]
 density = 1
 tag = "ballad"
-weight = 47
+weight = 35
 patterns = [82, 82, 82, 82]
 
 [[phrases]]
 density = 1
 tag = "ballad"
-weight = 35
+weight = 27
 patterns = [85, 85, 85, 85]
 
 [[phrases]]
 density = 1
 tag = "ballad"
-weight = 27
+weight = 20
 patterns = [88, 88, 88, 88]
 
 [[phrases]]
 density = 1
 tag = "ballad"
-weight = 20
+weight = 18
 patterns = [91, 91, 91, 91]
 
 [[phrases]]
 density = 1
 tag = "ballad"
-weight = 18
+weight = 11
 patterns = [94, 94, 94, 94]
 
 [[phrases]]
 density = 1
 tag = "ballad"
-weight = 11
+weight = 9
 patterns = [97, 97, 97, 97]
 
 [[phrases]]
 density = 1
 tag = "ballad"
-weight = 9
+weight = 8
 patterns = [100, 100, 100, 100]
 
 [[phrases]]
 density = 1
 tag = "ballad"
-weight = 8
-patterns = [103, 103, 103, 103]
-
-[[phrases]]
-density = 1
-tag = "ballad"
 weight = 166
-patterns = [4, 4, 76, 4]
+patterns = [1, 1, 73, 1]
 
 [[phrases]]
 density = 2
 tag = "ballad"
 weight = 107
-patterns = [5, 5, 5, 5]
+patterns = [2, 2, 2, 2]
 
 [[phrases]]
 density = 2
 tag = "ballad"
 weight = 166
-patterns = [77, 77, 77, 77]
+patterns = [74, 74, 74, 74]
 
 [[phrases]]
 density = 2
 tag = "ballad"
 weight = 86
-patterns = [80, 80, 80, 80]
+patterns = [77, 77, 77, 77]
 
 [[phrases]]
 density = 2
 tag = "ballad"
 weight = 47
-patterns = [83, 83, 83, 83]
+patterns = [80, 80, 80, 80]
 
 [[phrases]]
 density = 2
 tag = "ballad"
 weight = 35
-patterns = [86, 86, 86, 86]
+patterns = [83, 83, 83, 83]
 
 [[phrases]]
 density = 2
 tag = "ballad"
 weight = 27
-patterns = [89, 89, 89, 89]
+patterns = [86, 86, 86, 86]
 
 [[phrases]]
 density = 2
 tag = "ballad"
 weight = 20
-patterns = [92, 92, 92, 92]
+patterns = [89, 89, 89, 89]
 
 [[phrases]]
 density = 2
 tag = "ballad"
 weight = 18
-patterns = [95, 95, 95, 95]
+patterns = [92, 92, 92, 92]
 
 [[phrases]]
 density = 2
 tag = "ballad"
 weight = 11
-patterns = [98, 98, 98, 98]
+patterns = [95, 95, 95, 95]
 
 [[phrases]]
 density = 2
 tag = "ballad"
 weight = 9
-patterns = [101, 101, 101, 101]
+patterns = [98, 98, 98, 98]
 
 [[phrases]]
 density = 2
 tag = "ballad"
 weight = 8
-patterns = [104, 104, 104, 104]
+patterns = [101, 101, 101, 101]
 
 [[phrases]]
 density = 2
 tag = "ballad"
 weight = 166
-patterns = [5, 5, 77, 5]
+patterns = [2, 2, 74, 2]
 
 [[phrases]]
 density = 0
 tag = "bluegrass"
 weight = 128
-patterns = [105, 105, 105, 105]
+patterns = [102, 102, 102, 102]
 
 [[phrases]]
 density = 0
 tag = "bluegrass"
 weight = 103
-patterns = [108, 108, 108, 108]
+patterns = [105, 105, 105, 105]
 
 [[phrases]]
 density = 0
 tag = "bluegrass"
 weight = 72
+patterns = [108, 108, 108, 108]
+
+[[phrases]]
+density = 0
+tag = "bluegrass"
+weight = 44
 patterns = [111, 111, 111, 111]
 
 [[phrases]]
@@ -3491,43 +3793,43 @@ patterns = [114, 114, 114, 114]
 [[phrases]]
 density = 0
 tag = "bluegrass"
-weight = 44
+weight = 35
 patterns = [117, 117, 117, 117]
 
 [[phrases]]
 density = 0
 tag = "bluegrass"
-weight = 35
+weight = 30
 patterns = [120, 120, 120, 120]
 
 [[phrases]]
 density = 0
 tag = "bluegrass"
-weight = 30
-patterns = [123, 123, 123, 123]
-
-[[phrases]]
-density = 0
-tag = "bluegrass"
 weight = 103
-patterns = [105, 105, 108, 105]
+patterns = [102, 102, 105, 102]
 
 [[phrases]]
 density = 1
 tag = "bluegrass"
 weight = 128
-patterns = [106, 106, 106, 106]
+patterns = [103, 103, 103, 103]
 
 [[phrases]]
 density = 1
 tag = "bluegrass"
 weight = 103
-patterns = [109, 109, 109, 109]
+patterns = [106, 106, 106, 106]
 
 [[phrases]]
 density = 1
 tag = "bluegrass"
 weight = 72
+patterns = [109, 109, 109, 109]
+
+[[phrases]]
+density = 1
+tag = "bluegrass"
+weight = 44
 patterns = [112, 112, 112, 112]
 
 [[phrases]]
@@ -3539,43 +3841,43 @@ patterns = [115, 115, 115, 115]
 [[phrases]]
 density = 1
 tag = "bluegrass"
-weight = 44
+weight = 35
 patterns = [118, 118, 118, 118]
 
 [[phrases]]
 density = 1
 tag = "bluegrass"
-weight = 35
+weight = 30
 patterns = [121, 121, 121, 121]
 
 [[phrases]]
 density = 1
 tag = "bluegrass"
-weight = 30
-patterns = [124, 124, 124, 124]
-
-[[phrases]]
-density = 1
-tag = "bluegrass"
 weight = 103
-patterns = [106, 106, 109, 106]
+patterns = [103, 103, 106, 103]
 
 [[phrases]]
 density = 2
 tag = "bluegrass"
 weight = 128
-patterns = [107, 107, 107, 107]
+patterns = [104, 104, 104, 104]
 
 [[phrases]]
 density = 2
 tag = "bluegrass"
 weight = 103
-patterns = [110, 110, 110, 110]
+patterns = [107, 107, 107, 107]
 
 [[phrases]]
 density = 2
 tag = "bluegrass"
 weight = 72
+patterns = [110, 110, 110, 110]
+
+[[phrases]]
+density = 2
+tag = "bluegrass"
+weight = 44
 patterns = [113, 113, 113, 113]
 
 [[phrases]]
@@ -3587,44 +3889,164 @@ patterns = [116, 116, 116, 116]
 [[phrases]]
 density = 2
 tag = "bluegrass"
-weight = 44
+weight = 35
 patterns = [119, 119, 119, 119]
 
 [[phrases]]
 density = 2
 tag = "bluegrass"
-weight = 35
+weight = 30
 patterns = [122, 122, 122, 122]
 
 [[phrases]]
 density = 2
 tag = "bluegrass"
-weight = 30
-patterns = [125, 125, 125, 125]
-
-[[phrases]]
-density = 2
-tag = "bluegrass"
 weight = 103
-patterns = [107, 107, 110, 107]
+patterns = [104, 104, 107, 104]
 
 [[phrases]]
 density = 0
 tag = "train_beat"
-weight = 1
-patterns = [0, 0, 0, 0]
+weight = 442
+patterns = [123, 123, 123, 123]
+
+[[phrases]]
+density = 0
+tag = "train_beat"
+weight = 146
+patterns = [126, 126, 126, 126]
+
+[[phrases]]
+density = 0
+tag = "train_beat"
+weight = 82
+patterns = [129, 129, 129, 129]
+
+[[phrases]]
+density = 0
+tag = "train_beat"
+weight = 79
+patterns = [132, 132, 132, 132]
+
+[[phrases]]
+density = 0
+tag = "train_beat"
+weight = 79
+patterns = [135, 135, 135, 135]
+
+[[phrases]]
+density = 0
+tag = "train_beat"
+weight = 76
+patterns = [138, 138, 138, 138]
+
+[[phrases]]
+density = 0
+tag = "train_beat"
+weight = 10
+patterns = [141, 141, 141, 141]
+
+[[phrases]]
+density = 0
+tag = "train_beat"
+weight = 146
+patterns = [123, 123, 126, 123]
 
 [[phrases]]
 density = 1
 tag = "train_beat"
-weight = 1
-patterns = [1, 1, 1, 1]
+weight = 442
+patterns = [124, 124, 124, 124]
+
+[[phrases]]
+density = 1
+tag = "train_beat"
+weight = 146
+patterns = [127, 127, 127, 127]
+
+[[phrases]]
+density = 1
+tag = "train_beat"
+weight = 82
+patterns = [130, 130, 130, 130]
+
+[[phrases]]
+density = 1
+tag = "train_beat"
+weight = 79
+patterns = [133, 133, 133, 133]
+
+[[phrases]]
+density = 1
+tag = "train_beat"
+weight = 79
+patterns = [136, 136, 136, 136]
+
+[[phrases]]
+density = 1
+tag = "train_beat"
+weight = 76
+patterns = [139, 139, 139, 139]
+
+[[phrases]]
+density = 1
+tag = "train_beat"
+weight = 10
+patterns = [142, 142, 142, 142]
+
+[[phrases]]
+density = 1
+tag = "train_beat"
+weight = 146
+patterns = [124, 124, 127, 124]
 
 [[phrases]]
 density = 2
 tag = "train_beat"
-weight = 1
-patterns = [2, 2, 2, 2]
+weight = 442
+patterns = [125, 125, 125, 125]
+
+[[phrases]]
+density = 2
+tag = "train_beat"
+weight = 146
+patterns = [128, 128, 128, 128]
+
+[[phrases]]
+density = 2
+tag = "train_beat"
+weight = 82
+patterns = [131, 131, 131, 131]
+
+[[phrases]]
+density = 2
+tag = "train_beat"
+weight = 79
+patterns = [134, 134, 134, 134]
+
+[[phrases]]
+density = 2
+tag = "train_beat"
+weight = 79
+patterns = [137, 137, 137, 137]
+
+[[phrases]]
+density = 2
+tag = "train_beat"
+weight = 76
+patterns = [140, 140, 140, 140]
+
+[[phrases]]
+density = 2
+tag = "train_beat"
+weight = 10
+patterns = [143, 143, 143, 143]
+
+[[phrases]]
+density = 2
+tag = "train_beat"
+weight = 146
+patterns = [125, 125, 128, 125]
 
 [[fills]]
 density = 1

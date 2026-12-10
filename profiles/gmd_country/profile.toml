@@ -1378,7 +1378,6 @@ voices = [
 voices = [
   { note = 38, on_beat = -0.135, off_beat = -0.098, jitter = 0.06 },
   { note = 42, on_beat = -0.101, off_beat = -0.16, jitter = 0.06 },
-  { note = 44, on_beat = -0.2, jitter = 0.06 },
   { note = 51, on_beat = -0.143, jitter = 0.06 },
 ]
 [performance.tracks.Bass]
