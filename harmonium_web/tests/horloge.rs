@@ -8,7 +8,8 @@ use harmonium_web::Moteur;
 const CADENCE: f64 = 48_000.0;
 
 fn banque() -> Option<Vec<u8>> {
-    let chemin = std::env::var("BANQUE").unwrap_or_else(|_| concat!(env!("CARGO_MANIFEST_DIR"), "/../assets/test.sf2").into());
+    let chemin = std::env::var("BANQUE")
+        .unwrap_or_else(|_| concat!(env!("CARGO_MANIFEST_DIR"), "/../assets/test.sf2").into());
     std::fs::read(chemin).ok()
 }
 
@@ -33,16 +34,31 @@ fn verifier(profil: &str, temps_par_pulsation: f64, sautees: usize) -> Result<()
         }
     }
     let attendues = (300.0 * CADENCE / periode) as usize;
-    assert!(debuts.len() + 2 >= attendues, "{profil} : le moteur s'est figé après {} pulsations sur {attendues}", debuts.len());
+    assert!(
+        debuts.len() + 2 >= attendues,
+        "{profil} : le moteur s'est figé après {} pulsations sur {attendues}",
+        debuts.len()
+    );
     assert_eq!(m.relances(), 0, "{profil} : le garde-fou a dû replacer le moteur");
-    assert_eq!(debuts[0], 0, "{profil} : la pulsation 1 de la mesure 1 commence au premier échantillon");
+    assert_eq!(
+        debuts[0], 0,
+        "{profil} : la pulsation 1 de la mesure 1 commence au premier échantillon"
+    );
     let mut pire: f64 = 0.0;
     for (n, d) in debuts.iter().enumerate() {
         pire = pire.max((*d as f64 - n as f64 * periode).abs());
     }
     // Une frame d'arrondi par pulsation au plus, sans accumulation : l'écart reste sous 2 frames.
-    assert!(pire < 2.0, "{profil} : écart maximal {pire:.2} frames ({:.3} ms)", pire / CADENCE * 1000.0);
-    eprintln!("{profil}: {} pulsations, écart maximal {:.3} ms", debuts.len(), pire / CADENCE * 1000.0);
+    assert!(
+        pire < 2.0,
+        "{profil} : écart maximal {pire:.2} frames ({:.3} ms)",
+        pire / CADENCE * 1000.0
+    );
+    eprintln!(
+        "{profil}: {} pulsations, écart maximal {:.3} ms",
+        debuts.len(),
+        pire / CADENCE * 1000.0
+    );
     Ok(())
 }
 

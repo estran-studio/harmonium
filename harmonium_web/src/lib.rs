@@ -6,10 +6,7 @@
 //! temps. Le tempo vient du jeu (une pulsation du profil dure `temps_par_pulsation` temps du jeu) ;
 //! un thème change à une frontière que la page choisit, et repart de la mesure 1 de son profil.
 
-use harmonium::{
-    ClockReader, LiveHost,
-    playback::PlaybackEngine,
-};
+use harmonium::{ClockReader, LiveHost, playback::PlaybackEngine};
 use harmonium_core::{
     EngineCommand, StyleProfile,
     time_plan::{BarTiming, Swing, Tempo, external::ExternalClock},
@@ -46,7 +43,16 @@ impl Moteur {
     ) -> Result<Self, String> {
         let (mut host, playback) = LiveHost::detached(banque, percussion, &[], cadence)?;
         let reader = host.take_clock_reader().ok_or("lecteur d'horloge absent")?;
-        Ok(Self { host, playback, reader, cadence, rendues: 0, differees: None, pulsation_frames: cadence, relances: 0 })
+        Ok(Self {
+            host,
+            playback,
+            reader,
+            cadence,
+            rendues: 0,
+            differees: None,
+            pulsation_frames: cadence,
+            relances: 0,
+        })
     }
 
     /// Tempo à la noire dont une pulsation du profil `profil` dure `secondes` (même formule que
@@ -64,9 +70,13 @@ impl Moteur {
             ramp_in: false,
         };
         let micro = (secondes * 1_000_000.0).round() as u32;
-        let horloge = ExternalClock::new(1_000_000, 0, micro.max(1), 1).map_err(|e| e.to_string())?;
+        let horloge =
+            ExternalClock::new(1_000_000, 0, micro.max(1), 1).map_err(|e| e.to_string())?;
         horloge.tempo_for(&timing).ok_or_else(|| {
-            format!("une pulsation de {secondes:.4} s donne un tempo hors de 40 à 300 BPM pour {}", profil.meta.id)
+            format!(
+                "une pulsation de {secondes:.4} s donne un tempo hors de 40 à 300 BPM pour {}",
+                profil.meta.id
+            )
         })
     }
 

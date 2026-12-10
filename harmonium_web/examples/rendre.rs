@@ -10,7 +10,10 @@ use harmonium_web::Moteur;
 fn main() -> Result<(), String> {
     let a: Vec<String> = std::env::args().skip(1).collect();
     if a.len() < 6 {
-        return Err("profil secondes temps_par_pulsation temps_par_minute banque.sf2 sortie.wav [emotions]".into());
+        return Err(
+            "profil secondes temps_par_pulsation temps_par_minute banque.sf2 sortie.wav [emotions]"
+                .into(),
+        );
     }
     let nombre = |i: usize| a[i].parse::<f64>().map_err(|e| e.to_string());
     let (secondes, tpp, tpm) = (nombre(1)?, nombre(2)?, nombre(3)?);
@@ -34,7 +37,12 @@ fn main() -> Result<(), String> {
     m.theme(&a[0], 1, temps * tpp, 0, groupes[0])?;
     let total = (secondes * cadence) as usize;
     let bloc = 4800;
-    let mut spec = hound::WavSpec { channels: 2, sample_rate: 48_000, bits_per_sample: 16, sample_format: hound::SampleFormat::Int };
+    let mut spec = hound::WavSpec {
+        channels: 2,
+        sample_rate: 48_000,
+        bits_per_sample: 16,
+        sample_format: hound::SampleFormat::Int,
+    };
     spec.channels = 2;
     let mut w = hound::WavWriter::create(&a[5], spec).map_err(|e| e.to_string())?;
     let mut fait = 0;
@@ -49,7 +57,8 @@ fn main() -> Result<(), String> {
         let p = m.rendre(n);
         for i in 0..n {
             for c in 0..2 {
-                w.write_sample((p[c * n + i].clamp(-1.0, 1.0) * 32767.0) as i16).map_err(|e| e.to_string())?;
+                w.write_sample((p[c * n + i].clamp(-1.0, 1.0) * 32767.0) as i16)
+                    .map_err(|e| e.to_string())?;
             }
         }
         fait += n;

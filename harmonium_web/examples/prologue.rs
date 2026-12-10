@@ -19,9 +19,30 @@ struct Theme {
 }
 
 const THEMES: [Theme; 3] = [
-    Theme { id: "dehors", profil: "reel_quebecois", par_pulsation: 1.0, valence: -0.35, gain: 1.25, sautees: 2 },
-    Theme { id: "loge", profil: "gigue_quebecoise", par_pulsation: 1.0, valence: 0.3, gain: 1.3, sautees: 2 },
-    Theme { id: "chef", profil: "marche_britannique_coloniale", par_pulsation: 2.0, valence: -0.6, gain: 0.4, sautees: 1 },
+    Theme {
+        id: "dehors",
+        profil: "reel_quebecois",
+        par_pulsation: 1.0,
+        valence: -0.35,
+        gain: 1.25,
+        sautees: 2,
+    },
+    Theme {
+        id: "loge",
+        profil: "gigue_quebecoise",
+        par_pulsation: 1.0,
+        valence: 0.3,
+        gain: 1.3,
+        sautees: 2,
+    },
+    Theme {
+        id: "chef",
+        profil: "marche_britannique_coloniale",
+        par_pulsation: 2.0,
+        valence: -0.6,
+        gain: 0.4,
+        sautees: 1,
+    },
 ];
 
 /// `emotionsDe` de musique.js : danger, combo, vie → arousal, valence, densité, tension.
@@ -44,13 +65,20 @@ struct Sortie {
 
 impl Sortie {
     fn creer(chemin: &str) -> Result<Self, String> {
-        let spec = hound::WavSpec { channels: 2, sample_rate: CADENCE as u32, bits_per_sample: 16, sample_format: hound::SampleFormat::Int };
+        let spec = hound::WavSpec {
+            channels: 2,
+            sample_rate: CADENCE as u32,
+            bits_per_sample: 16,
+            sample_format: hound::SampleFormat::Int,
+        };
         Ok(Self { fichier: hound::WavWriter::create(chemin, spec).map_err(|e| e.to_string())? })
     }
     fn ecrire(&mut self, p: &[f32], n: usize, gain: f32) -> Result<(), String> {
         for i in 0..n {
             for c in 0..2 {
-                self.fichier.write_sample(((p[c * n + i] * gain).clamp(-1.0, 1.0) * 32767.0) as i16).map_err(|e| e.to_string())?;
+                self.fichier
+                    .write_sample(((p[c * n + i] * gain).clamp(-1.0, 1.0) * 32767.0) as i16)
+                    .map_err(|e| e.to_string())?;
             }
         }
         Ok(())
@@ -58,7 +86,13 @@ impl Sortie {
 }
 
 /// Rend jusqu'à l'échantillon `fin` (absolu) par blocs de 2 400, comme le fait la page.
-fn rendre_jusqua(m: &mut Moteur, s: &mut u64, fin: u64, sortie: &mut Sortie, gain: f32) -> Result<(), String> {
+fn rendre_jusqua(
+    m: &mut Moteur,
+    s: &mut u64,
+    fin: u64,
+    sortie: &mut Sortie,
+    gain: f32,
+) -> Result<(), String> {
     while *s < fin {
         let n = (fin - *s).min(2400) as usize;
         let p = m.rendre(n);
@@ -81,9 +115,17 @@ fn main() -> Result<(), String> {
     std::fs::create_dir_all(&a[2]).map_err(|e| e.to_string())?;
 
     for th in &THEMES {
-        for (nom, danger, combo, vie, mesures) in [("calme", 0.0, 0.0, 1.0, 12u64), ("haut", 1.0, 16.0, 0.3, 12)] {
+        for (nom, danger, combo, vie, mesures) in
+            [("calme", 0.0, 0.0, 1.0, 12u64), ("haut", 1.0, 16.0, 0.3, 12)]
+        {
             let mut m = Moteur::nouveau(Some(&banque), Some(&perc), CADENCE)?;
-            m.theme(th.profil, 1, th.par_pulsation * temps, th.sautees, emotions(danger, combo, vie, th.valence))?;
+            m.theme(
+                th.profil,
+                1,
+                th.par_pulsation * temps,
+                th.sautees,
+                emotions(danger, combo, vie, th.valence),
+            )?;
             let mut sortie = Sortie::creer(&format!("{}/{}_{}.wav", a[2], th.id, nom))?;
             let mut s = 0;
             rendre_jusqua(&mut m, &mut s, mesure(mesures), &mut sortie, th.gain)?;
