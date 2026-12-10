@@ -1112,6 +1112,24 @@ impl TuneGenerator {
         Cow::Owned(BassMotifPlan::new(&tune.plan, &accompaniment.bass, tags, &mut rng))
     }
 
+    /// Étiquettes d'harmonie du chorus qui contient la mesure `bar` de l'air `tune` : celles du
+    /// chorus de l'arc, à défaut celles de la session ; vides sans étiquettes. Le chorus se lit
+    /// comme dans [`Self::bass_plan_for`] (rang de l'air dans son set, tour de l'air).
+    fn harmony_tags(&self, tune: &ActiveTune, bar: usize) -> &[TagWeight] {
+        let session = self.session();
+        let base = session.and_then(SessionDraw::base);
+        let Some(arc) = chorus_arc_of(&self.profile, session) else {
+            return base.map_or(&[][..], |base| base.harmony.as_slice());
+        };
+        let tours = self.tuning.profile.arrangement.tours_per_tune.max(1);
+        let (tune_in_set, tunes_in_set) = self
+            .set_of(tune.tune_index)
+            .map_or((1, 0), |(_, set)| (set.tune_in_set(tune.tune_index), set.tunes()));
+        let chorus = (tune_in_set - 1) * tours + bar / self.profile.form.bars_per_tour() + 1;
+        let choruses = (tunes_in_set != 0).then_some(tunes_in_set * tours);
+        arc.harmony_tags(self.arc_seed(tune.tune_index), chorus, choruses, base)
+    }
+
     /// Mesures `[début, fin)` (0-based dans la partie) de la phrase qui contient
     /// la mesure de `position` : bornes `phrase_ends` du profil, sinon rôles
     /// cadentiels ; la partie entière à défaut de frontière.
@@ -1657,8 +1675,10 @@ impl TuneGenerator {
                     HarmonyPlan::Loop(harmony) => {
                         // Les changements du modèle `loop` ne listent que les accords
                         // distincts : le créneau se lit au pas du changement.
-                        let chord = harmony.chords_for_bar(self.performed_bar(position))
-                            [change.start_step / self.profile.harmony.steps_per_chord];
+                        let chord = harmony.chords_for_bar(
+                            self.performed_bar(position),
+                            self.harmony_tags(tune, self.performed_bar(position)),
+                        )[change.start_step / self.profile.harmony.steps_per_chord];
                         let allowed = chord
                             .pitch_classes(tune.plan.key, tune.plan.mode)
                             .into_iter()
@@ -1976,7 +1996,9 @@ impl TuneGenerator {
     /// squelette mélodique restent ceux de l'air.
     fn chords_for_bar<'a>(&self, tune: &'a ActiveTune, bar: usize) -> Cow<'a, [DegreeChord]> {
         match &tune.harmony {
-            HarmonyPlan::Loop(harmony) => return Cow::Borrowed(harmony.chords_for_bar(bar)),
+            HarmonyPlan::Loop(harmony) => {
+                return harmony.chords_for_bar(bar, self.harmony_tags(tune, bar));
+            }
             HarmonyPlan::RewriteFunctional(bars) => {
                 return Cow::Owned(
                     bars[tune.plan.material_index(bar)]

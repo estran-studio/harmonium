@@ -208,6 +208,13 @@ pub struct ArcVariant {
     /// session), le plan est celui de l'air, répété à chaque chorus.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub bass: Vec<TagWeight>,
+    /// Étiquettes des boucles d'accords (`harmony.parts.<partie>.loops[].tag`, `generated[].tag`)
+    /// autorisées, pondérées. Sous des étiquettes, chaque chorus tire sa boucle parmi celles de
+    /// la partie qui en portent une (flux dérivé de la graine de l'air et du chorus) ; sans
+    /// étiquettes (ni ici ni dans la session), la boucle est celle de l'air. Une partie dont
+    /// aucune boucle n'est étiquetée (grille posée par l'hôte) ignore ces étiquettes.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub harmony: Vec<TagWeight>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub breaks: Vec<ArcBreak>,
 }
@@ -225,6 +232,7 @@ impl Default for ArcVariant {
             comping: Vec::new(),
             percussion: Vec::new(),
             bass: Vec::new(),
+            harmony: Vec::new(),
             breaks: Vec::new(),
         }
     }
@@ -406,6 +414,22 @@ impl ChorusArc {
         }
     }
 
+    /// Étiquettes d'harmonie du chorus `chorus` (1-based) sur un set de `choruses` chorus, à
+    /// défaut celles de la base de session.
+    pub(crate) fn harmony_tags<'a>(
+        &'a self,
+        seed: u64,
+        chorus: usize,
+        choruses: Option<usize>,
+        base: Option<&'a SessionBase>,
+    ) -> &'a [TagWeight] {
+        let variant = self.variant(seed, chorus, choruses);
+        match (variant.harmony.is_empty(), base) {
+            (true, Some(base)) => &base.harmony,
+            _ => &variant.harmony,
+        }
+    }
+
     /// État de l'arc à la mesure de `position` ; `None` pendant une intro. `bars` : mesures
     /// d'un chorus (`form.bars_per_tour()`), `seed` : graine de l'arc du set, `base` : base de
     /// la variante de session.
@@ -512,6 +536,7 @@ impl ChorusArc {
             validate_tags(profile, &field, "comping", &variant.comping)?;
             validate_tags(profile, &field, "percussion", &variant.percussion)?;
             validate_tags(profile, &field, "bass", &variant.bass)?;
+            validate_tags(profile, &field, "harmony", &variant.harmony)?;
             if let Some(instruments) = &variant.instruments {
                 instruments.validate(profile, &format!("{field}.instruments"))?;
             }
@@ -572,7 +597,9 @@ pub(crate) fn validate_tags(
     tags: &[TagWeight],
 ) -> Result<(), ProfileError> {
     let (known, bank): (HashSet<&str>, &str) =
-        if name == "bass" {
+        if name == "harmony" {
+            (profile.harmony.loop_tags().collect(), "harmony.parts (loops, generated)")
+        } else if name == "bass" {
             (
                 profile
                     .accompaniment
@@ -623,8 +650,10 @@ pub(crate) fn validate_tags(
         let field = format!("{field}.{name}[{t}]");
         require(tag.weight > 0, format!("{field}.weight"), "poids positif requis")?;
         require(seen.insert(tag.tag.as_str()), format!("{field}.tag"), "tag unique requis")?;
+        // Sans boucle étiquetée (grille posée par l'hôte sur un profil distribué), les
+        // étiquettes d'harmonie ne désignent rien et sont sans effet : pas de refus.
         require(
-            known.contains(tag.tag.as_str()),
+            (name == "harmony" && known.is_empty()) || known.contains(tag.tag.as_str()),
             format!("{field}.tag"),
             &format!("aucun élément de {bank} ne porte ce tag"),
         )?;

@@ -379,6 +379,54 @@ est fixe.
 chaque mode atteignable** : `key_fit` si aucune qualité permise ne convient à la fondamentale de
 départ, `motion` si aucune suite de `count` accords ne respecte le mouvement et `key_fit`.
 
+### Boucles d'accords étiquetées (`tag`, `harmony = [{ tag, weight }]`, phase 021 H2)
+
+Un morceau n'est pas une boucle rejouée : il a un corps qui bouge, puis un vamp, et le style change
+d'un sous-style à l'autre. `tag = "..."` (optionnel) sur une boucle de `loops` ou de `generated`
+nomme une **banque** de boucles ; une variante de session ou un chorus d'arc la choisit par
+`harmony = [{ tag = "bolero" }, { tag = "cha_cha", weight = 2 }]`. Le mécanisme est celui de `bass`
+(motifs étiquetés, plan tiré par chorus) et ne nomme aucun style.
+
+- **Tirage par chorus.** Sous des étiquettes en vigueur (celles du chorus de l'arc, à défaut celles
+  de la session), **chaque chorus tire sa boucle**, par partie, parmi celles dont l'étiquette est
+  nommée, au poids de la boucle × le poids de l'étiquette ; les boucles du mode de l'air passent
+  d'abord (à défaut toutes les étiquetées). Le flux ChaCha8 est dérivé de la graine de l'air, du
+  numéro du chorus de l'air et de la partie : le seek et le rejeu retrouvent les mêmes accords. Une
+  boucle générée étiquetée concourt avec la même règle (elle est tirée une fois par air).
+  `harmony.tour_variants` ne sert alors à rien dans les parties étiquetées ; il garde son effet
+  ailleurs.
+- **Sans étiquettes en vigueur** (aucun `harmony` dans la session ni l'arc), ou pour une partie
+  dont aucune boucle ne porte l'une des étiquettes nommées (pédale, partie sans banque) : le tirage
+  d'avant, flux et dumps identiques bit pour bit. `tag` sur une boucle seule ne change rien.
+- **Qui gagne.** Le `harmony` du chorus de l'arc passe devant celui de la session, comme
+  `comping`, `percussion` et `bass`. Deux groupes de session ne règlent jamais `harmony` (erreur de
+  chargement, comme pour les autres champs). Imposer ou changer à chaud la variante d'un groupe qui
+  le règle change aussi la boucle, au chorus suivant.
+- **Grille de l'utilisateur.** Un hôte qui remplace `harmony.parts` par la grille de l'utilisateur
+  (training) garde `[session]` et `[arc]` du profil : la grille, sans `tag`, joue à chaque
+  chorus, jamais une boucle du profil. Les étiquettes d'harmonie n'y désignent plus rien : elles
+  sont **ignorées, pas refusées**. La validation vérifie qu'une étiquette nommée existe dans
+  `harmony.parts` (erreur à `session.variants[i].harmony[k].tag` ou
+  `arc.stages[i].variants[j].harmony[k].tag`) **seulement si au moins une boucle du profil est
+  étiquetée** ; un profil sans aucune boucle étiquetée n'a pas de banque à nommer.
+- Bornes : 0..=8 étiquettes, poids ≥ 1, étiquettes uniques par liste. `tag` d'une boucle : texte
+  libre non vide.
+
+```toml
+[harmony.parts.Grille]
+kind = "chord_loop"
+loops = [
+  { tag = "bolero", weight = 2, chords = [ … ] },
+  { tag = "bolero", chords = [ … ] },
+  { tag = "mambo",  chords = [ … ] },
+]
+# session.toml
+# [[variants]]
+# group = "sous_style"
+# name = "bolero"
+# harmony = [{ tag = "bolero" }]
+```
+
 ### Pédale à alternatives
 
 Une partie `kind = "pedal"` accepte `weight` (défaut 1) et `alternatives` : d'autres pédales
@@ -1731,6 +1779,7 @@ breaks = [{ start = -2, bars = 2, tracks = ["Chords", "Bass"], keep_steps = [0] 
 | `bass_feel` | `walking`, `two_feel`, `three_feel` ou `bar_feel`, absent : le profil | Exige `accompaniment.bass.walking`. `two_feel` : une attaque toutes les deux pulsations (temps 1 et 3 en 4/4), tenue jusqu'à l'attaque suivante, plus une arrivée à chaque changement d'accord |
 | `comping` | 0..=8 `{ tag, weight }` | Restreint le tirage du comping aux motifs de `accompaniment.chords.comping` et aux phrases de `accompaniment.chords.phrases` dont le `tag` est nommé, au poids du motif (ou de la phrase) × le poids du tag. Aucun motif concerné : le tirage du profil ; aucune phrase concernée : les mesures se tirent une à une |
 | `percussion` | 0..=8 `{ tag, weight }` | Même mécanisme sur les `[[patterns]]`, les `[[phrases]]` et les `[[fills]]` de `percussion.toml` (de la densité et de la partie de la mesure) ; les mesures de relance de `[[cadence_patterns]]` gardent leur pattern |
+| `harmony` | 0..=8 `{ tag, weight }` | Restreint le tirage des boucles d'accords (`harmony.parts.<partie>.loops[].tag`, `generated[].tag`) à celles qui portent un tag nommé, au poids de la boucle × le poids du tag ; **chaque chorus tire sa boucle** (voir « Boucles d'accords étiquetées »). Passe devant le `harmony` de la session |
 | `breaks` | 0..=8 | Voir ci-dessous |
 
 **Tags.** `tag = "..."` (optionnel) sur un motif de `accompaniment.chords.comping` et sur un
@@ -2068,6 +2117,7 @@ tirée). Bornes : 64 variantes, 16 groupes, 16 arcs nommés.
 | `swing` | 0,5..=0,75 | Rapport de swing |
 | `register_octaves` | `{ Piste = -1..=1 }`, pistes mélodiques | Décale la piste d'octaves entières (les classes de hauteur ne changent pas) ; une note qui sortirait de `0..=127` garde sa hauteur |
 | `comping`, `percussion` | 0..=8 `{ tag, weight }` | Tags de repli pour le comping (motifs et phrases) et la batterie (patterns, phrases, relances) : le chorus d'un arc qui déclare les siens passe devant |
+| `harmony` | 0..=8 `{ tag, weight }` | Étiquettes de boucles d'accords de repli (le chorus d'un arc qui déclare les siennes passe devant) ; chaque chorus tire sa boucle parmi celles qui portent une étiquette nommée (voir « Boucles d'accords étiquetées ») |
 | `arc` | nom d'un arc de `[arcs]` | Remplace `[arc]` pour la session |
 | `intensity`, `density` | 0..=2 | Multiplicateurs de base de l'intensité et de la densité lues par `dynamics`, comme ceux de l'arc (intensité × densité de session × celles du chorus) ; ni le tempo ni la mélodie |
 | `clave` | `three_two`, `two_three`, `either` ; exige `[clave]` | Sens de la clave de la session (phase 021, plus bas) |

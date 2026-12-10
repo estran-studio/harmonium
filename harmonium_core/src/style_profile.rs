@@ -452,6 +452,19 @@ pub enum HarmonyPart {
         generated: Vec<GeneratedLoop>,
     },
 }
+impl HarmonyPart {
+    /// Étiquettes des boucles de la partie (une pédale n'en porte pas).
+    pub fn loop_tags(&self) -> impl Iterator<Item = &str> {
+        let (loops, generated) = match self {
+            Self::ChordLoop { loops, generated } => (loops.as_slice(), generated.as_slice()),
+            Self::Pedal { .. } => (&[][..], &[][..]),
+        };
+        loops
+            .iter()
+            .filter_map(|alternative| alternative.tag.as_deref())
+            .chain(generated.iter().filter_map(|alternative| alternative.tag.as_deref()))
+    }
+}
 /// Pédale alternative d'une partie `pedal`, pondérée comme une boucle.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -475,6 +488,11 @@ pub struct ChordLoop {
     /// alternative de la partie ne convient au mode, toutes concourent.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub modes: Vec<Mode>,
+    /// Étiquette de la boucle : une variante de session ou un chorus d'arc qui déclare
+    /// `harmony = [{ tag, weight }]` restreint le tirage de la partie aux boucles qui portent
+    /// une des étiquettes données (voir [`TagWeight`](crate::compose::TagWeight)).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tag: Option<String>,
     pub chords: Vec<LoopChord>,
 }
 fn default_loop_weight() -> u32 {
@@ -497,6 +515,9 @@ pub struct GeneratedLoop {
     /// Modes où la boucle concourt ; vide : tous (voir [`ChordLoop::modes`]).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub modes: Vec<Mode>,
+    /// Étiquette de la boucle (voir [`ChordLoop::tag`]).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tag: Option<String>,
     /// Longueur de la boucle en mesures, diviseur de la longueur de la partie (omise : la
     /// partie entière, sans répétition).
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -627,6 +648,11 @@ fn is_one(value: &u8) -> bool {
     *value == 1
 }
 impl ProfileHarmony {
+    /// Étiquettes portées par les boucles écrites et générées de toutes les parties.
+    pub fn loop_tags(&self) -> impl Iterator<Item = &str> {
+        self.parts.values().flat_map(HarmonyPart::loop_tags)
+    }
+
     /// Une alternative unique ne requiert aucune graine ni aucun tirage.
     #[must_use]
     pub fn has_alternatives(&self) -> bool {
