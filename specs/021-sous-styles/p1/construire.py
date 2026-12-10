@@ -78,10 +78,10 @@ BASS = {
         (1, "x...............", ["root"], False, 72),                              # 3,7 % : la fondamentale tenue
     ],
     "mambo": [
-        (3, "x.......x...x...", ["root", "fifth", "root"], False, 88),            # 15 %
+        (3, "x.......x...x...", ["root-1", "fifth", "root"], False, 88),            # 15 %
         (2, "...x..x....x..x.", ["root", "root", "fifth", "root"], True, 90),     # 10 % : tumbao syncopé
-        (2, "x.....x.x...x...", ["root", "fifth", "root", "fifth"], False, 88),   # 10 %
-        (2, "x.....x.....x...", ["root", "fifth", "root"], False, 88),            # 9,8 %
+        (2, "x.....x.x...x...", ["root-1", "fifth", "root", "fifth"], False, 88),   # 10 %
+        (2, "x.....x.....x...", ["root-1", "fifth", "root"], False, 88),            # 9,8 %
         (1, "...x..x.....x.x.", ["root", "fifth", "root", "root"], True, 90),     # 5,9 %
         # Archives MIDI (19 pièces, 1 129 mesures de basse) : tumbao syncopé `x..x..x.x..x..x.` 15,4 %, croches `x.x.x.x.x.x.x.x.` 14,1 %
         (2, "x..x..x.x..x..x.", ["root", "root", "fifth", "root", "root", "fifth"], True, 92),
@@ -112,6 +112,11 @@ PERCUSSION_HEADER = """# Sous-styles (021, P1) : patterns et phrases de `cha_cha
 """
 
 
+# Accent de la basse par position : (temps 1 et 3, autres temps, croches) ajoutés à la vélocité de base. G2G : écart type des vélocités de la
+# basse du mambo 15,1 (archives : 19,9) contre 7,4 pour les gabarits de 019 ; l'écart se règle ici, pas sur la vélocité moyenne (89).
+BASS_ACCENT = {"mambo": (12, 2, -12)}
+
+
 def bass_template(sub: str, weight: int, pattern: str, cycle: list[str], pickup: bool, vel: int) -> str:
     """`pickup` : le pas 14 est joué comme relance de la basse de l'accord suivant (`bar_end`), sinon attaque ordinaire."""
     hits = steps(pattern)
@@ -121,11 +126,17 @@ def bass_template(sub: str, weight: int, pattern: str, cycle: list[str], pickup:
     for i, step in enumerate(hits):
         nxt = hits[i + 1] if i + 1 < len(hits) else (14 if pickup else 16)
         duration = max(1, min(round((nxt - step) * 0.85), 5))
-        velocity = vel + (4 if step % 8 == 0 else (-2 if step % 4 else 2))
+        strong, beat, off = BASS_ACCENT.get(sub, (4, 2, -2))
+        velocity = vel + (strong if step % 8 == 0 else (off if step % 4 else beat))
         rhythm.append(inline(step=step, duration=duration, velocity=velocity))
+    def note(d: str) -> str:
+        """`root`, `fifth`, ou avec une octave relative : `root-1`, `fifth+1`."""
+        m = re.fullmatch(r"([a-z_]+)([+-]\d)", d)
+        return inline(degree=m.group(1), octave=int(m.group(2))) if m else inline(degree=d)
+
     lines = ["[[accompaniment.bass.templates]]", f"weight = {weight}", f'tag = "{sub}"',
              "rhythm = [" + ", ".join(rhythm) + "]",
-             "cycle = [" + ", ".join(inline(degree=d) for d in cycle) + "]"]
+             "cycle = [" + ", ".join(note(d) for d in cycle) + "]"]
     if pickup:
         lines.append("pickup = " + inline(lead=2, duration=2, velocity=vel + 6, when="bar_end"))
     return "\n".join(lines)
@@ -176,16 +187,16 @@ COMPING = {
         ("dense", "x.x.x.x...x.x.x.", 58, 2, {0: 4}, {"direction": "arpege"}),
         ("dense", "x.x.x.x.x.x.x.x.", 58, 2, {0: 4, 8: 2}, {"direction": "arpege", "ghosts": (6,)}),
     ],
-    "mambo": [  # G2G : `x...x...x.x.x.x.` 7,8 %, `..x...x.x...x...` 5,3 %, `.xxx.x.x.xxx.x.x` 3,8 % ; vélocité 61, hors temps 0,68
+    "mambo": [  # G2G : `x...x...x.x.x.x.` 7,8 %, `..x...x.x...x...` 5,3 %, `.xxx.x.x.xxx.x.x` 3,8 %, `xxxxxxxxxxxxxxxx` 3 %, `x.x.x.x...x...x.` 2,6 % ; vélocité 61, hors temps 0,68 ; archives : `x.x.x.x.x.x.x.x.` 6,3 %
         ("sparse", "..x...x.x...x...", 58, 2, {6: 4}, {}),
-        ("sparse", "..x...x.x.......", 58, 2, {6: 4}, {}),
+        ("sparse", "x...x...x.x.x.x.", 58, 2, {0: 4, 14: 4}, {}),
         ("sparse", "x.......x...x...", 56, 3, {}, {}),
         ("medium", "x...x...x.x.x.x.", 62, 2, {0: 4, 14: 4}, {}),
-        ("medium", "..x...x.x...x...", 62, 2, {6: 4}, {}),
-        ("medium", "x...x...x...x.x.", 60, 2, {0: 4}, {}),
+        ("medium", "x.x.x.x...x...x.", 62, 2, {0: 4, 14: 4}, {}),
+        ("medium", ".xxx.x.x.xxx.x.x", 60, 1, {7: 6, 15: 6}, {"ghosts": (1, 3, 5, 9, 11, 13)}),
         ("dense", "x.x.x.x.x.x.x.x.", 66, 2, {6: 4, 14: 6}, {}),
         ("dense", ".xxx.x.x.xxx.x.x", 62, 1, {7: 6, 15: 6}, {"ghosts": (1, 3, 5, 9, 11, 13)}),
-        ("dense", "x.x.x.x...x.x.x.", 64, 2, {0: 4, 6: 4}, {}),
+        ("dense", "xxxx.x.x.xxx.x.x", 62, 1, {0: 4, 7: 6, 15: 6}, {"ghosts": (1, 2, 3, 5, 9, 11, 13)}),
     ],
     "songo": [  # G2G : `..x.x.x...x...x.` 11,6 %, `..x...x...x...x.` 7,7 %, `.x.xxx.x.xxx..x.` 7,1 % ; vélocité 67, hors temps 0,7
         ("sparse", "..x...x...x...x.", 64, 2, {6: 4}, {}),
@@ -225,9 +236,12 @@ LATIN = {
     },
     "mambo": {  # G2G : conga `x.x.x.x.x.x.x.x.` 36 %, güiro `x..xx..xx..xx..x` 84 %, cloche `..xx..xx..xx..xx` 21 % / `x...x...x.x...x.` 14 %, timbale pas 10 et 14, bongo `x.x.....x.x.....`
         "sparse": [("conga_mute", "x.x.x.x.x.x.x.x.", {"delta_velocity": -4}), ("cowbell", "x...x...x...x...", {"delta_velocity": -6})],
+        # P3 : G2G joue toutes les familles en continu (maracas 8,4 coups par mesure, timbale pas 10 à 0,69 et 14 à 0,64) : maracas en croches et
+        # timbale (probabilités mesurées) dès le niveau `medium`, seul entendu dans une exposition de 32 mesures ; au sommet, maracas en doubles croches.
         "medium": [("guiro_long", "x..xx..xx..xx..x", {"delta_velocity": -4}), ("cowbell", "..xx..xx..xx..xx", {"delta_velocity": -10}),
-                   ("conga_low", "x.......x.......", {})],
-        "dense": [("maracas", "xxxxxxxxxxxxxxxx", {"delta_velocity": -12}), ("timbale_hi", "..........x...x.", {}),
+                   ("conga_low", "x.......x.......", {}), ("maracas", "x.x.x.x.x.x.x.x.", {"delta_velocity": -4}),
+                   ("timbale_hi", "..........x...x.", {"probability": 0.65})],
+        "dense": [("maracas", "xxxxxxxxxxxxxxxx", {"delta_velocity": -12}), ("timbale_hi", "......x...x...x.", {"probability": 0.3}),
                   ("bongo_lo", "x.x.....x.x.....", {"delta_velocity": -4}), ("timbale_low", "....x.......x...", {"probability": 0.5})],
     },
     "songo": {  # G2G (12 pièces) : conga pas 2 (.76), 4 (.54), 8 (.52), 10 (.63), 12 (.85), 14 (.93), cloche `x.......x.......` 38 %, güiro `x..xx..xx..xx..x` 88 %,
@@ -277,7 +291,7 @@ KIT_THRESHOLD = {
 KIT_SOURCES = {  # sources directes de la couche batterie (poids) ; médiane par pas si trois, moyenne pondérée sinon
     "cha_cha": {"groove2groove": 1, "midi_archives": 1},
     "bolero": {"groove2groove": 1, "lmd": 1, "midi_archives": 1},
-    "mambo": {"groove2groove": 1, "midi_archives": 1, "lmd": 1},
+    "mambo": {"groove2groove": 1, "midi_archives": 1},
     "songo": {"gmd": 2, "groove2groove": 1},
 }
 PHRASE_PATTERNS = [([0, 1], 3, "any"), ([0, 1, 0, 1], 2, "any"), ([1, 0], 1, "any"), ([0, 1], 3, "part_end")]
@@ -323,6 +337,8 @@ VELOCITY_G2G = {
     "son": {"conga": 96, "cloche": 99, "bongo": 78, "guiro": 90, "claves": 89},
     "songo": {"conga": 77, "cloche": 70, "guiro": 75, "timbale": 77, "bongo": 59, "maracas": 78, "shaker": 52},
 }
+# `mambo` n'a PAS de niveau mesuré (P3) : la couche latine de 019 y est à -10 dB du mix (G2G : -3,7 dB), mais la remonter à la vélocité de G2G
+# fait tomber P(Latin---Mambo) du juge L4 de 0,22 % à 0,09 % (16 graines) ; le niveau reste celui de 019 jusqu'à l'écoute de William.
 # Budget du mixage (P2, mesures dans `specs/021-sous-styles/p2-percussions-latines.md`) : à la vélocité de G2G, la couche latine du `son`
 # fait monter le mix natif de 2,6 LU et sa crête vraie à +4 dBFS (base : -0,5), car le mixage de 019 est réglé sur les accords, la basse et
 # un kit qui joue en continu. `LEVEL_SCALE` ramène la vélocité mesurée par famille : la conga garde l'échelle 1 (sa piste a de la marge,

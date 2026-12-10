@@ -215,40 +215,40 @@ cycle = [{ degree = "root" }]
 [[accompaniment.bass.templates]]
 weight = 3
 tag = "mambo"
-rhythm = [{ step = 0, duration = 5, velocity = 92 }, { step = 8, duration = 3, velocity = 92 }, { step = 12, duration = 3, velocity = 90 }]
-cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }]
+rhythm = [{ step = 0, duration = 5, velocity = 100 }, { step = 8, duration = 3, velocity = 100 }, { step = 12, duration = 3, velocity = 90 }]
+cycle = [{ degree = "root", octave = -1 }, { degree = "fifth" }, { degree = "root" }]
 [[accompaniment.bass.templates]]
 weight = 2
 tag = "mambo"
-rhythm = [{ step = 3, duration = 3, velocity = 88 }, { step = 6, duration = 4, velocity = 88 }, { step = 11, duration = 3, velocity = 88 }]
+rhythm = [{ step = 3, duration = 3, velocity = 78 }, { step = 6, duration = 4, velocity = 78 }, { step = 11, duration = 3, velocity = 78 }]
 cycle = [{ degree = "root" }, { degree = "root" }, { degree = "fifth" }, { degree = "root" }]
 pickup = { lead = 2, duration = 2, velocity = 96, when = "bar_end" }
 [[accompaniment.bass.templates]]
 weight = 2
 tag = "mambo"
-rhythm = [{ step = 0, duration = 5, velocity = 92 }, { step = 6, duration = 2, velocity = 86 }, { step = 8, duration = 3, velocity = 92 }, { step = 12, duration = 3, velocity = 90 }]
-cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }]
+rhythm = [{ step = 0, duration = 5, velocity = 100 }, { step = 6, duration = 2, velocity = 76 }, { step = 8, duration = 3, velocity = 100 }, { step = 12, duration = 3, velocity = 90 }]
+cycle = [{ degree = "root", octave = -1 }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }]
 [[accompaniment.bass.templates]]
 weight = 2
 tag = "mambo"
-rhythm = [{ step = 0, duration = 5, velocity = 92 }, { step = 6, duration = 5, velocity = 86 }, { step = 12, duration = 3, velocity = 90 }]
-cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }]
+rhythm = [{ step = 0, duration = 5, velocity = 100 }, { step = 6, duration = 5, velocity = 76 }, { step = 12, duration = 3, velocity = 90 }]
+cycle = [{ degree = "root", octave = -1 }, { degree = "fifth" }, { degree = "root" }]
 [[accompaniment.bass.templates]]
 weight = 1
 tag = "mambo"
-rhythm = [{ step = 3, duration = 3, velocity = 88 }, { step = 6, duration = 5, velocity = 88 }, { step = 12, duration = 2, velocity = 92 }]
+rhythm = [{ step = 3, duration = 3, velocity = 78 }, { step = 6, duration = 5, velocity = 78 }, { step = 12, duration = 2, velocity = 92 }]
 cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "root" }]
 pickup = { lead = 2, duration = 2, velocity = 96, when = "bar_end" }
 [[accompaniment.bass.templates]]
 weight = 2
 tag = "mambo"
-rhythm = [{ step = 0, duration = 3, velocity = 96 }, { step = 3, duration = 3, velocity = 90 }, { step = 6, duration = 2, velocity = 90 }, { step = 8, duration = 3, velocity = 96 }, { step = 11, duration = 3, velocity = 90 }]
+rhythm = [{ step = 0, duration = 3, velocity = 104 }, { step = 3, duration = 3, velocity = 80 }, { step = 6, duration = 2, velocity = 80 }, { step = 8, duration = 3, velocity = 104 }, { step = 11, duration = 3, velocity = 80 }]
 cycle = [{ degree = "root" }, { degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "root" }, { degree = "fifth" }]
 pickup = { lead = 2, duration = 2, velocity = 98, when = "bar_end" }
 [[accompaniment.bass.templates]]
 weight = 1
 tag = "mambo"
-rhythm = [{ step = 0, duration = 2, velocity = 94 }, { step = 2, duration = 2, velocity = 88 }, { step = 4, duration = 2, velocity = 92 }, { step = 6, duration = 2, velocity = 88 }, { step = 8, duration = 2, velocity = 94 }, { step = 10, duration = 2, velocity = 88 }, { step = 12, duration = 2, velocity = 92 }, { step = 14, duration = 2, velocity = 88 }]
+rhythm = [{ step = 0, duration = 2, velocity = 102 }, { step = 2, duration = 2, velocity = 78 }, { step = 4, duration = 2, velocity = 92 }, { step = 6, duration = 2, velocity = 78 }, { step = 8, duration = 2, velocity = 102 }, { step = 10, duration = 2, velocity = 78 }, { step = 12, duration = 2, velocity = 92 }, { step = 14, duration = 2, velocity = 78 }]
 cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "root" }, { degree = "fifth" }, { degree = "root" }]
 [[accompaniment.bass.templates]]
 weight = 4
@@ -343,14 +343,14 @@ comping = [
   { tag = "bolero_dense", hits = [{ step = 0, duration = 2, velocity = 62, direction = "down" }, { step = 2, duration = 2, velocity = 58, direction = "up" }, { step = 4, duration = 2, velocity = 58, direction = "down" }, { step = 6, duration = 2, velocity = 58, direction = "up" }, { step = 10, duration = 2, velocity = 58, direction = "up" }, { step = 12, duration = 2, velocity = 58, direction = "down" }, { step = 14, duration = 2, velocity = 58, direction = "up", anticipate = true }] },
   { tag = "bolero_dense", hits = [{ step = 0, duration = 2, velocity = 62, direction = "down" }, { step = 2, duration = 2, velocity = 58, direction = "up" }, { step = 4, duration = 2, velocity = 58, direction = "down" }, { step = 6, duration = 2, velocity = 34, direction = "up", probability = 0.6 }, { step = 8, duration = 2, velocity = 60, direction = "down" }, { step = 10, duration = 2, velocity = 58, direction = "up" }, { step = 12, duration = 2, velocity = 58, direction = "down" }, { step = 14, duration = 2, velocity = 58, direction = "up", anticipate = true }] },
   { tag = "mambo_sparse", hits = [{ step = 2, duration = 2, velocity = 58 }, { step = 6, duration = 2, velocity = 62 }, { step = 8, duration = 2, velocity = 58 }, { step = 12, duration = 2, velocity = 58 }] },
-  { tag = "mambo_sparse", hits = [{ step = 2, duration = 2, velocity = 58 }, { step = 6, duration = 2, velocity = 62 }, { step = 8, duration = 2, velocity = 58 }] },
+  { tag = "mambo_sparse", hits = [{ step = 0, duration = 2, velocity = 62 }, { step = 4, duration = 2, velocity = 58 }, { step = 8, duration = 2, velocity = 58 }, { step = 10, duration = 2, velocity = 58 }, { step = 12, duration = 2, velocity = 58 }, { step = 14, duration = 2, velocity = 62, anticipate = true }] },
   { tag = "mambo_sparse", hits = [{ step = 0, duration = 3, velocity = 56 }, { step = 8, duration = 3, velocity = 56 }, { step = 12, duration = 3, velocity = 56 }] },
   { tag = "mambo_medium", hits = [{ step = 0, duration = 2, velocity = 66 }, { step = 4, duration = 2, velocity = 62 }, { step = 8, duration = 2, velocity = 62 }, { step = 10, duration = 2, velocity = 62 }, { step = 12, duration = 2, velocity = 62 }, { step = 14, duration = 2, velocity = 66, anticipate = true }] },
-  { tag = "mambo_medium", hits = [{ step = 2, duration = 2, velocity = 62 }, { step = 6, duration = 2, velocity = 66 }, { step = 8, duration = 2, velocity = 62 }, { step = 12, duration = 2, velocity = 62 }] },
-  { tag = "mambo_medium", hits = [{ step = 0, duration = 2, velocity = 64 }, { step = 4, duration = 2, velocity = 60 }, { step = 8, duration = 2, velocity = 60 }, { step = 12, duration = 2, velocity = 60 }, { step = 14, duration = 2, velocity = 60, anticipate = true }] },
+  { tag = "mambo_medium", hits = [{ step = 0, duration = 2, velocity = 66 }, { step = 2, duration = 2, velocity = 62 }, { step = 4, duration = 2, velocity = 62 }, { step = 6, duration = 2, velocity = 62 }, { step = 10, duration = 2, velocity = 62 }, { step = 14, duration = 2, velocity = 66, anticipate = true }] },
+  { tag = "mambo_medium", hits = [{ step = 1, duration = 1, velocity = 36, probability = 0.6 }, { step = 2, duration = 1, velocity = 60 }, { step = 3, duration = 1, velocity = 36, probability = 0.6 }, { step = 5, duration = 1, velocity = 36, probability = 0.6 }, { step = 7, duration = 1, velocity = 66 }, { step = 9, duration = 1, velocity = 36, probability = 0.6 }, { step = 10, duration = 1, velocity = 60 }, { step = 11, duration = 1, velocity = 36, probability = 0.6 }, { step = 13, duration = 1, velocity = 36, probability = 0.6 }, { step = 15, duration = 1, velocity = 66 }] },
   { tag = "mambo_dense", hits = [{ step = 0, duration = 2, velocity = 66 }, { step = 2, duration = 2, velocity = 66 }, { step = 4, duration = 2, velocity = 66 }, { step = 6, duration = 2, velocity = 70 }, { step = 8, duration = 2, velocity = 66 }, { step = 10, duration = 2, velocity = 66 }, { step = 12, duration = 2, velocity = 66 }, { step = 14, duration = 2, velocity = 72, anticipate = true }] },
   { tag = "mambo_dense", hits = [{ step = 1, duration = 1, velocity = 38, probability = 0.6 }, { step = 2, duration = 1, velocity = 62 }, { step = 3, duration = 1, velocity = 38, probability = 0.6 }, { step = 5, duration = 1, velocity = 38, probability = 0.6 }, { step = 7, duration = 1, velocity = 68 }, { step = 9, duration = 1, velocity = 38, probability = 0.6 }, { step = 10, duration = 1, velocity = 62 }, { step = 11, duration = 1, velocity = 38, probability = 0.6 }, { step = 13, duration = 1, velocity = 38, probability = 0.6 }, { step = 15, duration = 1, velocity = 68 }] },
-  { tag = "mambo_dense", hits = [{ step = 0, duration = 2, velocity = 68 }, { step = 2, duration = 2, velocity = 64 }, { step = 4, duration = 2, velocity = 64 }, { step = 6, duration = 2, velocity = 68 }, { step = 10, duration = 2, velocity = 64 }, { step = 12, duration = 2, velocity = 64 }, { step = 14, duration = 2, velocity = 64, anticipate = true }] },
+  { tag = "mambo_dense", hits = [{ step = 0, duration = 1, velocity = 66 }, { step = 1, duration = 1, velocity = 38, probability = 0.6 }, { step = 2, duration = 1, velocity = 38, probability = 0.6 }, { step = 3, duration = 1, velocity = 38, probability = 0.6 }, { step = 5, duration = 1, velocity = 38, probability = 0.6 }, { step = 7, duration = 1, velocity = 68 }, { step = 9, duration = 1, velocity = 38, probability = 0.6 }, { step = 10, duration = 1, velocity = 62 }, { step = 11, duration = 1, velocity = 38, probability = 0.6 }, { step = 13, duration = 1, velocity = 38, probability = 0.6 }, { step = 15, duration = 1, velocity = 68 }] },
   { tag = "songo_sparse", hits = [{ step = 2, duration = 2, velocity = 64 }, { step = 6, duration = 2, velocity = 68 }, { step = 10, duration = 2, velocity = 64 }, { step = 14, duration = 2, velocity = 64, anticipate = true }] },
   { tag = "songo_sparse", hits = [{ step = 2, duration = 3, velocity = 62 }, { step = 8, duration = 3, velocity = 62 }, { step = 14, duration = 2, velocity = 62, anticipate = true }] },
   { tag = "songo_sparse", hits = [{ step = 2, duration = 2, velocity = 62 }, { step = 6, duration = 2, velocity = 66 }, { step = 14, duration = 2, velocity = 62, anticipate = true }] },

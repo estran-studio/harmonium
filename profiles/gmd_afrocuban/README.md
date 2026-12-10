@@ -172,6 +172,18 @@ Compte rendu, mesures avant / après (juge L4, distance L3) et limites : `specs/
 - **Niveau** : vélocités moyennes de G2G par famille, ramenées au budget du mixage natif (`LEVEL_SCALE`), couche latine à −4 dB du mix dans le rendu du juge (avant −9,3 et −13,5 dB) ; kit baissé dessous (`son` −18, `songo` −8). Réglages de mixage, non mesures de corpus.
 - Contrat : `harmonium_core/tests/gmd_afrocuban_sous_styles_tests.rs` (figures et vélocité des congas), `gmd_afrocuban_profile_tests.rs` (cloche).
 
+## Mambo (phase 021, P3, `TUNING_VERSION` 39)
+
+Compte rendu, mesures avant / après et limites : `specs/021-sous-styles/p3-mambo.md`. Écrit par `specs/021-sous-styles/p1/construire.py`
+(`LATIN["mambo"]`, `BASS["mambo"]`, `BASS_ACCENT`, `COMPING["mambo"]`) ; **ce qui précède sur le mambo est remplacé par ce qui suit**.
+
+- **Référence corrigée** (labo, branche `wquintal/021-p3-mambo`) : les titres de variété qui portent « mambo » sans en être un (Lou Bega, Shaft, Paparizou…) sont exclus ;
+  le tempo des styles Band-in-a-Box à clave d'une mesure est compté en noires du moteur (×2) ; les accords de Groove2Groove viennent de la grille ABC (plus d'inférence).
+- **Kit** : probabilités par pas de G2G et des archives (LMD, entièrement de variété, n'y est plus). **Niveau inchangé** : la couche latine reste à −10 dB du mix (G2G −3,7 dB) parce que la remonter à la vélocité de G2G fait tomber P(Latin---Mambo) du juge (0,22 % → 0,09 %) : à trancher à l'écoute.
+- **Basse** : fondamentale à l'octave grave sur trois gabarits (étendue 10 → 17 demi-tons, G2G 17) ; accents de vélocité (écart type 7 → 12, G2G 15).
+- **Comping** : motifs plus denses (G2G : 7,8 attaques par mesure contre 4,6). **Percussion** : maracas en croches et timbale (pas 10 et 14, probabilités mesurées) dès le niveau `medium`.
+- Les autres sous-styles et les autres profils gardent leurs notes (MIDI identiques, 16 graines).
+
 ## Mixage mesuré
 
 Réglé sur le LUFS intégré en solo de chaque piste (graines 1 et 2, 48 mesures, arc du profil), pas à l'oreille :
@@ -235,7 +247,7 @@ les deux sens ; figures de percussion et gabarits de basse de chaque sous-style 
 - **Sous-styles (P1) : aucune écoute.** Le propriétaire écoute dans le studio avant de déclarer le pilote fini ; un rythme écrit de
   mémoire de métier (cloche, balais, cuivres) peut être faux. Le mixage de 019 vaut pour les cinq sous-styles, il n'a pas été
   réglé par sous-style.
-- **Le `mambo` ne passe pas le critère moyen du labo** (1,73 à sa référence contre 1,54 à celle du `son`) : sa référence mêle
+- **Le `mambo` (avant P3) ne passait pas le critère moyen du labo** (1,73 à sa référence contre 1,54 à celle du `son`) : sa référence mêle
   trois sources (G2G, LMD, archives MIDI) dont deux séquencées et saturées, que le profil ne peut approcher sans copier leurs
   vélocités ; sur Groove2Groove seul (la source commune à tous les sous-styles) il passe (1,45 contre 1,54).
 - **Arpège du bolero** : un coup de comping ne joue qu'un accord ; l'arpège est un étalement de quelques dizaines de ms des notes
