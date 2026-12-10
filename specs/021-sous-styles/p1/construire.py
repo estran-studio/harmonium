@@ -78,10 +78,10 @@ BASS = {
         (1, "x...............", ["root"], False, 72),                              # 3,7 % : la fondamentale tenue
     ],
     "mambo": [
-        (3, "x.......x...x...", ["root", "fifth", "root"], False, 88),            # 15 %
+        (3, "x.......x...x...", ["root-1", "fifth", "root"], False, 88),            # 15 %
         (2, "...x..x....x..x.", ["root", "root", "fifth", "root"], True, 90),     # 10 % : tumbao syncopé
-        (2, "x.....x.x...x...", ["root", "fifth", "root", "fifth"], False, 88),   # 10 %
-        (2, "x.....x.....x...", ["root", "fifth", "root"], False, 88),            # 9,8 %
+        (2, "x.....x.x...x...", ["root-1", "fifth", "root", "fifth"], False, 88),   # 10 %
+        (2, "x.....x.....x...", ["root-1", "fifth", "root"], False, 88),            # 9,8 %
         (1, "...x..x.....x.x.", ["root", "fifth", "root", "root"], True, 90),     # 5,9 %
         # Archives MIDI (19 pièces, 1 129 mesures de basse) : tumbao syncopé `x..x..x.x..x..x.` 15,4 %, croches `x.x.x.x.x.x.x.x.` 14,1 %
         (2, "x..x..x.x..x..x.", ["root", "root", "fifth", "root", "root", "fifth"], True, 92),
@@ -112,6 +112,11 @@ PERCUSSION_HEADER = """# Sous-styles (021, P1) : patterns et phrases de `cha_cha
 """
 
 
+# Accent de la basse par position : (temps 1 et 3, autres temps, croches) ajoutés à la vélocité de base. G2G : écart type des vélocités de la
+# basse du mambo 15,1 (archives : 19,9) contre 7,4 pour les gabarits de 019 ; l'écart se règle ici, pas sur la vélocité moyenne (89).
+BASS_ACCENT = {"mambo": (12, 2, -12)}
+
+
 def bass_template(sub: str, weight: int, pattern: str, cycle: list[str], pickup: bool, vel: int) -> str:
     """`pickup` : le pas 14 est joué comme relance de la basse de l'accord suivant (`bar_end`), sinon attaque ordinaire."""
     hits = steps(pattern)
@@ -121,11 +126,17 @@ def bass_template(sub: str, weight: int, pattern: str, cycle: list[str], pickup:
     for i, step in enumerate(hits):
         nxt = hits[i + 1] if i + 1 < len(hits) else (14 if pickup else 16)
         duration = max(1, min(round((nxt - step) * 0.85), 5))
-        velocity = vel + (4 if step % 8 == 0 else (-2 if step % 4 else 2))
+        strong, beat, off = BASS_ACCENT.get(sub, (4, 2, -2))
+        velocity = vel + (strong if step % 8 == 0 else (off if step % 4 else beat))
         rhythm.append(inline(step=step, duration=duration, velocity=velocity))
+    def note(d: str) -> str:
+        """`root`, `fifth`, ou avec une octave relative : `root-1`, `fifth+1`."""
+        m = re.fullmatch(r"([a-z_]+)([+-]\d)", d)
+        return inline(degree=m.group(1), octave=int(m.group(2))) if m else inline(degree=d)
+
     lines = ["[[accompaniment.bass.templates]]", f"weight = {weight}", f'tag = "{sub}"',
              "rhythm = [" + ", ".join(rhythm) + "]",
-             "cycle = [" + ", ".join(inline(degree=d) for d in cycle) + "]"]
+             "cycle = [" + ", ".join(note(d) for d in cycle) + "]"]
     if pickup:
         lines.append("pickup = " + inline(lead=2, duration=2, velocity=vel + 6, when="bar_end"))
     return "\n".join(lines)
@@ -176,16 +187,16 @@ COMPING = {
         ("dense", "x.x.x.x...x.x.x.", 58, 2, {0: 4}, {"direction": "arpege"}),
         ("dense", "x.x.x.x.x.x.x.x.", 58, 2, {0: 4, 8: 2}, {"direction": "arpege", "ghosts": (6,)}),
     ],
-    "mambo": [  # G2G : `x...x...x.x.x.x.` 7,8 %, `..x...x.x...x...` 5,3 %, `.xxx.x.x.xxx.x.x` 3,8 % ; vélocité 61, hors temps 0,68
+    "mambo": [  # G2G : `x...x...x.x.x.x.` 7,8 %, `..x...x.x...x...` 5,3 %, `.xxx.x.x.xxx.x.x` 3,8 %, `xxxxxxxxxxxxxxxx` 3 %, `x.x.x.x...x...x.` 2,6 % ; vélocité 61, hors temps 0,68 ; archives : `x.x.x.x.x.x.x.x.` 6,3 %
         ("sparse", "..x...x.x...x...", 58, 2, {6: 4}, {}),
-        ("sparse", "..x...x.x.......", 58, 2, {6: 4}, {}),
+        ("sparse", "x...x...x.x.x.x.", 58, 2, {0: 4, 14: 4}, {}),
         ("sparse", "x.......x...x...", 56, 3, {}, {}),
         ("medium", "x...x...x.x.x.x.", 62, 2, {0: 4, 14: 4}, {}),
-        ("medium", "..x...x.x...x...", 62, 2, {6: 4}, {}),
-        ("medium", "x...x...x...x.x.", 60, 2, {0: 4}, {}),
+        ("medium", "x.x.x.x...x...x.", 62, 2, {0: 4, 14: 4}, {}),
+        ("medium", ".xxx.x.x.xxx.x.x", 60, 1, {7: 6, 15: 6}, {"ghosts": (1, 3, 5, 9, 11, 13)}),
         ("dense", "x.x.x.x.x.x.x.x.", 66, 2, {6: 4, 14: 6}, {}),
         ("dense", ".xxx.x.x.xxx.x.x", 62, 1, {7: 6, 15: 6}, {"ghosts": (1, 3, 5, 9, 11, 13)}),
-        ("dense", "x.x.x.x...x.x.x.", 64, 2, {0: 4, 6: 4}, {}),
+        ("dense", "xxxx.x.x.xxx.x.x", 62, 1, {0: 4, 7: 6, 15: 6}, {"ghosts": (1, 2, 3, 5, 9, 11, 13)}),
     ],
     "songo": [  # G2G : `..x.x.x...x...x.` 11,6 %, `..x...x...x...x.` 7,7 %, `.x.xxx.x.xxx..x.` 7,1 % ; vélocité 67, hors temps 0,7
         ("sparse", "..x...x...x...x.", 64, 2, {6: 4}, {}),
