@@ -2,7 +2,7 @@
 
 Accompagnement afro-cubain en 16 pas droits sous une grille d'accords : clave son 3-2 / 2-3 tirée par air, montuno
 (comping), tumbao (basse), section rythmique latine (congas, cloche, bongos, timbales, shaker, maracas, güiro) et kit.
-Fait pour training : l'utilisateur fournit sa grille, le profil joue dessous ; sans grille, cinq boucles de seize
+Fait pour training : l'utilisateur fournit sa grille, le profil joue dessous ; sans grille, une banque de boucles de seize
 mesures tirées par la graine. Aucune piste `Melody`. Tout sonne avec GeneralUser GS (programmes GM, kits de la banque
 128), sans Odin. `session.toml` habille chaque graine (tempo, tonalité, instruments, voicings, kit, registre, énergie,
 arc).
@@ -75,10 +75,18 @@ défaut, l'arc, l'habillage, le mixage.
   les deux sens sortent). Mesure « trois » : voix `claves` (GM 75) aux pas 0, 6, 12 ; mesure « deux » : pas 4, 8. Chaque pattern de
   batterie porte la clave ; les phrases de batterie (`clave = "three" | "two"`) et de comping sont alignées : une phrase ne
   commence que sur une mesure de son côté, d'un chorus à l'autre (seize mesures, cycle de deux).
-- **Grilles** (relatives à la tonique, aucune œuvre nommée, D4 aucune réharmonisation) : `I7` seize mesures (poids 2) ;
-  `I`, `IV`, `V7`, `I` quatre mesures chacun (3) ; `Im7` et `IV7` deux mesures chacun, quatre fois (3) ; `iim7` 2, `V7` 2,
-  `Imaj7` 4, deux fois (2) ; `Im7`, `bVII7`, `bVImaj7`, `V7` deux mesures chacun, deux fois (2). Le mode tiré par la session
-  est une étiquette : les accords ne dépendent pas de lui.
+- **Grilles** (relatives à la tonique, aucune œuvre nommée, D4 aucune réharmonisation) : depuis 021/H2, une **banque de boucles
+  de seize mesures par sous-style** (3 à 4 boucles, étiquette = nom du sous-style, `harmony = [{ tag }]` dans la variante
+  `sous_style`) ; **chaque chorus tire sa boucle** dans la banque (le flux est dérivé de la graine de l'air et du numéro du
+  chorus : seek et rejeu identiques). Formes : `son`, `mambo`, `songo` en *cuerpo* de huit mesures (chanson) puis *montuno* de
+  huit mesures (vamp sur deux à quatre accords) ; `bolero` et `cha_cha` en chansons de quatre phrases de quatre mesures (`V7→I`,
+  `I→I7→IV`, `IIm7→V7→I`, dominantes secondaires `III7`/`VI7`/`II7`, `IVm`, minor `Im→IVm→V7`), le cha-cha avec une variante à vamp.
+  Valeurs **mesurées** (H1, `harmonium_lab references/styles/harmonie/`) : part de mineur de chaque sous-style (son 36–37 %,
+  bolero 29 %, cha-cha 43 %, mambo 33–45 %), suites d'accords les plus vues, accords distincts sur seize événements, part de vamp ;
+  **règles de métier** (aucune source ne donne la durée d'un accord ni la forme) : un accord par mesure, deux mesures pour un accord
+  de repos, la forme cuerpo + montuno, les poids ; le **songo** n'a aucune source d'harmonie (boucles du son avec plus de vamp).
+  Une grille posée par l'hôte (training) remplace la banque (les étiquettes n'y désignent rien, elles sont ignorées).
+  Le mode tiré par la session est une étiquette : les accords ne dépendent pas de lui.
 - **Comping : montuno** (piano 0 ; piano électrique 4, guitare nylon 24 en variante ; voicing `drop2`, famille tirable) : douze
   motifs d'une mesure, quatre par étiquette `sparse` / `medium` / `dense`, deux par côté de clave ; guajeo syncopé autour des
   pas 0, 6, 12 côté « trois » et 4, 8 côté « deux » ; les attaques du pas 14 sont anticipées (`anticipate`) ; les notes fantômes

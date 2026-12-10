@@ -562,6 +562,85 @@ breaks = [{ start = -2, bars = 2, tracks = ["Chords", "Bass"], keep_steps = [0] 
 """
 
 
+# ── Harmonie : une banque de boucles de seize mesures par sous-style (021/H2) ────────────────────────────────────────
+# Chaque boucle est étiquetée du nom du sous-style ; la variante de session `sous_style` règle `harmony = [{ tag }]` et chaque
+# chorus tire sa boucle dans la banque (mécanisme moteur : README « Boucles d'accords étiquetées »).
+#
+# MESURÉ (harmonium_lab `references/styles/harmonie/afrocuban_<sous_style>.json`, tâche H1 ; Chordonomicon pour le son (« son
+# cubano » 39 pièces, « salsa » 269 en proxy), le bolero (1 518 + 612 chansons), le mambo (31) et le cha-cha-chá (7) : événements
+# d'accord sans durée ; MIDI d'amateurs à accords inférés — LMD, archives — 4 à 10 pièces par sous-style) :
+#   - tonalité : mineur 36–37 % (son), 29 % (bolero), 43 % (cha-cha), 33–45 % (mambo) → part du poids des boucles mineures ;
+#   - suites d'accords : bolero V7→I, IIm→V7→I, I→I7→IV, V7→I→V7→I, Im→V7→Im, Im→IVm ; son V7→I, I→V7, V7→Im, I→IV→V,
+#     Im→IVm→V7→Im ; cha-cha Im→IVm→V7, Im→I7→IVm, I7→IVm→V7→Im ; mambo V7→I, V7→Im, Im→bVII, Im→IVm, bVII→bVI→V→Im ;
+#   - accords distincts sur 16 événements : 6,2 (bolero), 5–5,5 (son, mambo), 5,6 (cha-cha) ; vamp (fenêtre de 8 accords à
+#     deux accords distincts au plus) : 3 % des fenêtres du bolero, 10–15 % du son, du cha-cha et du mambo ;
+#   - dominantes secondaires du bolero ≈ 9 % des accords (VI7, II7, III7, I7 vers IV).
+# RÈGLE DE MÉTIER (aucune source ne donne la durée d'un accord ni la forme) : un accord par mesure, deux mesures pour un accord
+# de repos ; la forme « cuerpo (huit mesures de chanson) puis montuno (huit mesures de vamp sur deux à quatre accords) » pour le
+# son, le mambo, le songo et la variante à vamp du cha-cha ; des chansons de seize mesures (quatre phrases de quatre) pour le
+# bolero et le cha-cha ; les poids reproduisent les parts de mineur mesurées. Le songo n'a aucune source d'harmonie : ses boucles
+# reprennent la forme du son avec plus de vamp.
+# Notation : « degré[qualité][:mesures] » (I, bII, II, … VII ; qualité : suffixe d'accord), séparés par des espaces.
+HARMONIE = {
+    "son": [  # (poids, description, boucle)
+        (3, "majeur : cuerpo I-V7-IV, montuno I-IV-V7-IV", "I:2 V7:2 I:2 IV V7  I IV V7 IV I IV V7 IV"),
+        (2, "majeur : cuerpo avec VIm, montuno I-V7", "I VIm IV V7 I V7 I V7  I V7 I V7 I V7 I V7"),
+        (2, "mineur : cuerpo Im-IVm-V7, montuno Im-IVm-V7", "Im:2 IVm V7 Im:2 bVI V7  Im IVm V7 Im Im IVm V7 Im"),
+        (1, "mineur : cuerpo V7-Im, montuno Im-bVII-bVI-V7", "Im:2 V7:2 Im:2 bVII bVI  Im bVII bVI V7 Im bVII bVI V7"),
+    ],
+    "bolero": [
+        (3, "majeur : V7-I, I-I7-IV, IIm-V7-I", "I V7 I I7  IV IVm I V7  IIm7 V7 I VI7  IIm7 V7 I:2"),
+        (2, "majeur : V7-I-V7-I, I-I7-IV, VIm-IIm-V7-I", "I V7 I V7  I I7 IV:2  IIm7 V7 I:2  VIm IIm7 V7 I"),
+        (3, "mineur : Im-IVm-V7, IIm7b5-V7-Im", "Im IVm V7 Im  Im IVm bVI V7  IIm7b5 V7 Im:2  IVm V7 Im V7"),
+        (2, "majeur : dominantes secondaires III7, VI7, II7", "I III7 VIm VI7  IIm7 II7 V7:2  I I7 IV IVm  I V7 I:2"),
+    ],
+    "cha_cha": [
+        (2, "mineur : Im-I7-IVm-V7, IIm7b5-V7-Im", "Im I7 IVm V7  Im I7 IVm V7  IIm7b5 V7 Im:2  Im IVm V7 Im"),
+        (2, "majeur : I-IIm-V7-I, IV-IVm-I-V7", "I IIm7 V7 I  I IIm7 V7 I  IV IVm I V7  I V7 I:2"),
+        (2, "majeur : V7-I-V7-I, I7-IV-IVm-I", "I V7 I V7  I7 IV IVm I  IIm7 V7 I VI7  IIm7 V7 I:2"),
+        (1, "mineur : cuerpo Im-IVm-V7, montuno Im-IV7", "Im:2 IVm:2 V7:2 Im:2  Im IV7 Im IV7 Im IV7 Im IV7"),
+    ],
+    "mambo": [
+        (3, "mineur : cuerpo Im-bVII-bVI-V7, montuno Im-bVII-V7", "Im bVII bVI V7 Im IVm V7 Im  Im:2 bVII V7 Im:2 bVII V7"),
+        (3, "majeur : cuerpo IIm-V7-I, montuno I-IV-V7", "I V7 I IV IIm7 V7 I:2  I:2 IV V7 I:2 IV V7"),
+        (2, "majeur : cuerpo I-V7, montuno I-IV-V7-IV", "I:2 IIm7 V7 I:2 V7 I  I IV V7 IV I IV V7 IV"),
+    ],
+    "songo": [  # aucune source d'harmonie : règle de métier
+        (2, "mineur : cuerpo Im-IVm-bVII-V7, montuno Im-bVII-bVI-V7", "Im:2 IVm:2 bVII:2 V7:2  Im bVII bVI V7 Im bVII bVI V7"),
+        (1, "majeur : cuerpo I-IV-V7, montuno I-IV-V7-IV", "I:2 IV:2 V7:2 I:2  I IV V7 IV I IV V7 IV"),
+        (1, "mineur : cuerpo Im-bVII-bVI-V7, montuno Im-IVm-V7", "Im:2 bVII:2 bVI:2 V7:2  Im IVm Im V7 Im IVm Im V7"),
+    ],
+}
+DEGREES = {"I": 0, "bII": 1, "II": 2, "bIII": 3, "III": 4, "IV": 5, "bV": 6, "V": 7, "bVI": 8, "VI": 9, "bVII": 10, "VII": 11}
+CHORD = re.compile(r"^(b?(?:VII|VI|IV|V|III|II|I))(.*?)(?::(\d+))?$")
+
+
+def parse_loop(text: str) -> list[tuple[int, str, int]]:
+    """« I:2 V7 » → [(0, "", 2), (7, "7", 1)] ; accords identiques adjacents fusionnés ; seize mesures."""
+    chords: list[tuple[int, str, int]] = []
+    for token in text.split():
+        m = CHORD.match(token)
+        assert m, f"accord illisible : {token}"
+        root, quality, bars = DEGREES[m.group(1)], m.group(2), int(m.group(3) or 1)
+        if chords and chords[-1][:2] == (root, quality):
+            chords[-1] = (root, quality, chords[-1][2] + bars)
+        else:
+            chords.append((root, quality, bars))
+    assert sum(c[2] for c in chords) == 16, f"{text} : {sum(c[2] for c in chords)} mesures"
+    return chords
+
+
+def harmonie_block() -> str:
+    out = ['[harmony.parts.Grille]', 'kind = "chord_loop"', 'loops = [']
+    for sub, rows in HARMONIE.items():
+        for weight, label, text in rows:
+            chords = ", ".join(inline(semitones=r, quality=q, steps=bars * 16) for r, q, bars in parse_loop(text))
+            out.append(f"  # {sub} : {label}")
+            out.append(f'  {{ weight = {weight}, tag = "{sub}", chords = [{chords}] }},')
+    out.append("]")
+    return "\n".join(out)
+
+
 # ── Session ──────────────────────────────────────────────────────────────────────────────────────────────────────
 # Tempo : plages de L1 § 6 (BPM en noires, convention du moteur) ; poids = répartition entre deux modes quand L1 en voit deux.
 TEMPO = [  # (nom, sous-styles, poids, [bas, haut])
@@ -608,7 +687,7 @@ def session_toml() -> str:
 # 32 jazz, 40 balais).
 #
 # Groupes exposés à l'hôte : `sous_style` (son, cha_cha, bolero, mambo, songo) et `clave` (trois_deux, deux_trois, au_hasard).
-# Le sous-style règle les étiquettes de comping, de batterie et de basse ; `tempo`, `kit`, `energie` et `arc` en dépendent
+# Le sous-style règle les étiquettes de comping, de batterie, de basse et d'harmonie (boucles d'accords) ; `tempo`, `kit`, `energie` et `arc` en dépendent
 # (`when`) : chacun garde, pour tout sous-style, au moins une variante tirable. Une variante imposée par l'hôte l'emporte même
 # hors de sa condition. Plages de tempo : harmonium_lab references/styles/afrocuban-sous-styles.md § 6 (BPM en noires ; le
 # comptage à la blanche donne la moitié). `son` majoritaire (poids 6 sur 10) : sans imposition le profil reste proche de
@@ -627,6 +706,7 @@ weight = {weight}
 comping = [{tg}]
 percussion = [{tg}]
 bass = [{inline(tag=name)}]
+harmony = [{inline(tag=name)}]
 """)
     for name, weight, value in CLAVE:
         out.append(f'[[variants]]\ngroup = "clave"\nname = "{name}"\nweight = {weight}\nclave = "{value}"\n')
@@ -823,6 +903,14 @@ def main() -> None:
     splice(profile, "motifs", COMPING_HEADER + "\n".join(motifs), closing=r"(^comping = \[\n(?:(?!^\]$).*\n)*)")
     splice(profile, "phrases", "\n".join(phrases), before=r"^\[instruments\]")
     splice(profile, "spread", SPREAD, before=r"^\[instruments\]")
+
+    # 3b. harmonie : banque de boucles par sous-style (remplace les cinq boucles de 019, sans étiquette)
+    text = profile.read_text(encoding="utf-8")
+    old = re.compile(r"^\[harmony\.parts\.Grille\]\n.*?^\]\n", re.S | re.M)
+    if old.search(text):
+        profile.write_text(old.sub(lambda _: "# p1:début harmonie\n" + harmonie_block() + "\n# p1:fin harmonie\n", text, count=1), encoding="utf-8")
+    else:
+        splice(profile, "harmonie", harmonie_block(), before=r"^\[accompaniment\]")
 
     # 4. percussion
     perc = PROFIL / "percussion.toml"

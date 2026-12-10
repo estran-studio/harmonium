@@ -1,8 +1,8 @@
 //! B3 (phase 019) : contrat du profil distribué `gmd_afrocuban`, observé dans le flux de `MeasureSnapshot`
 //! (principe VI).
 //!
-//! Les attendus sont écrits en clair : les cinq grilles par défaut (relatives à la tonique tirée par la
-//! session), la clave son de deux mesures (« trois » aux pas 0, 6, 12, « deux » aux pas 4, 8), les montunos
+//! Les attendus sont écrits en clair : les quatre boucles du `son` (relatives à la tonique tirée par la
+//! session, une par chorus), la clave son de deux mesures (« trois » aux pas 0, 6, 12, « deux » aux pas 4, 8), les montunos
 //! de chaque côté de la clave, le tumbao de la basse (pas 6 et 12, anticipation au pas 14), les voix
 //! latines du kit sur leurs pistes, le tempo des trois variantes mesurées dans la source, l'arc de cinq
 //! chorus (exposition, deux chorus de corps, sommet, retombée) et l'habillage de la graine.
@@ -50,12 +50,75 @@ const HIGH_NOTES: [u8; 17] = [37, 38, 42, 43, 44, 50, 51, 53, 56, 60, 61, 65, 70
 
 /// Une boucle de grille : (demi-tons au-dessus de la tonique, durée en pas), seize pas par mesure.
 type Loop = &'static [(u8, usize)];
-const LOOPS: [Loop; 5] = [
-    &[(0, 256)],
-    &[(0, 64), (5, 64), (7, 64), (0, 64)],
-    &[(0, 32), (5, 32), (0, 32), (5, 32), (0, 32), (5, 32), (0, 32), (5, 32)],
-    &[(2, 32), (7, 32), (0, 64), (2, 32), (7, 32), (0, 64)],
-    &[(0, 32), (10, 32), (8, 32), (7, 32), (0, 32), (10, 32), (8, 32), (7, 32)],
+/// Banque du `son` (étiquette `son`) : cuerpo de huit mesures puis montuno de huit mesures, quatre boucles.
+const LOOPS: [Loop; 4] = [
+    // I I V7 V7 I I IV V7 | I IV V7 IV I IV V7 IV
+    &[
+        (0, 32),
+        (7, 32),
+        (0, 32),
+        (5, 16),
+        (7, 16),
+        (0, 16),
+        (5, 16),
+        (7, 16),
+        (5, 16),
+        (0, 16),
+        (5, 16),
+        (7, 16),
+        (5, 16),
+    ],
+    // I VIm IV V7 I V7 I V7 | (I V7) ×4
+    &[
+        (0, 16),
+        (9, 16),
+        (5, 16),
+        (7, 16),
+        (0, 16),
+        (7, 16),
+        (0, 16),
+        (7, 16),
+        (0, 16),
+        (7, 16),
+        (0, 16),
+        (7, 16),
+        (0, 16),
+        (7, 16),
+        (0, 16),
+        (7, 16),
+    ],
+    // Im Im IVm V7 Im Im bVI V7 | Im IVm V7 Im Im IVm V7 Im
+    &[
+        (0, 32),
+        (5, 16),
+        (7, 16),
+        (0, 32),
+        (8, 16),
+        (7, 16),
+        (0, 16),
+        (5, 16),
+        (7, 16),
+        (0, 32),
+        (5, 16),
+        (7, 16),
+        (0, 16),
+    ],
+    // Im Im V7 V7 Im Im bVII bVI | Im bVII bVI V7 Im bVII bVI V7
+    &[
+        (0, 32),
+        (7, 32),
+        (0, 32),
+        (10, 16),
+        (8, 16),
+        (0, 16),
+        (10, 16),
+        (8, 16),
+        (7, 16),
+        (0, 16),
+        (10, 16),
+        (8, 16),
+        (7, 16),
+    ],
 ];
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -217,26 +280,32 @@ fn le_profil_distribue_est_celui_du_dossier() -> TestResult {
 }
 
 #[test]
-fn la_grille_par_defaut_est_une_des_boucles_ecrites_et_se_reprend_a_l_identique_a_chaque_chorus()
+fn la_grille_de_chaque_chorus_est_une_des_boucles_du_son_et_change_d_un_chorus_au_suivant()
 -> TestResult {
     let expected: Vec<Vec<Vec<(usize, u8)>>> = LOOPS.iter().map(|l| expected_changes(l)).collect();
     for e in &expected {
         assert_eq!(e.len(), BARS, "une boucle écrite fait {BARS} mesures");
     }
     let mut seen = BTreeSet::new();
+    let mut changes_between_choruses = 0;
     for seed in 1..=16u64 {
         let flow = air(seed)?;
-        let first = chorus(&flow, 1).iter().map(changes).collect::<TestResult<Vec<_>>>()?;
-        let which = expected.iter().position(|e| *e == first).ok_or_else(|| {
-            format!("graine {seed} : grille hors des boucles écrites : {first:?}")
-        })?;
-        seen.insert(which);
-        for n in 2..=CHORUSES {
-            let again = chorus(&flow, n).iter().map(changes).collect::<TestResult<Vec<_>>>()?;
-            assert_eq!(again, first, "graine {seed} chorus {n} : la boucle se reprend");
+        let mut previous = None;
+        for n in 1..=CHORUSES {
+            let grid = chorus(&flow, n).iter().map(changes).collect::<TestResult<Vec<_>>>()?;
+            let which = expected.iter().position(|e| *e == grid).ok_or_else(|| {
+                format!("graine {seed} chorus {n} : grille hors de la banque du son : {grid:?}")
+            })?;
+            seen.insert(which);
+            changes_between_choruses += usize::from(previous.is_some_and(|p| p != which));
+            previous = Some(which);
         }
     }
-    assert!(seen.len() >= 4, "16 graines n'ont tiré que {} grilles sur 5", seen.len());
+    assert_eq!(seen.len(), 4, "80 chorus n'ont tiré que {} boucles sur 4", seen.len());
+    assert!(
+        changes_between_choruses >= 40,
+        "la grille change d'un chorus au suivant {changes_between_choruses} fois sur 64"
+    );
     Ok(())
 }
 
