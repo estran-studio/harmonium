@@ -1,0 +1,27 @@
+[package]
+name = "harmonium_web"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license.workspace = true
+description = "Le moteur rendu en blocs PCM, pour un jeu web qui reste maître du temps et de la sortie audio"
+
+[lints]
+workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+harmonium_core = { path = "../harmonium_core" }
+harmonium = { path = "../harmonium_host" }
+web-time = "1"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "0.2"
+
+[dev-dependencies]
+hound = "3.5.1"
+
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = false

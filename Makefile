@@ -1,4 +1,4 @@
-.PHONY: soundfont run run/debug studio studio/assets studio/open studio/install-handler studio/uninstall-handler studio/web/build studio/web/serve studio/web/resources studio/site studio/site/deploy bevy/demo bevy/test bevy/check test test/sheet test/lab-export test/determinism wasm/check fmt lint audit quality
+.PHONY: web/build soundfont run run/debug studio studio/assets studio/open studio/install-handler studio/uninstall-handler studio/web/build studio/web/serve studio/web/resources studio/site studio/site/deploy bevy/demo bevy/test bevy/check test test/sheet test/lab-export test/determinism wasm/check fmt lint audit quality
 
 # ════════════════════════════════════════════════════════════════════
 # ════════════════════════════════════════════════════════════════════
@@ -168,6 +168,11 @@ test/determinism:
 wasm/check:
 	cargo check --target wasm32-unknown-unknown -p harmonium_core -p harmonium_audio -p harmonium
 	cargo check --target wasm32-unknown-unknown -p harmonium_audio -p harmonium --features odin
+
+## Le paquet navigateur du jeu web (harmonium_web/pkg) : `Musique`, rendue en blocs PCM que la
+## page programme sur son AudioContext. Demande wasm-pack (qui télécharge le CLI wasm-bindgen).
+web/build:
+	wasm-pack build harmonium_web --target web --release --out-dir pkg --out-name harmonium_web
 
 # ════════════════════════════════════════════════════════════════════
 # QUALITY & CI
