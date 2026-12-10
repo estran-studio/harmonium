@@ -60,7 +60,7 @@ SUBS: list[dict[str, Any]] = [
     # la BASSE reste celle de `boom_chick` (`bass_group`) : calée sur le groupe train beat, elle s'éloigne de lui (0,67 → 0,76, durées et vélocités :
     # règle des 0,05 de la boucle d'évaluation). Plage de tempo : celle de l'ancien groupe, gardée (le groupe train beat nominal : 110 et 165 BPM ;
     # 165 sort du « 110-135 » de la table iReal et du fichier du GMD).
-    {"name": "train_beat", "group": "train_beat:straight", "bass_group": "boom_chick:straight", "comp_group": "boom_chick:straight", "weight": 1, "bpm": (110.0, 135.0),
+    {"name": "train_beat", "group": "train_beat:straight", "bass_group": "boom_chick:straight", "weight": 1, "bpm": (110.0, 135.0),
      "label": "train beat (styles « Train Beat » de la banque, GMD `country` 114 BPM)",
      # `no_ghosts` : la banque répète la MÊME mesure (couverture des motifs 0,98 ; retard 1 : 0,64) ; des coups fantômes tirés au hasard la détruiraient
      # (0,14 ; 0,25) : les variantes de la caisse claire sont déjà des motifs de la banque.
@@ -182,7 +182,7 @@ def bass_templates(sub: dict[str, Any], motifs: dict[str, Any]) -> tuple[list[di
 
 
 def comp_motifs(sub: dict[str, Any], motifs: dict[str, Any]) -> list[dict[str, Any]]:
-    rows = [m for m in motifs[sub.get("comp_group", sub["group"])]["comp"] if m["share"] >= MIN_SHARE][:TOP_COMP]
+    rows = [m for m in motifs[sub["group"]]["comp"] if m["share"] >= MIN_SHARE][:TOP_COMP]
     out = []
     for m in rows:
         hits = []
