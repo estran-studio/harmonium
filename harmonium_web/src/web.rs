@@ -77,6 +77,11 @@ impl Musique {
         self.moteur.rendues() as f64
     }
 
+    /// Fois que le garde-fou a dû replacer le moteur (0 en marche normale).
+    pub fn relances(&self) -> u32 {
+        self.moteur.relances()
+    }
+
     /// Mesure en cours de lecture (1 pour la première).
     pub fn mesure(&mut self) -> usize {
         self.moteur.position().mesure
