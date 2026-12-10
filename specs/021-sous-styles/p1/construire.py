@@ -277,7 +277,7 @@ KIT_THRESHOLD = {
 KIT_SOURCES = {  # sources directes de la couche batterie (poids) ; médiane par pas si trois, moyenne pondérée sinon
     "cha_cha": {"groove2groove": 1, "midi_archives": 1},
     "bolero": {"groove2groove": 1, "lmd": 1, "midi_archives": 1},
-    "mambo": {"groove2groove": 1, "midi_archives": 1, "lmd": 1},
+    "mambo": {"groove2groove": 1, "midi_archives": 1},
     "songo": {"gmd": 2, "groove2groove": 1},
 }
 PHRASE_PATTERNS = [([0, 1], 3, "any"), ([0, 1, 0, 1], 2, "any"), ([1, 0], 1, "any"), ([0, 1], 3, "part_end")]
@@ -322,6 +322,8 @@ VOICE_FAMILY = {"conga_low": "conga", "conga_open": "conga", "conga_mute": "cong
 VELOCITY_G2G = {
     "son": {"conga": 96, "cloche": 99, "bongo": 78, "guiro": 90, "claves": 89},
     "songo": {"conga": 77, "cloche": 70, "guiro": 75, "timbale": 77, "bongo": 59, "maracas": 78, "shaker": 52},
+    # `mambo` (P3) : G2G, 32 pièces (afrocuban_mambo.json, `latin_percussion.roles.<rôle>.velocity.mean`)
+    "mambo": {"conga": 82, "cloche": 75, "guiro": 84, "bongo": 69, "timbale": 62, "maracas": 66},
 }
 # Budget du mixage (P2, mesures dans `specs/021-sous-styles/p2-percussions-latines.md`) : à la vélocité de G2G, la couche latine du `son`
 # fait monter le mix natif de 2,6 LU et sa crête vraie à +4 dBFS (base : -0,5), car le mixage de 019 est réglé sur les accords, la basse et
@@ -330,8 +332,8 @@ VELOCITY_G2G = {
 # et les claves, dont les attaques tombent ensemble sur les temps 1 et 3 et font la crête du mix natif, sont baissés (couper la cloche ou
 # le bongo ne change pas P(cible)). `KIT_DELTA` baisse le kit sous la couche latine : le `son` de G2G n'a presque pas de kit (grosse
 # caisse 0,56 par mesure, aucun dans IEMP) et le juge L4 monte quand le kit baisse (kit ×0,5 : P(cible) ×1,4 pour le `son`, ×1,7 pour le `songo`).
-LEVEL_SCALE = {"son": {"conga": 1.0, "cloche": 0.6, "bongo": 0.7, "guiro": 0.85, "claves": 0.8}, "songo": {}}  # échelle par famille ; 1 par défaut
-KIT_DELTA = {"son": -18, "songo": -8}
+LEVEL_SCALE = {"son": {"conga": 1.0, "cloche": 0.6, "bongo": 0.7, "guiro": 0.85, "claves": 0.8}, "songo": {}, "mambo": {}}  # échelle par famille ; 1 par défaut
+KIT_DELTA = {"son": -18, "songo": -8, "mambo": -6}
 VELOCITY_TARGET = {sub: {fam: round(v * LEVEL_SCALE[sub].get(fam, 1.0)) for fam, v in fams.items()} for sub, fams in VELOCITY_G2G.items()}
 
 
