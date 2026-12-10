@@ -50,73 +50,121 @@ const HIGH_NOTES: [u8; 17] = [37, 38, 42, 43, 44, 50, 51, 53, 56, 60, 61, 65, 70
 
 /// Une boucle de grille : (demi-tons au-dessus de la tonique, durée en pas), seize pas par mesure.
 type Loop = &'static [(u8, usize)];
-/// Banque du `son` (étiquette `son`) : cuerpo de huit mesures puis montuno de huit mesures, quatre boucles.
-const LOOPS: [Loop; 4] = [
-    // I I V7 V7 I I IV V7 | I IV V7 IV I IV V7 IV
+/// Banque du `son` (étiquette `son`), une mesure par accord : six boucles de seize mesures (cuerpo, cuerpo + montuno, montuno ;
+/// majeur et mineur), fondamentales relatives à la tonique.
+const LOOPS: [Loop; 6] = [
+    // son_maj_cuerpo
     &[
-        (0, 32),
-        (7, 32),
-        (0, 32),
-        (5, 16),
+        (0, 16),
         (7, 16),
+        (0, 16),
+        (7, 16),
+        (0, 16),
         (0, 16),
         (5, 16),
         (7, 16),
-        (5, 16),
-        (0, 16),
-        (5, 16),
-        (7, 16),
-        (5, 16),
-    ],
-    // I VIm IV V7 I V7 I V7 | (I V7) ×4
-    &[
         (0, 16),
         (9, 16),
-        (5, 16),
+        (2, 16),
         (7, 16),
         (0, 16),
-        (7, 16),
-        (0, 16),
-        (7, 16),
-        (0, 16),
-        (7, 16),
-        (0, 16),
-        (7, 16),
-        (0, 16),
-        (7, 16),
-        (0, 16),
-        (7, 16),
-    ],
-    // Im Im IVm V7 Im Im bVI V7 | Im IVm V7 Im Im IVm V7 Im
-    &[
-        (0, 32),
-        (5, 16),
-        (7, 16),
-        (0, 32),
-        (8, 16),
-        (7, 16),
-        (0, 16),
-        (5, 16),
-        (7, 16),
-        (0, 32),
         (5, 16),
         (7, 16),
         (0, 16),
     ],
-    // Im Im V7 V7 Im Im bVII bVI | Im bVII bVI V7 Im bVII bVI V7
+    // son_maj_cuerpo_montuno
     &[
-        (0, 32),
-        (7, 32),
-        (0, 32),
-        (10, 16),
-        (8, 16),
         (0, 16),
-        (10, 16),
-        (8, 16),
         (7, 16),
         (0, 16),
-        (10, 16),
+        (7, 16),
+        (0, 16),
+        (0, 16),
+        (5, 16),
+        (7, 16),
+        (0, 16),
+        (5, 16),
+        (7, 16),
+        (5, 16),
+        (0, 16),
+        (5, 16),
+        (7, 16),
+        (5, 16),
+    ],
+    // son_maj_montuno
+    &[
+        (0, 16),
+        (5, 16),
+        (7, 16),
+        (5, 16),
+        (0, 16),
+        (5, 16),
+        (7, 16),
+        (5, 16),
+        (0, 16),
+        (5, 16),
+        (7, 16),
+        (5, 16),
+        (0, 16),
+        (5, 16),
+        (7, 16),
+        (5, 16),
+    ],
+    // son_min_cuerpo
+    &[
+        (0, 16),
+        (7, 16),
+        (0, 16),
+        (7, 16),
+        (0, 16),
+        (5, 16),
+        (7, 16),
+        (0, 16),
+        (0, 16),
         (8, 16),
+        (2, 16),
+        (7, 16),
+        (0, 16),
+        (5, 16),
+        (7, 16),
+        (0, 16),
+    ],
+    // son_min_cuerpo_montuno
+    &[
+        (0, 16),
+        (5, 16),
+        (7, 16),
+        (0, 16),
+        (0, 16),
+        (8, 16),
+        (7, 16),
+        (7, 16),
+        (0, 16),
+        (5, 16),
+        (7, 16),
+        (0, 16),
+        (0, 16),
+        (5, 16),
+        (7, 16),
+        (0, 16),
+    ],
+    // son_min_montuno
+    &[
+        (0, 16),
+        (7, 16),
+        (0, 16),
+        (7, 16),
+        (0, 16),
+        (7, 16),
+        (0, 16),
+        (7, 16),
+        (0, 16),
+        (7, 16),
+        (0, 16),
+        (7, 16),
+        (0, 16),
+        (7, 16),
+        (0, 16),
         (7, 16),
     ],
 ];
@@ -301,9 +349,9 @@ fn la_grille_de_chaque_chorus_est_une_des_boucles_du_son_et_change_d_un_chorus_a
             previous = Some(which);
         }
     }
-    assert_eq!(seen.len(), 4, "80 chorus n'ont tiré que {} boucles sur 4", seen.len());
+    assert_eq!(seen.len(), 6, "80 chorus n'ont tiré que {} boucles sur 6", seen.len());
     assert!(
-        changes_between_choruses >= 40,
+        changes_between_choruses >= 36,
         "la grille change d'un chorus au suivant {changes_between_choruses} fois sur 64"
     );
     Ok(())

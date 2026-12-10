@@ -12,6 +12,7 @@ use harmonium_core::{
     compose::TuneGenerator,
     params::MusicalParams,
     report::{MeasureSnapshot, NoteSnapshot},
+    style_profile::{ChordLoop, HarmonyPart, LoopChord},
 };
 use rand::SeedableRng;
 use rand_chacha::ChaCha8Rng;
@@ -106,7 +107,15 @@ fn profile() -> TestResult<StyleProfile> {
 
 /// `bars` mesures de la graine `seed`, avec les variantes `(groupe, nom)` imposées.
 fn stream(seed: u64, bars: usize, forced: &[(&str, &str)]) -> TestResult<Vec<MeasureSnapshot>> {
-    let p = profile()?;
+    stream_of(profile()?, seed, bars, forced)
+}
+
+fn stream_of(
+    p: StyleProfile,
+    seed: u64,
+    bars: usize,
+    forced: &[(&str, &str)],
+) -> TestResult<Vec<MeasureSnapshot>> {
     let params = MusicalParams {
         bpm: p.meter.default_bpm,
         time_signature: p.meter.time_signature,
@@ -421,5 +430,124 @@ fn le_meme_sous_style_et_la_meme_graine_rejouent_a_l_identique() -> TestResult {
     let c = stream(7, 2 * BARS, &[("sous_style", "bolero")])?;
     let d = stream(7, 2 * BARS, &[("sous_style", "mambo")])?;
     assert_ne!(format!("{c:?}"), format!("{d:?}"));
+    Ok(())
+}
+
+/// Fondamentale du premier accord de chaque mesure de chaque boucle de la banque `sub` (étiquette = nom du sous-style).
+fn bank(sub: &str) -> TestResult<Vec<Vec<i32>>> {
+    let p = profile()?;
+    let HarmonyPart::ChordLoop { loops, .. } = &p.harmony.parts["Grille"] else {
+        return Err("la partie Grille n'est pas une boucle d'accords".into());
+    };
+    Ok(loops
+        .iter()
+        .filter(|l| l.tag.as_deref() == Some(sub))
+        .map(|l| {
+            // Chaque accord couvre `steps` pas ; la mesure `bar` prend l'accord qui couvre son premier pas.
+            let mut ends = Vec::new();
+            let mut end = 0;
+            for chord in &l.chords {
+                end += chord.steps.unwrap_or(4);
+                ends.push((end, i32::from(chord.semitones.unwrap_or(0))));
+            }
+            (0..BARS)
+                .map(|bar| {
+                    ends.iter().find(|(end, _)| bar * 16 < *end).map_or(-1, |(_, root)| *root)
+                })
+                .collect()
+        })
+        .collect())
+}
+
+#[test]
+fn chaque_sous_style_joue_les_boucles_de_sa_banque_et_la_progression_change_d_un_chorus_au_suivant()
+-> TestResult {
+    for sub in SUB_STYLES {
+        let banque = bank(sub)?;
+        assert!(banque.len() >= 3, "{sub} : une banque d'au moins trois boucles");
+        assert!(banque.iter().all(|l| l.len() == BARS), "{sub} : seize mesures par boucle");
+        let (mut seen, mut pairs, mut changes) = (BTreeSet::new(), 0, 0);
+        for seed in 1..=8u64 {
+            let flow = stream(seed, CHORUSES * BARS, &[("sous_style", sub)])?;
+            let mut previous: Option<Vec<i32>> = None;
+            for n in 0..CHORUSES {
+                let roots: Vec<i32> =
+                    flow[n * BARS..(n + 1) * BARS].iter().map(|s| s.chord_root_offset).collect();
+                assert!(
+                    banque.contains(&roots),
+                    "{sub} graine {seed} chorus {} : {roots:?} n'est pas une boucle de la banque",
+                    n + 1
+                );
+                if let Some(before) = &previous {
+                    pairs += 1;
+                    changes += usize::from(*before != roots);
+                }
+                seen.insert(roots.clone());
+                previous = Some(roots);
+            }
+        }
+        assert!(seen.len() >= 3, "{sub} : {} grilles sur 40 chorus", seen.len());
+        assert!(changes * 2 >= pairs, "{sub} : la grille change {changes} fois sur {pairs}");
+    }
+    Ok(())
+}
+
+#[test]
+fn le_bolero_est_une_chanson_sans_vamp_et_le_son_a_des_montunos() -> TestResult {
+    // Huit mesures de suite sur deux fondamentales au plus : un vamp.
+    let vamp =
+        |roots: &Vec<i32>| roots.windows(8).any(|w| w.iter().collect::<BTreeSet<_>>().len() <= 2);
+    assert!(
+        bank("bolero")?.iter().all(|l| !vamp(l)),
+        "le bolero n'a aucun vamp (3 % des fenêtres mesurées)"
+    );
+    for sub in ["son", "mambo", "cha_cha"] {
+        assert!(bank(sub)?.iter().any(vamp), "{sub} : au moins une boucle finit sur un vamp");
+    }
+    // Une banque par sous-style : aucune n'est la copie d'une autre, hors songo (banque du son, sans source).
+    for (a, b) in [
+        ("bolero", "son"),
+        ("bolero", "cha_cha"),
+        ("bolero", "mambo"),
+        ("son", "cha_cha"),
+        ("cha_cha", "mambo"),
+    ] {
+        assert_ne!(bank(a)?, bank(b)?, "{a} et {b} ont la même banque");
+    }
+    assert_eq!(
+        bank("songo")?,
+        bank("son")?,
+        "le songo joue la banque du son (aucune source propre)"
+    );
+    Ok(())
+}
+
+/// Training remplace `harmony.parts` par la grille de l'utilisateur (une boucle sans étiquette) et garde `[session]` : le profil
+/// reste valide, la grille joue à chaque chorus sous chaque sous-style, jamais une boucle de la banque.
+#[test]
+fn la_grille_de_l_utilisateur_remplace_la_banque_sous_chaque_sous_style() -> TestResult {
+    let mut user = profile()?;
+    let chord = LoopChord {
+        degree: None,
+        semitones: Some(9),
+        quality: harmonium_core::theory::quality::Quality::parse("m7")?,
+        bass: None,
+        steps: Some(BARS * 16),
+    };
+    user.harmony.parts.insert(
+        "Grille".into(),
+        HarmonyPart::ChordLoop {
+            loops: vec![ChordLoop { weight: 1, modes: Vec::new(), tag: None, chords: vec![chord] }],
+            generated: Vec::new(),
+        },
+    );
+    user.validate()?;
+    for sub in SUB_STYLES {
+        let flow = stream_of(user.clone(), 3, CHORUSES * BARS, &[("sous_style", sub)])?;
+        assert!(
+            flow.iter().all(|s| s.chord_root_offset == 9),
+            "{sub} : la grille de l'utilisateur joue seule"
+        );
+    }
     Ok(())
 }
