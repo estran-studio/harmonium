@@ -236,9 +236,12 @@ LATIN = {
     },
     "mambo": {  # G2G : conga `x.x.x.x.x.x.x.x.` 36 %, güiro `x..xx..xx..xx..x` 84 %, cloche `..xx..xx..xx..xx` 21 % / `x...x...x.x...x.` 14 %, timbale pas 10 et 14, bongo `x.x.....x.x.....`
         "sparse": [("conga_mute", "x.x.x.x.x.x.x.x.", {"delta_velocity": -4}), ("cowbell", "x...x...x...x...", {"delta_velocity": -6})],
+        # P3 : G2G joue toutes les familles en continu (maracas 8,4 coups par mesure, timbale pas 10 à 0,69 et 14 à 0,64) : maracas en croches et
+        # timbale (probabilités mesurées) dès le niveau `medium`, seul entendu dans une exposition de 32 mesures ; au sommet, maracas en doubles croches.
         "medium": [("guiro_long", "x..xx..xx..xx..x", {"delta_velocity": -4}), ("cowbell", "..xx..xx..xx..xx", {"delta_velocity": -10}),
-                   ("conga_low", "x.......x.......", {})],
-        "dense": [("maracas", "xxxxxxxxxxxxxxxx", {"delta_velocity": -12}), ("timbale_hi", "..........x...x.", {}),
+                   ("conga_low", "x.......x.......", {}), ("maracas", "x.x.x.x.x.x.x.x.", {"delta_velocity": -4}),
+                   ("timbale_hi", "..........x...x.", {"probability": 0.65})],
+        "dense": [("maracas", "xxxxxxxxxxxxxxxx", {"delta_velocity": -12}), ("timbale_hi", "......x...x...x.", {"probability": 0.3}),
                   ("bongo_lo", "x.x.....x.x.....", {"delta_velocity": -4}), ("timbale_low", "....x.......x...", {"probability": 0.5})],
     },
     "songo": {  # G2G (12 pièces) : conga pas 2 (.76), 4 (.54), 8 (.52), 10 (.63), 12 (.85), 14 (.93), cloche `x.......x.......` 38 %, güiro `x..xx..xx..xx..x` 88 %,
