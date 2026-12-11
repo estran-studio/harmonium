@@ -37,14 +37,143 @@ const BPM: (f32, f32) = (72.0, 134.0);
 const SWING: f32 = 0.664;
 const TOMS: [u8; 2] = [43, 50];
 
-/// Les cinq boucles écrites : fondamentales relatives à la tonique par mesure, et mesures dont la tierce est mineure.
-const LOOPS: [([u8; CHORUS], &[usize]); 5] = [
-    ([0, 0, 0, 0, 5, 5, 0, 0, 7, 5, 0, 7], &[]),
-    ([0, 5, 0, 0, 5, 5, 0, 0, 7, 5, 0, 7], &[]),
-    ([0, 5, 0, 0, 5, 5, 0, 9, 2, 7, 0, 7], &[8]),
-    ([0, 0, 0, 0, 5, 5, 0, 0, 8, 7, 0, 7], &[0, 1, 2, 3, 4, 5, 6, 7, 10]),
-    ([0, 0, 0, 0, 5, 5, 0, 0, 7, 5, 0, 0], &[]),
+/// Les onze boucles écrites (G1 : étiquetées `basique`, `changement_rapide`, `jazz` et `mineur` dans le profil) : (fondamentale relative à la
+/// tonique, tierce mineure, durée en pas) par accord ; douze pas par mesure.
+type Loop = &'static [(u8, bool, usize)];
+const LOOPS: [Loop; 11] = [
+    // basique
+    &[
+        (0, false, 48),
+        (5, false, 24),
+        (0, false, 24),
+        (7, false, 12),
+        (5, false, 12),
+        (0, false, 12),
+        (7, false, 12),
+    ],
+    // basique
+    &[
+        (0, false, 48),
+        (5, false, 24),
+        (0, false, 24),
+        (7, false, 12),
+        (5, false, 12),
+        (0, false, 24),
+    ],
+    // changement_rapide
+    &[
+        (0, false, 12),
+        (5, false, 12),
+        (0, false, 24),
+        (5, false, 24),
+        (0, false, 24),
+        (7, false, 12),
+        (5, false, 12),
+        (0, false, 12),
+        (7, false, 12),
+    ],
+    // changement_rapide
+    &[
+        (0, false, 12),
+        (5, false, 12),
+        (0, false, 24),
+        (5, false, 24),
+        (0, false, 24),
+        (7, false, 12),
+        (5, false, 12),
+        (0, false, 24),
+    ],
+    // jazz
+    &[
+        (0, false, 12),
+        (5, false, 12),
+        (0, false, 24),
+        (5, false, 24),
+        (0, false, 12),
+        (9, false, 12),
+        (2, true, 12),
+        (7, false, 12),
+        (0, false, 12),
+        (7, false, 12),
+    ],
+    // jazz
+    &[
+        (0, false, 12),
+        (5, false, 12),
+        (0, false, 24),
+        (5, false, 24),
+        (0, false, 12),
+        (4, true, 6),
+        (9, false, 6),
+        (2, true, 12),
+        (7, false, 12),
+        (0, false, 12),
+        (2, true, 6),
+        (7, false, 6),
+    ],
+    // jazz
+    &[
+        (0, false, 12),
+        (5, false, 12),
+        (0, false, 24),
+        (5, false, 24),
+        (0, false, 24),
+        (2, true, 12),
+        (7, false, 12),
+        (0, false, 12),
+        (7, false, 12),
+    ],
+    // mineur
+    &[
+        (0, true, 48),
+        (5, true, 24),
+        (0, true, 24),
+        (8, false, 12),
+        (7, false, 12),
+        (0, true, 12),
+        (7, false, 12),
+    ],
+    // mineur
+    &[
+        (0, true, 48),
+        (5, true, 24),
+        (0, true, 24),
+        (2, true, 12),
+        (7, false, 12),
+        (0, true, 12),
+        (7, false, 12),
+    ],
+    // mineur
+    &[(0, true, 48), (5, true, 24), (0, true, 24), (8, false, 12), (7, false, 12), (0, true, 24)],
+    // mineur
+    &[
+        (0, true, 12),
+        (5, true, 12),
+        (0, true, 24),
+        (5, true, 24),
+        (0, true, 24),
+        (8, false, 12),
+        (7, false, 12),
+        (0, true, 12),
+        (7, false, 12),
+    ],
 ];
+
+/// Par mesure, les changements publiés d'une boucle écrite : (pas, fondamentale, tierce mineure) ; une mesure traversée par un accord long
+/// publie quand même son pas 0.
+fn expected_changes(chords: Loop) -> Vec<Vec<(usize, u8, bool)>> {
+    let total: usize = chords.iter().map(|c| c.2).sum();
+    let mut bars = vec![Vec::new(); total / STEPS];
+    let mut start = 0;
+    for &(degree, minor, steps) in chords {
+        bars[start / STEPS].push((start % STEPS, degree, minor));
+        for later in bars.iter_mut().take((start + steps).div_ceil(STEPS)).skip(start / STEPS + 1) {
+            later.push((0, degree, minor));
+        }
+        start += steps;
+    }
+    bars
+}
 
 fn profile() -> TestResult<StyleProfile> {
     Ok(StyleProfile::named(ID)?)
@@ -95,7 +224,7 @@ fn context_at(s: &MeasureSnapshot, step: usize) -> &ChordContext {
     &s.chord_changes[s.chord_changes.partition_point(|c| c.start_step <= step) - 1].context
 }
 
-/// Fondamentales relatives à la tonique, une par mesure (un accord par mesure dans toutes les grilles).
+/// Fondamentales relatives à la tonique, une par mesure (celle du premier accord de la mesure).
 fn degrees(flow: &[MeasureSnapshot]) -> Vec<u8> {
     flow.iter()
         .map(|s| {
@@ -147,44 +276,57 @@ fn attacks(s: &MeasureSnapshot, id: u8) -> Vec<(usize, usize, Vec<u8>)> {
 
 #[test]
 fn la_grille_par_defaut_est_un_blues_de_douze_mesures_relatif_a_la_tonique() -> TestResult {
+    let expected: Vec<_> = LOOPS.iter().map(|l| expected_changes(l)).collect();
     let mut seen = BTreeSet::new();
     for seed in 1..=24 {
         let flow = stream_of(plain()?, seed, CHORUS, 0.5, 1, None);
-        let d = degrees(&flow);
-        let found = LOOPS.iter().position(|(l, _)| l[..] == d[..]);
+        let actual: Vec<Vec<(usize, u8)>> = flow
+            .iter()
+            .map(|s| {
+                let key = s.position.map_or(0, |p| p.key);
+                s.chord_changes
+                    .iter()
+                    .map(|c| (c.start_step, (c.context.root_pc + 12 - key) % 12))
+                    .collect()
+            })
+            .collect();
+        let found = expected.iter().position(|e| {
+            e.iter()
+                .map(|bar| bar.iter().map(|c| (c.0, c.1)).collect::<Vec<_>>())
+                .eq(actual.iter().cloned())
+        });
         let Some(index) = found else {
-            return Err(format!("graine {seed} : {d:?} hors des cinq boucles écrites").into());
+            return Err(format!("graine {seed} : {actual:?} hors des boucles écrites").into());
         };
         seen.insert(index);
-        // Un seul accord par mesure, au premier pas ; la tierce est celle de la boucle (septième de dominante ou mineure).
+        // Un accord au premier pas de chaque mesure (deux dans les mesures à ii-V) ; la tierce est celle de la boucle (septième de
+        // dominante ou mineure).
         for (bar, snap) in flow.iter().enumerate() {
-            assert!(
-                snap.chord_changes.len() == 1 && snap.chord_changes[0].start_step == 0,
-                "graine {seed} mesure {}",
-                bar + 1
-            );
-            let ctx = &snap.chord_changes[0].context;
-            let minor = LOOPS[index].1.contains(&bar);
-            let third = (ctx.root_pc + if minor { 3 } else { 4 }) % 12;
-            assert!(
-                ctx.pitch_classes.contains(&third),
-                "graine {seed} mesure {} : {} sans la tierce {}",
-                bar + 1,
-                ctx.chord_name,
-                if minor { "mineure" } else { "majeure" }
-            );
-            assert!(
-                ctx.pitch_classes.contains(&((ctx.root_pc + 10) % 12)),
-                "graine {seed} mesure {} : {} sans septième mineure",
-                bar + 1,
-                ctx.chord_name
-            );
+            assert_eq!(snap.chord_changes[0].start_step, 0, "graine {seed} mesure {}", bar + 1);
+            for (change, &(_, _, minor)) in snap.chord_changes.iter().zip(&expected[index][bar]) {
+                let ctx = &change.context;
+                let third = (ctx.root_pc + if minor { 3 } else { 4 }) % 12;
+                assert!(
+                    ctx.pitch_classes.contains(&third),
+                    "graine {seed} mesure {} : {} sans la tierce {}",
+                    bar + 1,
+                    ctx.chord_name,
+                    if minor { "mineure" } else { "majeure" }
+                );
+                assert!(
+                    ctx.pitch_classes.contains(&((ctx.root_pc + 10) % 12)),
+                    "graine {seed} mesure {} : {} sans septième mineure",
+                    bar + 1,
+                    ctx.chord_name
+                );
+            }
         }
         // Le chorus suivant rejoue la boucle (reprise de la partie).
+        let d = degrees(&flow);
         let again = stream_of(plain()?, seed, 2 * CHORUS, 0.5, 1, None);
         assert_eq!(degrees(&again)[CHORUS..], d[..], "graine {seed} : second chorus");
     }
-    assert!(seen.len() >= 3, "{} boucles seulement sur 24 graines : {seen:?}", seen.len());
+    assert!(seen.len() >= 4, "{} boucles seulement sur 24 graines : {seen:?}", seen.len());
     Ok(())
 }
 
@@ -229,8 +371,15 @@ fn la_basse_joue_le_shuffle_de_l_accord_publie_et_arrive_sur_sa_basse() -> TestR
     for seed in [1u64, 2, 17] {
         let flow = stream_of(profile()?, seed, TUNE + 1, 0.5, 1, None);
         for (bar, snap) in flow.iter().enumerate().take(TUNE) {
-            let next = &flow[bar + 1].chord_changes[0].context;
             for n in track(snap, BASS) {
+                // Prochain changement d'accord : dans la mesure (ii-V) ou au premier pas de la suivante.
+                let (next_step, next) = snap
+                    .chord_changes
+                    .iter()
+                    .find(|c| c.start_step > n.start_step)
+                    .map_or((STEPS, &flow[bar + 1].chord_changes[0].context), |c| {
+                        (c.start_step, &c.context)
+                    });
                 let ctx = format!("graine {seed} mesure {} pas {}", bar + 1, n.start_step);
                 let chord = context_at(snap, n.start_step);
                 // Fondamentale, quinte, sixte, septième mineure du riff ; ou approche chromatique ou diatonique de
@@ -238,7 +387,7 @@ fn la_basse_joue_le_shuffle_de_l_accord_publie_et_arrive_sur_sa_basse() -> TestR
                 let own = (n.pitch % 12 + 12 - chord.bass_pc) % 12;
                 let to_next = (n.pitch % 12 + 12 - next.bass_pc) % 12;
                 let riff = [0, 7, 9, 10].contains(&own);
-                let approach = n.start_step + 3 >= STEPS && [1, 2, 10, 11].contains(&to_next);
+                let approach = n.start_step + 3 >= next_step && [1, 2, 10, 11].contains(&to_next);
                 assert!(
                     riff || approach,
                     "{ctx} : hauteur {} à l'intervalle {own} de la basse {} de {}",

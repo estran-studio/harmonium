@@ -3,7 +3,7 @@
 Accompagnement de **blues shuffle**, feel ternaire (12/8 écrit en 4/4 sur douze pas : un pas = un tiers de temps), sous une grille
 d'accords : basse, comping et batterie ne dépendent que de l'accord publié (profil `loop`, pas de `[fixed_tonality]` (tonique tirée par
 `session.toml`), pas de piste `Melody`). Fait pour training : l'utilisateur fournit sa grille, le profil joue dessous ; sans grille, un
-blues de douze mesures tiré par la graine parmi cinq formes.
+blues de douze mesures tiré à chaque chorus parmi onze formes étiquetées (de base, à changement rapide, de jazz, mineures).
 
 Le nom est celui de la source qui définit le style (principe VII) : les **shuffles** du Groove MIDI Dataset. Ce n'est pas « le blues » :
 cinq fichiers de batterie, quatre batteurs, kit électronique ; une basse et un comping écrits par règles de métier.
@@ -39,7 +39,7 @@ swing léger de `blues/shuffle` et de `rock/shuffle` (autre grille) sont écart�
 | `[swing]` (courbe selon le tempo, A6) | **absent** | la courbe d'A6 est celle de JTD (trios de piano de jazz, 102–299 BPM) ; les 5 fichiers du GMD ne montrent aucune pente (72 à 134 BPM) : un rapport unique |
 | `default_bpm`, `min_bpm`, `max_bpm` | 125, 72, 134 | BPM des 5 fichiers : 72, 112, 125, 130, 134 (médiane 125, extrêmes de la source) |
 | Longueur du chorus | 12 mesures | WJazzD blues : 378 chorus sur 420 (90 %) font douze mesures |
-| Grilles par défaut | 5 boucles de 12 mesures, un accord par mesure | WJazzD blues : 92 % de mesures à un accord, changement au temps 1 dans 89 % des cas, au temps 3 dans 11 % |
+| Grilles par défaut | 11 boucles de 12 mesures étiquetées `basique`, `changement_rapide`, `jazz`, `mineur`, tirées à chaque chorus sous le groupe `grille` ; un accord par mesure, deux dans les mesures à ii-V | WJazzD blues : 92 % de mesures à un accord, changement au temps 1 dans 89 % des cas, au temps 3 dans 11 % ; formes de douze mesures (labo, `formes_blues.json`) : changement rapide 73 %, ii-V aux mesures 9-10 56 %, retournement à la mesure 12 71 %, mineur 8 % |
 | `bass.low`, `high`, `walk_low`, `walk_high` | 30, 41, 28, 53 | WJazzD blues : hauteur de basse p5 34, médiane 42, p95 50, étendue 28 à 53, fenêtre d'arrivée 34–46 (80 %) ; la fondamentale se place dans 30..41, la quinte, la sixte et l'octave montent à 53 |
 | `bass.passing` | `none_weight` 60, chromatique 28, degré de gamme 12 | WJazzD blues, passage au temps 4 (`passage_engine`) : chromatique 41 %, degré de gamme 19 %, note d'accord 40 % : rapport chromatique / degré de gamme 2,2 conservé (28 / 12) ; `none_weight` est **de métier** (un riff de boogie ne marche pas vers chaque accord) |
 | Batterie : groupes de mesures | 6 groupes (timekeeper et figure) retenus : `ride:spang` (45 mesures), `ride:eighths` (28), `ride:quarters` (21), `hat:sixteenths` (18), `ride:sixteenths` (18), `hat:eighths` (8) | GMD, 340 mesures ternaires (voir « Batterie ») |
@@ -57,10 +57,10 @@ l'habillage sauf les bornes de tempo.
 
 ## Ce que le profil joue
 
-- **Grille** : cinq boucles de douze mesures en mixolydien (tonique tirée par la session), relatives à la tonique, un accord par mesure :
-  forme commune `I7` 4, `IV7` 2, `I7` 2, `V7`, `IV7`, `I7`, `V7` (poids 5) ; changement rapide `I7`, `IV7`, `I7` 2, `IV7` 2, `I7` 2, `V7`,
-  `IV7`, `I7`, `V7` (5) ; retournement I-VI-ii-V `…`, `VI7`, `iim7`, `V7`, `I7`, `V7` (3) ; blues mineur `Im7` 4, `IVm7` 2, `Im7` 2, `bVI7`,
-  `V7`, `Im7`, `V7` (2) ; forme qui se pose, mesures 11 et 12 sur `I7` (2). La graine en tire une par air ; training remplace par la sienne.
+- **Grille** : onze boucles de douze mesures en mixolydien (tonique tirée par la session), relatives à la tonique, tirées à chaque chorus sous
+  le groupe `grille` (`classique`, `jazz`, `mineur`) ; forme de base `I7` 4, `IV7` 2, `I7` 2, `V7`, `IV7`, `I7`, `V7` ; changement rapide ; blues de jazz
+  (`IIIm7`-`VI7`, `IIm7`, `V7`, `IIm7`-`V7`) ; blues mineurs (`Im7`, `IVm7`, `bVI7` ou `IIm7b5`, `V7`). Détail et poids : « Grilles par chorus (021/G1) ».
+  Training remplace par la sienne.
 - **Basse** (basse électrique aux doigts 33 par défaut ; la session tire contrebasse 32, médiator 34 ou fretless 35) : neuf riffs de une ou
   deux mesures, `reference = "chord_root"` : ils suivent l'accord publié et arrivent sur sa basse à chaque changement. Croches ternaires,
   une paire longue-brève par temps (2 pas puis 1 pas) : boogie fondamentale-quinte-sixte-quinte (poids 5), montée vers la septième mineure,
@@ -135,8 +135,8 @@ General MIDI de GeneralUser GS (banque 0) et des kits de la banque 128, vérifi�
 
 ## Contrat et preuves
 
-`harmonium_core/tests/gmd_blues_shuffle_profile_tests.rs` (flux de `MeasureSnapshot`, 11 tests) : grille par défaut = une des cinq boucles
-écrites (≥ 3 tirées sur 24 graines), tierce et septième de chaque accord, reprise au chorus suivant ; douze pas, rapport de swing 0,664,
+`harmonium_core/tests/gmd_blues_shuffle_profile_tests.rs` (flux de `MeasureSnapshot`, 11 tests) : grille par défaut = une des onze boucles
+écrites (≥ 4 tirées sur 24 graines), tierce et septième de chaque accord, reprise au chorus suivant ; douze pas, rapport de swing 0,664,
 tempo dans 72..134, changements d'accord sur un temps ; basse sur l'accord publié (fondamentale, quinte, sixte, septième mineure ou
 approche de l'accord suivant), dans la fenêtre 28..53, arrivée sur la basse publiée, paires longue-brève ; comping dans l'accord publié et
 dans la tessiture ; batterie : timekeeper seul à la densité 0, coups croissants avec la densité, caisse claire dans la plupart des mesures ;
@@ -187,3 +187,40 @@ Compte rendu, sources et tableaux avant / après (banque agrandie) : `specs/021-
 - **Voicings du comping** : groupe `voicing` : triades serrées 5, structure supérieure 3, notes guides 1 (avant : notes guides 3, coquille 2, drop 2 1, sans fondamentale 1). Tierce + septième 0,92 → 0,72 (cible 0,34), fondamentale 0,27 → 0,62 (0,61), tension 0,38 → 0,18 (0,10). Distance du comping 1,33 → 1,23.
 
 <!-- q2:fin -->
+
+## Grilles par chorus (021/G1, `TUNING_VERSION` 42)
+
+Compte rendu : `specs/021-sous-styles/g1-harmonie-funk-blues.md` ; écrit par `specs/021-sous-styles/g1/construire.py` ; mesures : `harmonium_lab
+references/styles/harmonie/README.md` § 6 et `formes_blues.json`. Le groupe de session `grille` (exposé à l'hôte, `exposed = ["grille"]`) règle les
+étiquettes d'harmonie ; **chaque chorus tire sa boucle** parmi celles de ces étiquettes. La grille de l'utilisateur (training) reste prioritaire.
+Contrat : `harmonium_core/tests/gmd_grilles_funk_blues_tests.rs`.
+
+| Variante (poids) | étiquettes | boucles (poids) |
+|---|---|---|
+| `classique` (5) | `basique` 1, `changement_rapide` 1 | forme de base (4) et qui se pose (1) ; changement rapide (4) et qui se pose (1) |
+| `jazz` (3) | `jazz` 1 | retournement I-VI-ii-V (3) ; changement rapide, `IIIm7`-`VI7`, `IIm7` `V7`, `IIm7`-`V7` (4) ; changement rapide, `I7` aux mesures 7-8, `IIm7` `V7` (3) |
+| `mineur` (2) | `mineur` 1 | `Im7 IVm7 Im7 bVI7 V7 Im7 V7` (4) ; `IIm7b5 V7` aux mesures 9-10 (3) ; qui se pose (2) ; changement rapide `IVm7` (1) |
+
+**D'où viennent les valeurs.** Mesuré (labo, `make harmony-formes`) sur les accords **annotés** de WJazzD, 51 compositions au gabarit « Blues » en
+4/4 (389 chorus ; une voix par composition) : mesure 2 sur le IV (changement rapide) 73 % ; mesure 8 mobile 65 % (`IIIm7`-`VI7` 28 %, `VI7` 15 %) ;
+`IIm7` à la mesure 9 54 % (le `V7` 13 %), `V7` à la mesure 10 77 % ; un `V` ou un `II` à la mesure 12 71 % (`IIm7`-`V7` 24 %) ; tonique mineure 8 %. Ce sont des
+blues de jazz : le shuffle de Chicago ou du Texas (Chordonomicon, événements) a 14 à 28 % de chansons mineures, `I-IV-I-V` et `V-IV-I` parmi ses suites les plus fréquentes, aucun ii-V parmi elles.
+**Écrit par règle de métier** (aucune source ne le donne) : les poids des variantes (5 / 3 / 2 : la forme de jazz reste minoritaire sous un profil de shuffle,
+le mineur entre les 8 % de WJazzD et les 14–28 % de Chordonomicon), la forme qui se pose, les formes de base (Open Music Theory, « Blues Harmony », CC BY-SA 4.0 :
+forme de base, changement rapide, retournement, blues mineur à ii-V). Pas de blues de huit ou de seize mesures : la partie `Blues` fait douze mesures.
+
+**La référence de l'harmonie change** (labo, README harmonie § 6) : WJazzD « Blues » (accords annotés) remplace LMD (accords inférés, 26 pièces) par la règle du
+palier. LMD lit les accords de septième en triades (septièmes 46 %, dominantes 18 %, dominantes secondaires 3 % ; WJazzD annoté : 90 %, 73 %, 22 %) : trois écarts
+du profil à LMD (2,7, 4, 4) étaient un défaut de la **mesure**, pas du profil, et ne sont pas corrigés dans le profil.
+
+| mesure du moteur (16 graines × 48 mesures) | avant (41) | après (42) | WJazzD blues |
+|---|---:|---:|---:|
+| changements d'accord par mesure | 0,75 | 0,66 | 0,83 |
+| accords distincts sur 16 / 32 mesures | 3 / 3 | 4,2 / 4 | 5 / 5 |
+| fenêtres de huit mesures en vamp | 0,21 | 0,25 | 0,19 |
+| part de pièces mineures | 0,06 | 0,19 | 0,09 |
+| répétition de l'accord à 8 / 16 mesures | 0,45 / 0,47 | 0,43 / 0,45 | 0,34 / 0,37 |
+| écart d'harmonie moyen du labo (même référence WJazzD) | 0,76 | 0,66 | — |
+
+Par variante : `jazz` donne 0,85 changement par mesure, 5 accords distincts, 0,35 / 0,38 de répétition (WJazzD : 0,83, 5, 0,34 / 0,37) ; `classique` 0,62, 3, 0,51 ;
+`mineur` 0,56, 4. `make style-check PROFILE=gmd_blues_shuffle` PASSE (harmonie 0,685 → 0,611 ; comping +0,009, basse −0,001 : les autres couches ne bougent pas).

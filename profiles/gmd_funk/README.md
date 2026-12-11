@@ -2,8 +2,8 @@
 
 Accompagnement funk, doubles croches droites, sous une grille d'accords : basse, comping et batterie ne
 dépendent que de l'accord publié (profil `loop`, pas de `[fixed_tonality]` (tonique tirée par `session.toml`), pas de piste `Melody`). Fait pour
-training : l'utilisateur fournit sa grille, le profil joue dessous ; sans grille, cinq boucles de seize
-mesures tirées par la graine.
+training : l'utilisateur fournit sa grille, le profil joue dessous ; sans grille, une boucle de seize mesures
+tirée à chaque chorus parmi dix-sept, étiquetées (vamps, ponts, grilles mobiles : « Grilles par chorus (021/G1) »).
 
 Le nom est celui de la source qui définit le style (principe VII) : le style `funk` du Groove MIDI
 Dataset. Il ne dit rien d'un « funk » général : un kit électronique, quatre batteurs, une basse
@@ -32,7 +32,7 @@ dans le dépôt. Mesures du labo : `harmonium_lab/references/gmd-funk/`, `refere
 | `min_bpm` | 80 | GMD p10 80 ; WJazzD FUNK minimum 84 |
 | `max_bpm` | 130 | GMD p90 112 ; WJazzD FUNK médiane 117,8, p75 144,9 ; 130 : au-dessus des deux médianes, sous le p75 de WJazzD (choix, pas une mesure) |
 | Longueur du chorus | 16 mesures | WJazzD FUNK : 24 chorus complets, 16 mesures (7), 12 (5), autres (12) |
-| Grilles par défaut | 5 boucles de 16 mesures, un accord par mesure sauf un changement au temps 3 | WJazzD FUNK : 82 % de mesures à un accord (IC 61–97 %), changement sur le temps 1 dans 74 % des cas et sur le temps 3 dans 25 %, accord de 2 temps (49 %) ou 4 temps (46 %) |
+| Grilles par défaut | 17 boucles de 16 mesures étiquetées `vamp_un`, `vamp`, `pont`, `mobile`, tirées à chaque chorus sous le groupe `grille` ; un accord par mesure ou par deux mesures, un changement au temps 3 dans une boucle | WJazzD FUNK : 82 % de mesures à un accord (IC 61–97 %), changement sur le temps 1 dans 74 % des cas et sur le temps 3 dans 25 %, accord de 2 temps (49 %) ou 4 temps (46 %) ; 1,0 changement d'accord par mesure (médiane), 68 % de fenêtres de huit mesures en vamp ; LMD 37 %, RWC 49 %, PDMX 21 % (accords inférés) |
 | `bass.low`, `high`, `walk_low`, `walk_high` | 30, 41, 28, 53 | WJazzD FUNK : hauteur de basse p1 31, p99 51, étendue 28 à 53 ; la fondamentale se place dans 30..41, l'octave monte à 53 |
 | `bass.passing` | `none_weight` 68, chromatique 22, degré de gamme 10 | WJazzD FUNK : approche du temps 4 avant un changement à la barre : aucune 68 % [62–73], chromatique 22 % [17–28], diatonique 10 % [6–16] (494 événements, 12 solos) |
 | Batterie : groupes de mesures | 12 groupes (k-moyennes) dont 8 retenus : 20 mesures, 3 fichiers, 2 batteurs au moins, aucun fichier au-delà de 60 % ; un timekeeper d'au moins 4 coups et une caisse claire au temps 2 ou 4 | GMD funk `beat` (voir « Batterie ») |
@@ -52,11 +52,11 @@ sur cinq chorus, le gratté de la guitare, le mixage.
 
 ## Ce que le profil joue
 
-- **Grille** : cinq boucles de seize mesures en mi dorien (mi dorien par défaut ; la session tire la tonique, voir « Habillage par graine »), relatives à la
-  tonique : `I9` pendant seize mesures (poids 3) ; `I9` 4, `IV9` 4, `I9` 4, `IV9` 2, `I9` 2 (3) ;
-  `Im7` 4, `IV7` 4, `Im7` 4, `IV7` 2, `bVII7` 2 (3) ; `Im7` et `bVII7` deux mesures chacun (2) ; huit
-  mesures `Im7` 2, `IVm7` 2, `Im7` 2, `bVII7`, `V7` à la blanche puis `bVII7`, deux fois (2). La graine en
-  tire une par air ; training la remplace par la sienne.
+- **Grille** : dix-sept boucles de seize mesures en mi dorien (mi dorien par défaut ; la session tire la tonique, voir « Habillage par
+  graine »), relatives à la tonique, tirées à chaque chorus sous le groupe `grille` (`vamp`, `pont`, `mobile`) : vamps à un accord
+  (`I9`, `Im7`), vamps à deux accords alternés à la mesure ou aux deux mesures (`Im7`/`bIIImaj7`, `I9`/`IV9`, `Im7`/`IV7`, `Im7`/`bVII7`,
+  `I`/`bVII` en triades), ponts (vamp de huit mesures puis `IVm7`, `bVImaj7`, `V7` ; `I9` 8 puis `IV9` 4), grilles mobiles à un accord par mesure
+  (`I9 IV9 I9 V7`, `Im7 bVImaj7 bVII7 Im7`, triades `I IV I V`). Détail et poids : « Grilles par chorus (021/G1) ». Training la remplace par la sienne.
 - **Basse** (basse aux doigts, GeneralUser GS 33) : huit riffs de une ou deux mesures, `reference =
   "chord_root"` : ils suivent l'accord publié et arrivent sur sa basse à chaque changement. Le plan de
   motifs est fixé par air ; une approche chromatique ou diatonique (parts mesurées) précède une note de
@@ -131,7 +131,7 @@ lisent (pas `close_triad`).
 ## Contrat et preuves
 
 `harmonium_core/tests/gmd_funk_neworleans_profile_tests.rs` (flux de `MeasureSnapshot`, graines 1, 2, 3, 17
-et 1 à 16) : grille par défaut = une des cinq boucles écrites (≥ 3 tirées sur 16 graines) ; basse sur la
+et 1 à 16) : grille par défaut = une des treize formes écrites (≥ 3 tirées sur 16 graines ; chaque chorus en joue une) ; basse sur la
 basse publiée à chaque changement, dans la fenêtre du profil ; basse limitée à fondamentale, quinte,
 septième, octave et approches ; comping dans l'accord publié, sans sa fondamentale, dans la tessiture ;
 batterie dans le kit, grosse caisse et backbeat ; feel droit en 16 pas, tempo dans 80..130 ; arc :
@@ -175,6 +175,54 @@ remplacée par un tirage par chorus : le chorus `n` joue le tirage `n mod 4` (le
 `harmonium-lab seed-variety --chorus 4` (16 graines × 4 chorus ; avant → après) : accords changés d'un chorus au suivant
 0 % → 70 %, paires de chorus identiques 100 % → 22 %, suites d'accords distinctes sur 16 graines 5 / 16 → 16 / 16 ;
 basse changée (elle suit la fondamentale des accords) 9 % → 43 %. Poids et progressions de métier, aucun corpus de grilles.
+
+## Grilles par chorus (021/G1, `TUNING_VERSION` 42)
+
+Compte rendu : `specs/021-sous-styles/g1-harmonie-funk-blues.md` ; écrit par `specs/021-sous-styles/g1/construire.py` ; mesures : `harmonium_lab
+references/styles/harmonie/README.md` § 6. Le groupe de session `grille` (exposé à l'hôte, `exposed = ["grille"]`) règle les étiquettes d'harmonie ;
+**chaque chorus tire sa boucle** parmi celles de ces étiquettes (le tirage par chorus de A7, `tour_variants`, ne joue plus : les parties étiquetées
+ont leur propre flux). La grille de l'utilisateur (training) reste prioritaire.
+
+| Variante (poids) | étiquettes (poids) | ce que la variante joue |
+|---|---|---|
+| `vamp` (3) | `vamp` 5, `vamp_un` 1, `pont` 1 | vamps à un ou deux accords, ponts ; 95 % des fenêtres de huit mesures en vamp |
+| `pont` (3) | `pont` 4, `vamp` 1 | vamp puis pont (`IV`, `bVI`, `V7`) ; 68 % |
+| `mobile` (4) | `mobile` 4, `pont` 1 | un accord par mesure, trois ou quatre accords sur huit mesures ; 5 % |
+
+| Boucle (étiquette, poids) | seize mesures |
+|---|---|
+| `vamp_un` 1 | `I9` ; `Im7` |
+| `vamp` 3 | `Im7`/`bIIImaj7` à la mesure ; `I9`/`IV9` à la mesure |
+| `vamp` 2 | `Im7` 2 / `IV7` 2 ; `Im7`/`bVII7` à la mesure |
+| `vamp` 1 | `Im7` 2 / `IVm7` 2 ; `I`/`bVII` (triades) à la mesure |
+| `pont` 3 | `Im7`/`bVII7` à la mesure × 4, `IVm7` 2, `Im7` 2, `bVImaj7`, `bVII7`, `V7` 2 ; `Im7` 4, `IV7` 4, `Im7` 4, `IVm7` 2, `V7` 2 |
+| `pont` 2 | `I9` 8, `IV9` 4, `I9` 3, `V7` |
+| `mobile` 3 | `Im7 IVm7 Im7 bVII7` ; `I9 IV9 I9 V7` (à la mesure, × 4) |
+| `mobile` 2 | `Im7 bVImaj7 bVII7 Im7` ; triades `I IV I V` ; triades `Im bVII bVI bVII` ; huit mesures `Im7` 2, `IVm7` 2, `Im7` 2, `bVII7`, `V7` à la blanche, `bVII7`, deux fois |
+
+**D'où viennent les valeurs.** Mesuré (labo, sources séparées) : le vamp est une forme du funk, pas un défaut : fenêtres de huit mesures en vamp
+0,37 (LMD, accords inférés), 0,49 (RWC), 0,21 (PDMX), 0,68 (WJazzD FUNK, accords annotés) ; WJazzD FUNK a aussi 1,0 changement d'accord par mesure (un vamp
+à deux accords alterne à la mesure : suites `Im-bIII`, `I7-IV7`, `Im-IVm`, `I-bVII`) ; Chordonomicon (événements, accords répétés fusionnés) ne le voit
+pas (0,10). Suites les plus fréquentes : `I-IV`, `IV-I`, `I-V`, `Im-bIII`, `Im-IVm`, `I-IV-I`, `I-IV-I-V` ; 47 % d'accords majeurs sans septième dans
+Chordonomicon FUNK, d'où les trois boucles en triades. **Écrit par règle de métier** (aucune source ne le donne) : les poids des boucles et des variantes,
+le pont sur le `IV` ou le `bVI`, la part des vamps à un accord (1 sur 18 : LMD n'a aucune pièce entièrement en vamp).
+
+**Mesure du moteur** (`harmony_report engine`, 16 graines × 48 mesures, grille du profil ; référence de la banque = médiane de LMD, PDMX, RWC) :
+
+| mesure | avant (41) | après (42) | référence | WJazzD FUNK |
+|---|---:|---:|---:|---:|
+| changements d'accord par mesure | 0,31 | 0,83 | 1,51 | 1,00 |
+| accords distincts sur 16 mesures | 2,5 | 3 | 4,11 | 2,67 |
+| fenêtres de huit mesures en vamp | 0,74 | 0,50 | 0,37 | 0,68 |
+| part de temps en septièmes | 1,00 | 0,90 | 0,55 | 0,55 |
+| part d'accords de dominante | 0,66 | 0,51 | 0,18 | 0,34 |
+| dominantes secondaires | 0,16 | 0,06 | 0,02 | 0,04 |
+| répétition de l'accord à 8 mesures | 0,70 | 0,56 | 0,44 | 0,70 |
+| écart d'harmonie moyen du labo | 2,32 | 1,32 | — | — |
+
+Les septièmes et les dominantes restent plus hautes que les sources : les MIDI d'amateurs inférés lisent les accords de neuvième et de septième en triades
+(biais mesuré : labo, README harmonie § 4) et WJazzD FUNK est du jazz-funk à accords suspendus ; `I9` comme tonique est un accord de dominante par construction.
+`make style-check PROFILE=gmd_funk` PASSE (harmonie 2,231 → 1,588, aucune autre couche ne bouge de plus de 0,01).
 
 <!-- q0:début -->
 ## Corrections Q0 (phase 020, `TUNING_VERSION` 34)
