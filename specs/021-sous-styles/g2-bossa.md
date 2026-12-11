@@ -27,10 +27,10 @@ Poids de tirage `bossa` 3 contre `slow_bossa` 1 (parts de pièces 112 contre 36)
 
 | Couche | `bossa` | `slow_bossa` | Statut |
 |---|---|---|---|
-| Basse | 9 gabarits de 019 + 2 motifs de G2G ; `x.....x.x.....x.` 41 % ; le un joué 93 % | 7 gabarits de G2G ; `x.....x.x.....x.` 34 % ; la basse saute le un dans 28 % des mesures | **mesuré** (G2G) |
+| Basse | 9 gabarits de 019 + 2 motifs de G2G (`x.....x.x.......`, `x.......x.......`, tous attaquent le pas 8) ; `x.....x.x.....x.` 41 % ; le un joué 93 % | 7 gabarits de G2G ; `x.....x.x.....x.` 34 % ; la basse saute le un dans 28 % des mesures | **mesuré** (G2G) |
 | Comping | 12 motifs de 019 + 9 (G2G, GuitarSet) | 9 motifs de G2G, étiquettes `slow_bossa_*` | **mesuré** ; phrases : métier |
 | Batterie | 9 patterns du GMD + 6 de la banque (G2G 2, LMD 1, PDMX 1) | 6 patterns (G2G 2, LMD 1), ride 57 % | **mesuré** ; seuils par densité : service |
-| Grilles | 7 boucles de 16 mesures (5 majeures, 2 mineures) | 4 boucles de 16 mesures (3 majeures, 1 mineure) | **règles de métier** (aucune source ne donne forme ni durée d'accord) ; cibles mesurées |
+| Grilles | 7 boucles de 16 mesures (5 majeures, 2 mineures) | 4 boucles de 16 mesures (3 majeures, 1 mineure), **un changement d'accord par mesure au plus** | **règles de métier** (aucune source ne donne forme ni durée d'accord) ; cibles mesurées |
 
 Grilles de `bossa` (poids) : `maj_tourne_cadences` 14, `maj_dominantes_secondaires` 12, `maj_cycle_des_quintes` 10, `maj_diminues_et_triton` 10, `maj_i7_iv_mineur` 8, `min_tourne` 18, `min_cadences` 14 (mineur 37 % : un chorus tire sa boucle seul et la pièce de 48 mesures est lue mineure si la plupart de ses chorus le sont). `slow_bossa` : `maj_lente_tourne` 12, `maj_lente_iv_mineur` 10, `maj_lente_cadences` 8, `min_lente` 12. Écriture : degré + qualité (`maj7`, `m7`, `7`, `m7b5`, `7b9`, `dim7`, `m6`), `:0.5` = une blanche ; I–VIm–IIm–V, cadences II–V à la blanche, dominantes secondaires, I7 → IV, IV mineur, diminué de passage, substitution de triton, cycle des quintes ; aucune œuvre reproduite ni nommée (D4). **Une grille de 16 mesures par chorus**, tirée dans la banque du sous-style (019 : cinq boucles de 4 mesures répétées, 1,0 changement par mesure, 3,5 accords distincts). La grille fournie par l'utilisateur reste prioritaire.
 
@@ -42,37 +42,41 @@ Avant le correctif, la grosse caisse (GM 35) et le tom (GM 41) des sources GM n'
 - Contrôle sur le moteur généré (`bossa`, 64 graines × 80 mesures) : coups de grosse caisse par mesure **3,25** (G2G 2,93, LMD 3,13, PDMX 3,06, écart 0,19 fois l'écart typique entre styles) ; probabilité par pas de la grosse caisse : écart 0,45 ; slow : 2,67 contre 2,87 (écart 0,55).
 - **Écarts restants de la batterie** (distance 1,81 pour `bossa`, 1,63 pour `slow_bossa`, dominée par la famille « répétition », 3,1 à 3,9) : (a) répétition du couple grosse caisse / caisse claire d'une mesure à la suivante, retards 1, 2, 4, 8 : cible G2G 0,33 / 0,63 / 0,61 / 0,61, généré 0,01 (les coups sont tirés par pas, les sources jouent des motifs figés) ; (b) mesures couvertes par les couples de la banque 0,02 contre 0,64 ; (c) vélocité moyenne de la grosse caisse 41,7 contre 59,3 (G2G), 89 (LMD), 78 (PDMX) : la voix `kick` est à 47, **niveau de mixage calé en solo** sur le LUFS, non repris des sources (les sources GM n'avaient aucune vélocité de grosse caisse avant le correctif). (a) demanderait des motifs de batterie à plusieurs mesures tirés par phrase (comme les phrases alignées sur la clave de `gmd_afrocuban`) : **non fait**, à décider ; (c) se règle à l'écoute.
 
+## Correction après le premier passage de la CI
+
+`cargo test --workspace` (local et CI) échouait sur `la_basse_arrive_sur_la_basse_publiee_a_chaque_changement_dans_la_fenetre_du_profil` (graine 17, mesure 59, pas 8) : le gabarit de basse `x...............` ajouté à `bossa` (G2G 5,6 %) n'attaque pas le pas 8, un changement d'accord à la blanche restait sans basse. Il est remplacé par `x.......x.......` (G2G 10 %, attaque le pas 8) ; `slow_bossa` a trois gabarits sans attaque au pas 8 (motifs de G2G) : sa grille `maj_lente_cadences` perd son changement à la blanche (une mesure II–V devient deux mesures), aucune grille du lent ne change d'accord à la blanche (test `les_grilles_du_sous_style_lent_ne_changent_d_accord_qu_a_la_mesure`). Une grille d'utilisateur à la blanche sous `slow_bossa` peut rester sans basse sur ce changement (limite du profil, dans son README).
+
 ## Distance générée ↔ banque (`make style-check`)
 
-Candidat `2fa212c` (TUNING 43) contre `main` du moteur `0d52986` (TUNING 41). **PASSE** aux deux tailles d'échantillon ; lignes `bossa_medium` et `bossa_slow` « sans base » (la base n'a pas le groupe `sous_style` : `--force-variant` échoue ; non bloquant). L4 : P(cible) 0,8 % contre 1,1 % [0,8 ; 1,5] (« limite → limite », passe).
+Candidat `HEAD` de `feat/021-bossa` (TUNING 43) contre `main` du moteur `0d52986` (TUNING 41). **PASSE** aux deux tailles d'échantillon ; lignes `bossa_medium` et `bossa_slow` « sans base » (la base n'a pas le groupe `sous_style` : `--force-variant` échoue ; non bloquant). L4 : P(cible) 0,9 % contre 1,1 % [0,8 ; 1,5] (« limite → limite », passe).
 
 **64 graines × 80 mesures** (cinq chorus de 16 mesures : un air complet), commande : `make style-check PROFILE=gmd_latin_brazilian_bossa ALL_EXPOSED=1 ENGINE_DIR=… ENGINE_BIN=… BASE_ENGINE_DIR=… BASE_ENGINE_BIN=… L3_SEEDS=64 L3_BARS=80`.
 
 | Grille | Couche | avant | après | delta |
 |---|---|---:|---:|---:|
-| défaut | basse | 0,898 | 0,868 | −0,030 |
+| défaut | basse | 0,898 | 0,876 | −0,022 |
 | défaut | comping | 1,042 | 0,958 | −0,084 |
 | défaut | batterie | 1,993 | 1,809 | −0,184 |
 | défaut | mise en place, tempo, swing | 0,781 | 0,479 | −0,302 |
-| défaut | **harmonie** | 2,050 | 1,230 | **−0,820** |
-| défaut | moyenne | 1,353 | 1,069 | −0,284 |
-| utilisateur | basse | 0,862 | 0,852 | −0,010 |
+| défaut | **harmonie** | 2,050 | 1,232 | **−0,818** |
+| défaut | moyenne | 1,353 | 1,071 | −0,282 |
+| utilisateur | basse | 0,862 | 0,858 | −0,005 |
 | utilisateur | comping | 0,969 | 0,947 | −0,023 |
 | utilisateur | batterie | 2,005 | 1,812 | −0,192 |
 | utilisateur | mise en place | 0,793 | 0,482 | −0,311 |
-| utilisateur | moyenne | 1,157 | 1,023 | −0,134 |
+| utilisateur | moyenne | 1,157 | 1,025 | −0,133 |
 
-**16 graines × 48 mesures** (défaut de la cible ; *à qualifier* : ±0,08 par couche à loi identique, 48 mesures ne couvrent que le premier chorus) : basse 0,923 → 0,911 (−0,012), comping 1,046 → 1,017 (−0,029), batterie 2,007 → 1,778 (−0,230), mise en place 0,787 → 0,472 (−0,315), harmonie 1,960 → 1,219 (−0,742), moyenne 1,345 → 1,079 ; grille utilisateur : basse −0,084, comping −0,011, batterie −0,227, mise en place −0,316. Aucune couche n'augmente aux deux tailles ; la seule couche dont le delta dépasse le bruit est l'harmonie.
+**16 graines × 48 mesures** (défaut de la cible ; *à qualifier* : ±0,08 par couche à loi identique, 48 mesures ne couvrent que le premier chorus) : basse 0,923 → 0,908 (−0,015), comping 1,046 → 1,018 (−0,028), batterie 2,007 → 1,778 (−0,230), mise en place 0,787 → 0,472 (−0,315), harmonie 1,960 → 1,229 (−0,731), moyenne 1,345 → 1,081 ; grille utilisateur : basse −0,065, comping −0,011, batterie −0,227, mise en place −0,316. Aucune couche n'augmente aux deux tailles ; la seule couche dont le delta dépasse le bruit est l'harmonie.
 
 ### Matrice des sous-styles (64 × 80, distance moyenne des couches ; plus bas = mieux)
 
 | généré \ référence | `bossa` | `slow_bossa` |
 |---|---|---|
-| `bossa` | **1,06** | 1,39 |
-| `slow_bossa` | 1,33 | **1,29** |
+| `bossa` | **1,06** | 1,40 |
+| `slow_bossa` | 1,33 | **1,30** |
 | défaut (sans variante) | **1,05** | 1,35 |
 
-Chaque sous-style est plus proche de sa référence que de l'autre, **de peu pour `slow_bossa`** (1,29 contre 1,33). Par couche, `bossa` : basse 0,91 / 1,11, comping 0,91 / 1,20, batterie 1,85 / 1,78 (la seule qui préfère l'autre référence), mise en place 0,41 / 1,19, harmonie 1,22 / 1,68. `slow_bossa` : mise en place **0,63 / 1,30**, batterie 1,63 / 1,81 ; mais basse 1,17 / 1,15, comping 1,36 / 1,02 et harmonie 1,67 / 1,36 préfèrent la référence de `bossa`. Lecture : les références ne reposent pas sur les mêmes sources (le comping de `bossa` a GuitarSet « assez » et RWC, celui de `slow_bossa` seulement G2G et LMD, 4 pièces), les distances par couche ne se comparent pas rigoureusement d'une colonne à l'autre ; la référence d'harmonie du lent (LMD, 4 pièces aux accords inférés, 1,58 changement par mesure contre 0,89 généré) est une indication, pas une cible.
+Chaque sous-style est plus proche de sa référence que de l'autre, **de peu pour `slow_bossa`** (1,30 contre 1,33). Par couche, `bossa` : basse 0,92 / 1,13, comping 0,91 / 1,20, batterie 1,85 / 1,78 (la seule qui préfère l'autre référence), mise en place 0,41 / 1,19, harmonie 1,22 / 1,68. `slow_bossa` : mise en place **0,63 / 1,30**, batterie 1,63 / 1,81 ; mais basse 1,17 / 1,15, comping 1,36 / 1,02 et harmonie 1,68 / 1,37 préfèrent la référence de `bossa`. Lecture : les références ne reposent pas sur les mêmes sources (le comping de `bossa` a GuitarSet « assez » et RWC, celui de `slow_bossa` seulement G2G et LMD, 4 pièces), les distances par couche ne se comparent pas rigoureusement d'une colonne à l'autre ; la référence d'harmonie du lent (LMD, 4 pièces aux accords inférés, 1,58 changement par mesure contre 0,89 généré) est une indication, pas une cible.
 
 ### Harmonie L3 (`bossa`, grille par défaut)
 
