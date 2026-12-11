@@ -1,28 +1,64 @@
-# Habillage par graine de `gmd_reggae` (A2 ; phase 019, R2-styles) : un tirage par groupe, les groupes se combinent
-# (25920 habillages possibles). GÉNÉRÉ par `specs/019-bibliotheque-accompagnements/b8/generer.py` depuis
-# `specs/019-bibliotheque-accompagnements/r2-styles/habillage.py`.
+# Habillage par graine de `gmd_reggae` (A2 ; phase 019, R2-styles) et sous-styles (phase 021, G4) : un tirage par groupe, les groupes se
+# combinent ; deux groupes ne règlent jamais le même champ. GÉNÉRÉ par `specs/021-sous-styles/g4/construire.py` (les groupes
+# d'habillage de 019 sont conservés tels quels) depuis `specs/019-bibliotheque-accompagnements/r2-styles/habillage.py` et les mesures du labo.
 #
-# Ce qui vient de la source (GMD, CC BY 4.0) : les plages de tempo (centiles des BPM des fichiers `beat`, 83 à 121) et
-# le swing léger (rapport médian des fichiers `swing`). Le reste est de métier (tonalités courantes du style, instruments,
-# kits, familles de voicings, registre, énergie, arcs nommés) : aucun corpus distribuable ne le mesure (décision F3).
-# Programmes General MIDI (0-based) de GeneralUser GS, banque 0 ; kits de la banque 128 : 0 standard, 8 room, 16 power,
-# 24 electronic, 25 808/909. Aucune zone Odin (D1). Le tempo de l'hôte (`SetBpm`), son swing et son `[fixed_tonality]`
-# gagnent sur la variante.
+# Groupe exposé à l'hôte : `sous_style` (`one_drop`, `rockers`, `steppers`), défini par l'endroit où tombe la grosse caisse (labo :
+# `reggae_build.py`, `references/styles/reggae-sous-styles.json`) : `one_drop` : pas de grosse caisse sur le temps 1, grosse caisse et
+# cross-stick sur le 3 ; `rockers` : grosse caisse sur les temps 1 et 3 ; `steppers` : grosse caisse à chaque noire. `roots` et `dancehall`
+# ne sont pas séparés (aucune source ne les étiquette). Le sous-style règle les étiquettes de comping, de batterie et de basse ; `tempo`
+# et `arc` en dépendent (`when`) : chacun garde, pour tout sous-style, au moins une variante tirable. Une variante imposée par l'hôte
+# l'emporte même hors de sa condition. Le tempo de l'hôte (`SetBpm`), son swing et son `[fixed_tonality]` gagnent sur la variante.
+#
+# Ce qui vient des sources : les plages de tempo (centile 10 moyen et plus haut tempo médian des sources) et le swing léger (rapport médian
+# des fichiers `swing` du GMD). Les poids des sous-styles, les tonalités courantes du style, les instruments, kits, familles de voicings,
+# registre, énergie et arcs sont des règles de métier (aucun corpus distribuable ne les mesure, décision F3). Programmes General MIDI
+# (0-based) de GeneralUser GS, banque 0 ; kits de la banque 128 : 0 standard, 8 room, 16 power, 24 electronic, 25 808/909. Aucune zone Odin (D1).
+
+exposed = ["sous_style"]
+
+[[variants]]
+group = "sous_style"
+name = "one_drop"
+weight = 3
+comping = [{ tag = "one_drop_sparse" }, { tag = "one_drop_medium" }, { tag = "one_drop_dense" }]
+percussion = [{ tag = "one_drop" }]
+bass = [{ tag = "one_drop" }]
+
+[[variants]]
+group = "sous_style"
+name = "rockers"
+weight = 3
+comping = [{ tag = "rockers_sparse" }, { tag = "rockers_medium" }, { tag = "rockers_dense" }]
+percussion = [{ tag = "rockers" }]
+bass = [{ tag = "rockers" }]
+
+[[variants]]
+group = "sous_style"
+name = "steppers"
+weight = 2
+comping = [{ tag = "sparse" }, { tag = "medium" }, { tag = "dense" }]
+percussion = [{ tag = "steppers" }]
+bass = [{ tag = "steppers" }]
+
+# Tempo : plage de BPM (noires) par sous-style = du centile 10 moyen au plus haut tempo médian des sources de batterie du sous-style (labo ; le centile 90, tiré par une séquence, est écarté).
 
 [[variants]]
 group = "tempo"
-name = "lent"
-bpm = [83.0, 94.0]
+name = "one_drop"
+when = { sous_style = ["one_drop"] }
+bpm = [124.0, 140.0]
 
 [[variants]]
 group = "tempo"
-name = "medium"
-bpm = [97.0, 108.0]
+name = "rockers"
+when = { sous_style = ["rockers"] }
+bpm = [110.0, 135.0]
 
 [[variants]]
 group = "tempo"
-name = "vif"
-bpm = [110.0, 121.0]
+name = "steppers"
+when = { sous_style = ["steppers"] }
+bpm = [106.0, 130.0]
 
 [[variants]]
 group = "tonalite"
@@ -147,111 +183,421 @@ name = "fort"
 intensity = 1.1
 density = 1.1
 
+# Arc : l'arc par défaut (`arc.toml`, sous-style `steppers`), « orchestre » (comping de programmes différents d'un chorus à l'autre), « direct »
+# (pas d'exposition) et « montee » (un cran par chorus), pour chaque sous-style (étiquettes de comping et de batterie propres).
+
+# Arc : l'arc par défaut (`arc.toml`, sous-style `steppers`), « orchestre » (comping de programmes différents d'un chorus à l'autre), « direct »
+# (pas d'exposition) et « montee » (un cran par chorus), pour chaque sous-style (étiquettes de comping et de batterie propres).
+
+# Arc : l'arc par défaut (`arc.toml`, sous-style `steppers`), « orchestre » (comping de programmes différents d'un chorus à l'autre), « direct »
+# (pas d'exposition) et « montee » (un cran par chorus), pour chaque sous-style (étiquettes de comping et de batterie propres).
+
+# Arc : l'arc par défaut (`arc.toml`, sous-style `steppers`), « orchestre » (comping de programmes différents d'un chorus à l'autre), « direct »
+# (pas d'exposition) et « montee » (un cran par chorus), pour chaque sous-style (étiquettes de comping et de batterie propres).
+
 [[variants]]
 group = "arc"
-name = "defaut"
+name = "defaut_one_drop"
 weight = 3
+when = { sous_style = ["one_drop"] }
+arc = "defaut_one_drop"
 
 [[variants]]
 group = "arc"
-name = "orchestre"
+name = "orchestre_one_drop"
 weight = 2
-arc = "orchestre"
+when = { sous_style = ["one_drop"] }
+arc = "orchestre_one_drop"
 
 [[variants]]
 group = "arc"
-name = "direct"
-arc = "direct"
+name = "direct_one_drop"
+weight = 1
+when = { sous_style = ["one_drop"] }
+arc = "direct_one_drop"
 
 [[variants]]
 group = "arc"
-name = "montee"
-arc = "montee"
+name = "montee_one_drop"
+weight = 1
+when = { sous_style = ["one_drop"] }
+arc = "montee_one_drop"
 
-[arcs.orchestre]
+[[variants]]
+group = "arc"
+name = "defaut_rockers"
+weight = 3
+when = { sous_style = ["rockers"] }
+arc = "defaut_rockers"
+
+[[variants]]
+group = "arc"
+name = "orchestre_rockers"
+weight = 2
+when = { sous_style = ["rockers"] }
+arc = "orchestre_rockers"
+
+[[variants]]
+group = "arc"
+name = "direct_rockers"
+weight = 1
+when = { sous_style = ["rockers"] }
+arc = "direct_rockers"
+
+[[variants]]
+group = "arc"
+name = "montee_rockers"
+weight = 1
+when = { sous_style = ["rockers"] }
+arc = "montee_rockers"
+
+[[variants]]
+group = "arc"
+name = "defaut_steppers"
+weight = 3
+when = { sous_style = ["steppers"] }
+
+[[variants]]
+group = "arc"
+name = "orchestre_steppers"
+weight = 2
+when = { sous_style = ["steppers"] }
+arc = "orchestre_steppers"
+
+[[variants]]
+group = "arc"
+name = "direct_steppers"
+weight = 1
+when = { sous_style = ["steppers"] }
+arc = "direct_steppers"
+
+[[variants]]
+group = "arc"
+name = "montee_steppers"
+weight = 1
+when = { sous_style = ["steppers"] }
+arc = "montee_steppers"
+
+[arcs.defaut_one_drop]
 repeat_from = 1
 
-[[arcs.orchestre.stages]]
+[[arcs.defaut_one_drop.stages]]
 choruses = 1
 variants = [
-  { weight = 1, intensity = 0.65, density = 0.9, comping = [{ tag = "sparse", weight = 3 }, { tag = "medium", weight = 1 }], percussion = [{ tag = "hat" }], instruments = { chords_program = 28 } },
+  { weight = 3, intensity = 0.65, density = 0.9, comping = [{ tag = "one_drop_sparse", weight = 3 }, { tag = "one_drop_medium", weight = 1 }], percussion = [{ tag = "one_drop" }] },
+  { weight = 1, intensity = 0.75, density = 1.0, comping = [{ tag = "one_drop_medium" }], percussion = [{ tag = "one_drop" }] },
 ]
 
-[[arcs.orchestre.stages]]
+[[arcs.defaut_one_drop.stages]]
 choruses = 2
 variants = [
-  { weight = 2, comping = [{ tag = "medium", weight = 2 }, { tag = "dense", weight = 1 }], percussion = [{ tag = "hat" }] },
-  { weight = 1, intensity = 1.1, density = 1.1, comping = [{ tag = "dense" }], percussion = [{ tag = "hat" }] },
+  { weight = 2, comping = [{ tag = "one_drop_medium", weight = 2 }, { tag = "one_drop_dense", weight = 1 }], percussion = [{ tag = "one_drop" }] },
+  { weight = 1, intensity = 1.2, density = 1.2, comping = [{ tag = "one_drop_dense" }], percussion = [{ tag = "one_drop" }], breaks = [{ start = -1, bars = 1, chance = 0.5, tracks = ["Chords", "Bass"] }] },
 ]
 
-[[arcs.orchestre.stages]]
+[[arcs.defaut_one_drop.stages]]
 choruses = 1
 variants = [
-  { intensity = 1.4, density = 1.4, comping = [{ tag = "dense" }], percussion = [{ tag = "hat" }], instruments = { chords_program = 16 }, breaks = [{ start = -2, bars = 2, chance = 0.5, tracks = ["Chords", "Bass"], keep_steps = [0] }] },
+  { intensity = 1.4, density = 1.4, comping = [{ tag = "one_drop_dense" }], percussion = [{ tag = "one_drop" }], breaks = [{ start = -2, bars = 2, chance = 0.5, tracks = ["Chords", "Bass"], keep_steps = [0] }] },
 ]
 
-[[arcs.orchestre.fall]]
+[[arcs.defaut_one_drop.fall]]
 intensity = 0.5
 density = 0.5
-comping = [{ tag = "sparse" }]
-percussion = [{ tag = "hat" }]
+comping = [{ tag = "one_drop_sparse" }]
+percussion = [{ tag = "one_drop" }]
+breaks = [{ start = -2, bars = 2, tracks = ["Chords", "Bass"], keep_steps = [0] }]
+
+[arcs.orchestre_one_drop]
+repeat_from = 1
+
+[[arcs.orchestre_one_drop.stages]]
+choruses = 1
+variants = [
+  { weight = 1, intensity = 0.65, density = 0.9, comping = [{ tag = "one_drop_sparse", weight = 3 }, { tag = "one_drop_medium", weight = 1 }], percussion = [{ tag = "one_drop" }], instruments = { chords_program = 28 } },
+]
+
+[[arcs.orchestre_one_drop.stages]]
+choruses = 2
+variants = [
+  { weight = 2, comping = [{ tag = "one_drop_medium", weight = 2 }, { tag = "one_drop_dense", weight = 1 }], percussion = [{ tag = "one_drop" }] },
+  { weight = 1, intensity = 1.1, density = 1.1, comping = [{ tag = "one_drop_dense" }], percussion = [{ tag = "one_drop" }] },
+]
+
+[[arcs.orchestre_one_drop.stages]]
+choruses = 1
+variants = [
+  { intensity = 1.4, density = 1.4, comping = [{ tag = "one_drop_dense" }], percussion = [{ tag = "one_drop" }], instruments = { chords_program = 16 }, breaks = [{ start = -2, bars = 2, chance = 0.5, tracks = ["Chords", "Bass"], keep_steps = [0] }] },
+]
+
+[[arcs.orchestre_one_drop.fall]]
+intensity = 0.5
+density = 0.5
+comping = [{ tag = "one_drop_sparse" }]
+percussion = [{ tag = "one_drop" }]
 instruments = { chords_program = 28 }
 breaks = [{ start = -2, bars = 2, tracks = ["Chords", "Bass"], keep_steps = [0] }]
 
-[arcs.direct]
+[arcs.direct_one_drop]
 repeat_from = 1
 
-[[arcs.direct.stages]]
+[[arcs.direct_one_drop.stages]]
 choruses = 2
 variants = [
-  { weight = 2, intensity = 0.9, comping = [{ tag = "medium", weight = 2 }, { tag = "dense", weight = 1 }], percussion = [{ tag = "hat" }] },
-  { weight = 1, intensity = 1.0, comping = [{ tag = "medium" }], percussion = [{ tag = "hat" }] },
+  { weight = 2, intensity = 0.9, comping = [{ tag = "one_drop_medium", weight = 2 }, { tag = "one_drop_dense", weight = 1 }], percussion = [{ tag = "one_drop" }] },
+  { weight = 1, intensity = 1.0, comping = [{ tag = "one_drop_medium" }], percussion = [{ tag = "one_drop" }] },
 ]
 
-[[arcs.direct.stages]]
+[[arcs.direct_one_drop.stages]]
 choruses = 1
 variants = [
-  { intensity = 1.25, density = 1.25, comping = [{ tag = "dense" }], percussion = [{ tag = "hat" }], breaks = [{ start = -1, bars = 1, chance = 0.5, tracks = ["Chords", "Bass"] }] },
+  { intensity = 1.25, density = 1.25, comping = [{ tag = "one_drop_dense" }], percussion = [{ tag = "one_drop" }], breaks = [{ start = -1, bars = 1, chance = 0.5, tracks = ["Chords", "Bass"] }] },
 ]
 
-[[arcs.direct.fall]]
+[[arcs.direct_one_drop.fall]]
+intensity = 0.8
+density = 0.7
+comping = [{ tag = "one_drop_medium" }]
+percussion = [{ tag = "one_drop" }]
+breaks = [{ start = -1, bars = 1, tracks = ["Chords", "Bass"], keep_steps = [0] }]
+
+[arcs.montee_one_drop]
+repeat_from = 1
+
+[[arcs.montee_one_drop.stages]]
+choruses = 1
+variants = [
+  { intensity = 0.55, density = 0.8, comping = [{ tag = "one_drop_sparse" }], percussion = [{ tag = "one_drop" }] },
+]
+
+[[arcs.montee_one_drop.stages]]
+choruses = 1
+variants = [
+  { intensity = 0.8, density = 1.0, comping = [{ tag = "one_drop_medium" }], percussion = [{ tag = "one_drop" }] },
+]
+
+[[arcs.montee_one_drop.stages]]
+choruses = 1
+variants = [
+  { intensity = 1.0, density = 1.1, comping = [{ tag = "one_drop_medium", weight = 2 }, { tag = "one_drop_dense", weight = 1 }], percussion = [{ tag = "one_drop" }] },
+]
+
+[[arcs.montee_one_drop.stages]]
+choruses = 1
+variants = [
+  { intensity = 1.3, density = 1.3, comping = [{ tag = "one_drop_dense" }], percussion = [{ tag = "one_drop" }], instruments = { chords_program = 16 } },
+]
+
+[[arcs.montee_one_drop.fall]]
+intensity = 0.45
+density = 0.5
+comping = [{ tag = "one_drop_sparse" }]
+percussion = [{ tag = "one_drop" }]
+instruments = { chords_program = 28 }
+breaks = [{ start = -2, bars = 2, tracks = ["Chords", "Bass"], keep_steps = [0] }]
+
+[arcs.defaut_rockers]
+repeat_from = 1
+
+[[arcs.defaut_rockers.stages]]
+choruses = 1
+variants = [
+  { weight = 3, intensity = 0.65, density = 0.9, comping = [{ tag = "rockers_sparse", weight = 3 }, { tag = "rockers_medium", weight = 1 }], percussion = [{ tag = "rockers" }] },
+  { weight = 1, intensity = 0.75, density = 1.0, comping = [{ tag = "rockers_medium" }], percussion = [{ tag = "rockers" }] },
+]
+
+[[arcs.defaut_rockers.stages]]
+choruses = 2
+variants = [
+  { weight = 2, comping = [{ tag = "rockers_medium", weight = 2 }, { tag = "rockers_dense", weight = 1 }], percussion = [{ tag = "rockers" }] },
+  { weight = 1, intensity = 1.2, density = 1.2, comping = [{ tag = "rockers_dense" }], percussion = [{ tag = "rockers" }], breaks = [{ start = -1, bars = 1, chance = 0.5, tracks = ["Chords", "Bass"] }] },
+]
+
+[[arcs.defaut_rockers.stages]]
+choruses = 1
+variants = [
+  { intensity = 1.4, density = 1.4, comping = [{ tag = "rockers_dense" }], percussion = [{ tag = "rockers" }], breaks = [{ start = -2, bars = 2, chance = 0.5, tracks = ["Chords", "Bass"], keep_steps = [0] }] },
+]
+
+[[arcs.defaut_rockers.fall]]
+intensity = 0.5
+density = 0.5
+comping = [{ tag = "rockers_sparse" }]
+percussion = [{ tag = "rockers" }]
+breaks = [{ start = -2, bars = 2, tracks = ["Chords", "Bass"], keep_steps = [0] }]
+
+[arcs.orchestre_rockers]
+repeat_from = 1
+
+[[arcs.orchestre_rockers.stages]]
+choruses = 1
+variants = [
+  { weight = 1, intensity = 0.65, density = 0.9, comping = [{ tag = "rockers_sparse", weight = 3 }, { tag = "rockers_medium", weight = 1 }], percussion = [{ tag = "rockers" }], instruments = { chords_program = 28 } },
+]
+
+[[arcs.orchestre_rockers.stages]]
+choruses = 2
+variants = [
+  { weight = 2, comping = [{ tag = "rockers_medium", weight = 2 }, { tag = "rockers_dense", weight = 1 }], percussion = [{ tag = "rockers" }] },
+  { weight = 1, intensity = 1.1, density = 1.1, comping = [{ tag = "rockers_dense" }], percussion = [{ tag = "rockers" }] },
+]
+
+[[arcs.orchestre_rockers.stages]]
+choruses = 1
+variants = [
+  { intensity = 1.4, density = 1.4, comping = [{ tag = "rockers_dense" }], percussion = [{ tag = "rockers" }], instruments = { chords_program = 16 }, breaks = [{ start = -2, bars = 2, chance = 0.5, tracks = ["Chords", "Bass"], keep_steps = [0] }] },
+]
+
+[[arcs.orchestre_rockers.fall]]
+intensity = 0.5
+density = 0.5
+comping = [{ tag = "rockers_sparse" }]
+percussion = [{ tag = "rockers" }]
+instruments = { chords_program = 28 }
+breaks = [{ start = -2, bars = 2, tracks = ["Chords", "Bass"], keep_steps = [0] }]
+
+[arcs.direct_rockers]
+repeat_from = 1
+
+[[arcs.direct_rockers.stages]]
+choruses = 2
+variants = [
+  { weight = 2, intensity = 0.9, comping = [{ tag = "rockers_medium", weight = 2 }, { tag = "rockers_dense", weight = 1 }], percussion = [{ tag = "rockers" }] },
+  { weight = 1, intensity = 1.0, comping = [{ tag = "rockers_medium" }], percussion = [{ tag = "rockers" }] },
+]
+
+[[arcs.direct_rockers.stages]]
+choruses = 1
+variants = [
+  { intensity = 1.25, density = 1.25, comping = [{ tag = "rockers_dense" }], percussion = [{ tag = "rockers" }], breaks = [{ start = -1, bars = 1, chance = 0.5, tracks = ["Chords", "Bass"] }] },
+]
+
+[[arcs.direct_rockers.fall]]
+intensity = 0.8
+density = 0.7
+comping = [{ tag = "rockers_medium" }]
+percussion = [{ tag = "rockers" }]
+breaks = [{ start = -1, bars = 1, tracks = ["Chords", "Bass"], keep_steps = [0] }]
+
+[arcs.montee_rockers]
+repeat_from = 1
+
+[[arcs.montee_rockers.stages]]
+choruses = 1
+variants = [
+  { intensity = 0.55, density = 0.8, comping = [{ tag = "rockers_sparse" }], percussion = [{ tag = "rockers" }] },
+]
+
+[[arcs.montee_rockers.stages]]
+choruses = 1
+variants = [
+  { intensity = 0.8, density = 1.0, comping = [{ tag = "rockers_medium" }], percussion = [{ tag = "rockers" }] },
+]
+
+[[arcs.montee_rockers.stages]]
+choruses = 1
+variants = [
+  { intensity = 1.0, density = 1.1, comping = [{ tag = "rockers_medium", weight = 2 }, { tag = "rockers_dense", weight = 1 }], percussion = [{ tag = "rockers" }] },
+]
+
+[[arcs.montee_rockers.stages]]
+choruses = 1
+variants = [
+  { intensity = 1.3, density = 1.3, comping = [{ tag = "rockers_dense" }], percussion = [{ tag = "rockers" }], instruments = { chords_program = 16 } },
+]
+
+[[arcs.montee_rockers.fall]]
+intensity = 0.45
+density = 0.5
+comping = [{ tag = "rockers_sparse" }]
+percussion = [{ tag = "rockers" }]
+instruments = { chords_program = 28 }
+breaks = [{ start = -2, bars = 2, tracks = ["Chords", "Bass"], keep_steps = [0] }]
+
+[arcs.orchestre_steppers]
+repeat_from = 1
+
+[[arcs.orchestre_steppers.stages]]
+choruses = 1
+variants = [
+  { weight = 1, intensity = 0.65, density = 0.9, comping = [{ tag = "sparse", weight = 3 }, { tag = "medium", weight = 1 }], percussion = [{ tag = "steppers" }], instruments = { chords_program = 28 } },
+]
+
+[[arcs.orchestre_steppers.stages]]
+choruses = 2
+variants = [
+  { weight = 2, comping = [{ tag = "medium", weight = 2 }, { tag = "dense", weight = 1 }], percussion = [{ tag = "steppers" }] },
+  { weight = 1, intensity = 1.1, density = 1.1, comping = [{ tag = "dense" }], percussion = [{ tag = "steppers" }] },
+]
+
+[[arcs.orchestre_steppers.stages]]
+choruses = 1
+variants = [
+  { intensity = 1.4, density = 1.4, comping = [{ tag = "dense" }], percussion = [{ tag = "steppers" }], instruments = { chords_program = 16 }, breaks = [{ start = -2, bars = 2, chance = 0.5, tracks = ["Chords", "Bass"], keep_steps = [0] }] },
+]
+
+[[arcs.orchestre_steppers.fall]]
+intensity = 0.5
+density = 0.5
+comping = [{ tag = "sparse" }]
+percussion = [{ tag = "steppers" }]
+instruments = { chords_program = 28 }
+breaks = [{ start = -2, bars = 2, tracks = ["Chords", "Bass"], keep_steps = [0] }]
+
+[arcs.direct_steppers]
+repeat_from = 1
+
+[[arcs.direct_steppers.stages]]
+choruses = 2
+variants = [
+  { weight = 2, intensity = 0.9, comping = [{ tag = "medium", weight = 2 }, { tag = "dense", weight = 1 }], percussion = [{ tag = "steppers" }] },
+  { weight = 1, intensity = 1.0, comping = [{ tag = "medium" }], percussion = [{ tag = "steppers" }] },
+]
+
+[[arcs.direct_steppers.stages]]
+choruses = 1
+variants = [
+  { intensity = 1.25, density = 1.25, comping = [{ tag = "dense" }], percussion = [{ tag = "steppers" }], breaks = [{ start = -1, bars = 1, chance = 0.5, tracks = ["Chords", "Bass"] }] },
+]
+
+[[arcs.direct_steppers.fall]]
 intensity = 0.8
 density = 0.7
 comping = [{ tag = "medium" }]
-percussion = [{ tag = "hat" }]
+percussion = [{ tag = "steppers" }]
 breaks = [{ start = -1, bars = 1, tracks = ["Chords", "Bass"], keep_steps = [0] }]
 
-[arcs.montee]
+[arcs.montee_steppers]
 repeat_from = 1
 
-[[arcs.montee.stages]]
+[[arcs.montee_steppers.stages]]
 choruses = 1
 variants = [
-  { intensity = 0.55, density = 0.8, comping = [{ tag = "sparse" }], percussion = [{ tag = "hat" }] },
+  { intensity = 0.55, density = 0.8, comping = [{ tag = "sparse" }], percussion = [{ tag = "steppers" }] },
 ]
 
-[[arcs.montee.stages]]
+[[arcs.montee_steppers.stages]]
 choruses = 1
 variants = [
-  { intensity = 0.8, density = 1.0, comping = [{ tag = "medium" }], percussion = [{ tag = "hat" }] },
+  { intensity = 0.8, density = 1.0, comping = [{ tag = "medium" }], percussion = [{ tag = "steppers" }] },
 ]
 
-[[arcs.montee.stages]]
+[[arcs.montee_steppers.stages]]
 choruses = 1
 variants = [
-  { intensity = 1.0, density = 1.1, comping = [{ tag = "medium", weight = 2 }, { tag = "dense", weight = 1 }], percussion = [{ tag = "hat" }] },
+  { intensity = 1.0, density = 1.1, comping = [{ tag = "medium", weight = 2 }, { tag = "dense", weight = 1 }], percussion = [{ tag = "steppers" }] },
 ]
 
-[[arcs.montee.stages]]
+[[arcs.montee_steppers.stages]]
 choruses = 1
 variants = [
-  { intensity = 1.3, density = 1.3, comping = [{ tag = "dense" }], percussion = [{ tag = "hat" }], instruments = { chords_program = 16 } },
+  { intensity = 1.3, density = 1.3, comping = [{ tag = "dense" }], percussion = [{ tag = "steppers" }], instruments = { chords_program = 16 } },
 ]
 
-[[arcs.montee.fall]]
+[[arcs.montee_steppers.fall]]
 intensity = 0.45
 density = 0.5
 comping = [{ tag = "sparse" }]
-percussion = [{ tag = "hat" }]
+percussion = [{ tag = "steppers" }]
 instruments = { chords_program = 28 }
 breaks = [{ start = -2, bars = 2, tracks = ["Chords", "Bass"], keep_steps = [0] }]

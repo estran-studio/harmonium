@@ -1,20 +1,19 @@
-# Profil `gmd_reggae` (phase 019, B8) : accompagnement reggae sous une grille.
+# Profil `gmd_reggae` (phase 019, B8 ; sous-styles : phase 021, G4) : accompagnement reggae sous une grille.
 #
-# Le nom est celui de la source qui définit le style (principe VII) : le style `reggae` du Groove MIDI Dataset v1.0.0 (3 fichiers `beat`, 253 mesures, « juste » au sens de L2 ; le groupe 4/4 droit retenu n'en compte que 2, 132 mesures, deux batteurs, 16 fichiers `fill`). `reggae/slow` (1 fichier, 29 mesures, « trop peu ») et l'unique fichier ternaire ne sont pas lus.
-# Ce profil est fait pour jouer sous une grille fournie par l'utilisateur : la basse (motifs), les accords
+# Le nom est celui de la source qui définit le style à l'origine (principe VII) : le style `reggae` du Groove MIDI Dataset v1.0.0 (3 fichiers `beat`, 253 mesures, « juste » au sens de L2 ; le groupe 4/4 droit retenu n'en compte que 2, 132 mesures, deux batteurs, 16 fichiers `fill`). `reggae/slow` (1 fichier, 29 mesures, « trop peu ») et l'unique fichier ternaire ne sont pas lus.
+# Ce profil est fait pour jouer sous une grille fournie par l'utilisateur : la basse (gabarits), les accords
 # (rythmes de comping, phrases) et la batterie (patterns, phrases, relances) ne dépendent que de l'accord
-# publié et de la graine. Les deux parties par défaut (A et B de 8 mesures, quatre grilles chacune), quand
+# publié, du sous-style et de la graine. Les deux parties par défaut (A et B de 8 mesures, quatre grilles chacune), quand
 # l'utilisateur n'en fournit pas, sont des progressions d'accords de forme commune écrites pour ce profil
 # (voir README, provenance et droits). La grille s'écrit relative à la tonique : la tonalité est tirée par la graine
 # (`session.toml`, par défaut la ionien) et training la remplace par `[fixed_tonality]`.
 #
-# Ce qui vient de la source : la batterie, le tempo et le feel (`percussion.toml` est GÉNÉRÉ par
-# `specs/019-bibliotheque-accompagnements/b8/generer.py`). Ce qui n'en vient pas, DIT ICI : la basse, le comping
-# et les grilles sont des règles de métier (aucune mesure de basse ni de voicings pour ce style), le mixage et
-# l'arc sont des réglages de service. L'habillage par graine (`session.toml`, A2 ; R2-styles) tire le tempo dans
-# la plage de la source, la tonalité, les instruments, le kit, la famille de voicings, le registre, l'énergie et
-# l'arc ; la variété vient aussi des boucles de grille, des phrases et relances, des motifs de basse et des
-# patterns de batterie (coups probabilistes et micro-timing par voix mesurés dans le GMD).
+# Trois sous-styles (`session.toml`, groupe exposé `sous_style`) : `one_drop`, `rockers`, `steppers`, définis par la grosse caisse. Ce qui vient des
+# mesures du labo (`harmonium_lab references/styles/reggae_<sous_style>.json`, sources Dubroom, Groove2Groove, Lakh, GMD, séparées) : les patterns de batterie,
+# les gabarits de basse, les motifs de comping et le tempo de chaque sous-style (GÉNÉRÉS par `specs/021-sous-styles/g4/construire.py`, blocs `# g4:début`) ;
+# du GMD : les relances, le micro-timing par voix et le feel. Ce qui n'en vient pas, DIT ICI : les vélocités de basse et de comping, les grilles, le mixage et l'arc
+# sont des règles de métier ou des réglages de service. L'habillage par graine (`session.toml`, A2 ; R2-styles) tire le sous-style, le tempo dans sa plage, la tonalité, les
+# instruments, le kit, la famille de voicings, le registre, l'énergie et l'arc.
 #
 # Aucune mélodie : la piste `Melody` est absente de l'arrangement.
 
@@ -30,11 +29,11 @@ session = "session.toml"
 [meta]
 id = "gmd_reggae"
 name = "Accompagnement reggae (Groove MIDI Dataset, style reggae)"
-tradition = "Groove MIDI Dataset v1.0.0, style reggae, 4/4 droit : 2 fichiers de batterie, 2 batteurs (3 fichiers `beat` en tout) ; basse et guitare : règles de métier"
+tradition = "Reggae 4/4 droit, trois sous-styles (one drop, rockers, steppers) lus dans la grosse caisse des sources : Dubroom, Groove2Groove, Lakh, Groove MIDI Dataset (2 fichiers de batterie, 2 batteurs, relances)"
 tags = ["reggae", "accompagnement", "grille"]
 aliases = ["reggae"]
 corpus = """\
-Groove MIDI Dataset v1.0.0 (Google LLC), CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ : Jon Gillick, Adam Roberts, Jesse Engel, Douglas Eck, David Bamman, « Learning to Groove with Inverse Sequence Transformations », ICML 2019 ; dix batteurs, kit électronique Roland TD-11. Seuls des agrégats entrent dans le profil (probabilités par pas d'un groupe de mesures, suites de groupes, moyennes de relances, plage de tempo) : aucune mesure d'un enregistrement n'est copiée. Basse, comping et grilles : règles de métier et formes communes écrites pour ce profil (aucune source mesurée de basse ni de voicings pour ce style : voir README). Manifeste et mesures : harmonium_lab corpus/gmd, references/gmd-*."""
+Groove MIDI Dataset v1.0.0 (Google LLC), CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ : Jon Gillick, Adam Roberts, Jesse Engel, Douglas Eck, David Bamman, « Learning to Groove with Inverse Sequence Transformations », ICML 2019 ; dix batteurs, kit électronique Roland TD-11 (relances, micro-timing, source de batterie de `steppers`). Sous-styles (021, G4) : agrégats (probabilités par pas, motifs x/. d'une mesure, tempos) de Dubroom « Original Reggae MIDI Files » (CC BY-NC-SA 4.0), Groove2Groove (CC BY-NC 4.0, statistiques seules) et Lakh MIDI Dataset (CC BY 4.0) ; aucune mesure d'un enregistrement n'est copiée. Grilles : formes communes écrites pour ce profil. Manifeste et mesures : harmonium_lab corpus/gmd, references/styles/reggae_*.json."""
 
 [meter]
 time_signature = { numerator = 4, denominator = 4 }
@@ -44,10 +43,11 @@ steps_per_pulse = 4
 pulses_per_bar = 4
 # GMD : feel droit (rapport médian 0,50) dans tous les fichiers retenus.
 default_swing_ratio = 0.5
-# tempo des 2 fichiers `beat` du GMD (BPM du nom de fichier) : centile 10 = 83, médiane = 102, centile 90 = 121.
-default_bpm = 102.0
-min_bpm = 83.0
-max_bpm = 121.0
+# Tempo (021, G4) : plage des trois sous-styles (`session.toml`, du centile 10 moyen au plus haut tempo médian des sources de batterie
+# de chacun ; labo `reggae_<sous_style>.json`) ; défaut = moyenne des milieux de plage.
+default_bpm = 124.0
+min_bpm = 106.0
+max_bpm = 140.0
 
 [form]
 sequence = [0, 1]
@@ -188,18 +188,182 @@ tie_priority = ["I", "V", "IV"]
 [accompaniment.bass]
 low = 28
 high = 39
-motifs = [
-  # 0 : temps 1 laissé vide (one drop), basse sur le temps 3
-  { bars = 1, weight = 4, reference = "chord_root", notes = [{ step = 6, duration = 2, semitones = 0, velocity = 82 }, { step = 8, duration = 4, semitones = 0, velocity = 112 }, { step = 12, duration = 2, semitones = 7, velocity = 88 }, { step = 14, duration = 2, semitones = 0, velocity = 87 }] },
-  # 1 : fondamentale longue, temps 3, quinte au temps 4
-  { bars = 1, weight = 3, reference = "chord_root", notes = [{ step = 0, duration = 6, semitones = 0, velocity = 103 }, { step = 8, duration = 4, semitones = 0, velocity = 108 }, { step = 12, duration = 4, semitones = 7, velocity = 88 }] },
-  # 2 : noires à la fondamentale
-  { bars = 1, weight = 3, reference = "chord_root", notes = [{ step = 0, duration = 4, semitones = 0, velocity = 99 }, { step = 4, duration = 4, semitones = 0, velocity = 86 }, { step = 8, duration = 4, semitones = 0, velocity = 106 }, { step = 12, duration = 4, semitones = 0, velocity = 86 }] },
-  # 3 : contretemps, quinte au temps 3
-  { bars = 1, weight = 2, reference = "chord_root", notes = [{ step = 2, duration = 2, semitones = 0, velocity = 80 }, { step = 6, duration = 2, semitones = 0, velocity = 78 }, { step = 8, duration = 4, semitones = 7, velocity = 106 }, { step = 12, duration = 4, semitones = 0, velocity = 90 }] },
-  # 4 : deux mesures : one drop, puis octave et quinte
-  { bars = 2, weight = 2, reference = "chord_root", notes = [{ step = 6, duration = 2, semitones = 0, velocity = 82 }, { step = 8, duration = 4, semitones = 0, velocity = 112 }, { step = 14, duration = 2, semitones = 7, velocity = 89 }, { step = 16, duration = 4, semitones = 0, velocity = 103 }, { step = 20, duration = 2, semitones = 0, velocity = 86 }, { step = 22, duration = 2, semitones = 12, velocity = 80 }, { step = 24, duration = 4, semitones = 7, velocity = 106 }, { step = 28, duration = 4, semitones = 0, velocity = 90 }] },
-]
+# g4:début basse
+motifs = []
+
+# Sous-styles (021, G4) : gabarits de basse par étiquette de sous-style. Motifs x/. d'une mesure vus dans au moins trois pièces du
+# sous-style (classé par la grosse caisse, labo `reggae-motifs.json`), poids = part moyenne par source (une source de beaucoup de
+# séquences ne pèse pas plus qu'une autre) ; hauteur = fondamentale, quinte là où elle l'emporte au pas ; durée = durée mesurée ;
+# vélocité : règle de métier (les vélocités des sources sont séquencées et saturées). Écrits par `specs/021-sous-styles/g4/construire.py`.
+
+# one_drop : x.....x.x.x.x... (part 10.4%, 9 pièces ; sources dubroom 12%, groove2groove 9%)
+[[accompaniment.bass.templates]]
+weight = 20
+tag = "one_drop"
+rhythm = [{ step = 0, duration = 4, velocity = 100 }, { step = 6, duration = 2, velocity = 84 }, { step = 8, duration = 1, velocity = 100 }, { step = 10, duration = 2, velocity = 84 }, { step = 12, duration = 4, velocity = 92 }]
+cycle = [{ degree = "fifth" }, { degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }]
+
+# one_drop : x.............x. (part 10.0%, 3 pièces ; sources groove2groove 20%)
+[[accompaniment.bass.templates]]
+weight = 19
+tag = "one_drop"
+rhythm = [{ step = 0, duration = 8, velocity = 100 }, { step = 14, duration = 2, velocity = 84 }]
+cycle = [{ degree = "root" }, { degree = "root" }]
+
+# one_drop : x.....x.x...x... (part 7.8%, 4 pièces ; sources groove2groove 16%)
+[[accompaniment.bass.templates]]
+weight = 15
+tag = "one_drop"
+rhythm = [{ step = 0, duration = 5, velocity = 100 }, { step = 6, duration = 1, velocity = 84 }, { step = 8, duration = 4, velocity = 100 }, { step = 12, duration = 4, velocity = 92 }]
+cycle = [{ degree = "fifth" }, { degree = "fifth" }, { degree = "fifth" }, { degree = "root" }]
+
+# one_drop : x.....x.x.....x. (part 6.3%, 4 pièces ; sources groove2groove 13%)
+[[accompaniment.bass.templates]]
+weight = 12
+tag = "one_drop"
+rhythm = [{ step = 0, duration = 5, velocity = 100 }, { step = 6, duration = 2, velocity = 84 }, { step = 8, duration = 5, velocity = 100 }, { step = 14, duration = 1, velocity = 84 }]
+cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }]
+
+# one_drop : x.x.x.x.x...x... (part 4.7%, 3 pièces ; sources dubroom 9%)
+[[accompaniment.bass.templates]]
+weight = 9
+tag = "one_drop"
+rhythm = [{ step = 0, duration = 2, velocity = 100 }, { step = 2, duration = 2, velocity = 84 }, { step = 4, duration = 2, velocity = 92 }, { step = 6, duration = 1, velocity = 84 }, { step = 8, duration = 3, velocity = 100 }, { step = 12, duration = 3, velocity = 92 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "fifth" }, { degree = "fifth" }, { degree = "fifth" }, { degree = "fifth" }]
+
+# one_drop : x...x...x...x... (part 4.7%, 7 pièces ; sources dubroom 9%)
+[[accompaniment.bass.templates]]
+weight = 9
+tag = "one_drop"
+rhythm = [{ step = 0, duration = 4, velocity = 100 }, { step = 4, duration = 3, velocity = 92 }, { step = 8, duration = 4, velocity = 100 }, { step = 12, duration = 4, velocity = 92 }]
+cycle = [{ degree = "root" }, { degree = "root" }, { degree = "fifth" }, { degree = "root" }]
+
+# one_drop : x.......x.x.x... (part 4.5%, 6 pièces ; sources dubroom 9%)
+[[accompaniment.bass.templates]]
+weight = 9
+tag = "one_drop"
+rhythm = [{ step = 0, duration = 5, velocity = 100 }, { step = 8, duration = 1, velocity = 100 }, { step = 10, duration = 2, velocity = 84 }, { step = 12, duration = 3, velocity = 92 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "fifth" }, { degree = "fifth" }]
+
+# one_drop : x.......x....... (part 3.8%, 5 pièces ; sources dubroom 3%, groove2groove 5%)
+[[accompaniment.bass.templates]]
+weight = 7
+tag = "one_drop"
+rhythm = [{ step = 0, duration = 7, velocity = 100 }, { step = 8, duration = 7, velocity = 100 }]
+cycle = [{ degree = "root" }, { degree = "root" }]
+
+# rockers : x.....x.x.....x. (part 9.7%, 33 pièces ; sources dubroom 1%, groove2groove 27%)
+[[accompaniment.bass.templates]]
+weight = 26
+tag = "rockers"
+rhythm = [{ step = 0, duration = 4, velocity = 100 }, { step = 6, duration = 1, velocity = 84 }, { step = 8, duration = 4, velocity = 100 }, { step = 14, duration = 1, velocity = 84 }]
+cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }]
+
+# rockers : x..xx.x.x..xx.x. (part 5.6%, 7 pièces ; sources lmd 17%)
+[[accompaniment.bass.templates]]
+weight = 15
+tag = "rockers"
+rhythm = [{ step = 0, duration = 3, velocity = 100 }, { step = 3, duration = 1, velocity = 84 }, { step = 4, duration = 2, velocity = 92 }, { step = 6, duration = 1, velocity = 84 }, { step = 8, duration = 3, velocity = 100 }, { step = 11, duration = 1, velocity = 84 }, { step = 12, duration = 2, velocity = 92 }, { step = 14, duration = 1, velocity = 84 }]
+cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }]
+
+# rockers : x.....x.x....... (part 4.9%, 24 pièces ; sources groove2groove 8%, lmd 7%)
+[[accompaniment.bass.templates]]
+weight = 13
+tag = "rockers"
+rhythm = [{ step = 0, duration = 5, velocity = 100 }, { step = 6, duration = 1, velocity = 84 }, { step = 8, duration = 5, velocity = 100 }]
+cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }]
+
+# rockers : x............... (part 4.0%, 72 pièces ; sources groove2groove 3%, lmd 8%)
+[[accompaniment.bass.templates]]
+weight = 11
+tag = "rockers"
+rhythm = [{ step = 0, duration = 8, velocity = 100 }]
+cycle = [{ degree = "root" }]
+
+# rockers : x.....x.x...x... (part 3.9%, 22 pièces ; sources dubroom 6%, groove2groove 2%, lmd 4%)
+[[accompaniment.bass.templates]]
+weight = 11
+tag = "rockers"
+rhythm = [{ step = 0, duration = 4, velocity = 100 }, { step = 6, duration = 1, velocity = 84 }, { step = 8, duration = 3, velocity = 100 }, { step = 12, duration = 3, velocity = 92 }]
+cycle = [{ degree = "root" }, { degree = "root" }, { degree = "fifth" }, { degree = "root" }]
+
+# rockers : x...x...x.x.x.x. (part 3.6%, 10 pièces ; sources dubroom 8%, lmd 3%)
+[[accompaniment.bass.templates]]
+weight = 10
+tag = "rockers"
+rhythm = [{ step = 0, duration = 3, velocity = 100 }, { step = 4, duration = 2, velocity = 92 }, { step = 8, duration = 1, velocity = 100 }, { step = 10, duration = 1, velocity = 84 }, { step = 12, duration = 2, velocity = 92 }, { step = 14, duration = 1, velocity = 84 }]
+cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }]
+
+# rockers : x.x.x...x...x... (part 2.7%, 18 pièces ; sources dubroom 8%)
+[[accompaniment.bass.templates]]
+weight = 7
+tag = "rockers"
+rhythm = [{ step = 0, duration = 1, velocity = 100 }, { step = 2, duration = 1, velocity = 84 }, { step = 4, duration = 2, velocity = 92 }, { step = 8, duration = 3, velocity = 100 }, { step = 12, duration = 3, velocity = 92 }]
+cycle = [{ degree = "fifth" }, { degree = "fifth" }, { degree = "fifth" }, { degree = "fifth" }, { degree = "fifth" }]
+
+# rockers : x.......x....... (part 2.2%, 26 pièces ; sources dubroom 3%, lmd 2%)
+[[accompaniment.bass.templates]]
+weight = 6
+tag = "rockers"
+rhythm = [{ step = 0, duration = 6, velocity = 100 }, { step = 8, duration = 6, velocity = 100 }]
+cycle = [{ degree = "root" }, { degree = "root" }]
+
+# steppers : x.x.x.x.x.x.x.x. (part 14.9%, 15 pièces ; sources dubroom 8%, groove2groove 30%, lmd 7%)
+[[accompaniment.bass.templates]]
+weight = 39
+tag = "steppers"
+rhythm = [{ step = 0, duration = 1, velocity = 100 }, { step = 2, duration = 2, velocity = 84 }, { step = 4, duration = 2, velocity = 92 }, { step = 6, duration = 2, velocity = 84 }, { step = 8, duration = 1, velocity = 100 }, { step = 10, duration = 2, velocity = 84 }, { step = 12, duration = 2, velocity = 92 }, { step = 14, duration = 2, velocity = 84 }]
+cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }]
+
+# steppers : x..x..x.x..x..x. (part 7.0%, 4 pièces ; sources dubroom 3%, lmd 18%)
+[[accompaniment.bass.templates]]
+weight = 18
+tag = "steppers"
+rhythm = [{ step = 0, duration = 2, velocity = 100 }, { step = 3, duration = 2, velocity = 84 }, { step = 6, duration = 2, velocity = 84 }, { step = 8, duration = 2, velocity = 100 }, { step = 11, duration = 3, velocity = 84 }, { step = 14, duration = 2, velocity = 84 }]
+cycle = [{ degree = "root" }, { degree = "root" }, { degree = "fifth" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }]
+
+# steppers : ..x.x.x.x.x.x.x. (part 4.6%, 13 pièces ; sources dubroom 7%, groove2groove 7%)
+[[accompaniment.bass.templates]]
+weight = 12
+tag = "steppers"
+rhythm = [{ step = 2, duration = 1, velocity = 84 }, { step = 4, duration = 1, velocity = 92 }, { step = 6, duration = 1, velocity = 84 }, { step = 8, duration = 1, velocity = 100 }, { step = 10, duration = 1, velocity = 84 }, { step = 12, duration = 2, velocity = 92 }, { step = 14, duration = 2, velocity = 84 }]
+cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }]
+
+# steppers : x...x...x.x.x.x. (part 3.5%, 8 pièces ; sources dubroom 10%)
+[[accompaniment.bass.templates]]
+weight = 9
+tag = "steppers"
+rhythm = [{ step = 0, duration = 3, velocity = 100 }, { step = 4, duration = 2, velocity = 92 }, { step = 8, duration = 2, velocity = 100 }, { step = 10, duration = 1, velocity = 84 }, { step = 12, duration = 1, velocity = 92 }, { step = 14, duration = 1, velocity = 84 }]
+cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "fifth" }]
+
+# steppers : xxx.x.x.x.x.x.x. (part 2.3%, 4 pièces ; sources groove2groove 7%)
+[[accompaniment.bass.templates]]
+weight = 6
+tag = "steppers"
+rhythm = [{ step = 0, duration = 1, velocity = 100 }, { step = 1, duration = 1, velocity = 84 }, { step = 2, duration = 2, velocity = 84 }, { step = 4, duration = 2, velocity = 92 }, { step = 6, duration = 2, velocity = 84 }, { step = 8, duration = 1, velocity = 100 }, { step = 10, duration = 2, velocity = 84 }, { step = 12, duration = 2, velocity = 92 }, { step = 14, duration = 2, velocity = 84 }]
+cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "fifth" }]
+
+# steppers : x...x...x...x... (part 2.2%, 6 pièces ; sources dubroom 1%, lmd 5%)
+[[accompaniment.bass.templates]]
+weight = 6
+tag = "steppers"
+rhythm = [{ step = 0, duration = 3, velocity = 100 }, { step = 4, duration = 3, velocity = 92 }, { step = 8, duration = 3, velocity = 100 }, { step = 12, duration = 3, velocity = 92 }]
+cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }]
+
+# steppers : x.x.x.x.x...x... (part 2.1%, 8 pièces ; sources dubroom 6%)
+[[accompaniment.bass.templates]]
+weight = 5
+tag = "steppers"
+rhythm = [{ step = 0, duration = 1, velocity = 100 }, { step = 2, duration = 1, velocity = 84 }, { step = 4, duration = 1, velocity = 92 }, { step = 6, duration = 2, velocity = 84 }, { step = 8, duration = 3, velocity = 100 }, { step = 12, duration = 3, velocity = 92 }]
+cycle = [{ degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "root" }, { degree = "fifth" }, { degree = "root" }]
+
+# steppers : x............... (part 1.6%, 20 pièces ; sources dubroom 1%, groove2groove 3%)
+[[accompaniment.bass.templates]]
+weight = 4
+tag = "steppers"
+rhythm = [{ step = 0, duration = 7, velocity = 100 }]
+cycle = [{ degree = "root" }]
+# g4:fin basse
 
 [accompaniment.chords]
 center = 64
@@ -211,30 +375,72 @@ register_drift = { step = 2, max = 4 }
 low = 52
 high = 76
 patterns = [{ hits = [{ step = 6, duration = 2, velocity = 87, direction = "up" }, { step = 14, duration = 2, velocity = 83, direction = "up" }] }]
+# g4:début motifs
 comping = [
-  # 0 sparse : skank sur les contretemps des temps 2 et 4
-  { weight = 4, tag = "sparse", hits = [{ step = 6, duration = 2, velocity = 87, direction = "up" }, { step = 14, duration = 2, velocity = 83, direction = "up" }] },
-  # 1 sparse : un seul skank (temps 4)
-  { weight = 2, tag = "sparse", hits = [{ step = 14, duration = 2, velocity = 81, direction = "up" }] },
-  # 2 sparse : silence
-  { weight = 1, tag = "sparse", hits = [] },
-  # 3 medium : skank sur tous les contretemps
-  { weight = 4, tag = "medium", hits = [{ step = 2, duration = 2, velocity = 81, direction = "up" }, { step = 6, duration = 2, velocity = 89, direction = "up" }, { step = 10, duration = 2, velocity = 81, direction = "up" }, { step = 14, duration = 2, velocity = 89, direction = "up" }] },
-  # 4 medium : skank, premier contretemps vide
-  { weight = 3, tag = "medium", hits = [{ step = 6, duration = 2, velocity = 89, direction = "up" }, { step = 10, duration = 2, velocity = 79, direction = "up" }, { step = 14, duration = 2, velocity = 87, direction = "up" }] },
-  # 5 medium : skank, troisième contretemps vide
-  { weight = 3, tag = "medium", hits = [{ step = 2, duration = 2, velocity = 83, direction = "up" }, { step = 6, duration = 2, velocity = 89, direction = "up" }, { step = 14, duration = 2, velocity = 89, direction = "up" }] },
-  # 6 dense : skank doublé en doubles croches
-  { weight = 4, tag = "dense", hits = [{ step = 2, duration = 2, velocity = 81, direction = "up" }, { step = 3, duration = 1, velocity = 32, direction = "up" }, { step = 6, duration = 2, velocity = 89, direction = "up" }, { step = 7, duration = 1, velocity = 32, direction = "up" }, { step = 10, duration = 2, velocity = 81, direction = "up" }, { step = 11, duration = 1, velocity = 32, direction = "up" }, { step = 14, duration = 2, velocity = 89, direction = "up" }, { step = 15, duration = 1, velocity = 32, direction = "up" }] },
-  # 7 dense : skank et gratté sur le temps 4
-  { weight = 2, tag = "dense", hits = [{ step = 2, duration = 2, velocity = 83, direction = "up" }, { step = 6, duration = 2, velocity = 91, direction = "up" }, { step = 10, duration = 2, velocity = 83, direction = "up" }, { step = 12, duration = 2, velocity = 42, direction = "down" }, { step = 14, duration = 2, velocity = 91, direction = "up" }] },
-  # 8 medium : coups sur les temps 2 et 4 (pas 4 et 12) et leurs contretemps (pas 6 et 14), Q1 (021) : voir le commentaire ci-dessous
-  { weight = 4, tag = "medium", hits = [{ step = 4, duration = 2, velocity = 68, direction = "down" }, { step = 6, duration = 2, velocity = 89, direction = "up" }, { step = 12, duration = 2, velocity = 68, direction = "down" }, { step = 14, duration = 2, velocity = 89, direction = "up" }] },
-  # 9 dense : skank sur tous les contretemps et coups sur les temps 2 et 4
-  { weight = 3, tag = "dense", hits = [{ step = 2, duration = 2, velocity = 81, direction = "up" }, { step = 4, duration = 2, velocity = 70, direction = "down" }, { step = 6, duration = 2, velocity = 89, direction = "up" }, { step = 10, duration = 2, velocity = 81, direction = "up" }, { step = 12, duration = 2, velocity = 70, direction = "down" }, { step = 14, duration = 2, velocity = 89, direction = "up" }] },
-  # 10 sparse : coups sur les temps 2 et 4 seuls (pas 4 et 12)
-  { weight = 2, tag = "sparse", hits = [{ step = 4, duration = 4, velocity = 70, direction = "down" }, { step = 12, duration = 4, velocity = 70, direction = "down" }] },
+  # one_drop_sparse : ....x.......x... (part 8.8%, 12 pièces ; voix : guitar 739, keys 186) ; EMPRUNTÉ à rockers (pas assez de pièces à ce niveau dans one_drop)
+  { weight = 56, tag = "one_drop_sparse", hits = [{ step = 4, duration = 1, velocity = 68, direction = "down" }, { step = 12, duration = 1, velocity = 68, direction = "down" }] },
+  # one_drop_sparse : x............... (part 4.2%, 16 pièces ; voix : keys 116, guitar 33) ; EMPRUNTÉ à steppers (pas assez de pièces à ce niveau dans one_drop)
+  { weight = 27, tag = "one_drop_sparse", hits = [{ step = 0, duration = 4, velocity = 68, direction = "down" }] },
+  # one_drop_sparse : x.......x....... (part 2.6%, 10 pièces ; voix : keys 70, guitar 28) ; EMPRUNTÉ à steppers (pas assez de pièces à ce niveau dans one_drop)
+  { weight = 17, tag = "one_drop_sparse", hits = [{ step = 0, duration = 4, velocity = 68, direction = "down" }, { step = 8, duration = 4, velocity = 68, direction = "down" }] },
+  # one_drop_medium : ..x.x.x...x.x.x. (part 24.6%, 6 pièces ; voix : keys 402)
+  { weight = 79, tag = "one_drop_medium", hits = [{ step = 2, duration = 1, velocity = 83, direction = "up" }, { step = 4, duration = 1, velocity = 68, direction = "down" }, { step = 6, duration = 1, velocity = 89, direction = "up" }, { step = 10, duration = 1, velocity = 83, direction = "up" }, { step = 12, duration = 1, velocity = 68, direction = "down" }, { step = 14, duration = 1, velocity = 89, direction = "up" }] },
+  # one_drop_medium : x.x.x.x...x.x.x. (part 3.2%, 3 pièces ; voix : keys 29, guitar 28)
+  { weight = 10, tag = "one_drop_medium", hits = [{ step = 0, duration = 2, velocity = 68, direction = "down" }, { step = 2, duration = 1, velocity = 83, direction = "up" }, { step = 4, duration = 1, velocity = 68, direction = "down" }, { step = 6, duration = 2, velocity = 89, direction = "up" }, { step = 10, duration = 1, velocity = 83, direction = "up" }, { step = 12, duration = 1, velocity = 68, direction = "down" }, { step = 14, duration = 1, velocity = 89, direction = "up" }] },
+  # one_drop_medium : ..x.x.x.x.x.x.x. (part 3.2%, 6 pièces ; voix : keys 40, guitar 1)
+  { weight = 10, tag = "one_drop_medium", hits = [{ step = 2, duration = 1, velocity = 83, direction = "up" }, { step = 4, duration = 1, velocity = 68, direction = "down" }, { step = 6, duration = 1, velocity = 89, direction = "up" }, { step = 8, duration = 1, velocity = 68, direction = "down" }, { step = 10, duration = 1, velocity = 83, direction = "up" }, { step = 12, duration = 1, velocity = 68, direction = "down" }, { step = 14, duration = 1, velocity = 89, direction = "up" }] },
+  # one_drop_dense : xxxxxxxxxxxxxxxx (part 1.7%, 7 pièces ; voix : keys 13, guitar 4)
+  { weight = 22, tag = "one_drop_dense", hits = [{ step = 0, duration = 1, velocity = 68, direction = "down" }, { step = 1, duration = 1, velocity = 56, direction = "up" }, { step = 2, duration = 1, velocity = 83, direction = "up" }, { step = 3, duration = 1, velocity = 56, direction = "up" }, { step = 4, duration = 1, velocity = 68, direction = "down" }, { step = 5, duration = 1, velocity = 56, direction = "up" }, { step = 6, duration = 1, velocity = 89, direction = "up" }, { step = 7, duration = 1, velocity = 56, direction = "up" }, { step = 8, duration = 1, velocity = 68, direction = "down" }, { step = 9, duration = 1, velocity = 56, direction = "up" }, { step = 10, duration = 1, velocity = 83, direction = "up" }, { step = 11, duration = 1, velocity = 56, direction = "up" }, { step = 12, duration = 1, velocity = 68, direction = "down" }, { step = 13, duration = 1, velocity = 56, direction = "up" }, { step = 14, duration = 1, velocity = 89, direction = "up" }, { step = 15, duration = 1, velocity = 56, direction = "up" }] },
+  # one_drop_dense : x.x.x.x.x.x.x.x. (part 3.6%, 14 pièces ; voix : keys 129, guitar 18) ; EMPRUNTÉ à steppers (pas assez de pièces à ce niveau dans one_drop)
+  { weight = 48, tag = "one_drop_dense", hits = [{ step = 0, duration = 2, velocity = 68, direction = "down" }, { step = 2, duration = 1, velocity = 83, direction = "up" }, { step = 4, duration = 1, velocity = 68, direction = "down" }, { step = 6, duration = 1, velocity = 89, direction = "up" }, { step = 8, duration = 1, velocity = 68, direction = "down" }, { step = 10, duration = 1, velocity = 83, direction = "up" }, { step = 12, duration = 1, velocity = 68, direction = "down" }, { step = 14, duration = 1, velocity = 89, direction = "up" }] },
+  # one_drop_dense : x.xxxxxxx.xxxxxx (part 2.3%, 4 pièces ; voix : keys 168) ; EMPRUNTÉ à rockers (pas assez de pièces à ce niveau dans one_drop)
+  { weight = 30, tag = "one_drop_dense", hits = [{ step = 0, duration = 2, velocity = 68, direction = "down" }, { step = 2, duration = 1, velocity = 83, direction = "up" }, { step = 3, duration = 1, velocity = 56, direction = "up" }, { step = 4, duration = 1, velocity = 68, direction = "down" }, { step = 5, duration = 1, velocity = 56, direction = "up" }, { step = 6, duration = 1, velocity = 89, direction = "up" }, { step = 7, duration = 1, velocity = 56, direction = "up" }, { step = 8, duration = 2, velocity = 68, direction = "down" }, { step = 10, duration = 1, velocity = 83, direction = "up" }, { step = 11, duration = 1, velocity = 56, direction = "up" }, { step = 12, duration = 1, velocity = 68, direction = "down" }, { step = 13, duration = 1, velocity = 56, direction = "up" }, { step = 14, duration = 1, velocity = 89, direction = "up" }, { step = 15, duration = 1, velocity = 56, direction = "up" }] },
+  # rockers_sparse : ....x.......x... (part 8.8%, 12 pièces ; voix : guitar 739, keys 186)
+  { weight = 63, tag = "rockers_sparse", hits = [{ step = 4, duration = 1, velocity = 68, direction = "down" }, { step = 12, duration = 1, velocity = 68, direction = "down" }] },
+  # rockers_sparse : x............... (part 2.3%, 48 pièces ; voix : keys 114, guitar 105)
+  { weight = 17, tag = "rockers_sparse", hits = [{ step = 0, duration = 4, velocity = 68, direction = "down" }] },
+  # rockers_sparse : x.....x.x....... (part 1.7%, 5 pièces ; voix : guitar 204, keys 1)
+  { weight = 12, tag = "rockers_sparse", hits = [{ step = 0, duration = 2, velocity = 68, direction = "down" }, { step = 6, duration = 1, velocity = 89, direction = "up" }, { step = 8, duration = 2, velocity = 68, direction = "down" }] },
+  # rockers_sparse : x.....x......... (part 1.2%, 13 pièces ; voix : keys 73, guitar 30)
+  { weight = 9, tag = "rockers_sparse", hits = [{ step = 0, duration = 4, velocity = 68, direction = "down" }, { step = 6, duration = 4, velocity = 89, direction = "up" }] },
+  # rockers_medium : ..x.x.x...x.x.x. (part 13.3%, 21 pièces ; voix : keys 1147)
+  { weight = 43, tag = "rockers_medium", hits = [{ step = 2, duration = 1, velocity = 83, direction = "up" }, { step = 4, duration = 1, velocity = 68, direction = "down" }, { step = 6, duration = 1, velocity = 89, direction = "up" }, { step = 10, duration = 1, velocity = 83, direction = "up" }, { step = 12, duration = 1, velocity = 68, direction = "down" }, { step = 14, duration = 1, velocity = 89, direction = "up" }] },
+  # rockers_medium : ..x...x...x...x. (part 10.2%, 81 pièces ; voix : guitar 675, keys 379)
+  { weight = 33, tag = "rockers_medium", hits = [{ step = 2, duration = 1, velocity = 83, direction = "up" }, { step = 6, duration = 1, velocity = 89, direction = "up" }, { step = 10, duration = 1, velocity = 83, direction = "up" }, { step = 14, duration = 1, velocity = 89, direction = "up" }] },
+  # rockers_medium : ....x.x.....x.x. (part 3.5%, 5 pièces ; voix : keys 264, guitar 93)
+  { weight = 11, tag = "rockers_medium", hits = [{ step = 4, duration = 1, velocity = 68, direction = "down" }, { step = 6, duration = 1, velocity = 89, direction = "up" }, { step = 12, duration = 1, velocity = 68, direction = "down" }, { step = 14, duration = 1, velocity = 89, direction = "up" }] },
+  # rockers_medium : x...x...x...x... (part 2.5%, 8 pièces ; voix : guitar 239, keys 20)
+  { weight = 8, tag = "rockers_medium", hits = [{ step = 0, duration = 2, velocity = 68, direction = "down" }, { step = 4, duration = 2, velocity = 68, direction = "down" }, { step = 8, duration = 2, velocity = 68, direction = "down" }, { step = 12, duration = 2, velocity = 68, direction = "down" }] },
+  # rockers_medium : ..x..xx...x...x. (part 1.2%, 51 pièces ; voix : guitar 148)
+  { weight = 4, tag = "rockers_medium", hits = [{ step = 2, duration = 1, velocity = 83, direction = "up" }, { step = 5, duration = 1, velocity = 56, direction = "up" }, { step = 6, duration = 1, velocity = 89, direction = "up" }, { step = 10, duration = 1, velocity = 83, direction = "up" }, { step = 14, duration = 1, velocity = 89, direction = "up" }] },
+  # rockers_dense : xxxxxxxxxxxxxxxx (part 4.5%, 12 pièces ; voix : keys 344, guitar 6)
+  { weight = 55, tag = "rockers_dense", hits = [{ step = 0, duration = 1, velocity = 68, direction = "down" }, { step = 1, duration = 1, velocity = 56, direction = "up" }, { step = 2, duration = 1, velocity = 83, direction = "up" }, { step = 3, duration = 1, velocity = 56, direction = "up" }, { step = 4, duration = 1, velocity = 68, direction = "down" }, { step = 5, duration = 1, velocity = 56, direction = "up" }, { step = 6, duration = 1, velocity = 89, direction = "up" }, { step = 7, duration = 1, velocity = 56, direction = "up" }, { step = 8, duration = 1, velocity = 68, direction = "down" }, { step = 9, duration = 1, velocity = 56, direction = "up" }, { step = 10, duration = 1, velocity = 83, direction = "up" }, { step = 11, duration = 1, velocity = 56, direction = "up" }, { step = 12, duration = 1, velocity = 68, direction = "down" }, { step = 13, duration = 1, velocity = 56, direction = "up" }, { step = 14, duration = 1, velocity = 89, direction = "up" }, { step = 15, duration = 1, velocity = 56, direction = "up" }] },
+  # rockers_dense : x.xxxxxxx.xxxxxx (part 2.3%, 4 pièces ; voix : keys 168)
+  { weight = 28, tag = "rockers_dense", hits = [{ step = 0, duration = 2, velocity = 68, direction = "down" }, { step = 2, duration = 1, velocity = 83, direction = "up" }, { step = 3, duration = 1, velocity = 56, direction = "up" }, { step = 4, duration = 1, velocity = 68, direction = "down" }, { step = 5, duration = 1, velocity = 56, direction = "up" }, { step = 6, duration = 1, velocity = 89, direction = "up" }, { step = 7, duration = 1, velocity = 56, direction = "up" }, { step = 8, duration = 2, velocity = 68, direction = "down" }, { step = 10, duration = 1, velocity = 83, direction = "up" }, { step = 11, duration = 1, velocity = 56, direction = "up" }, { step = 12, duration = 1, velocity = 68, direction = "down" }, { step = 13, duration = 1, velocity = 56, direction = "up" }, { step = 14, duration = 1, velocity = 89, direction = "up" }, { step = 15, duration = 1, velocity = 56, direction = "up" }] },
+  # rockers_dense : x.x.x.x.x.x.x.x. (part 1.4%, 9 pièces ; voix : keys 74, guitar 40)
+  { weight = 17, tag = "rockers_dense", hits = [{ step = 0, duration = 1, velocity = 68, direction = "down" }, { step = 2, duration = 1, velocity = 83, direction = "up" }, { step = 4, duration = 1, velocity = 68, direction = "down" }, { step = 6, duration = 1, velocity = 89, direction = "up" }, { step = 8, duration = 1, velocity = 68, direction = "down" }, { step = 10, duration = 1, velocity = 83, direction = "up" }, { step = 12, duration = 1, velocity = 68, direction = "down" }, { step = 14, duration = 1, velocity = 89, direction = "up" }] },
+  # sparse : x............... (part 4.2%, 16 pièces ; voix : keys 116, guitar 33)
+  { weight = 48, tag = "sparse", hits = [{ step = 0, duration = 4, velocity = 68, direction = "down" }] },
+  # sparse : x.......x....... (part 2.6%, 10 pièces ; voix : keys 70, guitar 28)
+  { weight = 30, tag = "sparse", hits = [{ step = 0, duration = 4, velocity = 68, direction = "down" }, { step = 8, duration = 4, velocity = 68, direction = "down" }] },
+  # sparse : ....x.......x... (part 1.9%, 5 pièces ; voix : keys 128)
+  { weight = 22, tag = "sparse", hits = [{ step = 4, duration = 1, velocity = 68, direction = "down" }, { step = 12, duration = 1, velocity = 68, direction = "down" }] },
+  # medium : ..x.x.x...x.x.x. (part 9.6%, 15 pièces ; voix : keys 356, guitar 184)
+  { weight = 41, tag = "medium", hits = [{ step = 2, duration = 1, velocity = 83, direction = "up" }, { step = 4, duration = 1, velocity = 68, direction = "down" }, { step = 6, duration = 1, velocity = 89, direction = "up" }, { step = 10, duration = 1, velocity = 83, direction = "up" }, { step = 12, duration = 1, velocity = 68, direction = "down" }, { step = 14, duration = 1, velocity = 89, direction = "up" }] },
+  # medium : ..x...x...x...x. (part 8.6%, 7 pièces ; voix : keys 302)
+  { weight = 36, tag = "medium", hits = [{ step = 2, duration = 1, velocity = 83, direction = "up" }, { step = 6, duration = 1, velocity = 89, direction = "up" }, { step = 10, duration = 1, velocity = 83, direction = "up" }, { step = 14, duration = 1, velocity = 89, direction = "up" }] },
+  # medium : ..x.x.x.x.x.x.x. (part 2.9%, 8 pièces ; voix : guitar 100, keys 40)
+  { weight = 12, tag = "medium", hits = [{ step = 2, duration = 1, velocity = 83, direction = "up" }, { step = 4, duration = 2, velocity = 68, direction = "down" }, { step = 6, duration = 1, velocity = 89, direction = "up" }, { step = 8, duration = 1, velocity = 68, direction = "down" }, { step = 10, duration = 1, velocity = 83, direction = "up" }, { step = 12, duration = 2, velocity = 68, direction = "down" }, { step = 14, duration = 1, velocity = 89, direction = "up" }] },
+  # medium : x.x.x.x...x.x.x. (part 2.5%, 9 pièces ; voix : guitar 63, keys 62)
+  { weight = 11, tag = "medium", hits = [{ step = 0, duration = 2, velocity = 68, direction = "down" }, { step = 2, duration = 2, velocity = 83, direction = "up" }, { step = 4, duration = 2, velocity = 68, direction = "down" }, { step = 6, duration = 1, velocity = 89, direction = "up" }, { step = 10, duration = 1, velocity = 83, direction = "up" }, { step = 12, duration = 1, velocity = 68, direction = "down" }, { step = 14, duration = 1, velocity = 89, direction = "up" }] },
+  # dense : xxxxxxxxxxxxxxxx (part 4.5%, 15 pièces ; voix : keys 174, guitar 39)
+  { weight = 47, tag = "dense", hits = [{ step = 0, duration = 1, velocity = 68, direction = "down" }, { step = 1, duration = 1, velocity = 56, direction = "up" }, { step = 2, duration = 1, velocity = 83, direction = "up" }, { step = 3, duration = 1, velocity = 56, direction = "up" }, { step = 4, duration = 1, velocity = 68, direction = "down" }, { step = 5, duration = 1, velocity = 56, direction = "up" }, { step = 6, duration = 1, velocity = 89, direction = "up" }, { step = 7, duration = 1, velocity = 56, direction = "up" }, { step = 8, duration = 1, velocity = 68, direction = "down" }, { step = 9, duration = 1, velocity = 56, direction = "up" }, { step = 10, duration = 1, velocity = 83, direction = "up" }, { step = 11, duration = 1, velocity = 56, direction = "up" }, { step = 12, duration = 1, velocity = 68, direction = "down" }, { step = 13, duration = 1, velocity = 56, direction = "up" }, { step = 14, duration = 1, velocity = 89, direction = "up" }, { step = 15, duration = 1, velocity = 56, direction = "up" }] },
+  # dense : x.x.x.x.x.x.x.x. (part 3.6%, 14 pièces ; voix : keys 129, guitar 18)
+  { weight = 38, tag = "dense", hits = [{ step = 0, duration = 2, velocity = 68, direction = "down" }, { step = 2, duration = 1, velocity = 83, direction = "up" }, { step = 4, duration = 1, velocity = 68, direction = "down" }, { step = 6, duration = 1, velocity = 89, direction = "up" }, { step = 8, duration = 1, velocity = 68, direction = "down" }, { step = 10, duration = 1, velocity = 83, direction = "up" }, { step = 12, duration = 1, velocity = 68, direction = "down" }, { step = 14, duration = 1, velocity = 89, direction = "up" }] },
+  # dense : .xxxx.x...x.x.x. (part 1.5%, 4 pièces ; voix : guitar 62)
+  { weight = 15, tag = "dense", hits = [{ step = 1, duration = 1, velocity = 56, direction = "up" }, { step = 2, duration = 1, velocity = 83, direction = "up" }, { step = 3, duration = 1, velocity = 56, direction = "up" }, { step = 4, duration = 1, velocity = 68, direction = "down" }, { step = 6, duration = 1, velocity = 89, direction = "up" }, { step = 10, duration = 1, velocity = 83, direction = "up" }, { step = 12, duration = 1, velocity = 68, direction = "down" }, { step = 14, duration = 1, velocity = 89, direction = "up" }] },
 ]
+# g4:fin motifs
 
 [accompaniment.chords.spread]
 down_gap_ms = 5.0
@@ -248,95 +454,241 @@ max_spread_ratio = 0.4
 velocity_slope = 4
 velocity_jitter = 4
 
+# g4:début phrases
 [[accompaniment.chords.phrases]]
 weight = 3
-tag = "sparse"
+tag = "one_drop_sparse"
 motifs = [0, 0, 1, 0]
 
 [[accompaniment.chords.phrases]]
-weight = 2
-tag = "sparse"
-motifs = [0, 0]
+weight = 3
+tag = "one_drop_sparse"
+motifs = [0, 1, 0, 2]
 
 [[accompaniment.chords.phrases]]
 weight = 2
-tag = "sparse"
-motifs = [0, 0, 0, 2]
+tag = "one_drop_sparse"
+motifs = [0, 1]
 
 [[accompaniment.chords.phrases]]
 weight = 2
-tag = "sparse"
+tag = "one_drop_sparse"
 at = "part_end"
 motifs = [1, 0]
 
 [[accompaniment.chords.phrases]]
+weight = 1
+tag = "one_drop_sparse"
+motifs = [2, 0, 1, 0]
+
+[[accompaniment.chords.phrases]]
 weight = 3
-tag = "medium"
+tag = "one_drop_medium"
 motifs = [3, 3, 4, 3]
 
 [[accompaniment.chords.phrases]]
 weight = 3
-tag = "medium"
-motifs = [3, 5, 3, 4]
+tag = "one_drop_medium"
+motifs = [3, 4, 3, 5]
 
 [[accompaniment.chords.phrases]]
 weight = 2
-tag = "medium"
+tag = "one_drop_medium"
 motifs = [3, 4]
 
 [[accompaniment.chords.phrases]]
-weight = 3
-tag = "medium"
+weight = 2
+tag = "one_drop_medium"
 at = "part_end"
-motifs = [3, 5]
+motifs = [4, 3]
+
+[[accompaniment.chords.phrases]]
+weight = 1
+tag = "one_drop_medium"
+motifs = [5, 3, 4, 3]
 
 [[accompaniment.chords.phrases]]
 weight = 3
-tag = "dense"
-motifs = [6, 6, 6, 7]
+tag = "one_drop_dense"
+motifs = [6, 6, 7, 6]
+
+[[accompaniment.chords.phrases]]
+weight = 3
+tag = "one_drop_dense"
+motifs = [6, 7, 6, 8]
 
 [[accompaniment.chords.phrases]]
 weight = 2
-tag = "dense"
-motifs = [6, 7, 6, 6]
-
-[[accompaniment.chords.phrases]]
-weight = 2
-tag = "dense"
+tag = "one_drop_dense"
 motifs = [6, 7]
 
 [[accompaniment.chords.phrases]]
-weight = 3
-tag = "dense"
+weight = 2
+tag = "one_drop_dense"
 at = "part_end"
-motifs = [6, 3]
+motifs = [7, 6]
 
-# Q1 (021) : le comping n'était que du skank sur les contretemps (part d'attaques hors temps 0,98, anticipations 0,29). Les
-# références du labo (distance généré <-> banque, 021/L3) attaquent aussi les temps 2 et 4 (pas 4 et 12) : Dubroom 0,80 et 0,82,
-# RWC 1,14 et 1,07 (plusieurs attaques par pas), LMD 0,60 et 0,68, contre 0,33 / 0,34 au temps 1 et 3 (Dubroom) ; part
-# d'attaques hors temps 0,58 à 0,68, anticipations 0,13 à 0,24. Les motifs 8, 9 et 10 ajoutent ces coups ; les phrases ci-dessous
-# les placent dans un peu plus d'un quart des mesures médianes, un septième des denses et la moitié des phrases clairsemées de
-# deux mesures sur quatre (le chorus d'exposition garde surtout le skank). Mesuré par le labo : part hors temps 0,98 -> 0,88,
-# anticipations 0,29 -> 0,27 ; un poids deux fois plus fort ne gagne presque plus (0,85, 0,27) et éloigne du skank.
 [[accompaniment.chords.phrases]]
-weight = 4
-tag = "medium"
-motifs = [8, 3, 8, 4]
+weight = 1
+tag = "one_drop_dense"
+motifs = [8, 6, 7, 6]
 
 [[accompaniment.chords.phrases]]
 weight = 3
-tag = "medium"
-motifs = [8, 8]
+tag = "rockers_sparse"
+motifs = [9, 9, 10, 9]
 
 [[accompaniment.chords.phrases]]
-weight = 4
-tag = "dense"
-motifs = [9, 6, 9, 7]
+weight = 3
+tag = "rockers_sparse"
+motifs = [9, 10, 9, 11]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "rockers_sparse"
+motifs = [9, 10]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "rockers_sparse"
+at = "part_end"
+motifs = [10, 9]
+
+[[accompaniment.chords.phrases]]
+weight = 1
+tag = "rockers_sparse"
+motifs = [11, 9, 10, 9]
+
+[[accompaniment.chords.phrases]]
+weight = 3
+tag = "rockers_medium"
+motifs = [13, 13, 14, 13]
+
+[[accompaniment.chords.phrases]]
+weight = 3
+tag = "rockers_medium"
+motifs = [13, 14, 13, 15]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "rockers_medium"
+motifs = [13, 14]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "rockers_medium"
+at = "part_end"
+motifs = [14, 13]
+
+[[accompaniment.chords.phrases]]
+weight = 1
+tag = "rockers_medium"
+motifs = [15, 13, 14, 13]
+
+[[accompaniment.chords.phrases]]
+weight = 3
+tag = "rockers_dense"
+motifs = [18, 18, 19, 18]
+
+[[accompaniment.chords.phrases]]
+weight = 3
+tag = "rockers_dense"
+motifs = [18, 19, 18, 20]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "rockers_dense"
+motifs = [18, 19]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "rockers_dense"
+at = "part_end"
+motifs = [19, 18]
+
+[[accompaniment.chords.phrases]]
+weight = 1
+tag = "rockers_dense"
+motifs = [20, 18, 19, 18]
 
 [[accompaniment.chords.phrases]]
 weight = 3
 tag = "sparse"
-motifs = [10, 0, 10, 0]
+motifs = [21, 21, 22, 21]
+
+[[accompaniment.chords.phrases]]
+weight = 3
+tag = "sparse"
+motifs = [21, 22, 21, 23]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "sparse"
+motifs = [21, 22]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "sparse"
+at = "part_end"
+motifs = [22, 21]
+
+[[accompaniment.chords.phrases]]
+weight = 1
+tag = "sparse"
+motifs = [23, 21, 22, 21]
+
+[[accompaniment.chords.phrases]]
+weight = 3
+tag = "medium"
+motifs = [24, 24, 25, 24]
+
+[[accompaniment.chords.phrases]]
+weight = 3
+tag = "medium"
+motifs = [24, 25, 24, 26]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "medium"
+motifs = [24, 25]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "medium"
+at = "part_end"
+motifs = [25, 24]
+
+[[accompaniment.chords.phrases]]
+weight = 1
+tag = "medium"
+motifs = [26, 24, 25, 24]
+
+[[accompaniment.chords.phrases]]
+weight = 3
+tag = "dense"
+motifs = [28, 28, 29, 28]
+
+[[accompaniment.chords.phrases]]
+weight = 3
+tag = "dense"
+motifs = [28, 29, 28, 30]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "dense"
+motifs = [28, 29]
+
+[[accompaniment.chords.phrases]]
+weight = 2
+tag = "dense"
+at = "part_end"
+motifs = [29, 28]
+
+[[accompaniment.chords.phrases]]
+weight = 1
+tag = "dense"
+motifs = [30, 28, 29, 28]
+# g4:fin phrases
 
 [instruments]
 melody_program = 0
