@@ -42,7 +42,7 @@ LEVELS = ("sparse", "medium", "dense")
 # secondaires, accords diminués de passage, substitution de triton, iv mineur), écrits ici, relatifs à la tonique, aucune œuvre reproduite ni
 # nommée (D4). Cibles (harmonie de `bossa.json`, `harmonie/bossa.json`, WJazzD LATIN, LMD, RWC) : 1,2 changement d'accord par mesure,
 # 7 accords distincts sur 16 mesures, ≈ 0 fenêtre de huit mesures en vamp, septièmes 59–73 %, dominantes 17–44 %, dominantes secondaires 3–13 %,
-# 11 % de racines hors gamme, 30 % de pièces en mode mineur (poids mineurs 37 % et 40 % : un chorus tire sa boucle seul et la pièce de 48 mesures est lue
+# 11 % de racines hors gamme, 30 % de pièces en mode mineur (poids mineurs 37 % (`bossa`) : un chorus tire sa boucle seul et la pièce de 48 mesures est lue
 # mineure si la plupart de ses chorus le sont ; avec 30 % de poids la mesure en donne 12 %, `afrocuban` : même écart, H2).
 HARMONIE = {
     "bossa": [  # (poids, identifiant, boucle)
@@ -58,7 +58,7 @@ HARMONIE = {
         (12, "maj_lente_tourne", "Imaj7:2 VIm7:2 IIm7 V7 Imaj7 IVmaj7  IIIm7 VI7 IIm7 V7 Imaj7 VIm7 IIm7 V7"),
         (10, "maj_lente_iv_mineur", "Imaj7:2 IVmaj7:2 IIIm7 VI7 IIm7 V7  Imaj7 I7 IVmaj7 IVm6 IIIm7 bIIIdim7 IIm7 V7"),
         (8, "maj_lente_cadences", "Imaj7 IIIm7 IVmaj7 IVm6  Imaj7 VIm7 IIm7 V7  IIIm7 VI7 IIm7 V7  Imaj7 VI7 IIm7:0.5 V7:0.5 Imaj7"),
-        (20, "min_lente", "Im6 Im7 IVm7:2 IIm7b5 V7b9 Im6:2 bVImaj7 bVII7 bIIImaj7 bVImaj7 IIm7b5 V7b9 Im6 V7b9"),
+        (12, "min_lente", "Im6 Im7 IVm7:2 IIm7b5 V7b9 Im6:2 bVImaj7 bVII7 bIIImaj7 bVImaj7 IIm7b5 V7b9 Im6 V7b9"),
     ],
 }
 DEGREES = {"I": 0, "bII": 1, "II": 2, "bIII": 3, "III": 4, "IV": 5, "bV": 6, "V": 7, "bVI": 8, "VI": 9, "bVII": 10, "VII": 11}
