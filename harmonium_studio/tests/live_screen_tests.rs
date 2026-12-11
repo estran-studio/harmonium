@@ -14,7 +14,7 @@ use harmonium::{LiveHost, playback::PlaybackEngine};
 use harmonium_core::{EngineCommand, StyleProfile, timeline::TrackId};
 use harmonium_studio::{
     live::{Intent, Session, TRACKS},
-    live_screen::{Credits, LiveScreen},
+    live_screen::{Credits, LiveScreen, RANDOM_VARIANT},
     platform::{RecordingSink, SessionHandle},
 };
 use tempfile::TempDir;
@@ -292,6 +292,89 @@ fn the_style_selector_the_profile_folder_and_the_seed_fields_drive_the_session()
     rig.harness.get_by_label("Load").click();
     rig.harness.step();
     assert_eq!(profile_id(&rig), "gigue_acadienne");
+    Ok(())
+}
+
+/// Ouvre la liste du `index`-ième sélecteur (0 : le style ; 1 et suivants : les groupes de
+/// variantes exposés, dans l'ordre du profil) et clique l'entrée `entry`.
+fn pick(rig: &mut Rig, index: usize, entry: &str) -> Result<(), String> {
+    rig.harness.get_all_by_role(Role::ComboBox).nth(index).ok_or("selector")?.click();
+    rig.harness.step();
+    rig.harness.get_by_label(entry).click();
+    rig.harness.step();
+    rig.harness.step();
+    Ok(())
+}
+
+/// Les sélecteurs de variante qui disent « Random (seed) » (la valeur de la liste fermée).
+fn random_selectors(rig: &Rig) -> usize {
+    rig.harness
+        .get_all_by_role(Role::ComboBox)
+        .filter(|node| node.accesskit_node().value().as_deref() == Some(RANDOM_VARIANT))
+        .count()
+}
+
+fn chosen(rig: &Rig) -> Vec<(String, String)> {
+    rig.session.with(|session| session.desk().variants.clone())
+}
+
+#[test]
+fn the_variant_selectors_impose_a_sub_style_and_random_gives_it_back() -> Result<(), String> {
+    let mut rig = Rig::new()?;
+    // Un profil sans groupe exposé : aucun sélecteur de variante.
+    rig.play(10);
+    assert_eq!(random_selectors(&rig), 0, "no exposed group, no selector");
+
+    let fixture =
+        concat!(env!("CARGO_MANIFEST_DIR"), "/../tests/fixtures/profiles/grille_sous_styles");
+    let profile = StyleProfile::load(fixture).map_err(|e| e.to_string())?;
+    rig.session.with(|session| {
+        session.perform(Intent::Command(EngineCommand::SetStyleProfile(Box::new(profile))))
+    })?;
+    // La mesure qui sonne est celle de l'ancien profil jusqu'à la prochaine : jouer au-delà.
+    rig.play(400);
+    rig.harness.step();
+
+    // Deux groupes exposés (`sous_style`, `clave`), sur « Random (seed) » et la variante tirée à côté.
+    assert_eq!(random_selectors(&rig), 2);
+    assert!(rig.harness.query_all_by_label_contains("→").next().is_some());
+    // Les variantes tirées de tous les groupes, exposés ou non.
+    assert!(rig.harness.query_by_label_contains("Session variants (5)").is_some());
+    // Cinq groupes : la liste est repliée ; ouverte, elle montre aussi `kit` (non exposé).
+    assert!(rig.harness.query_by_label_contains("kit: ").is_none());
+    rig.harness.get_by_label_contains("Session variants (5)").click();
+    rig.harness.step();
+    rig.harness.step();
+    assert!(rig.harness.query_by_label_contains("kit: ").is_some());
+
+    pick(&mut rig, 1, "mambo")?;
+    assert_eq!(chosen(&rig), [("sous_style".to_string(), "mambo".to_string())]);
+    rig.play(40);
+    assert!(rig.harness.query_by_label("sous_style: mambo").is_some(), "la variante jouée");
+    assert_eq!(random_selectors(&rig), 1, "clave reste libre");
+
+    pick(&mut rig, 2, "libre")?;
+    assert_eq!(chosen(&rig).len(), 2);
+    assert_eq!(random_selectors(&rig), 0);
+
+    // « Random (seed) » rend le groupe à la graine ; l'autre garde son choix.
+    pick(&mut rig, 1, RANDOM_VARIANT)?;
+    assert_eq!(chosen(&rig), [("clave".to_string(), "libre".to_string())]);
+    rig.play(40);
+    assert!(rig.harness.query_by_label("clave: libre").is_some());
+
+    // Changer de style (liste du haut) retire les choix et les sélecteurs.
+    rig.harness.get_all_by_role(Role::ComboBox).next().ok_or("style selector")?.click();
+    rig.harness.step();
+    rig.harness.get_by_label("Valse québécoise").scroll_to_me();
+    for _ in 0..8 {
+        rig.harness.step();
+    }
+    rig.harness.get_by_label("Valse québécoise").click();
+    rig.harness.step();
+    rig.harness.step();
+    assert!(chosen(&rig).is_empty());
+    assert_eq!(random_selectors(&rig), 0);
     Ok(())
 }
 

@@ -180,7 +180,7 @@ impl LiveScreen {
         };
         let profile_id = profile.as_ref().map(|profile| profile.meta.id.clone());
         match self.session.with(|session| session.open(&request, profile.clone())) {
-            Ok(()) => {
+            Ok(warnings) => {
                 if let Some(profile_id) = profile_id {
                     self.folder =
                         watch.clone().map(|watch| Watched { watch, profile_id, status: None });
@@ -192,7 +192,9 @@ impl LiveScreen {
                 self.recent.retain(|other| other.link != recent.link);
                 self.recent.insert(0, recent);
                 self.recent.truncate(RECENT_KEPT);
-                self.notice = None;
+                // Une variante inconnue du lien n'empêche rien : l'avis la dit.
+                self.notice = (!warnings.is_empty())
+                    .then(|| Notice { text: warnings.join("; "), error: true });
             }
             Err(error) => self.notify(format!("Could not open the link: {error}"), true),
         }
@@ -361,6 +363,7 @@ impl LiveScreen {
                         }
                     }
                 });
+            variant_selectors(ui, view, intents);
             ui.separator();
             self.reload_status(ui);
 
@@ -473,6 +476,7 @@ impl LiveScreen {
         let command = |intents: &mut Vec<Intent>, command| intents.push(Intent::Command(command));
         let [arousal, valence, density, tension] = view.emotions;
 
+        drawn_variants(ui, view);
         ui.heading("Emotions");
         ui.horizontal(|ui| {
             ui.label("Control");
@@ -870,6 +874,68 @@ impl LiveScreen {
                 ui.weak("Interface: egui and eframe (MIT OR Apache-2.0).");
             });
     }
+}
+
+// === Variantes de session ===
+
+/// L'entrée de liste qui rend un groupe de variantes au tirage de la graine.
+pub const RANDOM_VARIANT: &str = "Random (seed)";
+
+/// Au-delà de ce nombre de groupes tirés, la liste des variantes tirées est repliée.
+const DRAWN_OPEN_LIMIT: usize = 4;
+
+/// Un sélecteur par groupe que le profil expose (`session.exposed`), dans la barre du haut, près
+/// du choix du style : « Random (seed) » ou l'une des variantes du groupe. Rien pour un profil
+/// sans groupe exposé. Sans choix, la variante que la graine a tirée est écrite à côté.
+fn variant_selectors(ui: &mut egui::Ui, view: &LiveView, intents: &mut Vec<Intent>) {
+    for group in &view.variant_groups {
+        ui.label(group.group.as_str());
+        let current = group.chosen.as_deref();
+        egui::ComboBox::from_id_salt(("variant", group.group.as_str()))
+            .selected_text(current.unwrap_or(RANDOM_VARIANT))
+            .show_ui(ui, |ui| {
+                if ui.selectable_label(current.is_none(), RANDOM_VARIANT).clicked()
+                    && current.is_some()
+                {
+                    intents.push(Intent::Variant { group: group.group.clone(), name: None });
+                }
+                for name in &group.names {
+                    let selected = current == Some(name.as_str());
+                    if ui.selectable_label(selected, name.as_str()).clicked() && !selected {
+                        intents.push(Intent::Variant {
+                            group: group.group.clone(),
+                            name: Some(name.clone()),
+                        });
+                    }
+                }
+            });
+        if current.is_none()
+            && let Some(drawn) = &group.drawn
+        {
+            ui.weak(format!("→ {drawn}")).on_hover_text("The variant the seed drew.");
+        }
+        ui.separator();
+    }
+}
+
+/// Les variantes de session tirées, pour tous les groupes (exposés ou non) : de quoi savoir quel
+/// kit, quel tempo ou quel arc joue. Repliées au-delà de [`DRAWN_OPEN_LIMIT`] groupes.
+fn drawn_variants(ui: &mut egui::Ui, view: &LiveView) {
+    if view.drawn_variants.is_empty() {
+        return;
+    }
+    let count = view.drawn_variants.len();
+    egui::CollapsingHeader::new(format!("Session variants ({count})"))
+        .id_salt("drawn_variants")
+        .default_open(count <= DRAWN_OPEN_LIMIT)
+        .show(ui, |ui| {
+            for (group, name) in &view.drawn_variants {
+                ui.label(format!("{group}: {name}"));
+            }
+        })
+        .header_response
+        .on_hover_text("What the seed drew for each group, in the bar under the playhead.");
+    ui.separator();
 }
 
 // === Pavé d'émotions ===
