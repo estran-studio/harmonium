@@ -14,7 +14,7 @@ fn parse(link: &str) -> Result<OpenRequest, String> {
 fn the_documented_link_reads_every_field() -> Result<(), String> {
     let request = parse(
         "harmonium://open?profile=/tmp/wt/profiles/reel_quebecois&seed=3&bar=17&loop=17-24\
-         &bpm=180&solo=Bass&mute=Melody,Chords&play=0",
+         &bpm=180&solo=Bass&mute=Melody,Chords&variant=sous_style:bolero&play=0",
     )?;
     assert_eq!(
         request,
@@ -27,6 +27,7 @@ fn the_documented_link_reads_every_field() -> Result<(), String> {
             swing: None,
             solo: Some(TrackId::Bass),
             mute: vec![TrackId::Melody, TrackId::Chords],
+            variants: vec![("sous_style".into(), "bolero".into())],
             play: false,
         }
     );
@@ -54,6 +55,7 @@ fn writing_then_reading_gives_the_same_request() -> Result<(), String> {
         swing: Some(0.62),
         solo: Some(TrackId::Countermelody),
         mute: vec![TrackId::PercussionLow, TrackId::Melody],
+        variants: vec![("sous_style".into(), "bolero".into())],
         play: true,
     };
     let link = request.to_link();
@@ -115,6 +117,47 @@ fn bad_links_are_refused_with_the_reason() {
     refused("harmonium://open?profile=profiles/x", "absolute path");
     refused("harmonium://open?profile=Reel%20Quebecois", "expected a profile id");
     refused("harmonium://open?profile=a%2", "invalid %-escape");
+}
+
+#[test]
+fn variants_repeat_one_per_group_and_round_trip() -> Result<(), String> {
+    let request = parse(
+        "harmonium://open?profile=gmd_afrocuban&variant=sous_style:bolero&variant=clave:deux_trois",
+    )?;
+    assert_eq!(
+        request.variants,
+        vec![
+            ("sous_style".to_string(), "bolero".to_string()),
+            ("clave".to_string(), "deux_trois".to_string()),
+        ]
+    );
+    assert_eq!(
+        request.to_link(),
+        "harmonium://open?profile=gmd_afrocuban&variant=sous_style:bolero&variant=clave:deux_trois"
+    );
+    // Espaces, accents et `&` d'un nom : le lien les protège.
+    let odd = OpenRequest {
+        variants: vec![("kit".into(), "balais & café".into())],
+        ..Default::default()
+    };
+    let link = odd.to_link();
+    assert!(!link.contains(' ') && !link.contains('é'), "lien opaque : {link}");
+    assert_eq!(parse(&link)?, odd);
+    assert!(parse("harmonium://open?seed=1")?.variants.is_empty());
+    assert!(!OpenRequest::default().to_link().contains("variant"));
+    Ok(())
+}
+
+#[test]
+fn a_bad_variant_is_refused_with_the_reason() {
+    let refused = |link: &str, reason: &str| {
+        let error = parse(link).err().unwrap_or_default();
+        assert!(error.contains(reason), "`{link}` → `{error}` ne dit pas `{reason}`");
+    };
+    refused("harmonium://open?variant=bolero", "expected `group:name`");
+    refused("harmonium://open?variant=:bolero", "expected `group:name`");
+    refused("harmonium://open?variant=clave:", "expected `group:name`");
+    refused("harmonium://open?variant=clave:a&variant=clave:b", "group `clave` given twice");
 }
 
 #[test]

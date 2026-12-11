@@ -207,7 +207,7 @@ fn play(session: &mut Session, playback: &mut PlaybackEngine, buffers: usize) {
 
 fn open(session: &mut Session, link: &str) -> Result<(), String> {
     let Opening { request, profile } = resolve_open(OpenRequest::parse(link)?, &repo_profiles())?;
-    session.open(&request, profile.map(|resolved| resolved.profile))
+    session.open(&request, profile.map(|resolved| resolved.profile)).map(drop)
 }
 
 type Notes = Vec<(u8, u8, usize, usize, u8)>;

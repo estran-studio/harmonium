@@ -13,7 +13,8 @@ use harmonium_core::{
     timeline::{Articulation, TrackId},
 };
 use harmonium_studio::{
-    live::{Intent, LiveView, Score, Session, TRACKS, score_view},
+    link::OpenRequest,
+    live::{Intent, LiveView, Score, Session, TRACKS, VariantGroup, score_view},
     platform::{RecordingSink, SessionHandle, start_osc},
 };
 use web_time::Instant;
@@ -564,5 +565,212 @@ fn reset_returns_to_the_active_profile_defaults_at_bar_one() -> Result<(), Strin
     assert!((view.intensity - initial.intensity).abs() < 1e-6, "intensité {}", view.intensity);
     assert_eq!(view.percussion, initial.percussion);
     assert!(view.score.bars.iter().any(|bar| bar.content.is_some()), "des mesures recomposées");
+    Ok(())
+}
+
+// === Variantes de session (sous-styles) ===
+
+/// Le profil de contrat des sous-styles : `sous_style` et `clave` exposés, `tempo`, `energie` et
+/// `kit` tirés par la graine.
+fn sous_styles() -> Result<StyleProfile, String> {
+    let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/../tests/fixtures/profiles/grille_sous_styles");
+    StyleProfile::load(dir).map_err(|e| e.to_string())
+}
+
+/// Une session sur le profil de sous-styles, la graine du test, quelques mesures jouées.
+fn sous_styles_session() -> Result<(Session, PlaybackEngine), String> {
+    let (host, mut playback) = LiveHost::detached(None, None, &[], SAMPLE_RATE)?;
+    let mut session = Session::new(host);
+    command(&mut session, EngineCommand::SetWriteheadLookahead(16))?;
+    command(&mut session, EngineCommand::SetStyleProfile(Box::new(sous_styles()?)))?;
+    command(&mut session, EngineCommand::SetSeed(SEED))?;
+    play(&mut session, &mut playback, 40);
+    Ok((session, playback))
+}
+
+fn choose(session: &mut Session, group: &str, name: Option<&str>) -> Result<(), String> {
+    session.perform(Intent::Variant { group: group.into(), name: name.map(str::to_owned) })
+}
+
+/// Ce que la mesure 1 publie pour le groupe `group` (le contrat : `MeasureSnapshot.session`).
+fn published(session: &Session, group: &str) -> Option<String> {
+    session
+        .score()
+        .bar(1)?
+        .session
+        .iter()
+        .find(|drawn| drawn.group == group)
+        .map(|drawn| drawn.name.clone())
+}
+
+fn fresh_view(session: &mut Session) -> LiveView {
+    session.view(Instant::now())
+}
+
+fn drawn(view: &LiveView, group: &str) -> Option<String> {
+    view.drawn_variants.iter().find(|(held, _)| held == group).map(|(_, name)| name.clone())
+}
+
+fn group_of<'a>(view: &'a LiveView, name: &str) -> Option<&'a VariantGroup> {
+    view.variant_groups.iter().find(|group| group.group == name)
+}
+
+#[test]
+fn the_view_lists_the_exposed_groups_and_every_drawn_variant() -> Result<(), String> {
+    let (mut session, _playback) = sous_styles_session()?;
+    let view = view(&mut session);
+    let exposed: Vec<&str> = view.variant_groups.iter().map(|group| group.group.as_str()).collect();
+    assert_eq!(exposed, ["sous_style", "clave"], "seulement les groupes exposés, dans leur ordre");
+    let sous_style = group_of(&view, "sous_style").ok_or("sous_style")?;
+    assert_eq!(sous_style.names, ["bolero", "mambo", "son"]);
+    assert_eq!(sous_style.chosen, None, "rien d'imposé : la graine décide");
+    // Tous les groupes, exposés ou non, sont montrés avec ce que la mesure publie.
+    let groups: Vec<&str> = view.drawn_variants.iter().map(|(group, _)| group.as_str()).collect();
+    assert_eq!(groups, ["sous_style", "tempo", "energie", "kit", "clave"]);
+    for (group, name) in &view.drawn_variants {
+        assert_eq!(Some(name.clone()), published(&session, group), "{group}");
+    }
+    assert_eq!(sous_style.drawn, drawn(&view, "sous_style"));
+
+    // Un profil sans groupe exposé n'a aucun sélecteur, mais montre ce que la graine a tiré.
+    let (mut plain, mut plain_playback) = session_of("reel_quebecois")?;
+    play(&mut plain, &mut plain_playback, 40);
+    let plain = fresh_view(&mut plain);
+    assert!(plain.variant_groups.is_empty());
+    Ok(())
+}
+
+#[test]
+fn choosing_a_variant_sends_the_command_and_the_engine_plays_it() -> Result<(), String> {
+    let (mut session, mut playback) = sous_styles_session()?;
+    let seed_draw = drawn(&view(&mut session), "sous_style");
+    // On impose un sous-style autre que celui de la graine.
+    let name = ["bolero", "mambo", "son"]
+        .into_iter()
+        .find(|name| Some(*name) != seed_draw.as_deref())
+        .ok_or("un autre sous-style")?;
+    choose(&mut session, "sous_style", Some(name))?;
+    assert_eq!(session.desk().variants, [("sous_style".to_string(), name.to_string())]);
+    play(&mut session, &mut playback, 40);
+    assert_eq!(published(&session, "sous_style").as_deref(), Some(name), "le moteur le publie");
+    let view = view(&mut session);
+    let shown = group_of(&view, "sous_style").ok_or("sous_style")?;
+    assert_eq!(shown.chosen.as_deref(), Some(name));
+    assert_eq!(drawn(&view, "sous_style").as_deref(), Some(name));
+    // Un nom inconnu est refusé par le moteur et ne change rien.
+    assert!(choose(&mut session, "sous_style", Some("polka")).is_err());
+    assert_eq!(session.desk().variants.len(), 1);
+    Ok(())
+}
+
+#[test]
+fn random_gives_one_group_back_to_the_seed_and_keeps_the_others() -> Result<(), String> {
+    let (mut session, mut playback) = sous_styles_session()?;
+    let seed_view = view(&mut session);
+    let seed_sous_style = drawn(&seed_view, "sous_style").ok_or("tirage")?;
+    let seed_clave = drawn(&seed_view, "clave").ok_or("tirage")?;
+    let other = |taken: &str, names: [&'static str; 3]| {
+        names.into_iter().find(|name| *name != taken).map(str::to_owned)
+    };
+    let sous_style = other(&seed_sous_style, ["bolero", "mambo", "son"]).ok_or("sous-style")?;
+    let clave = other(&seed_clave, ["trois_deux", "deux_trois", "libre"]).ok_or("clave")?;
+    choose(&mut session, "sous_style", Some(&sous_style))?;
+    choose(&mut session, "clave", Some(&clave))?;
+    play(&mut session, &mut playback, 40);
+    assert_eq!(drawn(&view(&mut session), "clave"), Some(clave.clone()));
+
+    // « Au hasard » pour le sous-style : la graine reprend ce groupe, la clave reste imposée.
+    choose(&mut session, "sous_style", None)?;
+    play(&mut session, &mut playback, 40);
+    let view = view(&mut session);
+    assert_eq!(group_of(&view, "sous_style").ok_or("sous_style")?.chosen, None);
+    assert_eq!(drawn(&view, "sous_style"), Some(seed_sous_style), "tirage de la graine");
+    assert_eq!(group_of(&view, "clave").ok_or("clave")?.chosen, Some(clave.clone()));
+    assert_eq!(drawn(&view, "clave"), Some(clave.clone()));
+    assert_eq!(session.desk().variants, [("clave".to_string(), clave)]);
+
+    // Rendre un groupe qui n'était pas imposé ne change rien (ni commande, ni rejeu).
+    let bar = session.host().transport_position().bar;
+    choose(&mut session, "sous_style", None)?;
+    assert_eq!(session.host().transport_position().bar, bar);
+    Ok(())
+}
+
+#[test]
+fn a_new_profile_clears_the_choices_and_the_same_one_keeps_what_it_still_knows()
+-> Result<(), String> {
+    let (mut session, mut playback) = sous_styles_session()?;
+    choose(&mut session, "sous_style", Some("mambo"))?;
+    choose(&mut session, "clave", Some("libre"))?;
+
+    // Le même profil, identique : le moteur garde les impositions, le studio aussi.
+    command(&mut session, EngineCommand::SetStyleProfile(Box::new(sous_styles()?)))?;
+    play(&mut session, &mut playback, 40);
+    assert_eq!(session.desk().variants.len(), 2);
+    assert_eq!(published(&session, "sous_style").as_deref(), Some("mambo"));
+    assert_eq!(published(&session, "clave").as_deref(), Some("libre"));
+
+    // Le même profil modifié (Apply, dossier édité) : les choix qu'il connaît encore sont
+    // ré-imposés, les autres tombent.
+    let mut edited = sous_styles()?;
+    edited.session.variants.retain(|variant| variant.name != "libre");
+    session.reload_profile(edited)?;
+    play(&mut session, &mut playback, 40);
+    assert_eq!(session.desk().variants, [("sous_style".to_string(), "mambo".to_string())]);
+    assert_eq!(published(&session, "sous_style").as_deref(), Some("mambo"));
+    let view = view(&mut session);
+    assert_eq!(group_of(&view, "clave").ok_or("clave")?.chosen, None);
+    assert_eq!(group_of(&view, "sous_style").ok_or("sous_style")?.chosen.as_deref(), Some("mambo"));
+
+    // Un autre profil : plus aucun choix, plus aucun sélecteur.
+    command(
+        &mut session,
+        EngineCommand::SetStyleProfile(Box::new(
+            StyleProfile::named(PROFILE).map_err(|e| e.to_string())?,
+        )),
+    )?;
+    play(&mut session, &mut playback, 40);
+    assert!(session.desk().variants.is_empty());
+    assert!(fresh_view(&mut session).variant_groups.is_empty());
+    // Revenir au profil de sous-styles : la graine décide de nouveau.
+    command(&mut session, EngineCommand::SetStyleProfile(Box::new(sous_styles()?)))?;
+    play(&mut session, &mut playback, 40);
+    let view = fresh_view(&mut session);
+    assert!(view.variant_groups.iter().all(|group| group.chosen.is_none()));
+    Ok(())
+}
+
+#[test]
+fn a_link_imposes_its_variants_after_the_profile_and_warns_about_unknown_ones() -> Result<(), String>
+{
+    let (mut session, mut playback) = session(None)?;
+    let request = OpenRequest::parse(
+        "harmonium://open?seed=5&variant=sous_style:son&variant=clave:inconnue\
+         &variant=fanfare:grande",
+    )?;
+    let warnings = session.open(&request, Some(sous_styles()?))?;
+    assert_eq!(warnings.len(), 2, "{warnings:?}");
+    assert!(warnings[0].contains("clave:inconnue") && warnings[0].contains("trois_deux"));
+    assert!(warnings[1].contains("fanfare:grande") && warnings[1].contains("no group"));
+    play(&mut session, &mut playback, 40);
+    assert_eq!(session.desk().variants, [("sous_style".to_string(), "son".to_string())]);
+    assert_eq!(published(&session, "sous_style").as_deref(), Some("son"));
+    assert_eq!(session.host().session_seed(), 5);
+
+    // Le lien de l'état présent redonne les variantes choisies.
+    let link = session.link_state(None).to_link();
+    assert!(link.contains("variant=sous_style:son"), "{link}");
+    assert_eq!(OpenRequest::parse(&link)?.variants, session.desk().variants);
+
+    // Sans profil dans le lien, les variantes valent pour celui qui joue ; les groupes qu'il ne
+    // cite pas gardent leur choix.
+    let more = OpenRequest::parse("harmonium://open?variant=clave:libre")?;
+    assert!(session.open(&more, None)?.is_empty());
+    assert_eq!(
+        session.desk().variants,
+        [("sous_style".to_string(), "son".to_string()), ("clave".to_string(), "libre".to_string())]
+    );
+    // Hors lien, `perform` refuse le nom inconnu comme erreur.
+    assert!(session.perform(Intent::Variants(vec![("kit".into(), "tambour".into())])).is_err());
     Ok(())
 }

@@ -96,6 +96,10 @@ pub struct OpenRequest {
     pub swing: Option<f32>,
     pub solo: Option<TrackId>,
     pub mute: Vec<TrackId>,
+    /// Variantes de session imposées `(groupe, nom)` (`variant=groupe:nom`, répétable, un nom par
+    /// groupe), après l'installation du profil. Un nom que le profil ne connaît pas est signalé
+    /// sans empêcher le reste du lien ; les groupes qu'un lien ne cite pas gardent leur choix.
+    pub variants: Vec<(String, String)>,
     /// Lancer la lecture. Faux par défaut : aucun son tant que l'on n'appuie pas sur lecture.
     pub play: bool,
 }
@@ -141,8 +145,8 @@ impl OpenRequest {
                 continue;
             }
             let value = percent_decode(value)?;
-            // `mute` peut se répéter ; les autres clés une fois.
-            if key != "mute" {
+            // `mute` et `variant` peuvent se répéter ; les autres clés une fois.
+            if key != "mute" && key != "variant" {
                 if seen.contains(&key) {
                     return Err(format!("`{key}` given twice"));
                 }
@@ -186,6 +190,17 @@ impl OpenRequest {
                         self.mute.push(track);
                     }
                 }
+            }
+            "variant" => {
+                let (group, name) = value
+                    .split_once(':')
+                    .map(|(group, name)| (group.trim(), name.trim()))
+                    .filter(|(group, name)| !group.is_empty() && !name.is_empty())
+                    .ok_or_else(|| format!("invalid variant `{value}` (expected `group:name`)"))?;
+                if self.variants.iter().any(|(held, _)| held == group) {
+                    return Err(format!("group `{group}` given twice"));
+                }
+                self.variants.push((group.to_owned(), name.to_owned()));
             }
             "play" => {
                 self.play = match value.trim().to_ascii_lowercase().as_str() {
@@ -235,6 +250,9 @@ impl OpenRequest {
             let names: Vec<&str> = self.mute.iter().map(|track| track.name()).collect();
             pairs.push(("mute", names.join(",")));
         }
+        for (group, name) in &self.variants {
+            pairs.push(("variant", percent_encode(&format!("{group}:{name}"))));
+        }
         if self.play {
             pairs.push(("play", "1".to_string()));
         }
@@ -254,6 +272,10 @@ impl OpenRequest {
         let mut intents = Vec::new();
         if let Some(profile) = profile {
             intents.push(Intent::Command(EngineCommand::SetStyleProfile(Box::new(profile))));
+        }
+        // Imposées après le profil, avant la graine et la mesure (chaque imposition rejoue).
+        if !self.variants.is_empty() {
+            intents.push(Intent::Variants(self.variants.clone()));
         }
         if let Some(seed) = self.seed {
             intents.push(Intent::Command(EngineCommand::SetSeed(seed)));
