@@ -1,6 +1,6 @@
 # 021/G1 : harmonie de `gmd_funk` et `gmd_blues_shuffle` (grilles qui bougent, forme et vamps)
 
-Tâche G1 de la phase 021 (premier lot « autres styles »). Branche `feat/021-harmonie-funk-blues`, base `main` `0d52986`, `TUNING_VERSION` **42**. Labo : branche `wquintal/021-g1-funk-blues` (base `main` `80d4170`, commit `d92ca7d`, non poussée). Mécanisme moteur : `h2-harmonie.md` (étiquettes d'harmonie, tirage par chorus), **aucun changement de code moteur**. Boucle : `boucle-evaluation.md`.
+Tâche G1 de la phase 021 (premier lot « autres styles », reprise après un arrêt de l'API). Branche `feat/021-harmonie-funk-blues`, base `main` `0d52986`, `TUNING_VERSION` **42**. Labo : branche `wquintal/021-g1-funk-blues`, poussée, rebasée sur le `main` du labo `330c87d` (références remesurées avec la grosse caisse GM 35 et le tom GM 41, R1) ; les mesures de batterie et de mise en place ci-dessous sont celles d'après ce correctif ; l'harmonie n'en dépend pas. Mécanisme moteur : `h2-harmonie.md` (étiquettes d'harmonie, tirage par chorus), **aucun changement de code moteur**. Boucle : `boucle-evaluation.md`. Aucune décision de batterie dans cette tâche.
 
 ## Le problème
 
@@ -81,22 +81,43 @@ Blues (référence : WJazzD « Blues », annoté) :
 
 Par variante (mêmes mesures, labo `moteur/gmd_*__*.json`) : funk `vamp` 0,95 de fenêtres en vamp, `pont` 0,68, `mobile` 0,05 ; blues `jazz` 0,85 changement par mesure, 5 accords distincts, répétition 0,35 / 0,38 (WJazzD : 0,83, 5, 0,34 / 0,37), `classique` 0,62 / 3 / 0,51, `mineur` 0,56 / 4.
 
-## Acceptation (`make style-check PROFILE="gmd_funk gmd_blues_shuffle" ALL_EXPOSED=1`)
+## Acceptation (`make style-check PROFILE=… ALL_EXPOSED=1`, références du labo `330c87d`)
 
-**PASSE** pour les deux profils (candidat : cette branche, TUNING 42 ; base : `main` `0d52986`, TUNING 41 ; L3 16 graines × 48 mesures, grille du profil et grille de l'utilisateur ; aucune cible L4 pour ces profils). Aucune couche ne se dégrade de plus de 0,05 (maximum : +0,009). La grille de l'utilisateur est **identique à 0,000 près partout**.
+**PASSE** pour les deux profils, aux deux tailles d'échantillon (candidat : cette branche, TUNING 42 ; base : `main` `0d52986`, TUNING 41 ; grille du profil et grille de l'utilisateur ; aucune cible L4 pour ces profils). La grille de l'utilisateur est **identique à 0,000 près partout**.
 
-| Profil | Couche (grille du profil) | avant | après | delta |
+**Qualification du bruit.** À 16 graines × 48 mesures (`L3_SEEDS`/`L3_BARS` par défaut), deux lois identiques s'écartent de ±0,08 par couche (G3) et 48 mesures ne couvrent que le premier chorus d'un arc de quatre : ce tableau est indicatif. Verdict retenu : 64 graines × la durée d'un air complet du profil, soit l'arc `orchestre` (1 + 2 + 1 chorus, plus le chorus de la chute) = 5 chorus : **80 mesures** pour le funk (seize mesures), **60 mesures** pour le blues (douze). La batterie et la mise en place ne bougent pas (delta 0,000 aux deux tailles) ; les écarts de basse et de comping, ≤ 0,016 à 64 graines, sont des gains.
+
+L3, grille du profil, **64 graines × air complet** (verdict) :
+
+| Profil | Couche | avant | après | delta |
+|---|---|---:|---:|---:|
+| `gmd_funk` (80 mesures) | basse | 1,419 | 1,404 | −0,015 |
+| | comping | 1,284 | 1,269 | −0,016 |
+| | batterie | 1,391 | 1,391 | 0,000 |
+| | mise en place, tempo, swing | 0,782 | 0,782 | 0,000 |
+| | **harmonie** | **2,071** | **1,594** | **−0,477** |
+| `gmd_blues_shuffle` (60 mesures) | basse | 1,260 | 1,257 | −0,003 |
+| | comping | 1,281 | 1,269 | −0,012 |
+| | batterie | 1,368 | 1,368 | 0,000 |
+| | mise en place, tempo, swing | 0,475 | 0,475 | 0,000 |
+| | **harmonie** | **0,755** | **0,683** | **−0,071** |
+
+L3, grille du profil, **16 graines × 48 mesures** (indicatif, bruyant ; aucune couche ne se dégrade de plus de 0,05, maximum +0,009) :
+
+| Profil | Couche | avant | après | delta |
 |---|---|---:|---:|---:|
 | `gmd_funk` | basse | 1,451 | 1,443 | −0,009 |
 | | comping | 1,274 | 1,265 | −0,008 |
-| | batterie | 1,454 | 1,454 | 0,000 |
-| | mise en place, tempo, swing | 0,746 | 0,746 | 0,000 |
+| | batterie | 1,383 | 1,383 | 0,000 |
+| | mise en place, tempo, swing | 0,778 | 0,778 | 0,000 |
 | | **harmonie** | **2,231** | **1,588** | **−0,643** |
 | `gmd_blues_shuffle` | basse | 1,310 | 1,309 | −0,001 |
 | | comping | 1,244 | 1,252 | +0,009 |
-| | batterie | 1,652 | 1,652 | 0,000 |
-| | mise en place, tempo, swing | 0,479 | 0,479 | 0,000 |
+| | batterie | 1,490 | 1,490 | 0,000 |
+| | mise en place, tempo, swing | 0,448 | 0,448 | 0,000 |
 | | **harmonie** | **0,685** | **0,611** | **−0,074** |
+
+Les distances de batterie et de mise en place sont celles des références remesurées (correctif GM 35/41, R1) ; elles sont identiques avant et après, la tâche ne touche pas à la batterie.
 
 Limites de `ALL_EXPOSED=1` : il n'enchaîne que les sous-styles connus de la banque ou du juge ; le groupe `grille` n'en est pas un (aucune référence propre à une variante : les sources ne séparent ni les vamps ni les blues mineurs d'un shuffle), donc seul le profil sans variante est vérifié. Les variantes sont mesurées une à une par `harmony_report engine --variant` (tableau ci-dessus). Pas de cible du juge L4 (`references/judge/`) pour le funk ni le blues : aucune écoute automatique de ces profils.
 
