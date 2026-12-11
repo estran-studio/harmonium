@@ -740,7 +740,11 @@ fn chaque_sous_style_impose_joue_dans_sa_plage_de_tempo_avec_un_kit_et_un_arc_co
             );
             let (kit, arc) = (drawn(&first, "kit"), drawn(&first, "arc"));
             // Un arc aux balais ne se joue qu'aux balais, un arc aux baguettes qu'aux baguettes.
-            assert_eq!(arc.contains("balais"), kit == "balais", "{name} graine {seed} : {kit} / {arc}");
+            assert_eq!(
+                arc.contains("balais"),
+                kit == "balais",
+                "{name} graine {seed} : {kit} / {arc}"
+            );
             let program = first.instruments.ok_or("programmes publiés")?.percussion_program;
             // Premier chorus : l'arc `orchestre` ouvre aux balais malgré le kit de session aux baguettes.
             let brushes = kit == "balais" || arc == "orchestre";
@@ -812,5 +816,19 @@ fn le_sous_style_impose_garde_le_rapport_de_swing_de_son_tempo() -> TestResult {
     let (slow, fast) = (swing("slow")?, swing("up_tempo")?);
     assert!((slow - 0.7213).abs() < 0.002, "slow : {slow}");
     assert!(slow - fast > 0.05, "slow {slow} contre up_tempo {fast}");
+    Ok(())
+}
+
+#[test]
+fn le_sous_style_ne_se_change_pas_a_chaud_mais_les_groupes_d_habillage_independants_oui()
+-> TestResult {
+    let p = profile()?;
+    // `sous_style` conditionne le tempo, le kit et l'arc : `ForceSessionVariantNamed` depuis la mesure 1 seulement.
+    for group in ["sous_style", "tempo", "kit", "arc", "tonalite"] {
+        assert!(p.session.check_hot_swap(group).is_err(), "{group} ne se change pas à chaud");
+    }
+    for group in ["comping", "basse", "voicing", "registre", "energie"] {
+        assert!(p.session.check_hot_swap(group).is_ok(), "{group} se change à chaud");
+    }
     Ok(())
 }

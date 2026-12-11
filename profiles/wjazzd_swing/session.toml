@@ -47,6 +47,154 @@ group = "sous_style"
 name = "up_tempo"
 weight = 8
 
+# ── Tonalité : le blues et l'AABA sont écrits relativement à la tonique, la variante les transpose.
+# Tonalités courantes du répertoire de jazz (fa, si♭, mi♭, do, sol, la♭, ré), majeures.
+[[variants]]
+group = "tonalite"
+name = "fa"
+weight = 3
+tonality = { key = 5, mode = "ionian" }
+
+[[variants]]
+group = "tonalite"
+name = "si_bemol"
+weight = 3
+tonality = { key = 10, mode = "ionian" }
+
+[[variants]]
+group = "tonalite"
+name = "mi_bemol"
+weight = 3
+tonality = { key = 3, mode = "ionian" }
+
+[[variants]]
+group = "tonalite"
+name = "do"
+weight = 3
+tonality = { key = 0, mode = "ionian" }
+
+[[variants]]
+group = "tonalite"
+name = "sol"
+weight = 2
+tonality = { key = 7, mode = "ionian" }
+
+[[variants]]
+group = "tonalite"
+name = "la_bemol"
+weight = 1
+tonality = { key = 8, mode = "ionian" }
+
+[[variants]]
+group = "tonalite"
+name = "re"
+weight = 1
+tonality = { key = 2, mode = "ionian" }
+
+# ── Comping : piano, guitare de jazz ou orgue (l'arc « orchestre » en change au sommet).
+[[variants]]
+group = "comping"
+name = "piano"
+weight = 4
+instruments = { chords_program = 0 }
+
+[[variants]]
+group = "comping"
+name = "guitare"
+weight = 3
+instruments = { chords_program = 26 }
+
+[[variants]]
+group = "comping"
+name = "orgue"
+weight = 2
+instruments = { chords_program = 17 }
+
+# ── Basse : contrebasse, ou (rare) basse électrique aux doigts.
+[[variants]]
+group = "basse"
+name = "contrebasse"
+weight = 14
+instruments = { bass_program = 32 }
+
+[[variants]]
+group = "basse"
+name = "basse_electrique"
+weight = 1
+instruments = { bass_program = 33 }
+
+# ── Famille de voicings du comping (`color` et `register_drift` : `profile.toml`).
+# Q2 (021) : mélange resserré sur les voicings que les références jouent le moins en « tierce + septième » et le moins
+# larges (structure supérieure, quartes, sans fondamentale, coquille) ; drop 2 et drop 3 (étendue 15 demi-tons contre 7 dans
+# les références) sont retirés. Voir `specs/021-sous-styles/q1-corrections.md`, section Q2.
+[[variants]]
+group = "voicing"
+name = "sans_fondamentale"
+weight = 2
+voicing = "rootless"
+
+[[variants]]
+group = "voicing"
+name = "notes_guides"
+weight = 2
+voicing = "guide_tones"
+
+[[variants]]
+group = "voicing"
+name = "structure_superieure"
+weight = 10
+voicing = "upper_structure"
+
+[[variants]]
+group = "voicing"
+name = "quartes"
+weight = 1
+voicing = "fourths"
+
+[[variants]]
+group = "voicing"
+name = "coquille"
+weight = 2
+voicing = "shell"
+
+# ── Registre du comping : une octave plus bas une fois sur cinq.
+[[variants]]
+group = "registre"
+name = "normal"
+weight = 4
+
+[[variants]]
+group = "registre"
+name = "grave"
+weight = 1
+register_octaves = { Chords = -1 }
+
+# ── Énergie de base (multiplicateurs de l'intensité et de la densité lues par `dynamics`).
+[[variants]]
+group = "energie"
+name = "doux"
+weight = 1
+intensity = 0.85
+density = 0.85
+
+[[variants]]
+group = "energie"
+name = "neutre"
+weight = 2
+intensity = 1.0
+density = 1.0
+
+[[variants]]
+group = "energie"
+name = "fort"
+weight = 1
+intensity = 1.12
+density = 1.1
+
+# ── Groupes qui dépendent du sous-style (`tempo`, `kit`, `arc`), après les groupes indépendants : le flux de tirage d'un groupe
+# est dérivé de son rang, donc tonalité, comping, basse, voicings, registre et énergie tirent, pour une graine donnée, ce qu'ils
+# tiraient avant G3 (la classe de tempo aussi : même rang et mêmes bornes de poids que l'ancien groupe `rythme`).
+#
 # ── Tempo de la graine par sous-style. Plages séparées de plus de 8 BPM. slow 100-118, medium 122-142, medium_up 148-186,
 # up_tempo 192-225 (poids 5) et 232-265 (poids 3).
 [[variants]]
@@ -205,150 +353,6 @@ name = "rapide"
 weight = 1
 when = { sous_style = ["up_tempo"], kit = ["baguettes"] }
 arc = "rapide"
-
-# ── Tonalité : le blues et l'AABA sont écrits relativement à la tonique, la variante les transpose.
-# Tonalités courantes du répertoire de jazz (fa, si♭, mi♭, do, sol, la♭, ré), majeures.
-[[variants]]
-group = "tonalite"
-name = "fa"
-weight = 3
-tonality = { key = 5, mode = "ionian" }
-
-[[variants]]
-group = "tonalite"
-name = "si_bemol"
-weight = 3
-tonality = { key = 10, mode = "ionian" }
-
-[[variants]]
-group = "tonalite"
-name = "mi_bemol"
-weight = 3
-tonality = { key = 3, mode = "ionian" }
-
-[[variants]]
-group = "tonalite"
-name = "do"
-weight = 3
-tonality = { key = 0, mode = "ionian" }
-
-[[variants]]
-group = "tonalite"
-name = "sol"
-weight = 2
-tonality = { key = 7, mode = "ionian" }
-
-[[variants]]
-group = "tonalite"
-name = "la_bemol"
-weight = 1
-tonality = { key = 8, mode = "ionian" }
-
-[[variants]]
-group = "tonalite"
-name = "re"
-weight = 1
-tonality = { key = 2, mode = "ionian" }
-
-# ── Comping : piano, guitare de jazz ou orgue (l'arc « orchestre » en change au sommet).
-[[variants]]
-group = "comping"
-name = "piano"
-weight = 4
-instruments = { chords_program = 0 }
-
-[[variants]]
-group = "comping"
-name = "guitare"
-weight = 3
-instruments = { chords_program = 26 }
-
-[[variants]]
-group = "comping"
-name = "orgue"
-weight = 2
-instruments = { chords_program = 17 }
-
-# ── Basse : contrebasse, ou (rare) basse électrique aux doigts.
-[[variants]]
-group = "basse"
-name = "contrebasse"
-weight = 14
-instruments = { bass_program = 32 }
-
-[[variants]]
-group = "basse"
-name = "basse_electrique"
-weight = 1
-instruments = { bass_program = 33 }
-
-# ── Famille de voicings du comping (`color` et `register_drift` : `profile.toml`).
-# Q2 (021) : mélange resserré sur les voicings que les références jouent le moins en « tierce + septième » et le moins
-# larges (structure supérieure, quartes, sans fondamentale, coquille) ; drop 2 et drop 3 (étendue 15 demi-tons contre 7 dans
-# les références) sont retirés. Voir `specs/021-sous-styles/q1-corrections.md`, section Q2.
-[[variants]]
-group = "voicing"
-name = "sans_fondamentale"
-weight = 2
-voicing = "rootless"
-
-[[variants]]
-group = "voicing"
-name = "notes_guides"
-weight = 2
-voicing = "guide_tones"
-
-[[variants]]
-group = "voicing"
-name = "structure_superieure"
-weight = 10
-voicing = "upper_structure"
-
-[[variants]]
-group = "voicing"
-name = "quartes"
-weight = 1
-voicing = "fourths"
-
-[[variants]]
-group = "voicing"
-name = "coquille"
-weight = 2
-voicing = "shell"
-
-# ── Registre du comping : une octave plus bas une fois sur cinq.
-[[variants]]
-group = "registre"
-name = "normal"
-weight = 4
-
-[[variants]]
-group = "registre"
-name = "grave"
-weight = 1
-register_octaves = { Chords = -1 }
-
-# ── Énergie de base (multiplicateurs de l'intensité et de la densité lues par `dynamics`).
-[[variants]]
-group = "energie"
-name = "doux"
-weight = 1
-intensity = 0.85
-density = 0.85
-
-[[variants]]
-group = "energie"
-name = "neutre"
-weight = 2
-intensity = 1.0
-density = 1.0
-
-[[variants]]
-group = "energie"
-name = "fort"
-weight = 1
-intensity = 1.12
-density = 1.1
 
 # ════════════════════════════════════════════════════════════════════════════════════════════════
 # Arcs nommés (A3) : un chorus = une passe de la forme (44 mesures par défaut, une grille d'hôte sinon).
