@@ -180,6 +180,24 @@ fn sans_imposition_la_bossa_domine_et_les_deux_sous_styles_sortent() -> TestResu
     Ok(())
 }
 
+/// Les grilles de `slow_bossa` ne changent d'accord qu'à la mesure : certains de ses gabarits de basse (motifs de Groove2Groove) n'attaquent pas le pas 8, un changement
+/// à la blanche resterait sans basse (celui de `bossa` est couvert par `gmd_latin_brazilian_bossa_profile_tests`).
+#[test]
+fn les_grilles_du_sous_style_lent_ne_changent_d_accord_qu_a_la_mesure() -> TestResult {
+    for seed in 1..=8u64 {
+        for s in stream(seed, CHORUSES * BARS, &[("sous_style", "slow_bossa")])? {
+            for change in &s.chord_changes {
+                assert_eq!(
+                    change.start_step, 0,
+                    "slow_bossa graine {seed} mesure {} : changement d'accord à la blanche",
+                    s.index
+                );
+            }
+        }
+    }
+    Ok(())
+}
+
 /// La basse de chaque sous-style : `bossa` joue toujours le un (gabarits de 019 et deux motifs de Groove2Groove), `slow_bossa` le saute dans une
 /// mesure sur cinq environ (G2G, 36 pièces : la basse saute le un dans 28 % des mesures ; 21 % des gabarits écrits).
 #[test]

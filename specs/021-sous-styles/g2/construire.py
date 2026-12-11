@@ -57,7 +57,7 @@ HARMONIE = {
     "slow_bossa": [
         (12, "maj_lente_tourne", "Imaj7:2 VIm7:2 IIm7 V7 Imaj7 IVmaj7  IIIm7 VI7 IIm7 V7 Imaj7 VIm7 IIm7 V7"),
         (10, "maj_lente_iv_mineur", "Imaj7:2 IVmaj7:2 IIIm7 VI7 IIm7 V7  Imaj7 I7 IVmaj7 IVm6 IIIm7 bIIIdim7 IIm7 V7"),
-        (8, "maj_lente_cadences", "Imaj7 IIIm7 IVmaj7 IVm6  Imaj7 VIm7 IIm7 V7  IIIm7 VI7 IIm7 V7  Imaj7 VI7 IIm7:0.5 V7:0.5 Imaj7"),
+        (8, "maj_lente_cadences", "Imaj7 IIIm7 IVmaj7 IVm6  Imaj7 VIm7 IIm7 V7  IIIm7 VI7 IIm7 V7  Imaj7 VI7 IIm7 V7"),
         (12, "min_lente", "Im6 Im7 IVm7:2 IIm7b5 V7b9 Im6:2 bVImaj7 bVII7 bIIImaj7 bVImaj7 IIm7b5 V7b9 Im6 V7b9"),
     ],
 }
@@ -99,9 +99,9 @@ def harmonie_block() -> str:
 # `x.....x.x.....x.` y sont déjà). `slow_bossa` : motifs de G2G (36 pièces : `x.....x.x.....x.` 34 %, `x.....x.....x...` 8,7 %,
 # `......x...x.x.x.` 8,3 %, `x.....x.x...x.x.` 7,3 %, `......x.x...x.x.` 5,9 % ; la basse y saute le un dans 28 % des mesures, vélocité 73).
 BASS = {
-    "bossa": [  # G2G (112 pièces, vélocité 78) : `x.....x.x.......` 5,8 %, `x...............` 5,6 %
+    "bossa": [  # G2G (112 pièces, vélocité 78) : `x.....x.x.......` 5,8 %, `x.......x.......` 10 % (tout gabarit attaque le pas 8 : un changement d'accord à la blanche reçoit sa basse)
         (2, "x.....x.x.......", ["root", "fifth", "root+1"], False, 80),
-        (2, "x...............", ["root"], False, 78),
+        (3, "x.......x.......", ["root", "fifth_if_held"], False, 78),
     ],
     "slow_bossa": [
         (5, "x.....x.x.....x.", ["root", "fifth", "root+1"], True, 74),

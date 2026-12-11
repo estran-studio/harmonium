@@ -125,7 +125,7 @@ loops = [
   # slow_bossa : maj_lente_iv_mineur
   { weight = 10, tag = "slow_bossa", chords = [{ semitones = 0, quality = "maj7", steps = 32 }, { semitones = 5, quality = "maj7", steps = 32 }, { semitones = 4, quality = "m7", steps = 16 }, { semitones = 9, quality = "7", steps = 16 }, { semitones = 2, quality = "m7", steps = 16 }, { semitones = 7, quality = "7", steps = 16 }, { semitones = 0, quality = "maj7", steps = 16 }, { semitones = 0, quality = "7", steps = 16 }, { semitones = 5, quality = "maj7", steps = 16 }, { semitones = 5, quality = "m6", steps = 16 }, { semitones = 4, quality = "m7", steps = 16 }, { semitones = 3, quality = "dim7", steps = 16 }, { semitones = 2, quality = "m7", steps = 16 }, { semitones = 7, quality = "7", steps = 16 }] },
   # slow_bossa : maj_lente_cadences
-  { weight = 8, tag = "slow_bossa", chords = [{ semitones = 0, quality = "maj7", steps = 16 }, { semitones = 4, quality = "m7", steps = 16 }, { semitones = 5, quality = "maj7", steps = 16 }, { semitones = 5, quality = "m6", steps = 16 }, { semitones = 0, quality = "maj7", steps = 16 }, { semitones = 9, quality = "m7", steps = 16 }, { semitones = 2, quality = "m7", steps = 16 }, { semitones = 7, quality = "7", steps = 16 }, { semitones = 4, quality = "m7", steps = 16 }, { semitones = 9, quality = "7", steps = 16 }, { semitones = 2, quality = "m7", steps = 16 }, { semitones = 7, quality = "7", steps = 16 }, { semitones = 0, quality = "maj7", steps = 16 }, { semitones = 9, quality = "7", steps = 16 }, { semitones = 2, quality = "m7", steps = 8 }, { semitones = 7, quality = "7", steps = 8 }, { semitones = 0, quality = "maj7", steps = 16 }] },
+  { weight = 8, tag = "slow_bossa", chords = [{ semitones = 0, quality = "maj7", steps = 16 }, { semitones = 4, quality = "m7", steps = 16 }, { semitones = 5, quality = "maj7", steps = 16 }, { semitones = 5, quality = "m6", steps = 16 }, { semitones = 0, quality = "maj7", steps = 16 }, { semitones = 9, quality = "m7", steps = 16 }, { semitones = 2, quality = "m7", steps = 16 }, { semitones = 7, quality = "7", steps = 16 }, { semitones = 4, quality = "m7", steps = 16 }, { semitones = 9, quality = "7", steps = 16 }, { semitones = 2, quality = "m7", steps = 16 }, { semitones = 7, quality = "7", steps = 16 }, { semitones = 0, quality = "maj7", steps = 16 }, { semitones = 9, quality = "7", steps = 16 }, { semitones = 2, quality = "m7", steps = 16 }, { semitones = 7, quality = "7", steps = 16 }] },
   # slow_bossa : min_lente
   { weight = 12, tag = "slow_bossa", chords = [{ semitones = 0, quality = "m6", steps = 16 }, { semitones = 0, quality = "m7", steps = 16 }, { semitones = 5, quality = "m7", steps = 32 }, { semitones = 2, quality = "m7b5", steps = 16 }, { semitones = 7, quality = "7b9", steps = 16 }, { semitones = 0, quality = "m6", steps = 32 }, { semitones = 8, quality = "maj7", steps = 16 }, { semitones = 10, quality = "7", steps = 16 }, { semitones = 3, quality = "maj7", steps = 16 }, { semitones = 8, quality = "maj7", steps = 16 }, { semitones = 2, quality = "m7b5", steps = 16 }, { semitones = 7, quality = "7b9", steps = 16 }, { semitones = 0, quality = "m6", steps = 16 }, { semitones = 7, quality = "7b9", steps = 16 }] },
 ]
@@ -279,10 +279,10 @@ tag = "bossa"
 rhythm = [{ step = 0, duration = 5, velocity = 88 }, { step = 6, duration = 2, velocity = 72 }, { step = 8, duration = 6, velocity = 88 }]
 cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root", octave = 1 }]
 [[accompaniment.bass.templates]]
-weight = 2
+weight = 3
 tag = "bossa"
-rhythm = [{ step = 0, duration = 6, velocity = 86 }]
-cycle = [{ degree = "root" }]
+rhythm = [{ step = 0, duration = 6, velocity = 86 }, { step = 8, duration = 6, velocity = 86 }]
+cycle = [{ degree = "root" }, { degree = "fifth_if_held" }]
 [[accompaniment.bass.templates]]
 weight = 5
 tag = "slow_bossa"
