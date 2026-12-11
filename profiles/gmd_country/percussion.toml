@@ -86,7 +86,7 @@ track = "PercussionHigh"
 [[patterns]]
 density = 0
 tag = "ballad"
-weight = 107
+weight = 94
 hits = [
   { step = 2, voice = "hat", delta_velocity = -7 },
   { step = 6, voice = "hat", delta_velocity = 13 },
@@ -98,7 +98,7 @@ hits = [
 [[patterns]]
 density = 1
 tag = "ballad"
-weight = 107
+weight = 94
 hits = [
   { step = 0, voice = "kick", delta_velocity = 2 },
   { step = 1, voice = "snare", delta_velocity = -47, probability = 0.4 },
@@ -119,7 +119,7 @@ hits = [
 [[patterns]]
 density = 2
 tag = "ballad"
-weight = 107
+weight = 94
 hits = [
   { step = 0, voice = "kick", delta_velocity = 2 },
   { step = 0, voice = "snare", delta_velocity = 13, probability = 0.15 },
@@ -142,11 +142,11 @@ hits = [
   { step = 15, voice = "snare", delta_velocity = -12 },
 ]
 
-# 3 : contemporary:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 3 : contemporary:straight : Kx.......x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "contemporary"
-weight = 196
+weight = 112
 hits = [
   { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
@@ -158,53 +158,54 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 4 : contemporary:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 4 : contemporary:straight : Kx.......x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "contemporary"
-weight = 196
+weight = 112
 hits = [
-  { step = 0, voice = "kick", delta_velocity = -25, probability = 0.57 },
+  { step = 0, voice = "kick" },
   { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
   { step = 4, voice = "hat" },
   { step = 4, voice = "snare" },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.3 },
   { step = 6, voice = "hat" },
-  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.47 },
+  { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
+  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.33 },
   { step = 10, voice = "hat" },
   { step = 12, voice = "hat" },
   { step = 12, voice = "snare" },
   { step = 14, voice = "hat" },
 ]
 
-# 5 : contemporary:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 5 : contemporary:straight : Kx.......x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "contemporary"
-weight = 196
+weight = 112
 hits = [
-  { step = 0, voice = "kick", delta_velocity = -25, probability = 0.57 },
-  { step = 0, voice = "hat", probability = 0.85 },
-  { step = 0, voice = "open", probability = 0.15 },
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "hat" },
   { step = 2, voice = "hat", probability = 0.85 },
   { step = 2, voice = "open", probability = 0.15 },
   { step = 4, voice = "hat", probability = 0.85 },
   { step = 4, voice = "open", probability = 0.15 },
   { step = 4, voice = "snare" },
-  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.14 },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.3 },
   { step = 6, voice = "hat", probability = 0.84 },
   { step = 6, voice = "open", probability = 0.16 },
-  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.47 },
-  { step = 8, voice = "hat", probability = 0.85 },
-  { step = 8, voice = "open", probability = 0.15 },
-  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.23 },
+  { step = 7, voice = "kick", delta_velocity = -25, probability = 0.13 },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.33 },
   { step = 10, voice = "hat", probability = 0.83 },
   { step = 10, voice = "open", probability = 0.17 },
   { step = 12, voice = "hat", probability = 0.86 },
   { step = 12, voice = "open", probability = 0.14 },
   { step = 12, voice = "snare" },
-  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.1 },
+  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.19 },
   { step = 14, voice = "hat", probability = 0.79 },
   { step = 14, voice = "open", probability = 0.21 },
 ]
@@ -213,7 +214,7 @@ hits = [
 [[patterns]]
 density = 0
 tag = "contemporary"
-weight = 85
+weight = 94
 hits = [
   { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
@@ -229,13 +230,14 @@ hits = [
 [[patterns]]
 density = 1
 tag = "contemporary"
-weight = 85
+weight = 94
 hits = [
   { step = 0, voice = "kick" },
   { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
   { step = 4, voice = "hat" },
   { step = 4, voice = "snare" },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.3 },
   { step = 6, voice = "hat" },
   { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
@@ -250,7 +252,7 @@ hits = [
 [[patterns]]
 density = 2
 tag = "contemporary"
-weight = 85
+weight = 94
 hits = [
   { step = 0, voice = "kick" },
   { step = 0, voice = "hat" },
@@ -259,9 +261,10 @@ hits = [
   { step = 4, voice = "hat", probability = 0.85 },
   { step = 4, voice = "open", probability = 0.15 },
   { step = 4, voice = "snare" },
-  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.14 },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.3 },
   { step = 6, voice = "hat", probability = 0.84 },
   { step = 6, voice = "open", probability = 0.16 },
+  { step = 7, voice = "kick", delta_velocity = -25, probability = 0.13 },
   { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
   { step = 10, voice = "kick" },
@@ -269,16 +272,16 @@ hits = [
   { step = 12, voice = "hat", probability = 0.86 },
   { step = 12, voice = "open", probability = 0.14 },
   { step = 12, voice = "snare" },
-  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.1 },
+  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.19 },
   { step = 14, voice = "hat", probability = 0.79 },
   { step = 14, voice = "open", probability = 0.21 },
 ]
 
-# 9 : contemporary:straight : Kx.......x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 9 : contemporary:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "contemporary"
-weight = 63
+weight = 75
 hits = [
   { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
@@ -290,31 +293,33 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 10 : contemporary:straight : Kx.......x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 10 : contemporary:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "contemporary"
-weight = 63
+weight = 75
 hits = [
   { step = 0, voice = "kick" },
   { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
   { step = 4, voice = "hat" },
   { step = 4, voice = "snare" },
+  { step = 6, voice = "kick" },
   { step = 6, voice = "hat" },
   { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
+  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.33 },
   { step = 10, voice = "hat" },
   { step = 12, voice = "hat" },
   { step = 12, voice = "snare" },
   { step = 14, voice = "hat" },
 ]
 
-# 11 : contemporary:straight : Kx.......x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 11 : contemporary:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "contemporary"
-weight = 63
+weight = 75
 hits = [
   { step = 0, voice = "kick" },
   { step = 0, voice = "hat" },
@@ -323,88 +328,158 @@ hits = [
   { step = 4, voice = "hat", probability = 0.85 },
   { step = 4, voice = "open", probability = 0.15 },
   { step = 4, voice = "snare" },
-  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.14 },
+  { step = 6, voice = "kick" },
+  { step = 6, voice = "hat" },
+  { step = 7, voice = "kick", delta_velocity = -25, probability = 0.13 },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.33 },
+  { step = 10, voice = "hat", probability = 0.83 },
+  { step = 10, voice = "open", probability = 0.17 },
+  { step = 12, voice = "hat", probability = 0.86 },
+  { step = 12, voice = "open", probability = 0.14 },
+  { step = 12, voice = "snare" },
+  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.19 },
+  { step = 14, voice = "hat", probability = 0.79 },
+  { step = 14, voice = "open", probability = 0.21 },
+]
+
+# 12 : contemporary:straight : Kx.....x.x.....x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+[[patterns]]
+density = 0
+tag = "contemporary"
+weight = 39
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 14, voice = "hat" },
+]
+
+# 13 : contemporary:straight : Kx.....x.x.....x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+[[patterns]]
+density = 1
+tag = "contemporary"
+weight = 39
+hits = [
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "snare" },
+  { step = 6, voice = "kick" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.33 },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "snare" },
+  { step = 14, voice = "kick" },
+  { step = 14, voice = "hat" },
+]
+
+# 14 : contemporary:straight : Kx.....x.x.....x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+[[patterns]]
+density = 2
+tag = "contemporary"
+weight = 39
+hits = [
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat", probability = 0.85 },
+  { step = 2, voice = "open", probability = 0.15 },
+  { step = 4, voice = "hat", probability = 0.85 },
+  { step = 4, voice = "open", probability = 0.15 },
+  { step = 4, voice = "snare" },
+  { step = 6, voice = "kick" },
+  { step = 6, voice = "hat" },
+  { step = 7, voice = "kick", delta_velocity = -25, probability = 0.13 },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.33 },
+  { step = 10, voice = "hat", probability = 0.83 },
+  { step = 10, voice = "open", probability = 0.17 },
+  { step = 12, voice = "hat", probability = 0.86 },
+  { step = 12, voice = "open", probability = 0.14 },
+  { step = 12, voice = "snare" },
+  { step = 14, voice = "kick" },
+  { step = 14, voice = "hat" },
+]
+
+# 15 : contemporary:straight : Kx.......x.....x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+[[patterns]]
+density = 0
+tag = "contemporary"
+weight = 32
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 14, voice = "hat" },
+]
+
+# 16 : contemporary:straight : Kx.......x.....x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+[[patterns]]
+density = 1
+tag = "contemporary"
+weight = 32
+hits = [
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "snare" },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.3 },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.33 },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "snare" },
+  { step = 14, voice = "kick" },
+  { step = 14, voice = "hat" },
+]
+
+# 17 : contemporary:straight : Kx.......x.....x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+[[patterns]]
+density = 2
+tag = "contemporary"
+weight = 32
+hits = [
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat", probability = 0.85 },
+  { step = 2, voice = "open", probability = 0.15 },
+  { step = 4, voice = "hat", probability = 0.85 },
+  { step = 4, voice = "open", probability = 0.15 },
+  { step = 4, voice = "snare" },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.3 },
   { step = 6, voice = "hat", probability = 0.84 },
   { step = 6, voice = "open", probability = 0.16 },
+  { step = 7, voice = "kick", delta_velocity = -25, probability = 0.13 },
   { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
-  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.23 },
+  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.33 },
   { step = 10, voice = "hat", probability = 0.83 },
   { step = 10, voice = "open", probability = 0.17 },
   { step = 12, voice = "hat", probability = 0.86 },
   { step = 12, voice = "open", probability = 0.14 },
   { step = 12, voice = "snare" },
-  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.1 },
-  { step = 14, voice = "hat", probability = 0.79 },
-  { step = 14, voice = "open", probability = 0.21 },
-]
-
-# 12 : contemporary:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
-[[patterns]]
-density = 0
-tag = "contemporary"
-weight = 30
-hits = [
-  { step = 0, voice = "hat" },
-  { step = 2, voice = "hat" },
-  { step = 4, voice = "hat" },
-  { step = 6, voice = "hat" },
-  { step = 8, voice = "hat" },
-  { step = 10, voice = "hat" },
-  { step = 12, voice = "hat" },
+  { step = 14, voice = "kick" },
   { step = 14, voice = "hat" },
 ]
 
-# 13 : contemporary:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
-[[patterns]]
-density = 1
-tag = "contemporary"
-weight = 30
-hits = [
-  { step = 0, voice = "kick" },
-  { step = 0, voice = "hat" },
-  { step = 2, voice = "hat" },
-  { step = 4, voice = "hat" },
-  { step = 4, voice = "snare" },
-  { step = 6, voice = "kick" },
-  { step = 6, voice = "hat" },
-  { step = 8, voice = "kick" },
-  { step = 8, voice = "hat" },
-  { step = 10, voice = "hat" },
-  { step = 12, voice = "hat" },
-  { step = 12, voice = "snare" },
-  { step = 14, voice = "hat" },
-]
-
-# 14 : contemporary:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
-[[patterns]]
-density = 2
-tag = "contemporary"
-weight = 30
-hits = [
-  { step = 0, voice = "kick" },
-  { step = 0, voice = "hat" },
-  { step = 2, voice = "hat", probability = 0.85 },
-  { step = 2, voice = "open", probability = 0.15 },
-  { step = 4, voice = "hat", probability = 0.85 },
-  { step = 4, voice = "open", probability = 0.15 },
-  { step = 4, voice = "snare" },
-  { step = 6, voice = "kick" },
-  { step = 6, voice = "hat" },
-  { step = 8, voice = "kick" },
-  { step = 8, voice = "hat" },
-  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.23 },
-  { step = 10, voice = "hat", probability = 0.83 },
-  { step = 10, voice = "open", probability = 0.17 },
-  { step = 12, voice = "hat", probability = 0.86 },
-  { step = 12, voice = "open", probability = 0.14 },
-  { step = 12, voice = "snare" },
-  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.1 },
-  { step = 14, voice = "hat", probability = 0.79 },
-  { step = 14, voice = "open", probability = 0.21 },
-]
-
-# 15 : contemporary:straight : Kx.......x.x...x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 18 : contemporary:straight : Kx.......x.x...x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "contemporary"
@@ -420,7 +495,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 16 : contemporary:straight : Kx.......x.x...x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 19 : contemporary:straight : Kx.......x.x...x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "contemporary"
@@ -431,6 +506,7 @@ hits = [
   { step = 2, voice = "hat" },
   { step = 4, voice = "hat" },
   { step = 4, voice = "snare" },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.3 },
   { step = 6, voice = "hat" },
   { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
@@ -442,7 +518,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 17 : contemporary:straight : Kx.......x.x...x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 20 : contemporary:straight : Kx.......x.x...x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "contemporary"
@@ -455,9 +531,10 @@ hits = [
   { step = 4, voice = "hat", probability = 0.85 },
   { step = 4, voice = "open", probability = 0.15 },
   { step = 4, voice = "snare" },
-  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.14 },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.3 },
   { step = 6, voice = "hat", probability = 0.84 },
   { step = 6, voice = "open", probability = 0.16 },
+  { step = 7, voice = "kick", delta_velocity = -25, probability = 0.13 },
   { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
   { step = 10, voice = "kick" },
@@ -469,11 +546,11 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 18 : contemporary:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.xx|R................
+# 21 : contemporary:straight : Kx.....x...x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "contemporary"
-weight = 21
+weight = 16
 hits = [
   { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
@@ -483,125 +560,57 @@ hits = [
   { step = 10, voice = "hat" },
   { step = 12, voice = "hat" },
   { step = 14, voice = "hat" },
-  { step = 15, voice = "hat" },
 ]
 
-# 19 : contemporary:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.xx|R................
+# 22 : contemporary:straight : Kx.....x...x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "contemporary"
-weight = 21
+weight = 16
 hits = [
-  { step = 0, voice = "kick", delta_velocity = -25, probability = 0.57 },
+  { step = 0, voice = "kick" },
   { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
   { step = 4, voice = "hat" },
   { step = 4, voice = "snare" },
+  { step = 6, voice = "kick" },
   { step = 6, voice = "hat" },
-  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.47 },
+  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.77 },
   { step = 8, voice = "hat" },
+  { step = 10, voice = "kick" },
   { step = 10, voice = "hat" },
   { step = 12, voice = "hat" },
   { step = 12, voice = "snare" },
   { step = 14, voice = "hat" },
-  { step = 15, voice = "hat" },
 ]
 
-# 20 : contemporary:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.xx|R................
+# 23 : contemporary:straight : Kx.....x...x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "contemporary"
-weight = 21
+weight = 16
 hits = [
-  { step = 0, voice = "kick", delta_velocity = -25, probability = 0.57 },
-  { step = 0, voice = "hat", probability = 0.85 },
-  { step = 0, voice = "open", probability = 0.15 },
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "hat" },
   { step = 2, voice = "hat", probability = 0.85 },
   { step = 2, voice = "open", probability = 0.15 },
   { step = 4, voice = "hat", probability = 0.85 },
   { step = 4, voice = "open", probability = 0.15 },
   { step = 4, voice = "snare" },
-  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.14 },
-  { step = 6, voice = "hat", probability = 0.84 },
-  { step = 6, voice = "open", probability = 0.16 },
-  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.47 },
+  { step = 6, voice = "kick" },
+  { step = 6, voice = "hat" },
+  { step = 7, voice = "kick", delta_velocity = -25, probability = 0.13 },
+  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.77 },
   { step = 8, voice = "hat", probability = 0.85 },
   { step = 8, voice = "open", probability = 0.15 },
-  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.23 },
-  { step = 10, voice = "hat", probability = 0.83 },
-  { step = 10, voice = "open", probability = 0.17 },
+  { step = 10, voice = "kick" },
+  { step = 10, voice = "hat" },
   { step = 12, voice = "hat", probability = 0.86 },
   { step = 12, voice = "open", probability = 0.14 },
   { step = 12, voice = "snare" },
-  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.1 },
+  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.19 },
   { step = 14, voice = "hat", probability = 0.79 },
   { step = 14, voice = "open", probability = 0.21 },
-  { step = 15, voice = "hat" },
-]
-
-# 21 : contemporary:straight : Kx.......x.....x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
-[[patterns]]
-density = 0
-tag = "contemporary"
-weight = 20
-hits = [
-  { step = 0, voice = "hat" },
-  { step = 2, voice = "hat" },
-  { step = 4, voice = "hat" },
-  { step = 6, voice = "hat" },
-  { step = 8, voice = "hat" },
-  { step = 10, voice = "hat" },
-  { step = 12, voice = "hat" },
-  { step = 14, voice = "hat" },
-]
-
-# 22 : contemporary:straight : Kx.......x.....x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
-[[patterns]]
-density = 1
-tag = "contemporary"
-weight = 20
-hits = [
-  { step = 0, voice = "kick" },
-  { step = 0, voice = "hat" },
-  { step = 2, voice = "hat" },
-  { step = 4, voice = "hat" },
-  { step = 4, voice = "snare" },
-  { step = 6, voice = "hat" },
-  { step = 8, voice = "kick" },
-  { step = 8, voice = "hat" },
-  { step = 10, voice = "hat" },
-  { step = 12, voice = "hat" },
-  { step = 12, voice = "snare" },
-  { step = 14, voice = "kick" },
-  { step = 14, voice = "hat" },
-]
-
-# 23 : contemporary:straight : Kx.......x.....x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
-[[patterns]]
-density = 2
-tag = "contemporary"
-weight = 20
-hits = [
-  { step = 0, voice = "kick" },
-  { step = 0, voice = "hat" },
-  { step = 2, voice = "hat", probability = 0.85 },
-  { step = 2, voice = "open", probability = 0.15 },
-  { step = 4, voice = "hat", probability = 0.85 },
-  { step = 4, voice = "open", probability = 0.15 },
-  { step = 4, voice = "snare" },
-  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.14 },
-  { step = 6, voice = "hat", probability = 0.84 },
-  { step = 6, voice = "open", probability = 0.16 },
-  { step = 8, voice = "kick" },
-  { step = 8, voice = "hat" },
-  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.23 },
-  { step = 10, voice = "hat", probability = 0.83 },
-  { step = 10, voice = "open", probability = 0.17 },
-  { step = 12, voice = "hat", probability = 0.86 },
-  { step = 12, voice = "open", probability = 0.14 },
-  { step = 12, voice = "snare" },
-  { step = 14, voice = "kick" },
-  { step = 14, voice = "hat" },
 ]
 
 # 24 : contemporary:straight : Kx......xx.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
@@ -631,10 +640,12 @@ hits = [
   { step = 2, voice = "hat" },
   { step = 4, voice = "hat" },
   { step = 4, voice = "snare" },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.3 },
   { step = 6, voice = "hat" },
   { step = 7, voice = "kick" },
   { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
+  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.33 },
   { step = 10, voice = "hat" },
   { step = 12, voice = "hat" },
   { step = 12, voice = "snare" },
@@ -654,83 +665,24 @@ hits = [
   { step = 4, voice = "hat", probability = 0.85 },
   { step = 4, voice = "open", probability = 0.15 },
   { step = 4, voice = "snare" },
-  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.14 },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.3 },
   { step = 6, voice = "hat", probability = 0.84 },
   { step = 6, voice = "open", probability = 0.16 },
   { step = 7, voice = "kick" },
   { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
-  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.23 },
+  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.33 },
   { step = 10, voice = "hat", probability = 0.83 },
   { step = 10, voice = "open", probability = 0.17 },
   { step = 12, voice = "hat", probability = 0.86 },
   { step = 12, voice = "open", probability = 0.14 },
   { step = 12, voice = "snare" },
-  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.1 },
+  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.19 },
   { step = 14, voice = "hat", probability = 0.79 },
   { step = 14, voice = "open", probability = 0.21 },
 ]
 
-# 27 : contemporary:straight : K................|S....x.......x...|H................|Rx.x.x.x.x.x.x.x.
-[[patterns]]
-density = 0
-tag = "contemporary"
-weight = 14
-hits = [
-  { step = 0, voice = "ride" },
-  { step = 2, voice = "ride" },
-  { step = 4, voice = "ride" },
-  { step = 6, voice = "ride" },
-  { step = 8, voice = "ride" },
-  { step = 10, voice = "ride" },
-  { step = 12, voice = "ride" },
-  { step = 14, voice = "ride" },
-]
-
-# 28 : contemporary:straight : K................|S....x.......x...|H................|Rx.x.x.x.x.x.x.x.
-[[patterns]]
-density = 1
-tag = "contemporary"
-weight = 14
-hits = [
-  { step = 0, voice = "kick", delta_velocity = -25, probability = 0.57 },
-  { step = 0, voice = "ride" },
-  { step = 2, voice = "ride" },
-  { step = 4, voice = "ride" },
-  { step = 4, voice = "snare" },
-  { step = 6, voice = "ride" },
-  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.47 },
-  { step = 8, voice = "ride" },
-  { step = 10, voice = "ride" },
-  { step = 12, voice = "ride" },
-  { step = 12, voice = "snare" },
-  { step = 14, voice = "ride" },
-]
-
-# 29 : contemporary:straight : K................|S....x.......x...|H................|Rx.x.x.x.x.x.x.x.
-[[patterns]]
-density = 2
-tag = "contemporary"
-weight = 14
-hits = [
-  { step = 0, voice = "kick", delta_velocity = -25, probability = 0.57 },
-  { step = 0, voice = "ride" },
-  { step = 2, voice = "ride" },
-  { step = 4, voice = "ride" },
-  { step = 4, voice = "snare" },
-  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.14 },
-  { step = 6, voice = "ride" },
-  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.47 },
-  { step = 8, voice = "ride" },
-  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.23 },
-  { step = 10, voice = "ride" },
-  { step = 12, voice = "ride" },
-  { step = 12, voice = "snare" },
-  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.1 },
-  { step = 14, voice = "ride" },
-]
-
-# 30 : contemporary:straight : Kx.......x.x.....|S....x.......x...|Hx.x.x.x.x.x...x.|R................
+# 27 : contemporary:straight : Kx......xx.x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "contemporary"
@@ -742,10 +694,11 @@ hits = [
   { step = 6, voice = "hat" },
   { step = 8, voice = "hat" },
   { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
   { step = 14, voice = "hat" },
 ]
 
-# 31 : contemporary:straight : Kx.......x.x.....|S....x.......x...|Hx.x.x.x.x.x...x.|R................
+# 28 : contemporary:straight : Kx......xx.x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "contemporary"
@@ -756,16 +709,19 @@ hits = [
   { step = 2, voice = "hat" },
   { step = 4, voice = "hat" },
   { step = 4, voice = "snare" },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.3 },
   { step = 6, voice = "hat" },
+  { step = 7, voice = "kick" },
   { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
   { step = 10, voice = "kick" },
   { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
   { step = 12, voice = "snare" },
   { step = 14, voice = "hat" },
 ]
 
-# 32 : contemporary:straight : Kx.......x.x.....|S....x.......x...|Hx.x.x.x.x.x...x.|R................
+# 29 : contemporary:straight : Kx......xx.x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "contemporary"
@@ -778,9 +734,10 @@ hits = [
   { step = 4, voice = "hat", probability = 0.85 },
   { step = 4, voice = "open", probability = 0.15 },
   { step = 4, voice = "snare" },
-  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.14 },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.3 },
   { step = 6, voice = "hat", probability = 0.84 },
   { step = 6, voice = "open", probability = 0.16 },
+  { step = 7, voice = "kick" },
   { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
   { step = 10, voice = "kick" },
@@ -788,16 +745,16 @@ hits = [
   { step = 12, voice = "hat", probability = 0.86 },
   { step = 12, voice = "open", probability = 0.14 },
   { step = 12, voice = "snare" },
-  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.1 },
+  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.19 },
   { step = 14, voice = "hat", probability = 0.79 },
   { step = 14, voice = "open", probability = 0.21 },
 ]
 
-# 33 : contemporary:straight : Kx.....x...x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 30 : contemporary:straight : Kx...x...x...x...|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "contemporary"
-weight = 11
+weight = 12
 hits = [
   { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
@@ -809,33 +766,101 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 34 : contemporary:straight : Kx.....x...x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 31 : contemporary:straight : Kx...x...x...x...|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "contemporary"
-weight = 11
+weight = 12
+hits = [
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "kick" },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "snare" },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.3 },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.33 },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "kick" },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "snare" },
+  { step = 14, voice = "hat" },
+]
+
+# 32 : contemporary:straight : Kx...x...x...x...|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+[[patterns]]
+density = 2
+tag = "contemporary"
+weight = 12
+hits = [
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat", probability = 0.85 },
+  { step = 2, voice = "open", probability = 0.15 },
+  { step = 4, voice = "kick" },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "snare" },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.3 },
+  { step = 6, voice = "hat", probability = 0.84 },
+  { step = 6, voice = "open", probability = 0.16 },
+  { step = 7, voice = "kick", delta_velocity = -25, probability = 0.13 },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.33 },
+  { step = 10, voice = "hat", probability = 0.83 },
+  { step = 10, voice = "open", probability = 0.17 },
+  { step = 12, voice = "kick" },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "snare" },
+  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.19 },
+  { step = 14, voice = "hat", probability = 0.79 },
+  { step = 14, voice = "open", probability = 0.21 },
+]
+
+# 33 : contemporary:straight : Kx.......x.x.....|S....x.......x...|Hx.x.x.x.x.x...x.|R................
+[[patterns]]
+density = 0
+tag = "contemporary"
+weight = 12
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 14, voice = "hat" },
+]
+
+# 34 : contemporary:straight : Kx.......x.x.....|S....x.......x...|Hx.x.x.x.x.x...x.|R................
+[[patterns]]
+density = 1
+tag = "contemporary"
+weight = 12
 hits = [
   { step = 0, voice = "kick" },
   { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
   { step = 4, voice = "hat" },
   { step = 4, voice = "snare" },
-  { step = 6, voice = "kick" },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.3 },
   { step = 6, voice = "hat" },
-  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.47 },
+  { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
   { step = 10, voice = "kick" },
   { step = 10, voice = "hat" },
-  { step = 12, voice = "hat" },
   { step = 12, voice = "snare" },
   { step = 14, voice = "hat" },
 ]
 
-# 35 : contemporary:straight : Kx.....x...x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 35 : contemporary:straight : Kx.......x.x.....|S....x.......x...|Hx.x.x.x.x.x...x.|R................
 [[patterns]]
 density = 2
 tag = "contemporary"
-weight = 11
+weight = 12
 hits = [
   { step = 0, voice = "kick" },
   { step = 0, voice = "hat" },
@@ -844,17 +869,18 @@ hits = [
   { step = 4, voice = "hat", probability = 0.85 },
   { step = 4, voice = "open", probability = 0.15 },
   { step = 4, voice = "snare" },
-  { step = 6, voice = "kick" },
-  { step = 6, voice = "hat" },
-  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.47 },
-  { step = 8, voice = "hat", probability = 0.85 },
-  { step = 8, voice = "open", probability = 0.15 },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.3 },
+  { step = 6, voice = "hat", probability = 0.84 },
+  { step = 6, voice = "open", probability = 0.16 },
+  { step = 7, voice = "kick", delta_velocity = -25, probability = 0.13 },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "hat" },
   { step = 10, voice = "kick" },
   { step = 10, voice = "hat" },
   { step = 12, voice = "hat", probability = 0.86 },
   { step = 12, voice = "open", probability = 0.14 },
   { step = 12, voice = "snare" },
-  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.1 },
+  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.19 },
   { step = 14, voice = "hat", probability = 0.79 },
   { step = 14, voice = "open", probability = 0.21 },
 ]
@@ -888,8 +914,9 @@ hits = [
   { step = 4, voice = "snare" },
   { step = 6, voice = "kick" },
   { step = 6, voice = "hat" },
-  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.47 },
+  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.77 },
   { step = 8, voice = "hat" },
+  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.33 },
   { step = 10, voice = "hat" },
   { step = 12, voice = "hat" },
   { step = 12, voice = "snare" },
@@ -911,25 +938,26 @@ hits = [
   { step = 4, voice = "snare" },
   { step = 6, voice = "kick" },
   { step = 6, voice = "hat" },
-  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.47 },
+  { step = 7, voice = "kick", delta_velocity = -25, probability = 0.13 },
+  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.77 },
   { step = 8, voice = "hat", probability = 0.85 },
   { step = 8, voice = "open", probability = 0.15 },
-  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.23 },
+  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.33 },
   { step = 10, voice = "hat", probability = 0.83 },
   { step = 10, voice = "open", probability = 0.17 },
   { step = 12, voice = "hat", probability = 0.86 },
   { step = 12, voice = "open", probability = 0.14 },
   { step = 12, voice = "snare" },
-  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.1 },
+  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.19 },
   { step = 14, voice = "hat", probability = 0.79 },
   { step = 14, voice = "open", probability = 0.21 },
 ]
 
-# 39 : classic:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 39 : contemporary:straight : Kx.....x.x.....x.|S....x.......x...|Hx.x.x.x.x.x.x.xx|R................
 [[patterns]]
 density = 0
-tag = "two_step"
-weight = 159
+tag = "contemporary"
+weight = 10
 hits = [
   { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
@@ -939,509 +967,557 @@ hits = [
   { step = 10, voice = "hat" },
   { step = 12, voice = "hat" },
   { step = 14, voice = "hat" },
+  { step = 15, voice = "hat" },
 ]
 
-# 40 : classic:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 40 : contemporary:straight : Kx.....x.x.....x.|S....x.......x...|Hx.x.x.x.x.x.x.xx|R................
 [[patterns]]
 density = 1
-tag = "two_step"
-weight = 159
-hits = [
-  { step = 0, voice = "hat" },
-  { step = 2, voice = "hat" },
-  { step = 2, voice = "snare", delta_velocity = -53, probability = 0.27 },
-  { step = 4, voice = "hat" },
-  { step = 4, voice = "snare" },
-  { step = 6, voice = "hat" },
-  { step = 6, voice = "snare", delta_velocity = -53, probability = 0.3 },
-  { step = 8, voice = "hat" },
-  { step = 10, voice = "hat" },
-  { step = 10, voice = "snare", delta_velocity = -53, probability = 0.3 },
-  { step = 12, voice = "hat" },
-  { step = 12, voice = "snare" },
-  { step = 14, voice = "hat" },
-  { step = 14, voice = "snare", delta_velocity = -53, probability = 0.32 },
-]
-
-# 41 : classic:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
-[[patterns]]
-density = 2
-tag = "two_step"
-weight = 159
-hits = [
-  { step = 0, voice = "kick", delta_velocity = -25, probability = 0.2 },
-  { step = 0, voice = "hat" },
-  { step = 0, voice = "snare", delta_velocity = -53, probability = 0.13 },
-  { step = 2, voice = "hat" },
-  { step = 2, voice = "snare", delta_velocity = -53, probability = 0.27 },
-  { step = 4, voice = "hat" },
-  { step = 4, voice = "snare" },
-  { step = 6, voice = "hat" },
-  { step = 6, voice = "snare", delta_velocity = -53, probability = 0.3 },
-  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.2 },
-  { step = 8, voice = "hat" },
-  { step = 8, voice = "snare", delta_velocity = -53, probability = 0.13 },
-  { step = 10, voice = "hat" },
-  { step = 10, voice = "snare", delta_velocity = -53, probability = 0.3 },
-  { step = 12, voice = "hat" },
-  { step = 12, voice = "snare" },
-  { step = 14, voice = "hat", probability = 0.89 },
-  { step = 14, voice = "open", probability = 0.11 },
-  { step = 14, voice = "snare", delta_velocity = -53, probability = 0.32 },
-]
-
-# 42 : classic:straight : K................|S..x...x...x...x.|Hx.x.x.x.x.x.x.x.|R................
-[[patterns]]
-density = 0
-tag = "two_step"
-weight = 39
-hits = [
-  { step = 0, voice = "hat" },
-  { step = 2, voice = "hat" },
-  { step = 4, voice = "hat" },
-  { step = 6, voice = "hat" },
-  { step = 8, voice = "hat" },
-  { step = 10, voice = "hat" },
-  { step = 12, voice = "hat" },
-  { step = 14, voice = "hat" },
-]
-
-# 43 : classic:straight : K................|S..x...x...x...x.|Hx.x.x.x.x.x.x.x.|R................
-[[patterns]]
-density = 1
-tag = "two_step"
-weight = 39
-hits = [
-  { step = 0, voice = "hat" },
-  { step = 2, voice = "hat" },
-  { step = 2, voice = "snare" },
-  { step = 4, voice = "hat" },
-  { step = 4, voice = "snare", delta_velocity = -53, probability = 0.6 },
-  { step = 6, voice = "hat" },
-  { step = 6, voice = "snare" },
-  { step = 8, voice = "hat" },
-  { step = 10, voice = "hat" },
-  { step = 10, voice = "snare" },
-  { step = 12, voice = "hat" },
-  { step = 12, voice = "snare", delta_velocity = -53, probability = 0.61 },
-  { step = 14, voice = "hat" },
-  { step = 14, voice = "snare" },
-]
-
-# 44 : classic:straight : K................|S..x...x...x...x.|Hx.x.x.x.x.x.x.x.|R................
-[[patterns]]
-density = 2
-tag = "two_step"
-weight = 39
-hits = [
-  { step = 0, voice = "kick", delta_velocity = -25, probability = 0.2 },
-  { step = 0, voice = "hat" },
-  { step = 0, voice = "snare", delta_velocity = -53, probability = 0.13 },
-  { step = 2, voice = "hat" },
-  { step = 2, voice = "snare" },
-  { step = 4, voice = "hat" },
-  { step = 4, voice = "sidestick", delta_velocity = -26, probability = 0.09 },
-  { step = 4, voice = "snare", delta_velocity = -53, probability = 0.6 },
-  { step = 6, voice = "hat" },
-  { step = 6, voice = "snare" },
-  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.2 },
-  { step = 8, voice = "hat" },
-  { step = 8, voice = "snare", delta_velocity = -53, probability = 0.13 },
-  { step = 10, voice = "hat" },
-  { step = 10, voice = "snare" },
-  { step = 12, voice = "hat" },
-  { step = 12, voice = "sidestick", delta_velocity = -26, probability = 0.1 },
-  { step = 12, voice = "snare", delta_velocity = -53, probability = 0.61 },
-  { step = 14, voice = "hat", probability = 0.89 },
-  { step = 14, voice = "open", probability = 0.11 },
-  { step = 14, voice = "snare" },
-]
-
-# 45 : classic:straight : Kx.......x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
-[[patterns]]
-density = 0
-tag = "two_step"
-weight = 25
-hits = [
-  { step = 0, voice = "hat" },
-  { step = 2, voice = "hat" },
-  { step = 4, voice = "hat" },
-  { step = 6, voice = "hat" },
-  { step = 8, voice = "hat" },
-  { step = 10, voice = "hat" },
-  { step = 12, voice = "hat" },
-  { step = 14, voice = "hat" },
-]
-
-# 46 : classic:straight : Kx.......x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
-[[patterns]]
-density = 1
-tag = "two_step"
-weight = 25
+tag = "contemporary"
+weight = 10
 hits = [
   { step = 0, voice = "kick" },
   { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
-  { step = 2, voice = "snare", delta_velocity = -53, probability = 0.27 },
-  { step = 4, voice = "hat" },
-  { step = 4, voice = "snare" },
-  { step = 6, voice = "hat" },
-  { step = 6, voice = "snare", delta_velocity = -53, probability = 0.3 },
-  { step = 8, voice = "kick" },
-  { step = 8, voice = "hat" },
-  { step = 10, voice = "hat" },
-  { step = 10, voice = "snare", delta_velocity = -53, probability = 0.3 },
-  { step = 12, voice = "hat" },
-  { step = 12, voice = "snare" },
-  { step = 14, voice = "hat" },
-  { step = 14, voice = "snare", delta_velocity = -53, probability = 0.32 },
-]
-
-# 47 : classic:straight : Kx.......x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
-[[patterns]]
-density = 2
-tag = "two_step"
-weight = 25
-hits = [
-  { step = 0, voice = "kick" },
-  { step = 0, voice = "hat" },
-  { step = 0, voice = "snare", delta_velocity = -53, probability = 0.13 },
-  { step = 2, voice = "hat" },
-  { step = 2, voice = "snare", delta_velocity = -53, probability = 0.27 },
-  { step = 4, voice = "hat" },
-  { step = 4, voice = "snare" },
-  { step = 6, voice = "hat" },
-  { step = 6, voice = "snare", delta_velocity = -53, probability = 0.3 },
-  { step = 8, voice = "kick" },
-  { step = 8, voice = "hat" },
-  { step = 8, voice = "snare", delta_velocity = -53, probability = 0.13 },
-  { step = 10, voice = "hat" },
-  { step = 10, voice = "snare", delta_velocity = -53, probability = 0.3 },
-  { step = 12, voice = "hat" },
-  { step = 12, voice = "snare" },
-  { step = 14, voice = "hat", probability = 0.89 },
-  { step = 14, voice = "open", probability = 0.11 },
-  { step = 14, voice = "snare", delta_velocity = -53, probability = 0.32 },
-]
-
-# 48 : classic:straight : K................|S..x...x...x...x.|H................|Rx.xxx.xxx.xxx.xx
-[[patterns]]
-density = 0
-tag = "two_step"
-weight = 24
-hits = [
-  { step = 0, voice = "ride" },
-  { step = 2, voice = "ride" },
-  { step = 3, voice = "ride" },
-  { step = 4, voice = "ride" },
-  { step = 6, voice = "ride" },
-  { step = 7, voice = "ride" },
-  { step = 8, voice = "ride" },
-  { step = 10, voice = "ride" },
-  { step = 11, voice = "ride" },
-  { step = 12, voice = "ride" },
-  { step = 14, voice = "ride" },
-  { step = 15, voice = "ride" },
-]
-
-# 49 : classic:straight : K................|S..x...x...x...x.|H................|Rx.xxx.xxx.xxx.xx
-[[patterns]]
-density = 1
-tag = "two_step"
-weight = 24
-hits = [
-  { step = 0, voice = "ride" },
-  { step = 2, voice = "ride" },
-  { step = 2, voice = "snare" },
-  { step = 3, voice = "ride" },
-  { step = 4, voice = "ride" },
-  { step = 4, voice = "snare", delta_velocity = -53, probability = 0.6 },
-  { step = 6, voice = "ride" },
-  { step = 6, voice = "snare" },
-  { step = 7, voice = "ride" },
-  { step = 8, voice = "ride" },
-  { step = 10, voice = "ride" },
-  { step = 10, voice = "snare" },
-  { step = 11, voice = "ride" },
-  { step = 12, voice = "ride" },
-  { step = 12, voice = "snare", delta_velocity = -53, probability = 0.61 },
-  { step = 14, voice = "ride" },
-  { step = 14, voice = "snare" },
-  { step = 15, voice = "ride" },
-]
-
-# 50 : classic:straight : K................|S..x...x...x...x.|H................|Rx.xxx.xxx.xxx.xx
-[[patterns]]
-density = 2
-tag = "two_step"
-weight = 24
-hits = [
-  { step = 0, voice = "kick", delta_velocity = -25, probability = 0.2 },
-  { step = 0, voice = "ride" },
-  { step = 0, voice = "snare", delta_velocity = -53, probability = 0.13 },
-  { step = 2, voice = "ride" },
-  { step = 2, voice = "snare" },
-  { step = 3, voice = "ride" },
-  { step = 4, voice = "ride" },
-  { step = 4, voice = "sidestick", delta_velocity = -26, probability = 0.09 },
-  { step = 4, voice = "snare", delta_velocity = -53, probability = 0.6 },
-  { step = 6, voice = "ride" },
-  { step = 6, voice = "snare" },
-  { step = 7, voice = "ride" },
-  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.2 },
-  { step = 8, voice = "ride" },
-  { step = 8, voice = "snare", delta_velocity = -53, probability = 0.13 },
-  { step = 10, voice = "ride" },
-  { step = 10, voice = "snare" },
-  { step = 11, voice = "ride" },
-  { step = 12, voice = "ride" },
-  { step = 12, voice = "sidestick", delta_velocity = -26, probability = 0.1 },
-  { step = 12, voice = "snare", delta_velocity = -53, probability = 0.61 },
-  { step = 14, voice = "ride" },
-  { step = 14, voice = "snare" },
-  { step = 15, voice = "ride" },
-]
-
-# 51 : classic:straight : K................|S....x.......x...|Hx...x.x.x...x.x.|R................
-[[patterns]]
-density = 0
-tag = "two_step"
-weight = 23
-hits = [
-  { step = 0, voice = "hat" },
-  { step = 4, voice = "hat" },
-  { step = 6, voice = "hat" },
-  { step = 8, voice = "hat" },
-  { step = 12, voice = "hat" },
-  { step = 14, voice = "hat" },
-]
-
-# 52 : classic:straight : K................|S....x.......x...|Hx...x.x.x...x.x.|R................
-[[patterns]]
-density = 1
-tag = "two_step"
-weight = 23
-hits = [
-  { step = 0, voice = "hat" },
-  { step = 2, voice = "snare", delta_velocity = -53, probability = 0.27 },
-  { step = 4, voice = "hat" },
-  { step = 4, voice = "snare" },
-  { step = 6, voice = "hat" },
-  { step = 6, voice = "snare", delta_velocity = -53, probability = 0.3 },
-  { step = 8, voice = "hat" },
-  { step = 10, voice = "snare", delta_velocity = -53, probability = 0.3 },
-  { step = 12, voice = "hat" },
-  { step = 12, voice = "snare" },
-  { step = 14, voice = "hat" },
-  { step = 14, voice = "snare", delta_velocity = -53, probability = 0.32 },
-]
-
-# 53 : classic:straight : K................|S....x.......x...|Hx...x.x.x...x.x.|R................
-[[patterns]]
-density = 2
-tag = "two_step"
-weight = 23
-hits = [
-  { step = 0, voice = "kick", delta_velocity = -25, probability = 0.2 },
-  { step = 0, voice = "hat" },
-  { step = 0, voice = "snare", delta_velocity = -53, probability = 0.13 },
-  { step = 2, voice = "snare", delta_velocity = -53, probability = 0.27 },
-  { step = 4, voice = "hat" },
-  { step = 4, voice = "snare" },
-  { step = 6, voice = "hat" },
-  { step = 6, voice = "snare", delta_velocity = -53, probability = 0.3 },
-  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.2 },
-  { step = 8, voice = "hat" },
-  { step = 8, voice = "snare", delta_velocity = -53, probability = 0.13 },
-  { step = 10, voice = "snare", delta_velocity = -53, probability = 0.3 },
-  { step = 12, voice = "hat" },
-  { step = 12, voice = "snare" },
-  { step = 14, voice = "hat", probability = 0.89 },
-  { step = 14, voice = "open", probability = 0.11 },
-  { step = 14, voice = "snare", delta_velocity = -53, probability = 0.32 },
-]
-
-# 54 : classic:straight : mesure sans coup
-[[patterns]]
-density = 0
-tag = "two_step"
-weight = 22
-hits = [
-]
-
-# 55 : classic:straight : mesure sans coup
-[[patterns]]
-density = 1
-tag = "two_step"
-weight = 22
-hits = [
-]
-
-# 56 : classic:straight : mesure sans coup
-[[patterns]]
-density = 2
-tag = "two_step"
-weight = 22
-hits = [
-]
-
-# 57 : classic:straight : K................|S....x.......x...|H..x...x...x...x.|R................
-[[patterns]]
-density = 0
-tag = "two_step"
-weight = 20
-hits = [
-  { step = 2, voice = "hat" },
-  { step = 6, voice = "hat" },
-  { step = 10, voice = "hat" },
-  { step = 14, voice = "hat" },
-]
-
-# 58 : classic:straight : K................|S....x.......x...|H..x...x...x...x.|R................
-[[patterns]]
-density = 1
-tag = "two_step"
-weight = 20
-hits = [
-  { step = 2, voice = "hat" },
-  { step = 2, voice = "snare", delta_velocity = -53, probability = 0.27 },
-  { step = 4, voice = "snare" },
-  { step = 6, voice = "hat" },
-  { step = 6, voice = "snare", delta_velocity = -53, probability = 0.3 },
-  { step = 10, voice = "hat" },
-  { step = 10, voice = "snare", delta_velocity = -53, probability = 0.3 },
-  { step = 12, voice = "snare" },
-  { step = 14, voice = "hat" },
-  { step = 14, voice = "snare", delta_velocity = -53, probability = 0.32 },
-]
-
-# 59 : classic:straight : K................|S....x.......x...|H..x...x...x...x.|R................
-[[patterns]]
-density = 2
-tag = "two_step"
-weight = 20
-hits = [
-  { step = 0, voice = "kick", delta_velocity = -25, probability = 0.2 },
-  { step = 0, voice = "snare", delta_velocity = -53, probability = 0.13 },
-  { step = 2, voice = "hat" },
-  { step = 2, voice = "snare", delta_velocity = -53, probability = 0.27 },
-  { step = 4, voice = "snare" },
-  { step = 6, voice = "hat" },
-  { step = 6, voice = "snare", delta_velocity = -53, probability = 0.3 },
-  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.2 },
-  { step = 8, voice = "snare", delta_velocity = -53, probability = 0.13 },
-  { step = 10, voice = "hat" },
-  { step = 10, voice = "snare", delta_velocity = -53, probability = 0.3 },
-  { step = 12, voice = "snare" },
-  { step = 14, voice = "hat", probability = 0.89 },
-  { step = 14, voice = "open", probability = 0.11 },
-  { step = 14, voice = "snare", delta_velocity = -53, probability = 0.32 },
-]
-
-# 60 : classic:straight : K................|S........x.......|Hx...x.x.x...x.x.|R................
-[[patterns]]
-density = 0
-tag = "two_step"
-weight = 19
-hits = [
-  { step = 0, voice = "hat" },
-  { step = 4, voice = "hat" },
-  { step = 6, voice = "hat" },
-  { step = 8, voice = "hat" },
-  { step = 12, voice = "hat" },
-  { step = 14, voice = "hat" },
-]
-
-# 61 : classic:straight : K................|S........x.......|Hx...x.x.x...x.x.|R................
-[[patterns]]
-density = 1
-tag = "two_step"
-weight = 19
-hits = [
-  { step = 0, voice = "hat" },
-  { step = 2, voice = "snare", delta_velocity = -53, probability = 0.27 },
-  { step = 4, voice = "hat" },
-  { step = 4, voice = "snare", delta_velocity = -53, probability = 0.6 },
-  { step = 6, voice = "hat" },
-  { step = 6, voice = "snare", delta_velocity = -53, probability = 0.3 },
-  { step = 8, voice = "hat" },
-  { step = 8, voice = "snare" },
-  { step = 10, voice = "snare", delta_velocity = -53, probability = 0.3 },
-  { step = 12, voice = "hat" },
-  { step = 12, voice = "snare", delta_velocity = -53, probability = 0.61 },
-  { step = 14, voice = "hat" },
-  { step = 14, voice = "snare", delta_velocity = -53, probability = 0.32 },
-]
-
-# 62 : classic:straight : K................|S........x.......|Hx...x.x.x...x.x.|R................
-[[patterns]]
-density = 2
-tag = "two_step"
-weight = 19
-hits = [
-  { step = 0, voice = "kick", delta_velocity = -25, probability = 0.2 },
-  { step = 0, voice = "hat" },
-  { step = 0, voice = "snare", delta_velocity = -53, probability = 0.13 },
-  { step = 2, voice = "snare", delta_velocity = -53, probability = 0.27 },
-  { step = 4, voice = "hat" },
-  { step = 4, voice = "sidestick", delta_velocity = -26, probability = 0.09 },
-  { step = 4, voice = "snare", delta_velocity = -53, probability = 0.6 },
-  { step = 6, voice = "hat" },
-  { step = 6, voice = "snare", delta_velocity = -53, probability = 0.3 },
-  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.2 },
-  { step = 8, voice = "hat" },
-  { step = 8, voice = "snare" },
-  { step = 10, voice = "snare", delta_velocity = -53, probability = 0.3 },
-  { step = 12, voice = "hat" },
-  { step = 12, voice = "sidestick", delta_velocity = -26, probability = 0.1 },
-  { step = 12, voice = "snare", delta_velocity = -53, probability = 0.61 },
-  { step = 14, voice = "hat", probability = 0.89 },
-  { step = 14, voice = "open", probability = 0.11 },
-  { step = 14, voice = "snare", delta_velocity = -53, probability = 0.32 },
-]
-
-# 63 : classic:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
-[[patterns]]
-density = 0
-tag = "two_step"
-weight = 16
-hits = [
-  { step = 0, voice = "hat" },
-  { step = 2, voice = "hat" },
-  { step = 4, voice = "hat" },
-  { step = 6, voice = "hat" },
-  { step = 8, voice = "hat" },
-  { step = 10, voice = "hat" },
-  { step = 12, voice = "hat" },
-  { step = 14, voice = "hat" },
-]
-
-# 64 : classic:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
-[[patterns]]
-density = 1
-tag = "two_step"
-weight = 16
-hits = [
-  { step = 0, voice = "kick" },
-  { step = 0, voice = "hat" },
-  { step = 2, voice = "hat" },
-  { step = 2, voice = "snare", delta_velocity = -53, probability = 0.27 },
   { step = 4, voice = "hat" },
   { step = 4, voice = "snare" },
   { step = 6, voice = "kick" },
   { step = 6, voice = "hat" },
-  { step = 6, voice = "snare", delta_velocity = -53, probability = 0.3 },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.33 },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "snare" },
+  { step = 14, voice = "kick" },
+  { step = 14, voice = "hat" },
+  { step = 15, voice = "hat" },
+]
+
+# 41 : contemporary:straight : Kx.....x.x.....x.|S....x.......x...|Hx.x.x.x.x.x.x.xx|R................
+[[patterns]]
+density = 2
+tag = "contemporary"
+weight = 10
+hits = [
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat", probability = 0.85 },
+  { step = 2, voice = "open", probability = 0.15 },
+  { step = 4, voice = "hat", probability = 0.85 },
+  { step = 4, voice = "open", probability = 0.15 },
+  { step = 4, voice = "snare" },
+  { step = 6, voice = "kick" },
+  { step = 6, voice = "hat" },
+  { step = 7, voice = "kick", delta_velocity = -25, probability = 0.13 },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.33 },
+  { step = 10, voice = "hat", probability = 0.83 },
+  { step = 10, voice = "open", probability = 0.17 },
+  { step = 12, voice = "hat", probability = 0.86 },
+  { step = 12, voice = "open", probability = 0.14 },
+  { step = 12, voice = "snare" },
+  { step = 14, voice = "kick" },
+  { step = 14, voice = "hat" },
+  { step = 15, voice = "hat" },
+]
+
+# 42 : classic:straight : Kx.......x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+[[patterns]]
+density = 0
+tag = "two_step"
+weight = 101
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 14, voice = "hat" },
+]
+
+# 43 : classic:straight : Kx.......x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+[[patterns]]
+density = 1
+tag = "two_step"
+weight = 101
+hits = [
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 2, voice = "snare", delta_velocity = -53, probability = 0.26 },
+  { step = 4, voice = "kick", delta_velocity = -25, probability = 0.25 },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "snare" },
+  { step = 6, voice = "hat" },
+  { step = 6, voice = "snare", delta_velocity = -53, probability = 0.29 },
   { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
   { step = 10, voice = "hat" },
-  { step = 10, voice = "snare", delta_velocity = -53, probability = 0.3 },
+  { step = 10, voice = "snare", delta_velocity = -53, probability = 0.29 },
+  { step = 12, voice = "kick", delta_velocity = -25, probability = 0.29 },
   { step = 12, voice = "hat" },
   { step = 12, voice = "snare" },
   { step = 14, voice = "hat" },
-  { step = 14, voice = "snare", delta_velocity = -53, probability = 0.32 },
+  { step = 14, voice = "snare", delta_velocity = -53, probability = 0.31 },
 ]
 
-# 65 : classic:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 44 : classic:straight : Kx.......x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+[[patterns]]
+density = 2
+tag = "two_step"
+weight = 101
+hits = [
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "snare", delta_velocity = -53, probability = 0.12 },
+  { step = 2, voice = "hat" },
+  { step = 2, voice = "snare", delta_velocity = -53, probability = 0.26 },
+  { step = 4, voice = "kick", delta_velocity = -25, probability = 0.25 },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "snare" },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.21 },
+  { step = 6, voice = "hat" },
+  { step = 6, voice = "snare", delta_velocity = -53, probability = 0.29 },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "snare", delta_velocity = -53, probability = 0.12 },
+  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.09 },
+  { step = 10, voice = "hat" },
+  { step = 10, voice = "snare", delta_velocity = -53, probability = 0.29 },
+  { step = 12, voice = "kick", delta_velocity = -25, probability = 0.29 },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "snare" },
+  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.1 },
+  { step = 14, voice = "hat", probability = 0.89 },
+  { step = 14, voice = "open", probability = 0.11 },
+  { step = 14, voice = "snare", delta_velocity = -53, probability = 0.31 },
+]
+
+# 45 : classic:straight : Kx...x...x...x...|S..x...x...x...x.|Hx.x.x.x.x.x.x.x.|R................
+[[patterns]]
+density = 0
+tag = "two_step"
+weight = 50
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 14, voice = "hat" },
+]
+
+# 46 : classic:straight : Kx...x...x...x...|S..x...x...x...x.|Hx.x.x.x.x.x.x.x.|R................
+[[patterns]]
+density = 1
+tag = "two_step"
+weight = 50
+hits = [
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 2, voice = "snare" },
+  { step = 4, voice = "kick" },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "snare", delta_velocity = -53, probability = 0.58 },
+  { step = 6, voice = "hat" },
+  { step = 6, voice = "snare" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 10, voice = "snare" },
+  { step = 12, voice = "kick" },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "snare", delta_velocity = -53, probability = 0.59 },
+  { step = 14, voice = "hat" },
+  { step = 14, voice = "snare" },
+]
+
+# 47 : classic:straight : Kx...x...x...x...|S..x...x...x...x.|Hx.x.x.x.x.x.x.x.|R................
+[[patterns]]
+density = 2
+tag = "two_step"
+weight = 50
+hits = [
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "snare", delta_velocity = -53, probability = 0.12 },
+  { step = 2, voice = "hat" },
+  { step = 2, voice = "snare" },
+  { step = 4, voice = "kick" },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "sidestick", delta_velocity = -26, probability = 0.08 },
+  { step = 4, voice = "snare", delta_velocity = -53, probability = 0.58 },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.21 },
+  { step = 6, voice = "hat" },
+  { step = 6, voice = "snare" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "snare", delta_velocity = -53, probability = 0.12 },
+  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.09 },
+  { step = 10, voice = "hat" },
+  { step = 10, voice = "snare" },
+  { step = 12, voice = "kick" },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "sidestick", delta_velocity = -26, probability = 0.09 },
+  { step = 12, voice = "snare", delta_velocity = -53, probability = 0.59 },
+  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.1 },
+  { step = 14, voice = "hat", probability = 0.89 },
+  { step = 14, voice = "open", probability = 0.11 },
+  { step = 14, voice = "snare" },
+]
+
+# 48 : classic:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+[[patterns]]
+density = 0
+tag = "two_step"
+weight = 37
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 14, voice = "hat" },
+]
+
+# 49 : classic:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+[[patterns]]
+density = 1
+tag = "two_step"
+weight = 37
+hits = [
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 2, voice = "snare", delta_velocity = -53, probability = 0.26 },
+  { step = 4, voice = "kick", delta_velocity = -25, probability = 0.25 },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "snare" },
+  { step = 6, voice = "kick" },
+  { step = 6, voice = "hat" },
+  { step = 6, voice = "snare", delta_velocity = -53, probability = 0.29 },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 10, voice = "snare", delta_velocity = -53, probability = 0.29 },
+  { step = 12, voice = "kick", delta_velocity = -25, probability = 0.29 },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "snare" },
+  { step = 14, voice = "hat" },
+  { step = 14, voice = "snare", delta_velocity = -53, probability = 0.31 },
+]
+
+# 50 : classic:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+[[patterns]]
+density = 2
+tag = "two_step"
+weight = 37
+hits = [
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "snare", delta_velocity = -53, probability = 0.12 },
+  { step = 2, voice = "hat" },
+  { step = 2, voice = "snare", delta_velocity = -53, probability = 0.26 },
+  { step = 4, voice = "kick", delta_velocity = -25, probability = 0.25 },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "snare" },
+  { step = 6, voice = "kick" },
+  { step = 6, voice = "hat" },
+  { step = 6, voice = "snare", delta_velocity = -53, probability = 0.29 },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "snare", delta_velocity = -53, probability = 0.12 },
+  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.09 },
+  { step = 10, voice = "hat" },
+  { step = 10, voice = "snare", delta_velocity = -53, probability = 0.29 },
+  { step = 12, voice = "kick", delta_velocity = -25, probability = 0.29 },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "snare" },
+  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.1 },
+  { step = 14, voice = "hat", probability = 0.89 },
+  { step = 14, voice = "open", probability = 0.11 },
+  { step = 14, voice = "snare", delta_velocity = -53, probability = 0.31 },
+]
+
+# 51 : classic:straight : Kx...x...x...x...|S..x...x...x...x.|H................|Rx.xxx.xxx.xxx.xx
+[[patterns]]
+density = 0
+tag = "two_step"
+weight = 23
+hits = [
+  { step = 0, voice = "ride" },
+  { step = 2, voice = "ride" },
+  { step = 3, voice = "ride" },
+  { step = 4, voice = "ride" },
+  { step = 6, voice = "ride" },
+  { step = 7, voice = "ride" },
+  { step = 8, voice = "ride" },
+  { step = 10, voice = "ride" },
+  { step = 11, voice = "ride" },
+  { step = 12, voice = "ride" },
+  { step = 14, voice = "ride" },
+  { step = 15, voice = "ride" },
+]
+
+# 52 : classic:straight : Kx...x...x...x...|S..x...x...x...x.|H................|Rx.xxx.xxx.xxx.xx
+[[patterns]]
+density = 1
+tag = "two_step"
+weight = 23
+hits = [
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "ride" },
+  { step = 2, voice = "ride" },
+  { step = 2, voice = "snare" },
+  { step = 3, voice = "ride" },
+  { step = 4, voice = "kick" },
+  { step = 4, voice = "ride" },
+  { step = 4, voice = "snare", delta_velocity = -53, probability = 0.58 },
+  { step = 6, voice = "ride" },
+  { step = 6, voice = "snare" },
+  { step = 7, voice = "ride" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "ride" },
+  { step = 10, voice = "ride" },
+  { step = 10, voice = "snare" },
+  { step = 11, voice = "ride" },
+  { step = 12, voice = "kick" },
+  { step = 12, voice = "ride" },
+  { step = 12, voice = "snare", delta_velocity = -53, probability = 0.59 },
+  { step = 14, voice = "ride" },
+  { step = 14, voice = "snare" },
+  { step = 15, voice = "ride" },
+]
+
+# 53 : classic:straight : Kx...x...x...x...|S..x...x...x...x.|H................|Rx.xxx.xxx.xxx.xx
+[[patterns]]
+density = 2
+tag = "two_step"
+weight = 23
+hits = [
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "ride" },
+  { step = 0, voice = "snare", delta_velocity = -53, probability = 0.12 },
+  { step = 2, voice = "ride" },
+  { step = 2, voice = "snare" },
+  { step = 3, voice = "ride" },
+  { step = 4, voice = "kick" },
+  { step = 4, voice = "ride" },
+  { step = 4, voice = "sidestick", delta_velocity = -26, probability = 0.08 },
+  { step = 4, voice = "snare", delta_velocity = -53, probability = 0.58 },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.21 },
+  { step = 6, voice = "ride" },
+  { step = 6, voice = "snare" },
+  { step = 7, voice = "ride" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "ride" },
+  { step = 8, voice = "snare", delta_velocity = -53, probability = 0.12 },
+  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.09 },
+  { step = 10, voice = "ride" },
+  { step = 10, voice = "snare" },
+  { step = 11, voice = "ride" },
+  { step = 12, voice = "kick" },
+  { step = 12, voice = "ride" },
+  { step = 12, voice = "sidestick", delta_velocity = -26, probability = 0.09 },
+  { step = 12, voice = "snare", delta_velocity = -53, probability = 0.59 },
+  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.1 },
+  { step = 14, voice = "ride" },
+  { step = 14, voice = "snare" },
+  { step = 15, voice = "ride" },
+]
+
+# 54 : classic:straight : Kx.......x.......|S....x.......x...|Hx...x.x.x...x.x.|R................
+[[patterns]]
+density = 0
+tag = "two_step"
+weight = 22
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 14, voice = "hat" },
+]
+
+# 55 : classic:straight : Kx.......x.......|S....x.......x...|Hx...x.x.x...x.x.|R................
+[[patterns]]
+density = 1
+tag = "two_step"
+weight = 22
+hits = [
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "snare", delta_velocity = -53, probability = 0.26 },
+  { step = 4, voice = "kick", delta_velocity = -25, probability = 0.25 },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "snare" },
+  { step = 6, voice = "hat" },
+  { step = 6, voice = "snare", delta_velocity = -53, probability = 0.29 },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "snare", delta_velocity = -53, probability = 0.29 },
+  { step = 12, voice = "kick", delta_velocity = -25, probability = 0.29 },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "snare" },
+  { step = 14, voice = "hat" },
+  { step = 14, voice = "snare", delta_velocity = -53, probability = 0.31 },
+]
+
+# 56 : classic:straight : Kx.......x.......|S....x.......x...|Hx...x.x.x...x.x.|R................
+[[patterns]]
+density = 2
+tag = "two_step"
+weight = 22
+hits = [
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "snare", delta_velocity = -53, probability = 0.12 },
+  { step = 2, voice = "snare", delta_velocity = -53, probability = 0.26 },
+  { step = 4, voice = "kick", delta_velocity = -25, probability = 0.25 },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "snare" },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.21 },
+  { step = 6, voice = "hat" },
+  { step = 6, voice = "snare", delta_velocity = -53, probability = 0.29 },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "snare", delta_velocity = -53, probability = 0.12 },
+  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.09 },
+  { step = 10, voice = "snare", delta_velocity = -53, probability = 0.29 },
+  { step = 12, voice = "kick", delta_velocity = -25, probability = 0.29 },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "snare" },
+  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.1 },
+  { step = 14, voice = "hat", probability = 0.89 },
+  { step = 14, voice = "open", probability = 0.11 },
+  { step = 14, voice = "snare", delta_velocity = -53, probability = 0.31 },
+]
+
+# 57 : classic:straight : Kx...........x...|S........x.......|Hx...x.x.x...x.x.|R................
+[[patterns]]
+density = 0
+tag = "two_step"
+weight = 18
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 14, voice = "hat" },
+]
+
+# 58 : classic:straight : Kx...........x...|S........x.......|Hx...x.x.x...x.x.|R................
+[[patterns]]
+density = 1
+tag = "two_step"
+weight = 18
+hits = [
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "snare", delta_velocity = -53, probability = 0.26 },
+  { step = 4, voice = "kick", delta_velocity = -25, probability = 0.25 },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "snare", delta_velocity = -53, probability = 0.58 },
+  { step = 6, voice = "hat" },
+  { step = 6, voice = "snare", delta_velocity = -53, probability = 0.29 },
+  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.88 },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "snare" },
+  { step = 10, voice = "snare", delta_velocity = -53, probability = 0.29 },
+  { step = 12, voice = "kick" },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "snare", delta_velocity = -53, probability = 0.59 },
+  { step = 14, voice = "hat" },
+  { step = 14, voice = "snare", delta_velocity = -53, probability = 0.31 },
+]
+
+# 59 : classic:straight : Kx...........x...|S........x.......|Hx...x.x.x...x.x.|R................
+[[patterns]]
+density = 2
+tag = "two_step"
+weight = 18
+hits = [
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "snare", delta_velocity = -53, probability = 0.12 },
+  { step = 2, voice = "snare", delta_velocity = -53, probability = 0.26 },
+  { step = 4, voice = "kick", delta_velocity = -25, probability = 0.25 },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "sidestick", delta_velocity = -26, probability = 0.08 },
+  { step = 4, voice = "snare", delta_velocity = -53, probability = 0.58 },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.21 },
+  { step = 6, voice = "hat" },
+  { step = 6, voice = "snare", delta_velocity = -53, probability = 0.29 },
+  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.88 },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "snare" },
+  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.09 },
+  { step = 10, voice = "snare", delta_velocity = -53, probability = 0.29 },
+  { step = 12, voice = "kick" },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "sidestick", delta_velocity = -26, probability = 0.09 },
+  { step = 12, voice = "snare", delta_velocity = -53, probability = 0.59 },
+  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.1 },
+  { step = 14, voice = "hat", probability = 0.89 },
+  { step = 14, voice = "open", probability = 0.11 },
+  { step = 14, voice = "snare", delta_velocity = -53, probability = 0.31 },
+]
+
+# 60 : classic:straight : Kx.......x.x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+[[patterns]]
+density = 0
+tag = "two_step"
+weight = 16
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 14, voice = "hat" },
+]
+
+# 61 : classic:straight : Kx.......x.x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+[[patterns]]
+density = 1
+tag = "two_step"
+weight = 16
+hits = [
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 2, voice = "snare", delta_velocity = -53, probability = 0.26 },
+  { step = 4, voice = "kick", delta_velocity = -25, probability = 0.25 },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "snare" },
+  { step = 6, voice = "hat" },
+  { step = 6, voice = "snare", delta_velocity = -53, probability = 0.29 },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "kick" },
+  { step = 10, voice = "hat" },
+  { step = 10, voice = "snare", delta_velocity = -53, probability = 0.29 },
+  { step = 12, voice = "kick", delta_velocity = -25, probability = 0.29 },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "snare" },
+  { step = 14, voice = "hat" },
+  { step = 14, voice = "snare", delta_velocity = -53, probability = 0.31 },
+]
+
+# 62 : classic:straight : Kx.......x.x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "two_step"
@@ -1449,169 +1525,265 @@ weight = 16
 hits = [
   { step = 0, voice = "kick" },
   { step = 0, voice = "hat" },
-  { step = 0, voice = "snare", delta_velocity = -53, probability = 0.13 },
+  { step = 0, voice = "snare", delta_velocity = -53, probability = 0.12 },
   { step = 2, voice = "hat" },
-  { step = 2, voice = "snare", delta_velocity = -53, probability = 0.27 },
+  { step = 2, voice = "snare", delta_velocity = -53, probability = 0.26 },
+  { step = 4, voice = "kick", delta_velocity = -25, probability = 0.25 },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "snare" },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.21 },
+  { step = 6, voice = "hat" },
+  { step = 6, voice = "snare", delta_velocity = -53, probability = 0.29 },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "snare", delta_velocity = -53, probability = 0.12 },
+  { step = 10, voice = "kick" },
+  { step = 10, voice = "hat" },
+  { step = 10, voice = "snare", delta_velocity = -53, probability = 0.29 },
+  { step = 12, voice = "kick", delta_velocity = -25, probability = 0.29 },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "snare" },
+  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.1 },
+  { step = 14, voice = "hat", probability = 0.89 },
+  { step = 14, voice = "open", probability = 0.11 },
+  { step = 14, voice = "snare", delta_velocity = -53, probability = 0.31 },
+]
+
+# 63 : classic:straight : Kx...x...x...x...|S..x...x...x...x.|Hx...x.xxx.x.x.xx|R................
+[[patterns]]
+density = 0
+tag = "two_step"
+weight = 12
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 7, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 14, voice = "hat" },
+  { step = 15, voice = "hat" },
+]
+
+# 64 : classic:straight : Kx...x...x...x...|S..x...x...x...x.|Hx...x.xxx.x.x.xx|R................
+[[patterns]]
+density = 1
+tag = "two_step"
+weight = 12
+hits = [
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "snare" },
+  { step = 4, voice = "kick" },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "snare", delta_velocity = -53, probability = 0.58 },
+  { step = 6, voice = "hat" },
+  { step = 6, voice = "snare" },
+  { step = 7, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 10, voice = "snare" },
+  { step = 12, voice = "kick" },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "snare", delta_velocity = -53, probability = 0.59 },
+  { step = 14, voice = "hat" },
+  { step = 14, voice = "snare" },
+  { step = 15, voice = "hat" },
+]
+
+# 65 : classic:straight : Kx...x...x...x...|S..x...x...x...x.|Hx...x.xxx.x.x.xx|R................
+[[patterns]]
+density = 2
+tag = "two_step"
+weight = 12
+hits = [
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "snare", delta_velocity = -53, probability = 0.12 },
+  { step = 2, voice = "snare" },
+  { step = 4, voice = "kick" },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "sidestick", delta_velocity = -26, probability = 0.08 },
+  { step = 4, voice = "snare", delta_velocity = -53, probability = 0.58 },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.21 },
+  { step = 6, voice = "hat" },
+  { step = 6, voice = "snare" },
+  { step = 7, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "snare", delta_velocity = -53, probability = 0.12 },
+  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.09 },
+  { step = 10, voice = "hat" },
+  { step = 10, voice = "snare" },
+  { step = 12, voice = "kick" },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "sidestick", delta_velocity = -26, probability = 0.09 },
+  { step = 12, voice = "snare", delta_velocity = -53, probability = 0.59 },
+  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.1 },
+  { step = 14, voice = "hat", probability = 0.89 },
+  { step = 14, voice = "open", probability = 0.11 },
+  { step = 14, voice = "snare" },
+  { step = 15, voice = "hat" },
+]
+
+# 66 : classic:straight : Kx.....x.x.x...x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+[[patterns]]
+density = 0
+tag = "two_step"
+weight = 12
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 14, voice = "hat" },
+]
+
+# 67 : classic:straight : Kx.....x.x.x...x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+[[patterns]]
+density = 1
+tag = "two_step"
+weight = 12
+hits = [
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 2, voice = "snare", delta_velocity = -53, probability = 0.26 },
+  { step = 4, voice = "kick", delta_velocity = -25, probability = 0.25 },
   { step = 4, voice = "hat" },
   { step = 4, voice = "snare" },
   { step = 6, voice = "kick" },
   { step = 6, voice = "hat" },
-  { step = 6, voice = "snare", delta_velocity = -53, probability = 0.3 },
+  { step = 6, voice = "snare", delta_velocity = -53, probability = 0.29 },
   { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
-  { step = 8, voice = "snare", delta_velocity = -53, probability = 0.13 },
+  { step = 10, voice = "kick" },
   { step = 10, voice = "hat" },
-  { step = 10, voice = "snare", delta_velocity = -53, probability = 0.3 },
+  { step = 10, voice = "snare", delta_velocity = -53, probability = 0.29 },
+  { step = 12, voice = "kick", delta_velocity = -25, probability = 0.29 },
   { step = 12, voice = "hat" },
   { step = 12, voice = "snare" },
-  { step = 14, voice = "hat", probability = 0.89 },
-  { step = 14, voice = "open", probability = 0.11 },
-  { step = 14, voice = "snare", delta_velocity = -53, probability = 0.32 },
-]
-
-# 66 : classic:straight : K................|S..x...x...x...x.|Hx...x.xxx.x.x.xx|R................
-[[patterns]]
-density = 0
-tag = "two_step"
-weight = 13
-hits = [
-  { step = 0, voice = "hat" },
-  { step = 4, voice = "hat" },
-  { step = 6, voice = "hat" },
-  { step = 7, voice = "hat" },
-  { step = 8, voice = "hat" },
-  { step = 10, voice = "hat" },
-  { step = 12, voice = "hat" },
+  { step = 14, voice = "kick" },
   { step = 14, voice = "hat" },
-  { step = 15, voice = "hat" },
+  { step = 14, voice = "snare", delta_velocity = -53, probability = 0.31 },
 ]
 
-# 67 : classic:straight : K................|S..x...x...x...x.|Hx...x.xxx.x.x.xx|R................
-[[patterns]]
-density = 1
-tag = "two_step"
-weight = 13
-hits = [
-  { step = 0, voice = "hat" },
-  { step = 2, voice = "snare" },
-  { step = 4, voice = "hat" },
-  { step = 4, voice = "snare", delta_velocity = -53, probability = 0.6 },
-  { step = 6, voice = "hat" },
-  { step = 6, voice = "snare" },
-  { step = 7, voice = "hat" },
-  { step = 8, voice = "hat" },
-  { step = 10, voice = "hat" },
-  { step = 10, voice = "snare" },
-  { step = 12, voice = "hat" },
-  { step = 12, voice = "snare", delta_velocity = -53, probability = 0.61 },
-  { step = 14, voice = "hat" },
-  { step = 14, voice = "snare" },
-  { step = 15, voice = "hat" },
-]
-
-# 68 : classic:straight : K................|S..x...x...x...x.|Hx...x.xxx.x.x.xx|R................
+# 68 : classic:straight : Kx.....x.x.x...x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "two_step"
-weight = 13
+weight = 12
 hits = [
-  { step = 0, voice = "kick", delta_velocity = -25, probability = 0.2 },
+  { step = 0, voice = "kick" },
   { step = 0, voice = "hat" },
-  { step = 0, voice = "snare", delta_velocity = -53, probability = 0.13 },
-  { step = 2, voice = "snare" },
+  { step = 0, voice = "snare", delta_velocity = -53, probability = 0.12 },
+  { step = 2, voice = "hat" },
+  { step = 2, voice = "snare", delta_velocity = -53, probability = 0.26 },
+  { step = 4, voice = "kick", delta_velocity = -25, probability = 0.25 },
   { step = 4, voice = "hat" },
-  { step = 4, voice = "sidestick", delta_velocity = -26, probability = 0.09 },
-  { step = 4, voice = "snare", delta_velocity = -53, probability = 0.6 },
+  { step = 4, voice = "snare" },
+  { step = 6, voice = "kick" },
   { step = 6, voice = "hat" },
-  { step = 6, voice = "snare" },
-  { step = 7, voice = "hat" },
-  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.2 },
+  { step = 6, voice = "snare", delta_velocity = -53, probability = 0.29 },
+  { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
-  { step = 8, voice = "snare", delta_velocity = -53, probability = 0.13 },
+  { step = 8, voice = "snare", delta_velocity = -53, probability = 0.12 },
+  { step = 10, voice = "kick" },
   { step = 10, voice = "hat" },
-  { step = 10, voice = "snare" },
+  { step = 10, voice = "snare", delta_velocity = -53, probability = 0.29 },
+  { step = 12, voice = "kick", delta_velocity = -25, probability = 0.29 },
   { step = 12, voice = "hat" },
-  { step = 12, voice = "sidestick", delta_velocity = -26, probability = 0.1 },
-  { step = 12, voice = "snare", delta_velocity = -53, probability = 0.61 },
-  { step = 14, voice = "hat", probability = 0.89 },
-  { step = 14, voice = "open", probability = 0.11 },
-  { step = 14, voice = "snare" },
-  { step = 15, voice = "hat" },
+  { step = 12, voice = "snare" },
+  { step = 14, voice = "kick" },
+  { step = 14, voice = "hat" },
+  { step = 14, voice = "snare", delta_velocity = -53, probability = 0.31 },
 ]
 
-# 69 : classic:straight : K................|S....x.......x...|Hx.x.x.xxx.x.x.x.|R................
+# 69 : classic:straight : Kx.......x.x...x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "two_step"
-weight = 9
+weight = 10
 hits = [
   { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
   { step = 4, voice = "hat" },
   { step = 6, voice = "hat" },
-  { step = 7, voice = "hat" },
   { step = 8, voice = "hat" },
   { step = 10, voice = "hat" },
   { step = 12, voice = "hat" },
   { step = 14, voice = "hat" },
 ]
 
-# 70 : classic:straight : K................|S....x.......x...|Hx.x.x.xxx.x.x.x.|R................
+# 70 : classic:straight : Kx.......x.x...x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "two_step"
-weight = 9
+weight = 10
 hits = [
+  { step = 0, voice = "kick" },
   { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
-  { step = 2, voice = "snare", delta_velocity = -53, probability = 0.27 },
+  { step = 2, voice = "snare", delta_velocity = -53, probability = 0.26 },
+  { step = 4, voice = "kick", delta_velocity = -25, probability = 0.25 },
   { step = 4, voice = "hat" },
   { step = 4, voice = "snare" },
   { step = 6, voice = "hat" },
-  { step = 6, voice = "snare", delta_velocity = -53, probability = 0.3 },
-  { step = 7, voice = "hat" },
+  { step = 6, voice = "snare", delta_velocity = -53, probability = 0.29 },
+  { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
+  { step = 10, voice = "kick" },
   { step = 10, voice = "hat" },
-  { step = 10, voice = "snare", delta_velocity = -53, probability = 0.3 },
+  { step = 10, voice = "snare", delta_velocity = -53, probability = 0.29 },
+  { step = 12, voice = "kick", delta_velocity = -25, probability = 0.29 },
   { step = 12, voice = "hat" },
   { step = 12, voice = "snare" },
+  { step = 14, voice = "kick" },
   { step = 14, voice = "hat" },
-  { step = 14, voice = "snare", delta_velocity = -53, probability = 0.32 },
+  { step = 14, voice = "snare", delta_velocity = -53, probability = 0.31 },
 ]
 
-# 71 : classic:straight : K................|S....x.......x...|Hx.x.x.xxx.x.x.x.|R................
+# 71 : classic:straight : Kx.......x.x...x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "two_step"
-weight = 9
+weight = 10
 hits = [
-  { step = 0, voice = "kick", delta_velocity = -25, probability = 0.2 },
+  { step = 0, voice = "kick" },
   { step = 0, voice = "hat" },
-  { step = 0, voice = "snare", delta_velocity = -53, probability = 0.13 },
+  { step = 0, voice = "snare", delta_velocity = -53, probability = 0.12 },
   { step = 2, voice = "hat" },
-  { step = 2, voice = "snare", delta_velocity = -53, probability = 0.27 },
+  { step = 2, voice = "snare", delta_velocity = -53, probability = 0.26 },
+  { step = 4, voice = "kick", delta_velocity = -25, probability = 0.25 },
   { step = 4, voice = "hat" },
   { step = 4, voice = "snare" },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.21 },
   { step = 6, voice = "hat" },
-  { step = 6, voice = "snare", delta_velocity = -53, probability = 0.3 },
-  { step = 7, voice = "hat" },
-  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.2 },
+  { step = 6, voice = "snare", delta_velocity = -53, probability = 0.29 },
+  { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
-  { step = 8, voice = "snare", delta_velocity = -53, probability = 0.13 },
+  { step = 8, voice = "snare", delta_velocity = -53, probability = 0.12 },
+  { step = 10, voice = "kick" },
   { step = 10, voice = "hat" },
-  { step = 10, voice = "snare", delta_velocity = -53, probability = 0.3 },
+  { step = 10, voice = "snare", delta_velocity = -53, probability = 0.29 },
+  { step = 12, voice = "kick", delta_velocity = -25, probability = 0.29 },
   { step = 12, voice = "hat" },
   { step = 12, voice = "snare" },
-  { step = 14, voice = "hat", probability = 0.89 },
-  { step = 14, voice = "open", probability = 0.11 },
-  { step = 14, voice = "snare", delta_velocity = -53, probability = 0.32 },
+  { step = 14, voice = "kick" },
+  { step = 14, voice = "hat" },
+  { step = 14, voice = "snare", delta_velocity = -53, probability = 0.31 },
 ]
 
-# 72 : ballad:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 72 : ballad:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "ballad"
-weight = 166
+weight = 98
 hits = [
   { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
@@ -1623,19 +1795,20 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 73 : ballad:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 73 : ballad:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "ballad"
-weight = 166
+weight = 98
 hits = [
-  { step = 0, voice = "kick", delta_velocity = -25, probability = 0.47 },
+  { step = 0, voice = "kick" },
   { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
   { step = 4, voice = "hat" },
   { step = 4, voice = "snare" },
+  { step = 6, voice = "kick" },
   { step = 6, voice = "hat" },
-  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.4 },
+  { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
   { step = 10, voice = "hat" },
   { step = 12, voice = "hat" },
@@ -1643,35 +1816,36 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 74 : ballad:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 74 : ballad:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "ballad"
-weight = 166
+weight = 98
 hits = [
-  { step = 0, voice = "kick", delta_velocity = -25, probability = 0.47 },
+  { step = 0, voice = "kick" },
   { step = 0, voice = "hat" },
   { step = 0, voice = "snare", delta_velocity = -53, probability = 0.09 },
   { step = 2, voice = "hat" },
   { step = 4, voice = "hat" },
   { step = 4, voice = "snare" },
-  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.19 },
+  { step = 6, voice = "kick" },
   { step = 6, voice = "hat" },
-  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.4 },
+  { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
   { step = 8, voice = "snare", delta_velocity = -53, probability = 0.09 },
-  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.15 },
+  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.21 },
   { step = 10, voice = "hat" },
   { step = 12, voice = "hat" },
   { step = 12, voice = "snare" },
+  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.17 },
   { step = 14, voice = "hat" },
 ]
 
-# 75 : ballad:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 75 : ballad:straight : Kx.......x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "ballad"
-weight = 86
+weight = 82
 hits = [
   { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
@@ -1683,18 +1857,18 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 76 : ballad:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 76 : ballad:straight : Kx.......x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "ballad"
-weight = 86
+weight = 82
 hits = [
   { step = 0, voice = "kick" },
   { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
   { step = 4, voice = "hat" },
   { step = 4, voice = "snare" },
-  { step = 6, voice = "kick" },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.36 },
   { step = 6, voice = "hat" },
   { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
@@ -1704,11 +1878,11 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 77 : ballad:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 77 : ballad:straight : Kx.......x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "ballad"
-weight = 86
+weight = 82
 hits = [
   { step = 0, voice = "kick" },
   { step = 0, voice = "hat" },
@@ -1716,15 +1890,16 @@ hits = [
   { step = 2, voice = "hat" },
   { step = 4, voice = "hat" },
   { step = 4, voice = "snare" },
-  { step = 6, voice = "kick" },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.36 },
   { step = 6, voice = "hat" },
   { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
   { step = 8, voice = "snare", delta_velocity = -53, probability = 0.09 },
-  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.15 },
+  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.21 },
   { step = 10, voice = "hat" },
   { step = 12, voice = "hat" },
   { step = 12, voice = "snare" },
+  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.17 },
   { step = 14, voice = "hat" },
 ]
 
@@ -1732,7 +1907,7 @@ hits = [
 [[patterns]]
 density = 0
 tag = "ballad"
-weight = 47
+weight = 46
 hits = [
   { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
@@ -1748,13 +1923,14 @@ hits = [
 [[patterns]]
 density = 1
 tag = "ballad"
-weight = 47
+weight = 46
 hits = [
   { step = 0, voice = "kick" },
   { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
   { step = 4, voice = "hat" },
   { step = 4, voice = "snare" },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.36 },
   { step = 6, voice = "hat" },
   { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
@@ -1769,7 +1945,7 @@ hits = [
 [[patterns]]
 density = 2
 tag = "ballad"
-weight = 47
+weight = 46
 hits = [
   { step = 0, voice = "kick" },
   { step = 0, voice = "hat" },
@@ -1777,7 +1953,7 @@ hits = [
   { step = 2, voice = "hat" },
   { step = 4, voice = "hat" },
   { step = 4, voice = "snare" },
-  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.19 },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.36 },
   { step = 6, voice = "hat" },
   { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
@@ -1786,14 +1962,15 @@ hits = [
   { step = 10, voice = "hat" },
   { step = 12, voice = "hat" },
   { step = 12, voice = "snare" },
+  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.17 },
   { step = 14, voice = "hat" },
 ]
 
-# 81 : ballad:straight : Kx.......x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 81 : ballad:straight : Kx.....x.x.....x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "ballad"
-weight = 35
+weight = 45
 hits = [
   { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
@@ -1805,31 +1982,33 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 82 : ballad:straight : Kx.......x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 82 : ballad:straight : Kx.....x.x.....x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "ballad"
-weight = 35
+weight = 45
 hits = [
   { step = 0, voice = "kick" },
   { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
   { step = 4, voice = "hat" },
   { step = 4, voice = "snare" },
+  { step = 6, voice = "kick" },
   { step = 6, voice = "hat" },
   { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
   { step = 10, voice = "hat" },
   { step = 12, voice = "hat" },
   { step = 12, voice = "snare" },
+  { step = 14, voice = "kick" },
   { step = 14, voice = "hat" },
 ]
 
-# 83 : ballad:straight : Kx.......x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 83 : ballad:straight : Kx.....x.x.....x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "ballad"
-weight = 35
+weight = 45
 hits = [
   { step = 0, voice = "kick" },
   { step = 0, voice = "hat" },
@@ -1837,23 +2016,87 @@ hits = [
   { step = 2, voice = "hat" },
   { step = 4, voice = "hat" },
   { step = 4, voice = "snare" },
-  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.19 },
+  { step = 6, voice = "kick" },
   { step = 6, voice = "hat" },
   { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
   { step = 8, voice = "snare", delta_velocity = -53, probability = 0.09 },
-  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.15 },
+  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.21 },
   { step = 10, voice = "hat" },
   { step = 12, voice = "hat" },
   { step = 12, voice = "snare" },
+  { step = 14, voice = "kick" },
   { step = 14, voice = "hat" },
 ]
 
-# 84 : ballad:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.xx|R................
+# 84 : ballad:straight : Kx.......x.....x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "ballad"
-weight = 27
+weight = 31
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 14, voice = "hat" },
+]
+
+# 85 : ballad:straight : Kx.......x.....x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+[[patterns]]
+density = 1
+tag = "ballad"
+weight = 31
+hits = [
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "sidestick" },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.36 },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "sidestick" },
+  { step = 14, voice = "kick" },
+  { step = 14, voice = "hat" },
+]
+
+# 86 : ballad:straight : Kx.......x.....x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+[[patterns]]
+density = 2
+tag = "ballad"
+weight = 31
+hits = [
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "snare", delta_velocity = -53, probability = 0.09 },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "sidestick" },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.36 },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "snare", delta_velocity = -53, probability = 0.09 },
+  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.21 },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "sidestick" },
+  { step = 14, voice = "kick" },
+  { step = 14, voice = "hat" },
+]
+
+# 87 : ballad:straight : Kx.....x.x.....x.|S....x.......x...|Hx.x.x.x.x.x.x.xx|R................
+[[patterns]]
+density = 0
+tag = "ballad"
+weight = 23
 hits = [
   { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
@@ -1866,53 +2109,56 @@ hits = [
   { step = 15, voice = "hat" },
 ]
 
-# 85 : ballad:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.xx|R................
+# 88 : ballad:straight : Kx.....x.x.....x.|S....x.......x...|Hx.x.x.x.x.x.x.xx|R................
 [[patterns]]
 density = 1
 tag = "ballad"
-weight = 27
+weight = 23
 hits = [
-  { step = 0, voice = "kick", delta_velocity = -25, probability = 0.47 },
+  { step = 0, voice = "kick" },
   { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
   { step = 4, voice = "hat" },
   { step = 4, voice = "snare" },
+  { step = 6, voice = "kick" },
   { step = 6, voice = "hat" },
-  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.4 },
+  { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
   { step = 10, voice = "hat" },
   { step = 12, voice = "hat" },
   { step = 12, voice = "snare" },
+  { step = 14, voice = "kick" },
   { step = 14, voice = "hat" },
   { step = 15, voice = "hat" },
 ]
 
-# 86 : ballad:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.xx|R................
+# 89 : ballad:straight : Kx.....x.x.....x.|S....x.......x...|Hx.x.x.x.x.x.x.xx|R................
 [[patterns]]
 density = 2
 tag = "ballad"
-weight = 27
+weight = 23
 hits = [
-  { step = 0, voice = "kick", delta_velocity = -25, probability = 0.47 },
+  { step = 0, voice = "kick" },
   { step = 0, voice = "hat" },
   { step = 0, voice = "snare", delta_velocity = -53, probability = 0.09 },
   { step = 2, voice = "hat" },
   { step = 4, voice = "hat" },
   { step = 4, voice = "snare" },
-  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.19 },
+  { step = 6, voice = "kick" },
   { step = 6, voice = "hat" },
-  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.4 },
+  { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
   { step = 8, voice = "snare", delta_velocity = -53, probability = 0.09 },
-  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.15 },
+  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.21 },
   { step = 10, voice = "hat" },
   { step = 12, voice = "hat" },
   { step = 12, voice = "snare" },
+  { step = 14, voice = "kick" },
   { step = 14, voice = "hat" },
   { step = 15, voice = "hat" },
 ]
 
-# 87 : ballad:straight : Kx.......x.......|S............x...|Hx.x.x.x.x.x.x.x.|R................
+# 90 : ballad:straight : Kx.......x.......|S............x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "ballad"
@@ -1928,7 +2174,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 88 : ballad:straight : Kx.......x.......|S............x...|Hx.x.x.x.x.x.x.x.|R................
+# 91 : ballad:straight : Kx.......x.......|S............x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "ballad"
@@ -1940,6 +2186,7 @@ hits = [
   { step = 4, voice = "hat" },
   { step = 4, voice = "sidestick", delta_velocity = -26, probability = 0.29 },
   { step = 4, voice = "snare", delta_velocity = -53, probability = 0.5 },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.36 },
   { step = 6, voice = "hat" },
   { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
@@ -1949,7 +2196,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 89 : ballad:straight : Kx.......x.......|S............x...|Hx.x.x.x.x.x.x.x.|R................
+# 92 : ballad:straight : Kx.......x.......|S............x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "ballad"
@@ -1962,23 +2209,24 @@ hits = [
   { step = 4, voice = "hat" },
   { step = 4, voice = "sidestick", delta_velocity = -26, probability = 0.29 },
   { step = 4, voice = "snare", delta_velocity = -53, probability = 0.5 },
-  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.19 },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.36 },
   { step = 6, voice = "hat" },
   { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
   { step = 8, voice = "snare", delta_velocity = -53, probability = 0.09 },
-  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.15 },
+  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.21 },
   { step = 10, voice = "hat" },
   { step = 12, voice = "hat" },
   { step = 12, voice = "sidestick" },
+  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.17 },
   { step = 14, voice = "hat" },
 ]
 
-# 90 : ballad:straight : K................|S................|Hx.x.x.x.x.x.x.x.|R................
+# 93 : ballad:straight : Kx.....x.x.......|S................|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "ballad"
-weight = 18
+weight = 12
 hits = [
   { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
@@ -1990,20 +2238,21 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 91 : ballad:straight : K................|S................|Hx.x.x.x.x.x.x.x.|R................
+# 94 : ballad:straight : Kx.....x.x.......|S................|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "ballad"
-weight = 18
+weight = 12
 hits = [
-  { step = 0, voice = "kick", delta_velocity = -25, probability = 0.47 },
+  { step = 0, voice = "kick" },
   { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
   { step = 4, voice = "hat" },
   { step = 4, voice = "sidestick", delta_velocity = -26, probability = 0.29 },
   { step = 4, voice = "snare", delta_velocity = -53, probability = 0.5 },
+  { step = 6, voice = "kick" },
   { step = 6, voice = "hat" },
-  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.4 },
+  { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
   { step = 10, voice = "hat" },
   { step = 12, voice = "hat" },
@@ -2012,33 +2261,34 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 92 : ballad:straight : K................|S................|Hx.x.x.x.x.x.x.x.|R................
+# 95 : ballad:straight : Kx.....x.x.......|S................|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "ballad"
-weight = 18
+weight = 12
 hits = [
-  { step = 0, voice = "kick", delta_velocity = -25, probability = 0.47 },
+  { step = 0, voice = "kick" },
   { step = 0, voice = "hat" },
   { step = 0, voice = "snare", delta_velocity = -53, probability = 0.09 },
   { step = 2, voice = "hat" },
   { step = 4, voice = "hat" },
   { step = 4, voice = "sidestick", delta_velocity = -26, probability = 0.29 },
   { step = 4, voice = "snare", delta_velocity = -53, probability = 0.5 },
-  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.19 },
+  { step = 6, voice = "kick" },
   { step = 6, voice = "hat" },
-  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.4 },
+  { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
   { step = 8, voice = "snare", delta_velocity = -53, probability = 0.09 },
-  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.15 },
+  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.21 },
   { step = 10, voice = "hat" },
   { step = 12, voice = "hat" },
   { step = 12, voice = "sidestick", delta_velocity = -26, probability = 0.33 },
   { step = 12, voice = "snare", delta_velocity = -53, probability = 0.49 },
+  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.17 },
   { step = 14, voice = "hat" },
 ]
 
-# 93 : ballad:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x...x.|R................
+# 96 : ballad:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x...x.|R................
 [[patterns]]
 density = 0
 tag = "ballad"
@@ -2053,7 +2303,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 94 : ballad:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x...x.|R................
+# 97 : ballad:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x...x.|R................
 [[patterns]]
 density = 1
 tag = "ballad"
@@ -2073,7 +2323,7 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 95 : ballad:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x...x.|R................
+# 98 : ballad:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x...x.|R................
 [[patterns]]
 density = 2
 tag = "ballad"
@@ -2090,17 +2340,18 @@ hits = [
   { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
   { step = 8, voice = "snare", delta_velocity = -53, probability = 0.09 },
-  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.15 },
+  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.21 },
   { step = 10, voice = "hat" },
   { step = 12, voice = "snare" },
+  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.17 },
   { step = 14, voice = "hat" },
 ]
 
-# 96 : ballad:straight : Kx......xx.x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 99 : ballad:straight : Kx......xx.x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "ballad"
-weight = 9
+weight = 8
 hits = [
   { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
@@ -2112,17 +2363,18 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 97 : ballad:straight : Kx......xx.x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 100 : ballad:straight : Kx......xx.x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "ballad"
-weight = 9
+weight = 8
 hits = [
   { step = 0, voice = "kick" },
   { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
   { step = 4, voice = "hat" },
   { step = 4, voice = "snare" },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.36 },
   { step = 6, voice = "hat" },
   { step = 7, voice = "kick" },
   { step = 8, voice = "kick" },
@@ -2134,11 +2386,11 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 98 : ballad:straight : Kx......xx.x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 101 : ballad:straight : Kx......xx.x.....|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "ballad"
-weight = 9
+weight = 8
 hits = [
   { step = 0, voice = "kick" },
   { step = 0, voice = "hat" },
@@ -2146,7 +2398,7 @@ hits = [
   { step = 2, voice = "hat" },
   { step = 4, voice = "hat" },
   { step = 4, voice = "snare" },
-  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.19 },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.36 },
   { step = 6, voice = "hat" },
   { step = 7, voice = "kick" },
   { step = 8, voice = "kick" },
@@ -2156,15 +2408,17 @@ hits = [
   { step = 10, voice = "hat" },
   { step = 12, voice = "hat" },
   { step = 12, voice = "snare" },
+  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.17 },
   { step = 14, voice = "hat" },
 ]
 
-# 99 : ballad:straight : K................|S....x.......x...|H..x.x.x.x.x.x.x.|R................
+# 102 : bluegrass:straight : Kx...x...x...x...|S..x...x...x...x.|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
-tag = "ballad"
-weight = 8
+tag = "bluegrass"
+weight = 103
 hits = [
+  { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
   { step = 4, voice = "hat" },
   { step = 6, voice = "hat" },
@@ -2174,53 +2428,76 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 100 : ballad:straight : K................|S....x.......x...|H..x.x.x.x.x.x.x.|R................
+# 103 : bluegrass:straight : Kx...x...x...x...|S..x...x...x...x.|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
-tag = "ballad"
-weight = 8
+tag = "bluegrass"
+weight = 103
 hits = [
-  { step = 0, voice = "kick", delta_velocity = -25, probability = 0.47 },
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
+  { step = 2, voice = "snare" },
+  { step = 4, voice = "kick" },
   { step = 4, voice = "hat" },
-  { step = 4, voice = "snare" },
+  { step = 4, voice = "snare", delta_velocity = -53, probability = 0.25 },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.32 },
   { step = 6, voice = "hat" },
-  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.4 },
+  { step = 6, voice = "snare" },
+  { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
   { step = 10, voice = "hat" },
+  { step = 10, voice = "snare" },
+  { step = 12, voice = "kick" },
   { step = 12, voice = "hat" },
-  { step = 12, voice = "snare" },
+  { step = 12, voice = "snare", delta_velocity = -53, probability = 0.29 },
+  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.25 },
   { step = 14, voice = "hat" },
+  { step = 14, voice = "snare" },
 ]
 
-# 101 : ballad:straight : K................|S....x.......x...|H..x.x.x.x.x.x.x.|R................
+# 104 : bluegrass:straight : Kx...x...x...x...|S..x...x...x...x.|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
-tag = "ballad"
-weight = 8
+tag = "bluegrass"
+weight = 103
 hits = [
-  { step = 0, voice = "kick", delta_velocity = -25, probability = 0.47 },
-  { step = 0, voice = "snare", delta_velocity = -53, probability = 0.09 },
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
+  { step = 2, voice = "snare" },
+  { step = 3, voice = "kick", delta_velocity = -25, probability = 0.12 },
+  { step = 4, voice = "kick" },
   { step = 4, voice = "hat" },
-  { step = 4, voice = "snare" },
-  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.19 },
+  { step = 4, voice = "snare", delta_velocity = -53, probability = 0.25 },
+  { step = 5, voice = "snare", delta_velocity = -53, probability = 0.08 },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.32 },
   { step = 6, voice = "hat" },
-  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.4 },
+  { step = 6, voice = "snare" },
+  { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
-  { step = 8, voice = "snare", delta_velocity = -53, probability = 0.09 },
-  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.15 },
+  { step = 8, voice = "snare", delta_velocity = -53, probability = 0.08 },
+  { step = 9, voice = "snare", delta_velocity = -53, probability = 0.09 },
+  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.12 },
   { step = 10, voice = "hat" },
+  { step = 10, voice = "snare" },
+  { step = 12, voice = "kick" },
   { step = 12, voice = "hat" },
-  { step = 12, voice = "snare" },
-  { step = 14, voice = "hat" },
+  { step = 12, voice = "sidestick", delta_velocity = -26, probability = 0.11 },
+  { step = 12, voice = "snare", delta_velocity = -53, probability = 0.29 },
+  { step = 13, voice = "snare", delta_velocity = -53, probability = 0.12 },
+  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.25 },
+  { step = 14, voice = "hat", probability = 0.92 },
+  { step = 14, voice = "open", probability = 0.08 },
+  { step = 14, voice = "snare" },
+  { step = 15, voice = "snare", delta_velocity = -53, probability = 0.14 },
 ]
 
-# 102 : bluegrass:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 105 : bluegrass:straight : Kx.......x.....x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "bluegrass"
-weight = 128
+weight = 84
 hits = [
   { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
@@ -2232,68 +2509,150 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 103 : bluegrass:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 106 : bluegrass:straight : Kx.......x.....x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "bluegrass"
-weight = 128
+weight = 84
 hits = [
-  { step = 0, voice = "kick", delta_velocity = -25, probability = 0.47 },
+  { step = 0, voice = "kick" },
   { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
+  { step = 4, voice = "kick", delta_velocity = -25, probability = 0.35 },
   { step = 4, voice = "hat" },
   { step = 4, voice = "snare" },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.32 },
   { step = 6, voice = "hat" },
+  { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
   { step = 10, voice = "hat" },
   { step = 10, voice = "snare", delta_velocity = -53, probability = 0.25 },
+  { step = 12, voice = "kick", delta_velocity = -25, probability = 0.38 },
   { step = 12, voice = "hat" },
   { step = 12, voice = "snare" },
+  { step = 14, voice = "kick" },
   { step = 14, voice = "hat" },
   { step = 14, voice = "snare", delta_velocity = -53, probability = 0.28 },
 ]
 
-# 104 : bluegrass:straight : K................|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+# 107 : bluegrass:straight : Kx.......x.....x.|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "bluegrass"
-weight = 128
+weight = 84
 hits = [
-  { step = 0, voice = "kick", delta_velocity = -25, probability = 0.47 },
+  { step = 0, voice = "kick" },
   { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
   { step = 2, voice = "snare", delta_velocity = -53, probability = 0.22 },
   { step = 3, voice = "kick", delta_velocity = -25, probability = 0.12 },
-  { step = 4, voice = "kick", delta_velocity = -25, probability = 0.14 },
+  { step = 4, voice = "kick", delta_velocity = -25, probability = 0.35 },
   { step = 4, voice = "hat" },
   { step = 4, voice = "snare" },
   { step = 5, voice = "snare", delta_velocity = -53, probability = 0.08 },
-  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.21 },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.32 },
   { step = 6, voice = "hat" },
   { step = 6, voice = "snare", delta_velocity = -53, probability = 0.25 },
-  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.24 },
+  { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
   { step = 8, voice = "snare", delta_velocity = -53, probability = 0.08 },
   { step = 9, voice = "snare", delta_velocity = -53, probability = 0.09 },
   { step = 10, voice = "kick", delta_velocity = -25, probability = 0.12 },
   { step = 10, voice = "hat" },
   { step = 10, voice = "snare", delta_velocity = -53, probability = 0.25 },
-  { step = 12, voice = "kick", delta_velocity = -25, probability = 0.17 },
+  { step = 12, voice = "kick", delta_velocity = -25, probability = 0.38 },
   { step = 12, voice = "hat" },
   { step = 12, voice = "snare" },
   { step = 13, voice = "snare", delta_velocity = -53, probability = 0.12 },
-  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.14 },
+  { step = 14, voice = "kick" },
+  { step = 14, voice = "hat" },
+  { step = 14, voice = "snare", delta_velocity = -53, probability = 0.28 },
+  { step = 15, voice = "snare", delta_velocity = -53, probability = 0.14 },
+]
+
+# 108 : bluegrass:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+[[patterns]]
+density = 0
+tag = "bluegrass"
+weight = 75
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 14, voice = "hat" },
+]
+
+# 109 : bluegrass:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+[[patterns]]
+density = 1
+tag = "bluegrass"
+weight = 75
+hits = [
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "kick", delta_velocity = -25, probability = 0.35 },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "snare" },
+  { step = 6, voice = "kick" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 10, voice = "snare", delta_velocity = -53, probability = 0.25 },
+  { step = 12, voice = "kick", delta_velocity = -25, probability = 0.38 },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "snare" },
+  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.25 },
+  { step = 14, voice = "hat" },
+  { step = 14, voice = "snare", delta_velocity = -53, probability = 0.28 },
+]
+
+# 110 : bluegrass:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
+[[patterns]]
+density = 2
+tag = "bluegrass"
+weight = 75
+hits = [
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 2, voice = "snare", delta_velocity = -53, probability = 0.22 },
+  { step = 3, voice = "kick", delta_velocity = -25, probability = 0.12 },
+  { step = 4, voice = "kick", delta_velocity = -25, probability = 0.35 },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "snare" },
+  { step = 5, voice = "snare", delta_velocity = -53, probability = 0.08 },
+  { step = 6, voice = "kick" },
+  { step = 6, voice = "hat" },
+  { step = 6, voice = "snare", delta_velocity = -53, probability = 0.25 },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "snare", delta_velocity = -53, probability = 0.08 },
+  { step = 9, voice = "snare", delta_velocity = -53, probability = 0.09 },
+  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.12 },
+  { step = 10, voice = "hat" },
+  { step = 10, voice = "snare", delta_velocity = -53, probability = 0.25 },
+  { step = 12, voice = "kick", delta_velocity = -25, probability = 0.38 },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "snare" },
+  { step = 13, voice = "snare", delta_velocity = -53, probability = 0.12 },
+  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.25 },
   { step = 14, voice = "hat", probability = 0.92 },
   { step = 14, voice = "open", probability = 0.08 },
   { step = 14, voice = "snare", delta_velocity = -53, probability = 0.28 },
   { step = 15, voice = "snare", delta_velocity = -53, probability = 0.14 },
 ]
 
-# 105 : bluegrass:straight : K................|S..x...x...x...x.|Hx.x.x.x.x.x.x.x.|R................
+# 111 : bluegrass:straight : Kx.....x.x.......|S................|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "bluegrass"
-weight = 103
+weight = 48
 hits = [
   { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
@@ -2305,176 +2664,67 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 106 : bluegrass:straight : K................|S..x...x...x...x.|Hx.x.x.x.x.x.x.x.|R................
+# 112 : bluegrass:straight : Kx.....x.x.......|S................|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "bluegrass"
-weight = 103
+weight = 48
 hits = [
-  { step = 0, voice = "kick", delta_velocity = -25, probability = 0.47 },
+  { step = 0, voice = "kick" },
   { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
-  { step = 2, voice = "snare" },
+  { step = 4, voice = "kick", delta_velocity = -25, probability = 0.35 },
   { step = 4, voice = "hat" },
   { step = 4, voice = "snare", delta_velocity = -53, probability = 0.25 },
+  { step = 6, voice = "kick" },
   { step = 6, voice = "hat" },
-  { step = 6, voice = "snare" },
+  { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
   { step = 10, voice = "hat" },
-  { step = 10, voice = "snare" },
+  { step = 10, voice = "snare", delta_velocity = -53, probability = 0.25 },
+  { step = 12, voice = "kick", delta_velocity = -25, probability = 0.38 },
   { step = 12, voice = "hat" },
   { step = 12, voice = "snare", delta_velocity = -53, probability = 0.29 },
+  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.25 },
   { step = 14, voice = "hat" },
-  { step = 14, voice = "snare" },
+  { step = 14, voice = "snare", delta_velocity = -53, probability = 0.28 },
 ]
 
-# 107 : bluegrass:straight : K................|S..x...x...x...x.|Hx.x.x.x.x.x.x.x.|R................
+# 113 : bluegrass:straight : Kx.....x.x.......|S................|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "bluegrass"
-weight = 103
+weight = 48
 hits = [
-  { step = 0, voice = "kick", delta_velocity = -25, probability = 0.47 },
+  { step = 0, voice = "kick" },
   { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
-  { step = 2, voice = "snare" },
+  { step = 2, voice = "snare", delta_velocity = -53, probability = 0.22 },
   { step = 3, voice = "kick", delta_velocity = -25, probability = 0.12 },
-  { step = 4, voice = "kick", delta_velocity = -25, probability = 0.14 },
+  { step = 4, voice = "kick", delta_velocity = -25, probability = 0.35 },
   { step = 4, voice = "hat" },
   { step = 4, voice = "snare", delta_velocity = -53, probability = 0.25 },
   { step = 5, voice = "snare", delta_velocity = -53, probability = 0.08 },
-  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.21 },
+  { step = 6, voice = "kick" },
   { step = 6, voice = "hat" },
-  { step = 6, voice = "snare" },
-  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.24 },
+  { step = 6, voice = "snare", delta_velocity = -53, probability = 0.25 },
+  { step = 8, voice = "kick" },
   { step = 8, voice = "hat" },
   { step = 8, voice = "snare", delta_velocity = -53, probability = 0.08 },
   { step = 9, voice = "snare", delta_velocity = -53, probability = 0.09 },
   { step = 10, voice = "kick", delta_velocity = -25, probability = 0.12 },
   { step = 10, voice = "hat" },
-  { step = 10, voice = "snare" },
-  { step = 12, voice = "kick", delta_velocity = -25, probability = 0.17 },
+  { step = 10, voice = "snare", delta_velocity = -53, probability = 0.25 },
+  { step = 12, voice = "kick", delta_velocity = -25, probability = 0.38 },
   { step = 12, voice = "hat" },
   { step = 12, voice = "sidestick", delta_velocity = -26, probability = 0.11 },
   { step = 12, voice = "snare", delta_velocity = -53, probability = 0.29 },
   { step = 13, voice = "snare", delta_velocity = -53, probability = 0.12 },
-  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.14 },
+  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.25 },
   { step = 14, voice = "hat", probability = 0.92 },
   { step = 14, voice = "open", probability = 0.08 },
-  { step = 14, voice = "snare" },
+  { step = 14, voice = "snare", delta_velocity = -53, probability = 0.28 },
   { step = 15, voice = "snare", delta_velocity = -53, probability = 0.14 },
-]
-
-# 108 : bluegrass:straight : mesure sans coup
-[[patterns]]
-density = 0
-tag = "bluegrass"
-weight = 72
-hits = [
-]
-
-# 109 : bluegrass:straight : mesure sans coup
-[[patterns]]
-density = 1
-tag = "bluegrass"
-weight = 72
-hits = [
-]
-
-# 110 : bluegrass:straight : mesure sans coup
-[[patterns]]
-density = 2
-tag = "bluegrass"
-weight = 72
-hits = [
-]
-
-# 111 : bluegrass:straight : K................|S.xxx.xxx.xxx.xxx|Hx.x.x.x.x.x.x.x.|R................
-[[patterns]]
-density = 0
-tag = "bluegrass"
-weight = 44
-hits = [
-  { step = 0, voice = "hat" },
-  { step = 2, voice = "hat" },
-  { step = 4, voice = "hat" },
-  { step = 6, voice = "hat" },
-  { step = 8, voice = "hat" },
-  { step = 10, voice = "hat" },
-  { step = 12, voice = "hat" },
-  { step = 14, voice = "hat" },
-]
-
-# 112 : bluegrass:straight : K................|S.xxx.xxx.xxx.xxx|Hx.x.x.x.x.x.x.x.|R................
-[[patterns]]
-density = 1
-tag = "bluegrass"
-weight = 44
-hits = [
-  { step = 0, voice = "kick", delta_velocity = -25, probability = 0.47 },
-  { step = 0, voice = "hat" },
-  { step = 1, voice = "snare" },
-  { step = 2, voice = "hat" },
-  { step = 2, voice = "snare" },
-  { step = 3, voice = "snare" },
-  { step = 4, voice = "hat" },
-  { step = 4, voice = "snare", delta_velocity = -53, probability = 0.25 },
-  { step = 5, voice = "snare" },
-  { step = 6, voice = "hat" },
-  { step = 6, voice = "snare" },
-  { step = 7, voice = "snare" },
-  { step = 8, voice = "hat" },
-  { step = 9, voice = "snare" },
-  { step = 10, voice = "hat" },
-  { step = 10, voice = "snare" },
-  { step = 11, voice = "snare" },
-  { step = 12, voice = "hat" },
-  { step = 12, voice = "snare", delta_velocity = -53, probability = 0.29 },
-  { step = 13, voice = "snare" },
-  { step = 14, voice = "hat" },
-  { step = 14, voice = "snare" },
-  { step = 15, voice = "snare" },
-]
-
-# 113 : bluegrass:straight : K................|S.xxx.xxx.xxx.xxx|Hx.x.x.x.x.x.x.x.|R................
-[[patterns]]
-density = 2
-tag = "bluegrass"
-weight = 44
-hits = [
-  { step = 0, voice = "kick", delta_velocity = -25, probability = 0.47 },
-  { step = 0, voice = "hat" },
-  { step = 1, voice = "snare" },
-  { step = 2, voice = "hat" },
-  { step = 2, voice = "snare" },
-  { step = 3, voice = "kick", delta_velocity = -25, probability = 0.12 },
-  { step = 3, voice = "snare" },
-  { step = 4, voice = "kick", delta_velocity = -25, probability = 0.14 },
-  { step = 4, voice = "hat" },
-  { step = 4, voice = "snare", delta_velocity = -53, probability = 0.25 },
-  { step = 5, voice = "snare" },
-  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.21 },
-  { step = 6, voice = "hat" },
-  { step = 6, voice = "snare" },
-  { step = 7, voice = "snare" },
-  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.24 },
-  { step = 8, voice = "hat" },
-  { step = 8, voice = "snare", delta_velocity = -53, probability = 0.08 },
-  { step = 9, voice = "snare" },
-  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.12 },
-  { step = 10, voice = "hat" },
-  { step = 10, voice = "snare" },
-  { step = 11, voice = "snare" },
-  { step = 12, voice = "kick", delta_velocity = -25, probability = 0.17 },
-  { step = 12, voice = "hat" },
-  { step = 12, voice = "sidestick", delta_velocity = -26, probability = 0.11 },
-  { step = 12, voice = "snare", delta_velocity = -53, probability = 0.29 },
-  { step = 13, voice = "snare" },
-  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.14 },
-  { step = 14, voice = "hat", probability = 0.92 },
-  { step = 14, voice = "open", probability = 0.08 },
-  { step = 14, voice = "snare" },
-  { step = 15, voice = "snare" },
 ]
 
 # 114 : bluegrass:straight : Kx.....x.x.......|S............x...|Hx.x.x.x.x.x.x.x.|R................
@@ -2502,6 +2752,7 @@ hits = [
   { step = 0, voice = "kick" },
   { step = 0, voice = "hat" },
   { step = 2, voice = "hat" },
+  { step = 4, voice = "kick", delta_velocity = -25, probability = 0.35 },
   { step = 4, voice = "hat" },
   { step = 4, voice = "snare", delta_velocity = -53, probability = 0.25 },
   { step = 6, voice = "kick" },
@@ -2510,8 +2761,10 @@ hits = [
   { step = 8, voice = "hat" },
   { step = 10, voice = "hat" },
   { step = 10, voice = "snare", delta_velocity = -53, probability = 0.25 },
+  { step = 12, voice = "kick", delta_velocity = -25, probability = 0.38 },
   { step = 12, voice = "hat" },
   { step = 12, voice = "snare" },
+  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.25 },
   { step = 14, voice = "hat" },
   { step = 14, voice = "snare", delta_velocity = -53, probability = 0.28 },
 ]
@@ -2527,7 +2780,7 @@ hits = [
   { step = 2, voice = "hat" },
   { step = 2, voice = "snare", delta_velocity = -53, probability = 0.22 },
   { step = 3, voice = "kick", delta_velocity = -25, probability = 0.12 },
-  { step = 4, voice = "kick", delta_velocity = -25, probability = 0.14 },
+  { step = 4, voice = "kick", delta_velocity = -25, probability = 0.35 },
   { step = 4, voice = "hat" },
   { step = 4, voice = "snare", delta_velocity = -53, probability = 0.25 },
   { step = 5, voice = "snare", delta_velocity = -53, probability = 0.08 },
@@ -2541,18 +2794,111 @@ hits = [
   { step = 10, voice = "kick", delta_velocity = -25, probability = 0.12 },
   { step = 10, voice = "hat" },
   { step = 10, voice = "snare", delta_velocity = -53, probability = 0.25 },
-  { step = 12, voice = "kick", delta_velocity = -25, probability = 0.17 },
+  { step = 12, voice = "kick", delta_velocity = -25, probability = 0.38 },
   { step = 12, voice = "hat" },
   { step = 12, voice = "snare" },
   { step = 13, voice = "snare", delta_velocity = -53, probability = 0.12 },
-  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.14 },
+  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.25 },
   { step = 14, voice = "hat", probability = 0.92 },
   { step = 14, voice = "open", probability = 0.08 },
   { step = 14, voice = "snare", delta_velocity = -53, probability = 0.28 },
   { step = 15, voice = "snare", delta_velocity = -53, probability = 0.14 },
 ]
 
-# 117 : bluegrass:straight : K................|Sx...............|Hx.x.x.x.x.x.x.x.|R................
+# 117 : bluegrass:straight : Kx...x...x...x...|S.xxx.xxx.xxx.xxx|Hx.x.x.x.x.x.x.x.|R................
+[[patterns]]
+density = 0
+tag = "bluegrass"
+weight = 44
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 14, voice = "hat" },
+]
+
+# 118 : bluegrass:straight : Kx...x...x...x...|S.xxx.xxx.xxx.xxx|Hx.x.x.x.x.x.x.x.|R................
+[[patterns]]
+density = 1
+tag = "bluegrass"
+weight = 44
+hits = [
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "hat" },
+  { step = 1, voice = "snare" },
+  { step = 2, voice = "hat" },
+  { step = 2, voice = "snare" },
+  { step = 3, voice = "snare" },
+  { step = 4, voice = "kick" },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "snare", delta_velocity = -53, probability = 0.25 },
+  { step = 5, voice = "snare" },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.32 },
+  { step = 6, voice = "hat" },
+  { step = 6, voice = "snare" },
+  { step = 7, voice = "snare" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "hat" },
+  { step = 9, voice = "snare" },
+  { step = 10, voice = "hat" },
+  { step = 10, voice = "snare" },
+  { step = 11, voice = "snare" },
+  { step = 12, voice = "kick" },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "snare", delta_velocity = -53, probability = 0.29 },
+  { step = 13, voice = "snare" },
+  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.25 },
+  { step = 14, voice = "hat" },
+  { step = 14, voice = "snare" },
+  { step = 15, voice = "snare" },
+]
+
+# 119 : bluegrass:straight : Kx...x...x...x...|S.xxx.xxx.xxx.xxx|Hx.x.x.x.x.x.x.x.|R................
+[[patterns]]
+density = 2
+tag = "bluegrass"
+weight = 44
+hits = [
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "hat" },
+  { step = 1, voice = "snare" },
+  { step = 2, voice = "hat" },
+  { step = 2, voice = "snare" },
+  { step = 3, voice = "kick", delta_velocity = -25, probability = 0.12 },
+  { step = 3, voice = "snare" },
+  { step = 4, voice = "kick" },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "snare", delta_velocity = -53, probability = 0.25 },
+  { step = 5, voice = "snare" },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.32 },
+  { step = 6, voice = "hat" },
+  { step = 6, voice = "snare" },
+  { step = 7, voice = "snare" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "snare", delta_velocity = -53, probability = 0.08 },
+  { step = 9, voice = "snare" },
+  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.12 },
+  { step = 10, voice = "hat" },
+  { step = 10, voice = "snare" },
+  { step = 11, voice = "snare" },
+  { step = 12, voice = "kick" },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "sidestick", delta_velocity = -26, probability = 0.11 },
+  { step = 12, voice = "snare", delta_velocity = -53, probability = 0.29 },
+  { step = 13, voice = "snare" },
+  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.25 },
+  { step = 14, voice = "hat", probability = 0.92 },
+  { step = 14, voice = "open", probability = 0.08 },
+  { step = 14, voice = "snare" },
+  { step = 15, voice = "snare" },
+]
+
+# 120 : bluegrass:straight : K................|Sx...............|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 0
 tag = "bluegrass"
@@ -2568,146 +2914,76 @@ hits = [
   { step = 14, voice = "hat" },
 ]
 
-# 118 : bluegrass:straight : K................|Sx...............|Hx.x.x.x.x.x.x.x.|R................
+# 121 : bluegrass:straight : K................|Sx...............|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 1
 tag = "bluegrass"
 weight = 35
 hits = [
-  { step = 0, voice = "kick", delta_velocity = -25, probability = 0.47 },
+  { step = 0, voice = "kick", delta_velocity = -25, probability = 0.9 },
   { step = 0, voice = "hat" },
   { step = 0, voice = "snare" },
   { step = 2, voice = "hat" },
+  { step = 4, voice = "kick", delta_velocity = -25, probability = 0.35 },
   { step = 4, voice = "hat" },
   { step = 4, voice = "snare", delta_velocity = -53, probability = 0.25 },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.32 },
   { step = 6, voice = "hat" },
+  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.65 },
   { step = 8, voice = "hat" },
   { step = 10, voice = "hat" },
   { step = 10, voice = "snare", delta_velocity = -53, probability = 0.25 },
+  { step = 12, voice = "kick", delta_velocity = -25, probability = 0.38 },
   { step = 12, voice = "hat" },
   { step = 12, voice = "snare", delta_velocity = -53, probability = 0.29 },
+  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.25 },
   { step = 14, voice = "hat" },
   { step = 14, voice = "snare", delta_velocity = -53, probability = 0.28 },
 ]
 
-# 119 : bluegrass:straight : K................|Sx...............|Hx.x.x.x.x.x.x.x.|R................
+# 122 : bluegrass:straight : K................|Sx...............|Hx.x.x.x.x.x.x.x.|R................
 [[patterns]]
 density = 2
 tag = "bluegrass"
 weight = 35
 hits = [
-  { step = 0, voice = "kick", delta_velocity = -25, probability = 0.47 },
+  { step = 0, voice = "kick", delta_velocity = -25, probability = 0.9 },
   { step = 0, voice = "hat" },
   { step = 0, voice = "snare" },
   { step = 2, voice = "hat" },
   { step = 2, voice = "snare", delta_velocity = -53, probability = 0.22 },
   { step = 3, voice = "kick", delta_velocity = -25, probability = 0.12 },
-  { step = 4, voice = "kick", delta_velocity = -25, probability = 0.14 },
+  { step = 4, voice = "kick", delta_velocity = -25, probability = 0.35 },
   { step = 4, voice = "hat" },
   { step = 4, voice = "snare", delta_velocity = -53, probability = 0.25 },
   { step = 5, voice = "snare", delta_velocity = -53, probability = 0.08 },
-  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.21 },
+  { step = 6, voice = "kick", delta_velocity = -25, probability = 0.32 },
   { step = 6, voice = "hat" },
   { step = 6, voice = "snare", delta_velocity = -53, probability = 0.25 },
-  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.24 },
+  { step = 8, voice = "kick", delta_velocity = -25, probability = 0.65 },
   { step = 8, voice = "hat" },
   { step = 8, voice = "snare", delta_velocity = -53, probability = 0.08 },
   { step = 9, voice = "snare", delta_velocity = -53, probability = 0.09 },
   { step = 10, voice = "kick", delta_velocity = -25, probability = 0.12 },
   { step = 10, voice = "hat" },
   { step = 10, voice = "snare", delta_velocity = -53, probability = 0.25 },
-  { step = 12, voice = "kick", delta_velocity = -25, probability = 0.17 },
+  { step = 12, voice = "kick", delta_velocity = -25, probability = 0.38 },
   { step = 12, voice = "hat" },
   { step = 12, voice = "sidestick", delta_velocity = -26, probability = 0.11 },
   { step = 12, voice = "snare", delta_velocity = -53, probability = 0.29 },
   { step = 13, voice = "snare", delta_velocity = -53, probability = 0.12 },
-  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.14 },
+  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.25 },
   { step = 14, voice = "hat", probability = 0.92 },
   { step = 14, voice = "open", probability = 0.08 },
   { step = 14, voice = "snare", delta_velocity = -53, probability = 0.28 },
   { step = 15, voice = "snare", delta_velocity = -53, probability = 0.14 },
 ]
 
-# 120 : bluegrass:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
-[[patterns]]
-density = 0
-tag = "bluegrass"
-weight = 30
-hits = [
-  { step = 0, voice = "hat" },
-  { step = 2, voice = "hat" },
-  { step = 4, voice = "hat" },
-  { step = 6, voice = "hat" },
-  { step = 8, voice = "hat" },
-  { step = 10, voice = "hat" },
-  { step = 12, voice = "hat" },
-  { step = 14, voice = "hat" },
-]
-
-# 121 : bluegrass:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
-[[patterns]]
-density = 1
-tag = "bluegrass"
-weight = 30
-hits = [
-  { step = 0, voice = "kick" },
-  { step = 0, voice = "hat" },
-  { step = 2, voice = "hat" },
-  { step = 4, voice = "hat" },
-  { step = 4, voice = "snare" },
-  { step = 6, voice = "kick" },
-  { step = 6, voice = "hat" },
-  { step = 8, voice = "kick" },
-  { step = 8, voice = "hat" },
-  { step = 10, voice = "hat" },
-  { step = 10, voice = "snare", delta_velocity = -53, probability = 0.25 },
-  { step = 12, voice = "hat" },
-  { step = 12, voice = "snare" },
-  { step = 14, voice = "hat" },
-  { step = 14, voice = "snare", delta_velocity = -53, probability = 0.28 },
-]
-
-# 122 : bluegrass:straight : Kx.....x.x.......|S....x.......x...|Hx.x.x.x.x.x.x.x.|R................
-[[patterns]]
-density = 2
-tag = "bluegrass"
-weight = 30
-hits = [
-  { step = 0, voice = "kick" },
-  { step = 0, voice = "hat" },
-  { step = 2, voice = "hat" },
-  { step = 2, voice = "snare", delta_velocity = -53, probability = 0.22 },
-  { step = 3, voice = "kick", delta_velocity = -25, probability = 0.12 },
-  { step = 4, voice = "kick", delta_velocity = -25, probability = 0.14 },
-  { step = 4, voice = "hat" },
-  { step = 4, voice = "snare" },
-  { step = 5, voice = "snare", delta_velocity = -53, probability = 0.08 },
-  { step = 6, voice = "kick" },
-  { step = 6, voice = "hat" },
-  { step = 6, voice = "snare", delta_velocity = -53, probability = 0.25 },
-  { step = 8, voice = "kick" },
-  { step = 8, voice = "hat" },
-  { step = 8, voice = "snare", delta_velocity = -53, probability = 0.08 },
-  { step = 9, voice = "snare", delta_velocity = -53, probability = 0.09 },
-  { step = 10, voice = "kick", delta_velocity = -25, probability = 0.12 },
-  { step = 10, voice = "hat" },
-  { step = 10, voice = "snare", delta_velocity = -53, probability = 0.25 },
-  { step = 12, voice = "kick", delta_velocity = -25, probability = 0.17 },
-  { step = 12, voice = "hat" },
-  { step = 12, voice = "snare" },
-  { step = 13, voice = "snare", delta_velocity = -53, probability = 0.12 },
-  { step = 14, voice = "kick", delta_velocity = -25, probability = 0.14 },
-  { step = 14, voice = "hat", probability = 0.92 },
-  { step = 14, voice = "open", probability = 0.08 },
-  { step = 14, voice = "snare", delta_velocity = -53, probability = 0.28 },
-  { step = 15, voice = "snare", delta_velocity = -53, probability = 0.14 },
-]
-
-# 123 : train_beat:straight : K................|Sx.x.x.x.x.x.x.x.|Hx.......x.......|R................
+# 123 : train_beat:straight : Kx.......x.......|Sx.x.x.x.x.x.x.x.|Hx.......x.......|R................
 [[patterns]]
 density = 0
 tag = "train_beat"
-weight = 442
+weight = 432
 hits = [
   { step = 0, voice = "snare", delta_velocity = -51 },
   { step = 2, voice = "snare", delta_velocity = -51 },
@@ -2719,17 +2995,19 @@ hits = [
   { step = 14, voice = "snare", delta_velocity = -51 },
 ]
 
-# 124 : train_beat:straight : K................|Sx.x.x.x.x.x.x.x.|Hx.......x.......|R................
+# 124 : train_beat:straight : Kx.......x.......|Sx.x.x.x.x.x.x.x.|Hx.......x.......|R................
 [[patterns]]
 density = 1
 tag = "train_beat"
-weight = 442
+weight = 432
 hits = [
+  { step = 0, voice = "kick", delta_velocity = -19 },
   { step = 0, voice = "hat" },
   { step = 0, voice = "snare", delta_velocity = -51 },
   { step = 2, voice = "snare", delta_velocity = -51 },
   { step = 4, voice = "snare", delta_velocity = -51 },
   { step = 6, voice = "snare", delta_velocity = -51 },
+  { step = 8, voice = "kick", delta_velocity = -19 },
   { step = 8, voice = "hat" },
   { step = 8, voice = "snare", delta_velocity = -51 },
   { step = 10, voice = "snare", delta_velocity = -51 },
@@ -2737,37 +3015,40 @@ hits = [
   { step = 14, voice = "snare", delta_velocity = -51 },
 ]
 
-# 125 : train_beat:straight : K................|Sx.x.x.x.x.x.x.x.|Hx.......x.......|R................
+# 125 : train_beat:straight : Kx.......x.......|Sx.x.x.x.x.x.x.x.|Hx.......x.......|R................
 [[patterns]]
 density = 2
 tag = "train_beat"
-weight = 442
+weight = 432
 hits = [
+  { step = 0, voice = "kick", delta_velocity = -19 },
   { step = 0, voice = "hat" },
   { step = 0, voice = "snare", delta_velocity = -51 },
   { step = 1, voice = "snare", delta_velocity = -51, probability = 0.23 },
   { step = 2, voice = "snare", delta_velocity = -51 },
-  { step = 3, voice = "snare", delta_velocity = -51, probability = 0.4 },
+  { step = 3, voice = "snare", delta_velocity = -51, probability = 0.39 },
+  { step = 4, voice = "kick", delta_velocity = -19, probability = 0.47 },
   { step = 4, voice = "snare", delta_velocity = -51 },
   { step = 5, voice = "snare", delta_velocity = -51, probability = 0.31 },
   { step = 6, voice = "snare", delta_velocity = -51 },
-  { step = 7, voice = "snare", delta_velocity = -51, probability = 0.08 },
+  { step = 8, voice = "kick", delta_velocity = -19 },
   { step = 8, voice = "hat" },
   { step = 8, voice = "snare", delta_velocity = -51 },
   { step = 9, voice = "snare", delta_velocity = -51, probability = 0.16 },
   { step = 10, voice = "snare", delta_velocity = -51 },
-  { step = 11, voice = "snare", delta_velocity = -51, probability = 0.24 },
+  { step = 11, voice = "snare", delta_velocity = -51, probability = 0.23 },
+  { step = 12, voice = "kick", delta_velocity = -19, probability = 0.47 },
   { step = 12, voice = "snare", delta_velocity = -51 },
   { step = 13, voice = "snare", delta_velocity = -51, probability = 0.47 },
   { step = 14, voice = "snare", delta_velocity = -51 },
-  { step = 15, voice = "snare", delta_velocity = -51, probability = 0.48 },
+  { step = 15, voice = "snare", delta_velocity = -51, probability = 0.47 },
 ]
 
-# 126 : train_beat:straight : K................|Sxxxxxxx...xxxxxx|H................|R................
+# 126 : train_beat:straight : Kx...x...x...x...|Sxxxxxxx...xxxxxx|H................|R................
 [[patterns]]
 density = 0
 tag = "train_beat"
-weight = 146
+weight = 143
 hits = [
   { step = 0, voice = "snare", delta_velocity = -57 },
   { step = 1, voice = "snare", delta_velocity = -57 },
@@ -2784,56 +3065,63 @@ hits = [
   { step = 15, voice = "snare", delta_velocity = -57 },
 ]
 
-# 127 : train_beat:straight : K................|Sxxxxxxx...xxxxxx|H................|R................
+# 127 : train_beat:straight : Kx...x...x...x...|Sxxxxxxx...xxxxxx|H................|R................
 [[patterns]]
 density = 1
 tag = "train_beat"
-weight = 146
+weight = 143
 hits = [
+  { step = 0, voice = "kick", delta_velocity = -13 },
   { step = 0, voice = "snare", delta_velocity = -57 },
   { step = 1, voice = "snare", delta_velocity = -57 },
   { step = 2, voice = "snare", delta_velocity = -57 },
   { step = 3, voice = "snare", delta_velocity = -57 },
+  { step = 4, voice = "kick", delta_velocity = -13 },
   { step = 4, voice = "snare", delta_velocity = -57 },
   { step = 5, voice = "snare", delta_velocity = -57 },
   { step = 6, voice = "snare", delta_velocity = -57 },
+  { step = 8, voice = "kick", delta_velocity = -13 },
   { step = 10, voice = "snare", delta_velocity = -57 },
   { step = 11, voice = "snare", delta_velocity = -57 },
+  { step = 12, voice = "kick", delta_velocity = -13 },
   { step = 12, voice = "snare", delta_velocity = -57 },
   { step = 13, voice = "snare", delta_velocity = -57 },
   { step = 14, voice = "snare", delta_velocity = -57 },
   { step = 15, voice = "snare", delta_velocity = -57 },
 ]
 
-# 128 : train_beat:straight : K................|Sxxxxxxx...xxxxxx|H................|R................
+# 128 : train_beat:straight : Kx...x...x...x...|Sxxxxxxx...xxxxxx|H................|R................
 [[patterns]]
 density = 2
 tag = "train_beat"
-weight = 146
+weight = 143
 hits = [
+  { step = 0, voice = "kick", delta_velocity = -13 },
   { step = 0, voice = "snare", delta_velocity = -57 },
   { step = 1, voice = "snare", delta_velocity = -57 },
   { step = 2, voice = "snare", delta_velocity = -57 },
   { step = 3, voice = "snare", delta_velocity = -57 },
+  { step = 4, voice = "kick", delta_velocity = -13 },
   { step = 4, voice = "snare", delta_velocity = -57 },
   { step = 5, voice = "snare", delta_velocity = -57 },
   { step = 6, voice = "snare", delta_velocity = -57 },
-  { step = 7, voice = "snare", delta_velocity = -57, probability = 0.08 },
-  { step = 8, voice = "snare", delta_velocity = -57, probability = 0.47 },
+  { step = 8, voice = "kick", delta_velocity = -13 },
+  { step = 8, voice = "snare", delta_velocity = -57, probability = 0.46 },
   { step = 9, voice = "snare", delta_velocity = -57, probability = 0.16 },
   { step = 10, voice = "snare", delta_velocity = -57 },
   { step = 11, voice = "snare", delta_velocity = -57 },
+  { step = 12, voice = "kick", delta_velocity = -13 },
   { step = 12, voice = "snare", delta_velocity = -57 },
   { step = 13, voice = "snare", delta_velocity = -57 },
   { step = 14, voice = "snare", delta_velocity = -57 },
   { step = 15, voice = "snare", delta_velocity = -57 },
 ]
 
-# 129 : train_beat:straight : K................|Sx.xx..x...xxxxxx|H................|R................
+# 129 : train_beat:straight : Kx...x...x...x...|Sx.xx..x...xxxxxx|H................|R................
 [[patterns]]
 density = 0
 tag = "train_beat"
-weight = 82
+weight = 81
 hits = [
   { step = 0, voice = "snare", delta_velocity = -45 },
   { step = 2, voice = "snare", delta_velocity = -45 },
@@ -2847,53 +3135,60 @@ hits = [
   { step = 15, voice = "snare", delta_velocity = -45 },
 ]
 
-# 130 : train_beat:straight : K................|Sx.xx..x...xxxxxx|H................|R................
+# 130 : train_beat:straight : Kx...x...x...x...|Sx.xx..x...xxxxxx|H................|R................
 [[patterns]]
 density = 1
 tag = "train_beat"
-weight = 82
+weight = 81
 hits = [
+  { step = 0, voice = "kick", delta_velocity = -13 },
   { step = 0, voice = "snare", delta_velocity = -45 },
   { step = 2, voice = "snare", delta_velocity = -45 },
   { step = 3, voice = "snare", delta_velocity = -45 },
+  { step = 4, voice = "kick", delta_velocity = -13 },
   { step = 6, voice = "snare", delta_velocity = -45 },
+  { step = 8, voice = "kick", delta_velocity = -13 },
   { step = 10, voice = "snare", delta_velocity = -45 },
   { step = 11, voice = "snare", delta_velocity = -45 },
+  { step = 12, voice = "kick", delta_velocity = -13 },
   { step = 12, voice = "snare", delta_velocity = -45 },
   { step = 13, voice = "snare", delta_velocity = -45 },
   { step = 14, voice = "snare", delta_velocity = -45 },
   { step = 15, voice = "snare", delta_velocity = -45 },
 ]
 
-# 131 : train_beat:straight : K................|Sx.xx..x...xxxxxx|H................|R................
+# 131 : train_beat:straight : Kx...x...x...x...|Sx.xx..x...xxxxxx|H................|R................
 [[patterns]]
 density = 2
 tag = "train_beat"
-weight = 82
+weight = 81
 hits = [
+  { step = 0, voice = "kick", delta_velocity = -13 },
   { step = 0, voice = "snare", delta_velocity = -45 },
   { step = 1, voice = "snare", delta_velocity = -45, probability = 0.23 },
   { step = 2, voice = "snare", delta_velocity = -45 },
   { step = 3, voice = "snare", delta_velocity = -45 },
-  { step = 4, voice = "snare", delta_velocity = -45, probability = 0.86 },
+  { step = 4, voice = "kick", delta_velocity = -13 },
+  { step = 4, voice = "snare", delta_velocity = -45, probability = 0.84 },
   { step = 5, voice = "snare", delta_velocity = -45, probability = 0.31 },
   { step = 6, voice = "snare", delta_velocity = -45 },
-  { step = 7, voice = "snare", delta_velocity = -45, probability = 0.08 },
-  { step = 8, voice = "snare", delta_velocity = -45, probability = 0.47 },
+  { step = 8, voice = "kick", delta_velocity = -13 },
+  { step = 8, voice = "snare", delta_velocity = -45, probability = 0.46 },
   { step = 9, voice = "snare", delta_velocity = -45, probability = 0.16 },
   { step = 10, voice = "snare", delta_velocity = -45 },
   { step = 11, voice = "snare", delta_velocity = -45 },
+  { step = 12, voice = "kick", delta_velocity = -13 },
   { step = 12, voice = "snare", delta_velocity = -45 },
   { step = 13, voice = "snare", delta_velocity = -45 },
   { step = 14, voice = "snare", delta_velocity = -45 },
   { step = 15, voice = "snare", delta_velocity = -45 },
 ]
 
-# 132 : train_beat:straight : K................|S.xxxxxx..xx..xxx|H................|R................
+# 132 : train_beat:straight : Kx...x...x...x...|S.xxxxxx..xx..xxx|H................|R................
 [[patterns]]
 density = 0
 tag = "train_beat"
-weight = 79
+weight = 78
 hits = [
   { step = 1, voice = "snare", delta_velocity = -50 },
   { step = 2, voice = "snare", delta_velocity = -50 },
@@ -2908,54 +3203,61 @@ hits = [
   { step = 15, voice = "snare", delta_velocity = -50 },
 ]
 
-# 133 : train_beat:straight : K................|S.xxxxxx..xx..xxx|H................|R................
+# 133 : train_beat:straight : Kx...x...x...x...|S.xxxxxx..xx..xxx|H................|R................
 [[patterns]]
 density = 1
 tag = "train_beat"
-weight = 79
+weight = 78
 hits = [
+  { step = 0, voice = "kick", delta_velocity = -13 },
   { step = 1, voice = "snare", delta_velocity = -50 },
   { step = 2, voice = "snare", delta_velocity = -50 },
   { step = 3, voice = "snare", delta_velocity = -50 },
+  { step = 4, voice = "kick", delta_velocity = -13 },
   { step = 4, voice = "snare", delta_velocity = -50 },
   { step = 5, voice = "snare", delta_velocity = -50 },
   { step = 6, voice = "snare", delta_velocity = -50 },
+  { step = 8, voice = "kick", delta_velocity = -13 },
   { step = 9, voice = "snare", delta_velocity = -50 },
   { step = 10, voice = "snare", delta_velocity = -50 },
+  { step = 12, voice = "kick", delta_velocity = -13 },
   { step = 13, voice = "snare", delta_velocity = -50 },
   { step = 14, voice = "snare", delta_velocity = -50 },
   { step = 15, voice = "snare", delta_velocity = -50 },
 ]
 
-# 134 : train_beat:straight : K................|S.xxxxxx..xx..xxx|H................|R................
+# 134 : train_beat:straight : Kx...x...x...x...|S.xxxxxx..xx..xxx|H................|R................
 [[patterns]]
 density = 2
 tag = "train_beat"
-weight = 79
+weight = 78
 hits = [
-  { step = 0, voice = "snare", delta_velocity = -50, probability = 0.78 },
+  { step = 0, voice = "kick", delta_velocity = -13 },
+  { step = 0, voice = "snare", delta_velocity = -50, probability = 0.77 },
   { step = 1, voice = "snare", delta_velocity = -50 },
   { step = 2, voice = "snare", delta_velocity = -50 },
   { step = 3, voice = "snare", delta_velocity = -50 },
+  { step = 4, voice = "kick", delta_velocity = -13 },
   { step = 4, voice = "snare", delta_velocity = -50 },
   { step = 5, voice = "snare", delta_velocity = -50 },
   { step = 6, voice = "snare", delta_velocity = -50 },
-  { step = 7, voice = "snare", delta_velocity = -50, probability = 0.08 },
-  { step = 8, voice = "snare", delta_velocity = -50, probability = 0.47 },
+  { step = 8, voice = "kick", delta_velocity = -13 },
+  { step = 8, voice = "snare", delta_velocity = -50, probability = 0.46 },
   { step = 9, voice = "snare", delta_velocity = -50 },
   { step = 10, voice = "snare", delta_velocity = -50 },
-  { step = 11, voice = "snare", delta_velocity = -50, probability = 0.24 },
-  { step = 12, voice = "snare", delta_velocity = -50, probability = 0.86 },
+  { step = 11, voice = "snare", delta_velocity = -50, probability = 0.23 },
+  { step = 12, voice = "kick", delta_velocity = -13 },
+  { step = 12, voice = "snare", delta_velocity = -50, probability = 0.84 },
   { step = 13, voice = "snare", delta_velocity = -50 },
   { step = 14, voice = "snare", delta_velocity = -50 },
   { step = 15, voice = "snare", delta_velocity = -50 },
 ]
 
-# 135 : train_beat:straight : K................|S..x.x.x...x.xxxx|H................|R................
+# 135 : train_beat:straight : Kx...x...x...x...|S..x.x.x...x.xxxx|H................|R................
 [[patterns]]
 density = 0
 tag = "train_beat"
-weight = 79
+weight = 78
 hits = [
   { step = 2, voice = "snare", delta_velocity = -38 },
   { step = 4, voice = "snare", delta_velocity = -38 },
@@ -2967,51 +3269,58 @@ hits = [
   { step = 15, voice = "snare", delta_velocity = -38 },
 ]
 
-# 136 : train_beat:straight : K................|S..x.x.x...x.xxxx|H................|R................
+# 136 : train_beat:straight : Kx...x...x...x...|S..x.x.x...x.xxxx|H................|R................
 [[patterns]]
 density = 1
 tag = "train_beat"
-weight = 79
+weight = 78
 hits = [
+  { step = 0, voice = "kick", delta_velocity = -13 },
   { step = 2, voice = "snare", delta_velocity = -38 },
+  { step = 4, voice = "kick", delta_velocity = -13 },
   { step = 4, voice = "snare", delta_velocity = -38 },
   { step = 6, voice = "snare", delta_velocity = -38 },
+  { step = 8, voice = "kick", delta_velocity = -13 },
   { step = 10, voice = "snare", delta_velocity = -38 },
+  { step = 12, voice = "kick", delta_velocity = -13 },
   { step = 12, voice = "snare", delta_velocity = -38 },
   { step = 13, voice = "snare", delta_velocity = -38 },
   { step = 14, voice = "snare", delta_velocity = -38 },
   { step = 15, voice = "snare", delta_velocity = -38 },
 ]
 
-# 137 : train_beat:straight : K................|S..x.x.x...x.xxxx|H................|R................
+# 137 : train_beat:straight : Kx...x...x...x...|S..x.x.x...x.xxxx|H................|R................
 [[patterns]]
 density = 2
 tag = "train_beat"
-weight = 79
+weight = 78
 hits = [
-  { step = 0, voice = "snare", delta_velocity = -38, probability = 0.78 },
+  { step = 0, voice = "kick", delta_velocity = -13 },
+  { step = 0, voice = "snare", delta_velocity = -38, probability = 0.77 },
   { step = 1, voice = "snare", delta_velocity = -38, probability = 0.23 },
   { step = 2, voice = "snare", delta_velocity = -38 },
-  { step = 3, voice = "snare", delta_velocity = -38, probability = 0.4 },
+  { step = 3, voice = "snare", delta_velocity = -38, probability = 0.39 },
+  { step = 4, voice = "kick", delta_velocity = -13 },
   { step = 4, voice = "snare", delta_velocity = -38 },
   { step = 5, voice = "snare", delta_velocity = -38, probability = 0.31 },
   { step = 6, voice = "snare", delta_velocity = -38 },
-  { step = 7, voice = "snare", delta_velocity = -38, probability = 0.08 },
-  { step = 8, voice = "snare", delta_velocity = -38, probability = 0.47 },
+  { step = 8, voice = "kick", delta_velocity = -13 },
+  { step = 8, voice = "snare", delta_velocity = -38, probability = 0.46 },
   { step = 9, voice = "snare", delta_velocity = -38, probability = 0.16 },
   { step = 10, voice = "snare", delta_velocity = -38 },
-  { step = 11, voice = "snare", delta_velocity = -38, probability = 0.24 },
+  { step = 11, voice = "snare", delta_velocity = -38, probability = 0.23 },
+  { step = 12, voice = "kick", delta_velocity = -13 },
   { step = 12, voice = "snare", delta_velocity = -38 },
   { step = 13, voice = "snare", delta_velocity = -38 },
   { step = 14, voice = "snare", delta_velocity = -38 },
   { step = 15, voice = "snare", delta_velocity = -38 },
 ]
 
-# 138 : train_beat:straight : K................|Sx.xxxxxx.xx.xxxx|H................|R................
+# 138 : train_beat:straight : Kx...x...x...x...|Sx.xxxxxx.xx.xxxx|H................|R................
 [[patterns]]
 density = 0
 tag = "train_beat"
-weight = 76
+weight = 75
 hits = [
   { step = 0, voice = "snare", delta_velocity = -58 },
   { step = 2, voice = "snare", delta_velocity = -58 },
@@ -3028,52 +3337,60 @@ hits = [
   { step = 15, voice = "snare", delta_velocity = -58 },
 ]
 
-# 139 : train_beat:straight : K................|Sx.xxxxxx.xx.xxxx|H................|R................
+# 139 : train_beat:straight : Kx...x...x...x...|Sx.xxxxxx.xx.xxxx|H................|R................
 [[patterns]]
 density = 1
 tag = "train_beat"
-weight = 76
+weight = 75
 hits = [
+  { step = 0, voice = "kick", delta_velocity = -13 },
   { step = 0, voice = "snare", delta_velocity = -58 },
   { step = 2, voice = "snare", delta_velocity = -58 },
   { step = 3, voice = "snare", delta_velocity = -58 },
+  { step = 4, voice = "kick", delta_velocity = -13 },
   { step = 4, voice = "snare", delta_velocity = -58 },
   { step = 5, voice = "snare", delta_velocity = -58 },
   { step = 6, voice = "snare", delta_velocity = -58 },
   { step = 7, voice = "snare", delta_velocity = -58 },
+  { step = 8, voice = "kick", delta_velocity = -13 },
   { step = 9, voice = "snare", delta_velocity = -58 },
   { step = 10, voice = "snare", delta_velocity = -58 },
+  { step = 12, voice = "kick", delta_velocity = -13 },
   { step = 12, voice = "snare", delta_velocity = -58 },
   { step = 13, voice = "snare", delta_velocity = -58 },
   { step = 14, voice = "snare", delta_velocity = -58 },
   { step = 15, voice = "snare", delta_velocity = -58 },
 ]
 
-# 140 : train_beat:straight : K................|Sx.xxxxxx.xx.xxxx|H................|R................
+# 140 : train_beat:straight : Kx...x...x...x...|Sx.xxxxxx.xx.xxxx|H................|R................
 [[patterns]]
 density = 2
 tag = "train_beat"
-weight = 76
+weight = 75
 hits = [
+  { step = 0, voice = "kick", delta_velocity = -13 },
   { step = 0, voice = "snare", delta_velocity = -58 },
   { step = 1, voice = "snare", delta_velocity = -58, probability = 0.23 },
   { step = 2, voice = "snare", delta_velocity = -58 },
   { step = 3, voice = "snare", delta_velocity = -58 },
+  { step = 4, voice = "kick", delta_velocity = -13 },
   { step = 4, voice = "snare", delta_velocity = -58 },
   { step = 5, voice = "snare", delta_velocity = -58 },
   { step = 6, voice = "snare", delta_velocity = -58 },
   { step = 7, voice = "snare", delta_velocity = -58 },
-  { step = 8, voice = "snare", delta_velocity = -58, probability = 0.47 },
+  { step = 8, voice = "kick", delta_velocity = -13 },
+  { step = 8, voice = "snare", delta_velocity = -58, probability = 0.46 },
   { step = 9, voice = "snare", delta_velocity = -58 },
   { step = 10, voice = "snare", delta_velocity = -58 },
-  { step = 11, voice = "snare", delta_velocity = -58, probability = 0.24 },
+  { step = 11, voice = "snare", delta_velocity = -58, probability = 0.23 },
+  { step = 12, voice = "kick", delta_velocity = -13 },
   { step = 12, voice = "snare", delta_velocity = -58 },
   { step = 13, voice = "snare", delta_velocity = -58 },
   { step = 14, voice = "snare", delta_velocity = -58 },
   { step = 15, voice = "snare", delta_velocity = -58 },
 ]
 
-# 141 : train_beat:straight : K................|Sx.x.x.x.x.x.x.x.|Hx.......x.......|R..............x.
+# 141 : train_beat:straight : Kx.......x.......|Sx.x.x.x.x.x.x.x.|Hx.......x.......|R..............x.
 [[patterns]]
 density = 0
 tag = "train_beat"
@@ -3089,17 +3406,19 @@ hits = [
   { step = 14, voice = "snare", delta_velocity = -51 },
 ]
 
-# 142 : train_beat:straight : K................|Sx.x.x.x.x.x.x.x.|Hx.......x.......|R..............x.
+# 142 : train_beat:straight : Kx.......x.......|Sx.x.x.x.x.x.x.x.|Hx.......x.......|R..............x.
 [[patterns]]
 density = 1
 tag = "train_beat"
 weight = 10
 hits = [
+  { step = 0, voice = "kick", delta_velocity = -18 },
   { step = 0, voice = "hat" },
   { step = 0, voice = "snare", delta_velocity = -51 },
   { step = 2, voice = "snare", delta_velocity = -51 },
   { step = 4, voice = "snare", delta_velocity = -51 },
   { step = 6, voice = "snare", delta_velocity = -51 },
+  { step = 8, voice = "kick", delta_velocity = -18 },
   { step = 8, voice = "hat" },
   { step = 8, voice = "snare", delta_velocity = -51 },
   { step = 10, voice = "snare", delta_velocity = -51 },
@@ -3108,73 +3427,131 @@ hits = [
   { step = 14, voice = "snare", delta_velocity = -51 },
 ]
 
-# 143 : train_beat:straight : K................|Sx.x.x.x.x.x.x.x.|Hx.......x.......|R..............x.
+# 143 : train_beat:straight : Kx.......x.......|Sx.x.x.x.x.x.x.x.|Hx.......x.......|R..............x.
 [[patterns]]
 density = 2
 tag = "train_beat"
 weight = 10
 hits = [
+  { step = 0, voice = "kick", delta_velocity = -18 },
   { step = 0, voice = "hat" },
   { step = 0, voice = "snare", delta_velocity = -51 },
   { step = 1, voice = "snare", delta_velocity = -51, probability = 0.23 },
   { step = 2, voice = "snare", delta_velocity = -51 },
-  { step = 3, voice = "snare", delta_velocity = -51, probability = 0.4 },
+  { step = 3, voice = "snare", delta_velocity = -51, probability = 0.39 },
+  { step = 4, voice = "kick", delta_velocity = -18, probability = 0.47 },
   { step = 4, voice = "snare", delta_velocity = -51 },
   { step = 5, voice = "snare", delta_velocity = -51, probability = 0.31 },
   { step = 6, voice = "snare", delta_velocity = -51 },
-  { step = 7, voice = "snare", delta_velocity = -51, probability = 0.08 },
+  { step = 8, voice = "kick", delta_velocity = -18 },
   { step = 8, voice = "hat" },
   { step = 8, voice = "snare", delta_velocity = -51 },
   { step = 9, voice = "snare", delta_velocity = -51, probability = 0.16 },
   { step = 10, voice = "snare", delta_velocity = -51 },
-  { step = 11, voice = "snare", delta_velocity = -51, probability = 0.24 },
+  { step = 11, voice = "snare", delta_velocity = -51, probability = 0.23 },
+  { step = 12, voice = "kick", delta_velocity = -18, probability = 0.47 },
   { step = 12, voice = "snare", delta_velocity = -51 },
   { step = 13, voice = "snare", delta_velocity = -51, probability = 0.47 },
   { step = 14, voice = "ride", delta_velocity = 22 },
   { step = 14, voice = "snare", delta_velocity = -51 },
-  { step = 15, voice = "snare", delta_velocity = -51, probability = 0.48 },
+  { step = 15, voice = "snare", delta_velocity = -51, probability = 0.47 },
+]
+
+# 144 : train_beat:straight : Kx.......x.......|S................|Hx.......x.......|R................
+[[patterns]]
+density = 0
+tag = "train_beat"
+weight = 9
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 8, voice = "hat" },
+]
+
+# 145 : train_beat:straight : Kx.......x.......|S................|Hx.......x.......|R................
+[[patterns]]
+density = 1
+tag = "train_beat"
+weight = 9
+hits = [
+  { step = 0, voice = "kick", delta_velocity = -18 },
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "hat" },
+  { step = 8, voice = "kick", delta_velocity = -18 },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "hat" },
+]
+
+# 146 : train_beat:straight : Kx.......x.......|S................|Hx.......x.......|R................
+[[patterns]]
+density = 2
+tag = "train_beat"
+weight = 9
+hits = [
+  { step = 0, voice = "kick", delta_velocity = -18 },
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "snare", delta_velocity = -51, probability = 0.77 },
+  { step = 1, voice = "snare", delta_velocity = -51, probability = 0.23 },
+  { step = 2, voice = "snare", delta_velocity = -51, probability = 0.92 },
+  { step = 3, voice = "snare", delta_velocity = -51, probability = 0.39 },
+  { step = 4, voice = "kick", delta_velocity = -18, probability = 0.47 },
+  { step = 4, voice = "snare", delta_velocity = -51, probability = 0.84 },
+  { step = 5, voice = "snare", delta_velocity = -51, probability = 0.31 },
+  { step = 6, voice = "snare", delta_velocity = -51, probability = 0.94 },
+  { step = 8, voice = "kick", delta_velocity = -18 },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "snare", delta_velocity = -51, probability = 0.46 },
+  { step = 9, voice = "snare", delta_velocity = -51, probability = 0.16 },
+  { step = 10, voice = "snare", delta_velocity = -51, probability = 0.92 },
+  { step = 11, voice = "snare", delta_velocity = -51, probability = 0.23 },
+  { step = 12, voice = "kick", delta_velocity = -18, probability = 0.47 },
+  { step = 12, voice = "snare", delta_velocity = -51, probability = 0.84 },
+  { step = 13, voice = "snare", delta_velocity = -51, probability = 0.47 },
+  { step = 14, voice = "snare", delta_velocity = -51, probability = 0.94 },
+  { step = 15, voice = "snare", delta_velocity = -51, probability = 0.47 },
 ]
 
 [[phrases]]
 density = 0
 tag = "contemporary"
-weight = 196
+weight = 112
 patterns = [3, 3, 3, 3]
 
 [[phrases]]
 density = 0
 tag = "contemporary"
-weight = 85
+weight = 94
 patterns = [6, 6, 6, 6]
 
 [[phrases]]
 density = 0
 tag = "contemporary"
-weight = 63
+weight = 75
 patterns = [9, 9, 9, 9]
 
 [[phrases]]
 density = 0
 tag = "contemporary"
-weight = 30
+weight = 39
 patterns = [12, 12, 12, 12]
 
 [[phrases]]
 density = 0
 tag = "contemporary"
-weight = 23
+weight = 32
 patterns = [15, 15, 15, 15]
 
 [[phrases]]
 density = 0
 tag = "contemporary"
-weight = 21
+weight = 23
 patterns = [18, 18, 18, 18]
 
 [[phrases]]
 density = 0
 tag = "contemporary"
-weight = 20
+weight = 16
 patterns = [21, 21, 21, 21]
 
 [[phrases]]
@@ -3186,7 +3563,7 @@ patterns = [24, 24, 24, 24]
 [[phrases]]
 density = 0
 tag = "contemporary"
-weight = 14
+weight = 12
 patterns = [27, 27, 27, 27]
 
 [[phrases]]
@@ -3198,7 +3575,7 @@ patterns = [30, 30, 30, 30]
 [[phrases]]
 density = 0
 tag = "contemporary"
-weight = 11
+weight = 12
 patterns = [33, 33, 33, 33]
 
 [[phrases]]
@@ -3210,49 +3587,55 @@ patterns = [36, 36, 36, 36]
 [[phrases]]
 density = 0
 tag = "contemporary"
-weight = 85
+weight = 10
+patterns = [39, 39, 39, 39]
+
+[[phrases]]
+density = 0
+tag = "contemporary"
+weight = 94
 patterns = [3, 3, 6, 3]
 
 [[phrases]]
 density = 1
 tag = "contemporary"
-weight = 196
+weight = 112
 patterns = [4, 4, 4, 4]
 
 [[phrases]]
 density = 1
 tag = "contemporary"
-weight = 85
+weight = 94
 patterns = [7, 7, 7, 7]
 
 [[phrases]]
 density = 1
 tag = "contemporary"
-weight = 63
+weight = 75
 patterns = [10, 10, 10, 10]
 
 [[phrases]]
 density = 1
 tag = "contemporary"
-weight = 30
+weight = 39
 patterns = [13, 13, 13, 13]
 
 [[phrases]]
 density = 1
 tag = "contemporary"
-weight = 23
+weight = 32
 patterns = [16, 16, 16, 16]
 
 [[phrases]]
 density = 1
 tag = "contemporary"
-weight = 21
+weight = 23
 patterns = [19, 19, 19, 19]
 
 [[phrases]]
 density = 1
 tag = "contemporary"
-weight = 20
+weight = 16
 patterns = [22, 22, 22, 22]
 
 [[phrases]]
@@ -3264,7 +3647,7 @@ patterns = [25, 25, 25, 25]
 [[phrases]]
 density = 1
 tag = "contemporary"
-weight = 14
+weight = 12
 patterns = [28, 28, 28, 28]
 
 [[phrases]]
@@ -3276,7 +3659,7 @@ patterns = [31, 31, 31, 31]
 [[phrases]]
 density = 1
 tag = "contemporary"
-weight = 11
+weight = 12
 patterns = [34, 34, 34, 34]
 
 [[phrases]]
@@ -3288,49 +3671,55 @@ patterns = [37, 37, 37, 37]
 [[phrases]]
 density = 1
 tag = "contemporary"
-weight = 85
+weight = 10
+patterns = [40, 40, 40, 40]
+
+[[phrases]]
+density = 1
+tag = "contemporary"
+weight = 94
 patterns = [4, 4, 7, 4]
 
 [[phrases]]
 density = 2
 tag = "contemporary"
-weight = 196
+weight = 112
 patterns = [5, 5, 5, 5]
 
 [[phrases]]
 density = 2
 tag = "contemporary"
-weight = 85
+weight = 94
 patterns = [8, 8, 8, 8]
 
 [[phrases]]
 density = 2
 tag = "contemporary"
-weight = 63
+weight = 75
 patterns = [11, 11, 11, 11]
 
 [[phrases]]
 density = 2
 tag = "contemporary"
-weight = 30
+weight = 39
 patterns = [14, 14, 14, 14]
 
 [[phrases]]
 density = 2
 tag = "contemporary"
-weight = 23
+weight = 32
 patterns = [17, 17, 17, 17]
 
 [[phrases]]
 density = 2
 tag = "contemporary"
-weight = 21
+weight = 23
 patterns = [20, 20, 20, 20]
 
 [[phrases]]
 density = 2
 tag = "contemporary"
-weight = 20
+weight = 16
 patterns = [23, 23, 23, 23]
 
 [[phrases]]
@@ -3342,7 +3731,7 @@ patterns = [26, 26, 26, 26]
 [[phrases]]
 density = 2
 tag = "contemporary"
-weight = 14
+weight = 12
 patterns = [29, 29, 29, 29]
 
 [[phrases]]
@@ -3354,7 +3743,7 @@ patterns = [32, 32, 32, 32]
 [[phrases]]
 density = 2
 tag = "contemporary"
-weight = 11
+weight = 12
 patterns = [35, 35, 35, 35]
 
 [[phrases]]
@@ -3366,31 +3755,31 @@ patterns = [38, 38, 38, 38]
 [[phrases]]
 density = 2
 tag = "contemporary"
-weight = 85
+weight = 10
+patterns = [41, 41, 41, 41]
+
+[[phrases]]
+density = 2
+tag = "contemporary"
+weight = 94
 patterns = [5, 5, 8, 5]
 
 [[phrases]]
 density = 0
 tag = "two_step"
-weight = 159
-patterns = [39, 39, 39, 39]
-
-[[phrases]]
-density = 0
-tag = "two_step"
-weight = 39
+weight = 101
 patterns = [42, 42, 42, 42]
 
 [[phrases]]
 density = 0
 tag = "two_step"
-weight = 25
+weight = 50
 patterns = [45, 45, 45, 45]
 
 [[phrases]]
 density = 0
 tag = "two_step"
-weight = 24
+weight = 37
 patterns = [48, 48, 48, 48]
 
 [[phrases]]
@@ -3408,61 +3797,55 @@ patterns = [54, 54, 54, 54]
 [[phrases]]
 density = 0
 tag = "two_step"
-weight = 20
+weight = 18
 patterns = [57, 57, 57, 57]
 
 [[phrases]]
 density = 0
 tag = "two_step"
-weight = 19
+weight = 16
 patterns = [60, 60, 60, 60]
 
 [[phrases]]
 density = 0
 tag = "two_step"
-weight = 16
+weight = 12
 patterns = [63, 63, 63, 63]
 
 [[phrases]]
 density = 0
 tag = "two_step"
-weight = 13
+weight = 12
 patterns = [66, 66, 66, 66]
 
 [[phrases]]
 density = 0
 tag = "two_step"
-weight = 9
+weight = 10
 patterns = [69, 69, 69, 69]
 
 [[phrases]]
 density = 0
 tag = "two_step"
-weight = 39
-patterns = [39, 39, 42, 39]
+weight = 50
+patterns = [42, 42, 45, 42]
 
 [[phrases]]
 density = 1
 tag = "two_step"
-weight = 159
-patterns = [40, 40, 40, 40]
-
-[[phrases]]
-density = 1
-tag = "two_step"
-weight = 39
+weight = 101
 patterns = [43, 43, 43, 43]
 
 [[phrases]]
 density = 1
 tag = "two_step"
-weight = 25
+weight = 50
 patterns = [46, 46, 46, 46]
 
 [[phrases]]
 density = 1
 tag = "two_step"
-weight = 24
+weight = 37
 patterns = [49, 49, 49, 49]
 
 [[phrases]]
@@ -3480,61 +3863,55 @@ patterns = [55, 55, 55, 55]
 [[phrases]]
 density = 1
 tag = "two_step"
-weight = 20
+weight = 18
 patterns = [58, 58, 58, 58]
 
 [[phrases]]
 density = 1
 tag = "two_step"
-weight = 19
+weight = 16
 patterns = [61, 61, 61, 61]
 
 [[phrases]]
 density = 1
 tag = "two_step"
-weight = 16
+weight = 12
 patterns = [64, 64, 64, 64]
 
 [[phrases]]
 density = 1
 tag = "two_step"
-weight = 13
+weight = 12
 patterns = [67, 67, 67, 67]
 
 [[phrases]]
 density = 1
 tag = "two_step"
-weight = 9
+weight = 10
 patterns = [70, 70, 70, 70]
 
 [[phrases]]
 density = 1
 tag = "two_step"
-weight = 39
-patterns = [40, 40, 43, 40]
+weight = 50
+patterns = [43, 43, 46, 43]
 
 [[phrases]]
 density = 2
 tag = "two_step"
-weight = 159
-patterns = [41, 41, 41, 41]
-
-[[phrases]]
-density = 2
-tag = "two_step"
-weight = 39
+weight = 101
 patterns = [44, 44, 44, 44]
 
 [[phrases]]
 density = 2
 tag = "two_step"
-weight = 25
+weight = 50
 patterns = [47, 47, 47, 47]
 
 [[phrases]]
 density = 2
 tag = "two_step"
-weight = 24
+weight = 37
 patterns = [50, 50, 50, 50]
 
 [[phrases]]
@@ -3552,97 +3929,97 @@ patterns = [56, 56, 56, 56]
 [[phrases]]
 density = 2
 tag = "two_step"
-weight = 20
+weight = 18
 patterns = [59, 59, 59, 59]
 
 [[phrases]]
 density = 2
 tag = "two_step"
-weight = 19
+weight = 16
 patterns = [62, 62, 62, 62]
 
 [[phrases]]
 density = 2
 tag = "two_step"
-weight = 16
+weight = 12
 patterns = [65, 65, 65, 65]
 
 [[phrases]]
 density = 2
 tag = "two_step"
-weight = 13
+weight = 12
 patterns = [68, 68, 68, 68]
 
 [[phrases]]
 density = 2
 tag = "two_step"
-weight = 9
+weight = 10
 patterns = [71, 71, 71, 71]
 
 [[phrases]]
 density = 2
 tag = "two_step"
-weight = 39
-patterns = [41, 41, 44, 41]
+weight = 50
+patterns = [44, 44, 47, 44]
 
 [[phrases]]
 density = 0
 tag = "ballad"
-weight = 107
+weight = 94
 patterns = [0, 0, 0, 0]
 
 [[phrases]]
 density = 0
 tag = "ballad"
-weight = 166
+weight = 98
 patterns = [72, 72, 72, 72]
 
 [[phrases]]
 density = 0
 tag = "ballad"
-weight = 86
+weight = 82
 patterns = [75, 75, 75, 75]
 
 [[phrases]]
 density = 0
 tag = "ballad"
-weight = 47
+weight = 46
 patterns = [78, 78, 78, 78]
 
 [[phrases]]
 density = 0
 tag = "ballad"
-weight = 35
+weight = 45
 patterns = [81, 81, 81, 81]
 
 [[phrases]]
 density = 0
 tag = "ballad"
-weight = 27
+weight = 31
 patterns = [84, 84, 84, 84]
 
 [[phrases]]
 density = 0
 tag = "ballad"
-weight = 20
+weight = 23
 patterns = [87, 87, 87, 87]
 
 [[phrases]]
 density = 0
 tag = "ballad"
-weight = 18
+weight = 20
 patterns = [90, 90, 90, 90]
 
 [[phrases]]
 density = 0
 tag = "ballad"
-weight = 11
+weight = 12
 patterns = [93, 93, 93, 93]
 
 [[phrases]]
 density = 0
 tag = "ballad"
-weight = 9
+weight = 11
 patterns = [96, 96, 96, 96]
 
 [[phrases]]
@@ -3654,67 +4031,67 @@ patterns = [99, 99, 99, 99]
 [[phrases]]
 density = 0
 tag = "ballad"
-weight = 166
+weight = 98
 patterns = [0, 0, 72, 0]
 
 [[phrases]]
 density = 1
 tag = "ballad"
-weight = 107
+weight = 94
 patterns = [1, 1, 1, 1]
 
 [[phrases]]
 density = 1
 tag = "ballad"
-weight = 166
+weight = 98
 patterns = [73, 73, 73, 73]
 
 [[phrases]]
 density = 1
 tag = "ballad"
-weight = 86
+weight = 82
 patterns = [76, 76, 76, 76]
 
 [[phrases]]
 density = 1
 tag = "ballad"
-weight = 47
+weight = 46
 patterns = [79, 79, 79, 79]
 
 [[phrases]]
 density = 1
 tag = "ballad"
-weight = 35
+weight = 45
 patterns = [82, 82, 82, 82]
 
 [[phrases]]
 density = 1
 tag = "ballad"
-weight = 27
+weight = 31
 patterns = [85, 85, 85, 85]
 
 [[phrases]]
 density = 1
 tag = "ballad"
-weight = 20
+weight = 23
 patterns = [88, 88, 88, 88]
 
 [[phrases]]
 density = 1
 tag = "ballad"
-weight = 18
+weight = 20
 patterns = [91, 91, 91, 91]
 
 [[phrases]]
 density = 1
 tag = "ballad"
-weight = 11
+weight = 12
 patterns = [94, 94, 94, 94]
 
 [[phrases]]
 density = 1
 tag = "ballad"
-weight = 9
+weight = 11
 patterns = [97, 97, 97, 97]
 
 [[phrases]]
@@ -3726,67 +4103,67 @@ patterns = [100, 100, 100, 100]
 [[phrases]]
 density = 1
 tag = "ballad"
-weight = 166
+weight = 98
 patterns = [1, 1, 73, 1]
 
 [[phrases]]
 density = 2
 tag = "ballad"
-weight = 107
+weight = 94
 patterns = [2, 2, 2, 2]
 
 [[phrases]]
 density = 2
 tag = "ballad"
-weight = 166
+weight = 98
 patterns = [74, 74, 74, 74]
 
 [[phrases]]
 density = 2
 tag = "ballad"
-weight = 86
+weight = 82
 patterns = [77, 77, 77, 77]
 
 [[phrases]]
 density = 2
 tag = "ballad"
-weight = 47
+weight = 46
 patterns = [80, 80, 80, 80]
 
 [[phrases]]
 density = 2
 tag = "ballad"
-weight = 35
+weight = 45
 patterns = [83, 83, 83, 83]
 
 [[phrases]]
 density = 2
 tag = "ballad"
-weight = 27
+weight = 31
 patterns = [86, 86, 86, 86]
 
 [[phrases]]
 density = 2
 tag = "ballad"
-weight = 20
+weight = 23
 patterns = [89, 89, 89, 89]
 
 [[phrases]]
 density = 2
 tag = "ballad"
-weight = 18
+weight = 20
 patterns = [92, 92, 92, 92]
 
 [[phrases]]
 density = 2
 tag = "ballad"
-weight = 11
+weight = 12
 patterns = [95, 95, 95, 95]
 
 [[phrases]]
 density = 2
 tag = "ballad"
-weight = 9
+weight = 11
 patterns = [98, 98, 98, 98]
 
 [[phrases]]
@@ -3798,31 +4175,31 @@ patterns = [101, 101, 101, 101]
 [[phrases]]
 density = 2
 tag = "ballad"
-weight = 166
+weight = 98
 patterns = [2, 2, 74, 2]
 
 [[phrases]]
 density = 0
 tag = "bluegrass"
-weight = 128
+weight = 103
 patterns = [102, 102, 102, 102]
 
 [[phrases]]
 density = 0
 tag = "bluegrass"
-weight = 103
+weight = 84
 patterns = [105, 105, 105, 105]
 
 [[phrases]]
 density = 0
 tag = "bluegrass"
-weight = 72
+weight = 75
 patterns = [108, 108, 108, 108]
 
 [[phrases]]
 density = 0
 tag = "bluegrass"
-weight = 44
+weight = 48
 patterns = [111, 111, 111, 111]
 
 [[phrases]]
@@ -3834,43 +4211,43 @@ patterns = [114, 114, 114, 114]
 [[phrases]]
 density = 0
 tag = "bluegrass"
-weight = 35
+weight = 44
 patterns = [117, 117, 117, 117]
 
 [[phrases]]
 density = 0
 tag = "bluegrass"
-weight = 30
+weight = 35
 patterns = [120, 120, 120, 120]
 
 [[phrases]]
 density = 0
 tag = "bluegrass"
-weight = 103
+weight = 84
 patterns = [102, 102, 105, 102]
 
 [[phrases]]
 density = 1
 tag = "bluegrass"
-weight = 128
+weight = 103
 patterns = [103, 103, 103, 103]
 
 [[phrases]]
 density = 1
 tag = "bluegrass"
-weight = 103
+weight = 84
 patterns = [106, 106, 106, 106]
 
 [[phrases]]
 density = 1
 tag = "bluegrass"
-weight = 72
+weight = 75
 patterns = [109, 109, 109, 109]
 
 [[phrases]]
 density = 1
 tag = "bluegrass"
-weight = 44
+weight = 48
 patterns = [112, 112, 112, 112]
 
 [[phrases]]
@@ -3882,43 +4259,43 @@ patterns = [115, 115, 115, 115]
 [[phrases]]
 density = 1
 tag = "bluegrass"
-weight = 35
+weight = 44
 patterns = [118, 118, 118, 118]
 
 [[phrases]]
 density = 1
 tag = "bluegrass"
-weight = 30
+weight = 35
 patterns = [121, 121, 121, 121]
 
 [[phrases]]
 density = 1
 tag = "bluegrass"
-weight = 103
+weight = 84
 patterns = [103, 103, 106, 103]
 
 [[phrases]]
 density = 2
 tag = "bluegrass"
-weight = 128
+weight = 103
 patterns = [104, 104, 104, 104]
 
 [[phrases]]
 density = 2
 tag = "bluegrass"
-weight = 103
+weight = 84
 patterns = [107, 107, 107, 107]
 
 [[phrases]]
 density = 2
 tag = "bluegrass"
-weight = 72
+weight = 75
 patterns = [110, 110, 110, 110]
 
 [[phrases]]
 density = 2
 tag = "bluegrass"
-weight = 44
+weight = 48
 patterns = [113, 113, 113, 113]
 
 [[phrases]]
@@ -3930,55 +4307,55 @@ patterns = [116, 116, 116, 116]
 [[phrases]]
 density = 2
 tag = "bluegrass"
-weight = 35
+weight = 44
 patterns = [119, 119, 119, 119]
 
 [[phrases]]
 density = 2
 tag = "bluegrass"
-weight = 30
+weight = 35
 patterns = [122, 122, 122, 122]
 
 [[phrases]]
 density = 2
 tag = "bluegrass"
-weight = 103
+weight = 84
 patterns = [104, 104, 107, 104]
 
 [[phrases]]
 density = 0
 tag = "train_beat"
-weight = 442
+weight = 432
 patterns = [123, 123, 123, 123]
 
 [[phrases]]
 density = 0
 tag = "train_beat"
-weight = 146
+weight = 143
 patterns = [126, 126, 126, 126]
 
 [[phrases]]
 density = 0
 tag = "train_beat"
-weight = 82
+weight = 81
 patterns = [129, 129, 129, 129]
 
 [[phrases]]
 density = 0
 tag = "train_beat"
-weight = 79
+weight = 78
 patterns = [132, 132, 132, 132]
 
 [[phrases]]
 density = 0
 tag = "train_beat"
-weight = 79
+weight = 78
 patterns = [135, 135, 135, 135]
 
 [[phrases]]
 density = 0
 tag = "train_beat"
-weight = 76
+weight = 75
 patterns = [138, 138, 138, 138]
 
 [[phrases]]
@@ -3990,43 +4367,49 @@ patterns = [141, 141, 141, 141]
 [[phrases]]
 density = 0
 tag = "train_beat"
-weight = 146
+weight = 9
+patterns = [144, 144, 144, 144]
+
+[[phrases]]
+density = 0
+tag = "train_beat"
+weight = 143
 patterns = [123, 123, 126, 123]
 
 [[phrases]]
 density = 1
 tag = "train_beat"
-weight = 442
+weight = 432
 patterns = [124, 124, 124, 124]
 
 [[phrases]]
 density = 1
 tag = "train_beat"
-weight = 146
+weight = 143
 patterns = [127, 127, 127, 127]
 
 [[phrases]]
 density = 1
 tag = "train_beat"
-weight = 82
+weight = 81
 patterns = [130, 130, 130, 130]
 
 [[phrases]]
 density = 1
 tag = "train_beat"
-weight = 79
+weight = 78
 patterns = [133, 133, 133, 133]
 
 [[phrases]]
 density = 1
 tag = "train_beat"
-weight = 79
+weight = 78
 patterns = [136, 136, 136, 136]
 
 [[phrases]]
 density = 1
 tag = "train_beat"
-weight = 76
+weight = 75
 patterns = [139, 139, 139, 139]
 
 [[phrases]]
@@ -4038,43 +4421,49 @@ patterns = [142, 142, 142, 142]
 [[phrases]]
 density = 1
 tag = "train_beat"
-weight = 146
+weight = 9
+patterns = [145, 145, 145, 145]
+
+[[phrases]]
+density = 1
+tag = "train_beat"
+weight = 143
 patterns = [124, 124, 127, 124]
 
 [[phrases]]
 density = 2
 tag = "train_beat"
-weight = 442
+weight = 432
 patterns = [125, 125, 125, 125]
 
 [[phrases]]
 density = 2
 tag = "train_beat"
-weight = 146
+weight = 143
 patterns = [128, 128, 128, 128]
 
 [[phrases]]
 density = 2
 tag = "train_beat"
-weight = 82
+weight = 81
 patterns = [131, 131, 131, 131]
 
 [[phrases]]
 density = 2
 tag = "train_beat"
-weight = 79
+weight = 78
 patterns = [134, 134, 134, 134]
 
 [[phrases]]
 density = 2
 tag = "train_beat"
-weight = 79
+weight = 78
 patterns = [137, 137, 137, 137]
 
 [[phrases]]
 density = 2
 tag = "train_beat"
-weight = 76
+weight = 75
 patterns = [140, 140, 140, 140]
 
 [[phrases]]
@@ -4086,7 +4475,13 @@ patterns = [143, 143, 143, 143]
 [[phrases]]
 density = 2
 tag = "train_beat"
-weight = 146
+weight = 9
+patterns = [146, 146, 146, 146]
+
+[[phrases]]
+density = 2
+tag = "train_beat"
+weight = 143
 patterns = [125, 125, 128, 125]
 
 [[fills]]
