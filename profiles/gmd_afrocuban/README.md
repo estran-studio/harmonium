@@ -192,6 +192,14 @@ Compte rendu, mesures avant / après et limites : `specs/021-sous-styles/p3-mamb
 - **Comping** : motifs plus denses (G2G : 7,8 attaques par mesure contre 4,6). **Percussion** : maracas en croches et timbale (pas 10 et 14, probabilités mesurées) dès le niveau `medium`.
 - Les autres sous-styles et les autres profils gardent leurs notes (MIDI identiques, 16 graines).
 
+## Kit remesuré : grosse caisse GM 35 (phase 021, R2, `TUNING_VERSION` 46)
+
+Compte rendu et tableaux : `specs/021-sous-styles/r2-reprises-batterie.md`. Le labo ne lisait pas la grosse caisse General MIDI 35 ni le tom 41 (Groove2Groove, Lakh et les archives
+les jouent partout) : les probabilités par pas du kit de `cha_cha`, `bolero`, `mambo` et `songo` ont été remesurées et `p1/construire.py` a réécrit leurs patterns de batterie
+(seuls les coups de grosse caisse et de tom changent ; la percussion latine de P2 et les grilles de H2 ne bougent pas). Le `son` garde son kit tel quel (`KIT_DELTA["son"] = -18`) :
+l'argument de P2 (« le `son` de G2G n'a presque pas de kit ») tient pour Groove2Groove (0,57 coup par mesure, inchangé : 65 % de mesures vides) mais pas pour les autres
+sources du `son` (LMD salsa 2,74, LMD clean 3,56, archives 1,21 par mesure) : **à réécouter avant de garder −18**.
+
 ## Mixage mesuré
 
 Réglé sur le LUFS intégré en solo de chaque piste (graines 1 et 2, 48 mesures, arc du profil), pas à l'oreille :

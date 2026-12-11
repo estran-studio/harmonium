@@ -1,11 +1,11 @@
 # Batterie du profil `gmd_country` (phase 021, N1) : GÉNÉRÉE par `specs/021-sous-styles/n1/generer.py`. Quatre origines, dites ici :
 #  - `train_beat` : motifs de la banque seulement (styles Band-in-a-Box « Train Beat », voir plus bas) ; le train beat du GMD v1.0.0 (fichier à 114 BPM, un batteur)
-#    n'y est plus joué depuis P4 (grosse caisse sur les quatre temps, caisse claire à ~96 : aucune des deux dans la référence) ; ses relances restent ;
+#    n'y est plus joué depuis P4 (caisse claire à ~96 contre ≈ 45 dans la référence) ; la grosse caisse vient des mesures de la banque (R2 : 2,87 coups par mesure) ; ses relances restent ;
 #  - `ballad` (une part) : GMD `country`, fichier à 78 BPM (47 mesures, un autre batteur) : grosse caisse sur le 1, backbeat à la caisse claire
 #    sur 2 et 4 avec notes fantômes, charleston fermée sur les contretemps ;
 #  - `contemporary`, `two_step`, `ballad`, `train_beat` : motifs d'une mesure (grosse caisse, caisse claire ou cross-stick, charleston ou ride) mesurés
 #    dans les styles Band-in-a-Box du groupe (Groove2Groove ; poids = part des mesures du groupe ; vus dans ≥ 2 styles, 1 pour `train_beat` qui n'en a que deux ; les motifs sans timekeeper ou de moins de quatre attaques sont écartés ;
-#    `train_beat` : la caisse claire en croches ou doubles croches est le timekeeper, à la vélocité mesurée du motif (≈ 45, jeu aux balais séquencé), coups fantômes seulement au niveau 2 : la banque répète la même mesure),
+#    `train_beat` : la caisse claire en croches ou doubles croches est le timekeeper, à la vélocité mesurée du motif (≈ 45, jeu aux balais séquencé), la grosse caisse (quatre temps ou 1 et 3, ≈ 80–87) au niveau 1, coups fantômes seulement au niveau 2 : la banque répète la même mesure),
 #    sur trois niveaux : 0 timekeeper, 1 + grosse caisse et caisse claire, 2 + charleston ouverte à la fréquence mesurée par pas (`probability`) ;
 #  - `bluegrass` : couples grosse caisse / caisse claire mesurés (part ≥ 3 %) sur une charleston en croches, et la mesure sans coup (7 %) ; batterie légère.
 # Les vélocités des patterns de la banque sont celles des voix (`delta_velocity` 0) : la banque est séquencée (vélocités de style), non mesurable en nuances.

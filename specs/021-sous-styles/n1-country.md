@@ -1,5 +1,7 @@
 # N1 — Profil `gmd_country` (phase 021)
 
+> **Corrigé par `r2-reprises-batterie.md` (021/R2).** Les « mesures sans grosse caisse » (20 %, 16 %, 7 %) venaient d'une mesure du labo qui ne lisait pas la grosse caisse GM 35 ; remesuré : 0 % (`contemporary`, `two_step`), 1 % (`ballad`), 5 % (`bluegrass`). Les motifs du profil sont regénérés depuis `TUNING_VERSION` 46.
+
 **Statut** : livré sur la branche `feat/021-country` (moteur) et `wquintal/021-n1-country` (labo), fusionné dans `feat/021-sous-styles` par I1 (`TUNING_VERSION` 37 de la phase ; `exposed` et `when` ajoutés, voir « Après la fusion de 021 » et `i1-integration.md`).
 **Suite P4** : la référence du sous-style `train_beat` (groupe « Boom Chick ») était mal classée ; elle est corrigée et le sous-style refait (`p4-train-beat.md`, `TUNING_VERSION` 40). Les chiffres de `train_beat` de ce document sont ceux d'avant.
 **Rien n'a été écouté** (aucun studio, aucun son) : William écoute avant de déclarer le style fini (liens plus bas).
