@@ -1,4 +1,5 @@
-//! B8 : contrat des sept profils distribués `gmd_*` (rock, pop, hip-hop, soul, reggae, disco, afrobeat), observé dans
+//! B8 : contrat des six profils distribués `gmd_*` (rock, pop, hip-hop, soul, disco, afrobeat ; `gmd_reggae` a ses sous-styles, voir
+//! `gmd_reggae_sous_styles_tests.rs`), observé dans
 //! le flux de `MeasureSnapshot` (principe VI) : grille par défaut (boucles écrites relatives à la tonique), feel et
 //! tempo de la source, basse sur les changements d'accord, comping compatible avec la qualité publiée (D4),
 //! batterie (voix, densités, relances), arc de base sur quatre chorus, variété entre graines.
@@ -47,7 +48,7 @@ struct Spec {
     distinct: (usize, usize, usize),
 }
 
-const STYLES: [Spec; 7] = [
+const STYLES: [Spec; 6] = [
     Spec {
         id: "gmd_rock",
         bpm: (90.0, 105.0, 130.0),
@@ -126,22 +127,6 @@ const STYLES: [Spec; 7] = [
         fills: true,
         loud_timekeeper: Some(51),
         distinct: (14, 10, 8),
-    },
-    Spec {
-        id: "gmd_reggae",
-        bpm: (83.0, 102.0, 121.0),
-        a: &[
-            [0, 0, 5, 5, 0, 0, 5, 5],
-            [0, 5, 0, 7, 0, 5, 0, 7],
-            [0, 9, 5, 7, 0, 9, 5, 7],
-            [9, 9, 5, 5, 9, 9, 4, 4],
-        ],
-        b: &[[5, 5, 0, 0, 5, 5, 7, 7], [0, 7, 9, 5, 0, 7, 9, 5], [5, 0, 5, 0, 5, 7, 0, 0]],
-        bass_intervals: &[0, 7],
-        bass_window: (28, 39),
-        fills: true,
-        loud_timekeeper: None,
-        distinct: (12, 8, 4),
     },
     Spec {
         id: "gmd_dance_disco",
