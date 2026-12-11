@@ -168,4 +168,7 @@ make style-check PROFILE=gmd_reggae ALL_EXPOSED=1 ENGINE_DIR=<worktree> ENGINE_B
 
 ## 9. Vérifications exécutées
 
-@@ACCEPTANCE@@
+- `cargo test --workspace -q --no-fail-fast` : 618 tests passés ; un échec, `profile_d2_main_note_reference`, dû à un test de régénération du golden tué en cours de route : relancé seul, il passe. `gmd_reggae_sous_styles_tests` (8), `gmd_styles_profile_tests` (9), `gmd_session_profile_tests` (4), `q0_straight_feel_tests` (1) verts sur le profil final.
+- `cargo +nightly fmt --all --check` : propre ; clippy : avertissements existants, aucune erreur.
+- CI GitHub de la PR #44 : `quality`, `Unit Tests`, `Security Scan`, `WebAssembly (déterminisme natif / wasm)` et le build du site passent.
+- `make style-check PROFILE=gmd_reggae ALL_EXPOSED=1` : PASSE (section 3). Non exécutés ici : `harmonium_determinism/scripts/run.sh` en local (couvert par la CI), `--features odin`, `harmonium_bevy`, `cargo check harmonium_studio` (lancés en dernier, résultat non relevé).
