@@ -55,8 +55,16 @@ SUBS: list[dict[str, Any]] = [
      "label": "ballade country (« Country Ballad » droite)"},
     {"name": "bluegrass", "group": "bluegrass:straight", "weight": 1, "bpm": (85.0, 165.0),
      "label": "bluegrass droit (batterie légère : caisse claire en 2 et 4 ou en contretemps)"},
-    {"name": "train_beat", "group": "boom_chick:straight", "weight": 1, "bpm": (110.0, 135.0),
-     "label": "train beat et boom-chick (GMD `country` 114 BPM ; styles « Boom Chick » de la banque)"},
+    # P4 : le groupe est « train beat » (styles dont le nom long dit « train beat » : C_VINCE, C_VINCE2), non « boom chick » (genre de l'éditeur :
+    # Chet Atkins, Judds, brushes contemporains : pas de caisse claire en doubles croches). Comping et batterie viennent du groupe train beat ;
+    # la BASSE reste celle de `boom_chick` (`bass_group`) : calée sur le groupe train beat, elle s'éloigne de lui (0,67 → 0,76, durées et vélocités :
+    # règle des 0,05 de la boucle d'évaluation). Plage de tempo : celle de l'ancien groupe, gardée (le groupe train beat nominal : 110 et 165 BPM ;
+    # 165 sort du « 110-135 » de la table iReal et du fichier du GMD).
+    {"name": "train_beat", "group": "train_beat:straight", "bass_group": "boom_chick:straight", "weight": 1, "bpm": (110.0, 135.0),
+     "label": "train beat (styles « Train Beat » de la banque, GMD `country` 114 BPM)",
+     # `ghost_density` 2 : la banque répète la MÊME mesure (couverture des motifs 0,98 ; retard 1 : 0,64) ; des coups fantômes tirés au sort au niveau 1
+     # la détruiraient (0,14 ; 0,25) : ils ne viennent qu'au niveau 2, celui que le cadran de l'hôte demande pour les « notes fantômes ».
+     "snare_keeper": True, "bank_velocity": True, "ghost_density": 2},
 ]
 MIN_BPM, DEFAULT_BPM, MAX_BPM = 70.0, 115.0, 165.0
 
@@ -119,7 +127,7 @@ GRIDS = {
 }
 
 TAGS = [s["name"] for s in SUBS]
-GMD_SHARE = {"train_beat": 0.6, "ballad": 0.2}
+GMD_SHARE = {"ballad": 0.2}
 
 
 def pct(values: list[float], q: float) -> float:
@@ -138,8 +146,7 @@ def load_lab(lab: Path) -> dict[str, Any]:
     motifs = json.loads((lab / "references/styles/country-motifs.json").read_text())["groupes"]
     stats = {}
     for s in SUBS:
-        sub = s["group"].split(":")[0]
-        stats[s["group"]] = json.loads((lab / f"references/styles/country_{sub}_straight.json").read_text())
+        stats[s["group"]] = json.loads((lab / f"references/styles/country_{s['group'].split(':')[0]}_straight.json").read_text())
     return {"motifs": motifs, "stats": stats}
 
 
@@ -150,7 +157,7 @@ def fifth_share(step: dict[str, Any]) -> float:
 def bass_templates(sub: dict[str, Any], motifs: dict[str, Any]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Gabarits de basse d'un sous-style : un par motif mesuré, en deux variantes (fondamentale seule, alternance
     fondamentale-quinte) dont les poids suivent la part de quinte mesurée aux pas autres que le premier."""
-    rows = [m for m in motifs[sub["group"]]["bass"] if m["share"] >= MIN_SHARE][:TOP_BASS]
+    rows = [m for m in motifs[sub.get("bass_group", sub["group"])]["bass"] if m["share"] >= MIN_SHARE][:TOP_BASS]
     out, doc = [], []
     for m in rows:
         steps = sorted((int(s), v) for s, v in m["steps"].items())
@@ -219,29 +226,34 @@ def bank_drum_patterns(sub: dict[str, Any], motifs: dict[str, Any], stats: dict[
     """Patterns de batterie d'un sous-style depuis les mesures de la banque (une mesure = grosse caisse, caisse claire,
     charleston, ride) : trois niveaux de densité (0 timekeeper, 1 + grosse caisse et caisse claire, 2 + charleston ouverte
     à la fréquence mesurée par pas). Retourne des patterns au format de `gmd_batterie.build`."""
-    rows = [m for m in motifs[sub["group"]]["drums"] if m["share"] >= MIN_SHARE]
+    group = sub["group"]
+    rows = [m for m in motifs[group]["drums"] if m["share"] >= MIN_SHARE]
     if sub["name"] == "bluegrass":
         # Les 13 styles bluegrass ne partagent presque aucune mesure de batterie complète (les mesures d'un pattern de grosse caisse,
         # caisse claire et charleston ne dépassent pas 2,7 %) : les motifs sont ceux des couples grosse caisse / caisse claire de `S1`
         # (vus dans ≥ 2 pièces, part ≥ 3 %), sur une charleston en croches (figure de pulsation la plus fréquente du groupe : 37 %) ;
         # la mesure sans aucun coup du groupe (7 %) est gardée telle quelle.
         rows = []
-        for ks in stats[sub["group"]]["sources"]["groove2groove"]["drums"]["kick_snare_patterns"]:
+        for ks in stats[group]["sources"]["groove2groove"]["drums"]["kick_snare_patterns"]:
             if ks["grid"].startswith("4/4 droit") and ks["share"] >= 0.03:
                 kick, snare = ks["pattern"].split("/")
                 rows.append({"pattern": f"K{kick}|S{snare}|H{'x.x.x.x.x.x.x.x.' if snare.strip('.') or kick.strip('.') else '.' * 16}|R{'.' * 16}",
                              "share": ks["share"], "vel": {"snare": 1.0}})
-    by_step = stats[sub["group"]]["sources"]["groove2groove"]["drums"]["step_probability_by_role"]["4/4 droit (16 pas)"]
-    open_prob = by_step["hat_open"]
+    by_step = stats[group]["sources"]["groove2groove"]["drums"]["step_probability_by_role"]["4/4 droit (16 pas)"]
+    open_prob = by_step.get("hat_open", [0.0] * 16)
     patterns = []
     for m in rows:
         parts = parse_drum_key(m["pattern"])
         keeper_role, keeper = ("hat_closed", parts["H"]) if parts["H"] else (("ride", parts["R"]) if parts["R"] else (None, []))
+        if sub.get("snare_keeper") and parts["S"]:
+            # Train beat : la caisse claire en croches ou en doubles croches EST la pulsation (comme dans le fichier du GMD) ; la
+            # charleston (1 et 3) et le ride, quand le motif en a, passent au niveau 1 avec la grosse caisse.
+            keeper_role, keeper = "snare", parts["S"]
         if keeper_role is None and not (parts["K"] or parts["S"]):
             # La mesure sans aucun coup (mesurée dans le groupe) : un silence à chaque niveau.
             for density in (0, 1, 2):
                 patterns.append({"density": density, "weight": max(1, round(m["share"] * 1000)), "tag": sub["name"], "hits": [],
-                                 "sources": [f"{sub['group']} : mesure sans coup"], "bank": True})
+                                 "sources": [f"{group} : mesure sans coup"], "bank": True})
             continue
         if sum(len(v) for v in parts.values()) < 4:
             continue  # mesure presque vide (moins de quatre attaques tous rôles confondus) : pas un pattern de batterie
@@ -250,13 +262,27 @@ def bank_drum_patterns(sub: dict[str, Any], motifs: dict[str, Any], stats: dict[
         vel = m["vel"]
         snare_role = "sidestick" if "sidestick" in vel and "snare" not in vel else "snare"
         weight = max(1, round(m["share"] * 1000))
-        sources = [f"{sub['group']} : {m['pattern']}"]
+        sources = [f"{group} : {m['pattern']}"]
+        group_vel = stats[group]["sources"]["groove2groove"]["drums"].get("velocity_by_role", {})
+
+        def rel(role: str) -> float:
+            """Vélocité relative au niveau de rendu de la voix : 1,0 (vélocité de la voix) sauf pour un sous-style qui garde le niveau
+            mesuré de son groupe (`bank_velocity` : moyenne du rôle dans ce motif, à défaut dans le groupe ; plafonnée à 1,3)."""
+            if not sub.get("bank_velocity"):
+                return 1.0
+            v = vel.get(role) or (group_vel.get(role) or {}).get("mean")
+            return min(1.3, v / B.RENDER_LEVEL[role]) if v else 1.0
+
         for density in (0, 1, 2):
-            hits = [{"step": s, "role": keeper_role, "note": 42 if keeper_role == "hat_closed" else 51, "rel": 1.0} for s in keeper]
+            hits = [{"step": s, "role": keeper_role, "note": {"hat_closed": 42, "snare": 38}.get(keeper_role, 51), "rel": rel(keeper_role)} for s in keeper]
             if density >= 1:
-                hits += [{"step": s, "role": "kick", "note": 36, "rel": 1.0} for s in parts["K"]]
-                hits += [{"step": s, "role": snare_role, "note": 37 if snare_role == "sidestick" else 38, "rel": 1.0} for s in parts["S"]]
-            if density >= 1:
+                hits += [{"step": s, "role": "kick", "note": 36, "rel": rel("kick")} for s in parts["K"]]
+                if keeper_role != snare_role:
+                    hits += [{"step": s, "role": snare_role, "note": 37 if snare_role == "sidestick" else 38, "rel": rel(snare_role)} for s in parts["S"]]
+                if sub.get("snare_keeper"):
+                    hits += [{"step": s, "role": "hat_closed", "note": 42, "rel": rel("hat_closed")} for s in parts["H"]]
+                    hits += [{"step": s, "role": "ride", "note": 51, "rel": rel("ride")} for s in parts["R"]]
+            if density >= sub.get("ghost_density", 1):
                 # Coups probabilistes (A6) : un pas absent du pattern où la grosse caisse, la caisse claire ou le cross-stick du groupe joue
                 # avec une fréquence mesurée (par pas, sur toutes les mesures du groupe) d'au moins `GHOST_FLOOR[density]`.
                 taken = {(h["step"], h["role"]) for h in hits}
@@ -264,7 +290,8 @@ def bank_drum_patterns(sub: dict[str, Any], motifs: dict[str, Any], stats: dict[
                     for step, p in enumerate(by_step.get(role, [])):
                         if p >= GHOST_FLOOR[density] and (step, role) not in taken and not (role == "kick" and step in parts["K"]) \
                                 and not (role in ("snare", "sidestick") and step in parts["S"]):
-                            hits.append({"step": step, "role": role, "note": voice_note, "rel": GHOST_REL[role], "p": round(float(p), 2)})
+                            hits.append({"step": step, "role": role, "note": voice_note,
+                                         "rel": rel(role) if sub.get("bank_velocity") else GHOST_REL[role], "p": round(float(p), 2)})
             if density == 2 and keeper_role == "hat_closed":
                 for s, p in enumerate(open_prob):
                     if p >= 0.06 and s not in parts["K"] and s % 2 == 0:
@@ -313,23 +340,19 @@ def drum_data(lab: Path, motifs: dict[str, Any], stats: dict[str, Any]) -> dict[
     from harmonium_lab.backing import gmd_styles as G  # noqa: PLC0415
 
     beats = {r.row.bpm: r for r in results if r.row.style == "country" and r.row.beat_type == "beat" and r.feel == "straight" and r.measures}
-    train = beats[114]
     slow = beats[78]
     # Relances : fichiers `fill` du GMD country (seuil de L2 relâché de 3 à 2 fichiers : trois groupes seulement).
     spec = B.DrumSpec(["country"], min_files=1, min_measures=4, max_share=1.0, max_groups=7, min_fill_files=2, arc_tags=["hat"])
     base = B.build(results, spec, lab)
 
     patterns: list[dict[str, Any]] = []
-    # GMD : train beat (caisse claire en doubles croches = timekeeper) pour `train_beat` ; backbeat lent (charleston sur les
-    # contretemps) pour `ballad`.
-    patterns += gmd_file_patterns(train.measures, "train_beat", "snare", "GMD country, fichier à 114 BPM (train beat, 73 mesures)", 6, G)
+    # GMD : backbeat lent (charleston sur les contretemps) pour `ballad`. Le train beat du GMD (fichier à 114 BPM) n'entre plus dans
+    # `train_beat` depuis P4 : grosse caisse sur les quatre temps et caisse claire à 96 contre une banque sans grosse caisse à 44 (README du profil).
     patterns += gmd_file_patterns(slow.measures, "ballad", "hat_closed", "GMD country, fichier à 78 BPM (backbeat lent, 47 mesures)", 4, G)
     for s in SUBS:
         patterns += bank_drum_patterns(s, motifs, stats)
-
     # Poids des patterns du GMD : une part fixe du poids de leur étiquette (valeur de service ; les poids de la banque sont des
-    # parts de mesures, ceux du GMD des effectifs de deux fichiers, non comparables) : `train_beat` 60 % (le GMD est la source
-    # du nom), `ballad` 20 %.
+    # parts de mesures, ceux du GMD des effectifs de deux fichiers, non comparables) : `ballad` 20 %.
     for tag, frac in GMD_SHARE.items():
         for density in (0, 1, 2):
             bank = sum(p["weight"] for p in patterns if p["tag"] == tag and p["bank"] and p["density"] == density)
@@ -356,7 +379,7 @@ def drum_data(lab: Path, motifs: dict[str, Any], stats: dict[str, Any]) -> dict[
                                                "ride": 51, "crash": 49, "tom_high": 50, "tom_mid": 47, "tom_low": 43, "ride_bell": 53}[role],
                         "track": track, "velocity": B.RENDER_LEVEL[role]}
     return {"voices": voices, "patterns": patterns, "phrases": phrases, "fills": base["fills"], "fill_tags": [t for t in TAGS if t != "bluegrass"], "stats": base["stats"],
-            "train": train.row.path, "slow": slow.row.path}
+            "slow": slow.row.path}
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -750,13 +773,13 @@ def percussion_header(data: dict[str, Any]) -> str:
     st = data["stats"]
     return "\n".join([
         f"# Batterie du profil `{ID}` (phase 021, N1) : GÉNÉRÉE par `specs/021-sous-styles/n1/generer.py`. Quatre origines, dites ici :",
-        "#  - `train_beat` : GMD v1.0.0 (Google LLC, CC BY 4.0 ; Gillick, Roberts, Engel, Eck, Bamman, ICML 2019), style `country`, fichier à 114 BPM",
-        "#    (73 mesures, un batteur) : grosse caisse sur les quatre temps, caisse claire en doubles croches (fantômes ~40, accents ~85-95 sur les",
-        "#    contretemps), charleston au pied sur les contretemps ; seuils de probabilité par pas comme `gmd_pop` (certain ≥ 0,5, sinon `probability`) ;",
+        "#  - `train_beat` : motifs de la banque seulement (styles Band-in-a-Box « Train Beat », voir plus bas) ; le train beat du GMD v1.0.0 (fichier à 114 BPM, un batteur)",
+        "#    n'y est plus joué depuis P4 (grosse caisse sur les quatre temps, caisse claire à ~96 : aucune des deux dans la référence) ; ses relances restent ;",
         "#  - `ballad` (une part) : GMD `country`, fichier à 78 BPM (47 mesures, un autre batteur) : grosse caisse sur le 1, backbeat à la caisse claire",
         "#    sur 2 et 4 avec notes fantômes, charleston fermée sur les contretemps ;",
         "#  - `contemporary`, `two_step`, `ballad`, `train_beat` : motifs d'une mesure (grosse caisse, caisse claire ou cross-stick, charleston ou ride) mesurés",
-        "#    dans les styles Band-in-a-Box du groupe (Groove2Groove ; poids = part des mesures du groupe ; vus dans ≥ 2 styles ; les motifs sans timekeeper ou de moins de quatre attaques sont écartés),",
+        "#    dans les styles Band-in-a-Box du groupe (Groove2Groove ; poids = part des mesures du groupe ; vus dans ≥ 2 styles, 1 pour `train_beat` qui n'en a que deux ; les motifs sans timekeeper ou de moins de quatre attaques sont écartés ;",
+        "#    `train_beat` : la caisse claire en croches ou doubles croches est le timekeeper, à la vélocité mesurée du motif (≈ 45, jeu aux balais séquencé), coups fantômes seulement au niveau 2 : la banque répète la même mesure),",
         "#    sur trois niveaux : 0 timekeeper, 1 + grosse caisse et caisse claire, 2 + charleston ouverte à la fréquence mesurée par pas (`probability`) ;",
         "#  - `bluegrass` : couples grosse caisse / caisse claire mesurés (part ≥ 3 %) sur une charleston en croches, et la mesure sans coup (7 %) ; batterie légère.",
         "# Les vélocités des patterns de la banque sont celles des voix (`delta_velocity` 0) : la banque est séquencée (vélocités de style), non mesurable en nuances.",
