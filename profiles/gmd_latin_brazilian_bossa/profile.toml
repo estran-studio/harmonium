@@ -52,7 +52,7 @@ default_swing_ratio = 0.5
 # médiane 152,7, p90 227,5 ; classe 120 à 180 « juste » (15 solos). Défaut = 127 (GMD) ; bas = 104 (p10 WJazzD, classe
 # < 120 « trop peu », un seul solo avec mesures) ; haut = 180 (borne de la classe « juste »).
 default_bpm = 127.0
-min_bpm = 104.0
+min_bpm = 80.0
 max_bpm = 180.0
 
 # Une partie de seize mesures : un chorus. WJazzD LATIN : longueurs de chorus conservées 8 mesures (31), 16 (9), 32 (9),
@@ -96,45 +96,34 @@ even_eighth_velocity_offset = -6
 model = "loop"
 steps_per_chord = 4
 
+# g2:début harmonie
 [harmony.parts.Grille]
 kind = "chord_loop"
 loops = [
-  # Tourne I–vi–ii–V, une mesure chacun, quatre fois.
-  { weight = 3, chords = [
-    { semitones = 0, quality = "maj7", steps = 16 }, { semitones = 9, quality = "m7", steps = 16 }, { semitones = 2, quality = "m9", steps = 16 }, { semitones = 7, quality = "13", steps = 16 },
-    { semitones = 0, quality = "maj7", steps = 16 }, { semitones = 9, quality = "m7", steps = 16 }, { semitones = 2, quality = "m9", steps = 16 }, { semitones = 7, quality = "13", steps = 16 },
-    { semitones = 0, quality = "maj7", steps = 16 }, { semitones = 9, quality = "m7", steps = 16 }, { semitones = 2, quality = "m9", steps = 16 }, { semitones = 7, quality = "13", steps = 16 },
-    { semitones = 0, quality = "maj7", steps = 16 }, { semitones = 9, quality = "m7", steps = 16 }, { semitones = 2, quality = "m9", steps = 16 }, { semitones = 7, quality = "13", steps = 16 },
-  ] },
-  # Cycle ii–V–I de quatre mesures (ii, V, I deux mesures), quatre fois.
-  { weight = 3, chords = [
-    { semitones = 2, quality = "m7", steps = 16 }, { semitones = 7, quality = "7", steps = 16 }, { semitones = 0, quality = "maj9", steps = 32 },
-    { semitones = 2, quality = "m7", steps = 16 }, { semitones = 7, quality = "7", steps = 16 }, { semitones = 0, quality = "maj9", steps = 32 },
-    { semitones = 2, quality = "m7", steps = 16 }, { semitones = 7, quality = "7", steps = 16 }, { semitones = 0, quality = "maj9", steps = 32 },
-    { semitones = 2, quality = "m7", steps = 16 }, { semitones = 7, quality = "7", steps = 16 }, { semitones = 0, quality = "maj9", steps = 32 },
-  ] },
-  # Tourne à la blanche : I, vi (une mesure chacun), ii–V à la blanche (changement au temps 3), cinq fois, puis I.
-  { weight = 3, chords = [
-    { semitones = 0, quality = "maj7", steps = 16 }, { semitones = 9, quality = "m7", steps = 16 }, { semitones = 2, quality = "m7", steps = 8 }, { semitones = 7, quality = "7", steps = 8 },
-    { semitones = 0, quality = "maj7", steps = 16 }, { semitones = 9, quality = "m7", steps = 16 }, { semitones = 2, quality = "m7", steps = 8 }, { semitones = 7, quality = "7", steps = 8 },
-    { semitones = 0, quality = "maj7", steps = 16 }, { semitones = 9, quality = "m7", steps = 16 }, { semitones = 2, quality = "m7", steps = 8 }, { semitones = 7, quality = "7", steps = 8 },
-    { semitones = 0, quality = "maj7", steps = 16 }, { semitones = 9, quality = "m7", steps = 16 }, { semitones = 2, quality = "m7", steps = 8 }, { semitones = 7, quality = "7", steps = 8 },
-    { semitones = 0, quality = "maj7", steps = 16 }, { semitones = 9, quality = "m7", steps = 16 }, { semitones = 2, quality = "m7", steps = 8 }, { semitones = 7, quality = "7", steps = 8 },
-    { semitones = 0, quality = "maj7", steps = 16 },
-  ] },
-  # Huit mesures jouées deux fois (WJazzD : chorus de huit mesures, le plus fréquent) : I (2), IV, ii, V, I, vi, ii–V.
-  { weight = 2, chords = [
-    { semitones = 0, quality = "maj7", steps = 32 }, { semitones = 5, quality = "maj7", steps = 16 }, { semitones = 2, quality = "m7", steps = 16 }, { semitones = 7, quality = "7", steps = 16 }, { semitones = 0, quality = "maj7", steps = 16 }, { semitones = 9, quality = "m7", steps = 16 }, { semitones = 2, quality = "m7", steps = 8 }, { semitones = 7, quality = "7", steps = 8 },
-    { semitones = 0, quality = "maj7", steps = 32 }, { semitones = 5, quality = "maj7", steps = 16 }, { semitones = 2, quality = "m7", steps = 16 }, { semitones = 7, quality = "7", steps = 16 }, { semitones = 0, quality = "maj7", steps = 16 }, { semitones = 9, quality = "m7", steps = 16 }, { semitones = 2, quality = "m7", steps = 8 }, { semitones = 7, quality = "7", steps = 8 },
-  ] },
-  # Vamp ii–V–I–IV : une mesure chacun, quatre fois.
-  { weight = 2, chords = [
-    { semitones = 2, quality = "m7", steps = 16 }, { semitones = 7, quality = "13", steps = 16 }, { semitones = 0, quality = "maj7", steps = 16 }, { semitones = 5, quality = "maj7", steps = 16 },
-    { semitones = 2, quality = "m7", steps = 16 }, { semitones = 7, quality = "13", steps = 16 }, { semitones = 0, quality = "maj7", steps = 16 }, { semitones = 5, quality = "maj7", steps = 16 },
-    { semitones = 2, quality = "m7", steps = 16 }, { semitones = 7, quality = "13", steps = 16 }, { semitones = 0, quality = "maj7", steps = 16 }, { semitones = 5, quality = "maj7", steps = 16 },
-    { semitones = 2, quality = "m7", steps = 16 }, { semitones = 7, quality = "13", steps = 16 }, { semitones = 0, quality = "maj7", steps = 16 }, { semitones = 5, quality = "maj7", steps = 16 },
-  ] },
+  # bossa : maj_tourne_cadences
+  { weight = 14, tag = "bossa", chords = [{ semitones = 0, quality = "maj7", steps = 16 }, { semitones = 9, quality = "m7", steps = 16 }, { semitones = 2, quality = "m7", steps = 16 }, { semitones = 7, quality = "7", steps = 16 }, { semitones = 0, quality = "maj7", steps = 16 }, { semitones = 9, quality = "m7", steps = 16 }, { semitones = 2, quality = "m7", steps = 8 }, { semitones = 7, quality = "7", steps = 8 }, { semitones = 0, quality = "maj7", steps = 16 }, { semitones = 4, quality = "m7", steps = 16 }, { semitones = 9, quality = "7", steps = 16 }, { semitones = 2, quality = "m7", steps = 16 }, { semitones = 7, quality = "7", steps = 16 }, { semitones = 2, quality = "m7", steps = 8 }, { semitones = 7, quality = "7", steps = 8 }, { semitones = 0, quality = "maj7", steps = 16 }, { semitones = 2, quality = "m7", steps = 8 }, { semitones = 7, quality = "7", steps = 8 }, { semitones = 0, quality = "maj7", steps = 16 }] },
+  # bossa : maj_dominantes_secondaires
+  { weight = 12, tag = "bossa", chords = [{ semitones = 0, quality = "maj7", steps = 16 }, { semitones = 4, quality = "m7", steps = 8 }, { semitones = 9, quality = "7", steps = 8 }, { semitones = 2, quality = "m7", steps = 16 }, { semitones = 7, quality = "7", steps = 16 }, { semitones = 0, quality = "maj7", steps = 16 }, { semitones = 0, quality = "7", steps = 16 }, { semitones = 5, quality = "maj7", steps = 16 }, { semitones = 5, quality = "m6", steps = 8 }, { semitones = 7, quality = "7", steps = 8 }, { semitones = 0, quality = "maj7", steps = 16 }, { semitones = 9, quality = "7", steps = 16 }, { semitones = 2, quality = "m7", steps = 16 }, { semitones = 7, quality = "7", steps = 16 }, { semitones = 4, quality = "m7", steps = 16 }, { semitones = 3, quality = "dim7", steps = 16 }, { semitones = 2, quality = "m7", steps = 16 }, { semitones = 7, quality = "7", steps = 16 }] },
+  # bossa : maj_cycle_des_quintes
+  { weight = 10, tag = "bossa", chords = [{ semitones = 4, quality = "m7", steps = 16 }, { semitones = 9, quality = "7", steps = 16 }, { semitones = 2, quality = "m7", steps = 16 }, { semitones = 7, quality = "7", steps = 16 }, { semitones = 0, quality = "maj7", steps = 16 }, { semitones = 5, quality = "maj7", steps = 16 }, { semitones = 11, quality = "m7b5", steps = 16 }, { semitones = 4, quality = "7b9", steps = 16 }, { semitones = 9, quality = "m7", steps = 16 }, { semitones = 2, quality = "7", steps = 16 }, { semitones = 2, quality = "m7", steps = 16 }, { semitones = 7, quality = "7", steps = 16 }, { semitones = 0, quality = "maj7", steps = 16 }, { semitones = 9, quality = "m7", steps = 16 }, { semitones = 2, quality = "m7", steps = 8 }, { semitones = 7, quality = "7", steps = 8 }, { semitones = 0, quality = "maj7", steps = 16 }] },
+  # bossa : maj_diminues_et_triton
+  { weight = 10, tag = "bossa", chords = [{ semitones = 0, quality = "maj7", steps = 16 }, { semitones = 1, quality = "dim7", steps = 16 }, { semitones = 2, quality = "m7", steps = 16 }, { semitones = 7, quality = "7", steps = 16 }, { semitones = 4, quality = "m7", steps = 16 }, { semitones = 3, quality = "dim7", steps = 16 }, { semitones = 2, quality = "m7", steps = 16 }, { semitones = 1, quality = "7", steps = 16 }, { semitones = 0, quality = "maj7", steps = 16 }, { semitones = 9, quality = "m7", steps = 16 }, { semitones = 2, quality = "m7", steps = 8 }, { semitones = 7, quality = "7", steps = 8 }, { semitones = 0, quality = "maj7", steps = 16 }, { semitones = 5, quality = "maj7", steps = 16 }, { semitones = 5, quality = "m7", steps = 8 }, { semitones = 10, quality = "7", steps = 8 }, { semitones = 4, quality = "m7", steps = 8 }, { semitones = 9, quality = "7", steps = 8 }, { semitones = 2, quality = "m7", steps = 8 }, { semitones = 7, quality = "7", steps = 8 }] },
+  # bossa : maj_quatre_et_demi
+  { weight = 8, tag = "bossa", chords = [{ semitones = 0, quality = "maj7", steps = 24 }, { semitones = 0, quality = "7", steps = 8 }, { semitones = 5, quality = "maj7", steps = 16 }, { semitones = 5, quality = "m6", steps = 16 }, { semitones = 4, quality = "m7", steps = 16 }, { semitones = 9, quality = "7", steps = 16 }, { semitones = 2, quality = "m7", steps = 16 }, { semitones = 7, quality = "7", steps = 16 }, { semitones = 0, quality = "maj7", steps = 16 }, { semitones = 9, quality = "m7", steps = 16 }, { semitones = 2, quality = "m7", steps = 16 }, { semitones = 1, quality = "7", steps = 16 }, { semitones = 0, quality = "maj7", steps = 16 }, { semitones = 4, quality = "m7", steps = 8 }, { semitones = 9, quality = "7", steps = 8 }, { semitones = 2, quality = "m7", steps = 8 }, { semitones = 7, quality = "7", steps = 8 }, { semitones = 0, quality = "maj7", steps = 16 }] },
+  # bossa : min_tourne
+  { weight = 12, tag = "bossa", chords = [{ semitones = 0, quality = "m7", steps = 16 }, { semitones = 0, quality = "m6", steps = 16 }, { semitones = 2, quality = "m7b5", steps = 8 }, { semitones = 7, quality = "7b9", steps = 8 }, { semitones = 0, quality = "m7", steps = 16 }, { semitones = 5, quality = "m7", steps = 16 }, { semitones = 10, quality = "7", steps = 16 }, { semitones = 3, quality = "maj7", steps = 16 }, { semitones = 8, quality = "maj7", steps = 16 }, { semitones = 2, quality = "m7b5", steps = 16 }, { semitones = 7, quality = "7b9", steps = 16 }, { semitones = 0, quality = "m7", steps = 16 }, { semitones = 0, quality = "m6", steps = 16 }, { semitones = 5, quality = "m7", steps = 16 }, { semitones = 1, quality = "7", steps = 16 }, { semitones = 2, quality = "m7b5", steps = 8 }, { semitones = 7, quality = "7b9", steps = 8 }, { semitones = 0, quality = "m7", steps = 16 }] },
+  # bossa : min_cadences
+  { weight = 10, tag = "bossa", chords = [{ semitones = 0, quality = "m7", steps = 16 }, { semitones = 5, quality = "m7", steps = 16 }, { semitones = 2, quality = "m7b5", steps = 16 }, { semitones = 7, quality = "7b9", steps = 16 }, { semitones = 0, quality = "m7", steps = 16 }, { semitones = 8, quality = "maj7", steps = 16 }, { semitones = 2, quality = "m7b5", steps = 8 }, { semitones = 7, quality = "7b9", steps = 8 }, { semitones = 0, quality = "m7", steps = 16 }, { semitones = 5, quality = "m7", steps = 16 }, { semitones = 10, quality = "7", steps = 16 }, { semitones = 3, quality = "maj7", steps = 16 }, { semitones = 8, quality = "maj7", steps = 16 }, { semitones = 2, quality = "m7b5", steps = 16 }, { semitones = 7, quality = "7b9", steps = 16 }, { semitones = 0, quality = "m6", steps = 16 }, { semitones = 0, quality = "m7", steps = 16 }] },
+  # slow_bossa : maj_lente_tourne
+  { weight = 12, tag = "slow_bossa", chords = [{ semitones = 0, quality = "maj7", steps = 32 }, { semitones = 9, quality = "m7", steps = 32 }, { semitones = 2, quality = "m7", steps = 16 }, { semitones = 7, quality = "7", steps = 16 }, { semitones = 0, quality = "maj7", steps = 16 }, { semitones = 5, quality = "maj7", steps = 16 }, { semitones = 4, quality = "m7", steps = 16 }, { semitones = 9, quality = "7", steps = 16 }, { semitones = 2, quality = "m7", steps = 16 }, { semitones = 7, quality = "7", steps = 16 }, { semitones = 0, quality = "maj7", steps = 16 }, { semitones = 9, quality = "m7", steps = 16 }, { semitones = 2, quality = "m7", steps = 16 }, { semitones = 7, quality = "7", steps = 16 }] },
+  # slow_bossa : maj_lente_iv_mineur
+  { weight = 10, tag = "slow_bossa", chords = [{ semitones = 0, quality = "maj7", steps = 32 }, { semitones = 5, quality = "maj7", steps = 32 }, { semitones = 4, quality = "m7", steps = 16 }, { semitones = 9, quality = "7", steps = 16 }, { semitones = 2, quality = "m7", steps = 16 }, { semitones = 7, quality = "7", steps = 16 }, { semitones = 0, quality = "maj7", steps = 16 }, { semitones = 0, quality = "7", steps = 16 }, { semitones = 5, quality = "maj7", steps = 16 }, { semitones = 5, quality = "m6", steps = 16 }, { semitones = 4, quality = "m7", steps = 16 }, { semitones = 3, quality = "dim7", steps = 16 }, { semitones = 2, quality = "m7", steps = 16 }, { semitones = 7, quality = "7", steps = 16 }] },
+  # slow_bossa : maj_lente_cadences
+  { weight = 8, tag = "slow_bossa", chords = [{ semitones = 0, quality = "maj7", steps = 16 }, { semitones = 4, quality = "m7", steps = 16 }, { semitones = 5, quality = "maj7", steps = 16 }, { semitones = 5, quality = "m6", steps = 16 }, { semitones = 0, quality = "maj7", steps = 16 }, { semitones = 9, quality = "m7", steps = 16 }, { semitones = 2, quality = "m7", steps = 16 }, { semitones = 7, quality = "7", steps = 16 }, { semitones = 4, quality = "m7", steps = 16 }, { semitones = 9, quality = "7", steps = 16 }, { semitones = 2, quality = "m7", steps = 16 }, { semitones = 7, quality = "7", steps = 16 }, { semitones = 0, quality = "maj7", steps = 16 }, { semitones = 9, quality = "7", steps = 16 }, { semitones = 2, quality = "m7", steps = 8 }, { semitones = 7, quality = "7", steps = 8 }, { semitones = 0, quality = "maj7", steps = 16 }] },
+  # slow_bossa : min_lente
+  { weight = 12, tag = "slow_bossa", chords = [{ semitones = 0, quality = "m6", steps = 16 }, { semitones = 0, quality = "m7", steps = 16 }, { semitones = 5, quality = "m7", steps = 32 }, { semitones = 2, quality = "m7b5", steps = 16 }, { semitones = 7, quality = "7b9", steps = 16 }, { semitones = 0, quality = "m6", steps = 32 }, { semitones = 8, quality = "maj7", steps = 16 }, { semitones = 10, quality = "7", steps = 16 }, { semitones = 3, quality = "maj7", steps = 16 }, { semitones = 8, quality = "maj7", steps = 16 }, { semitones = 2, quality = "m7b5", steps = 16 }, { semitones = 7, quality = "7b9", steps = 16 }, { semitones = 0, quality = "m6", steps = 16 }, { semitones = 7, quality = "7b9", steps = 16 }] },
 ]
+# g2:fin harmonie
 
 [accompaniment]
 strong_steps = [0, 8]
@@ -167,6 +156,7 @@ walk_high = 53
 # 1. Bossa classique : fondamentale, quinte au « et » du deux, fondamentale au trois, anticipation au pas 14.
 [[accompaniment.bass.templates]]
 weight = 2
+tag = "bossa"
 bars = 1
 rhythm = [
   { step = 0, duration = 6, velocity = 103 },
@@ -178,6 +168,7 @@ pickup = { when = "bar_end", lead = 2, duration = 2, velocity = 80 }
 
 [[accompaniment.bass.templates]]
 weight = 3
+tag = "bossa"
 bars = 1
 rhythm = [
   { step = 0, duration = 6, velocity = 103 },
@@ -189,6 +180,7 @@ pickup = { when = "bar_end", degree = "fifth", lead = 2, duration = 2, velocity 
 
 [[accompaniment.bass.templates]]
 weight = 12
+tag = "bossa"
 bars = 1
 rhythm = [
   { step = 0, duration = 6, velocity = 103 },
@@ -202,6 +194,7 @@ cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root", octave = 
 #    « halves » 8 %, « half_quarters » 19 %, compatibles avec des tenues : la source ne les distingue pas des noires).
 [[accompaniment.bass.templates]]
 weight = 1
+tag = "bossa"
 bars = 1
 rhythm = [
   { step = 0, duration = 8, velocity = 103 },
@@ -212,6 +205,7 @@ pickup = { when = "bar_end", lead = 2, duration = 2, velocity = 80 }
 
 [[accompaniment.bass.templates]]
 weight = 2
+tag = "bossa"
 bars = 1
 rhythm = [
   { step = 0, duration = 8, velocity = 103 },
@@ -222,6 +216,7 @@ pickup = { when = "bar_end", degree = "fifth", lead = 2, duration = 2, velocity 
 
 [[accompaniment.bass.templates]]
 weight = 8
+tag = "bossa"
 bars = 1
 rhythm = [
   { step = 0, duration = 8, velocity = 103 },
@@ -232,6 +227,7 @@ cycle = [{ degree = "root" }, { degree = "fifth_if_held" }]
 # 3. Quatre attaques : un, « et » du deux, trois, quatre (quinte), puis l'anticipation éventuelle.
 [[accompaniment.bass.templates]]
 weight = 1
+tag = "bossa"
 bars = 1
 rhythm = [
   { step = 0, duration = 6, velocity = 103 },
@@ -244,6 +240,7 @@ pickup = { when = "bar_end", lead = 2, duration = 2, velocity = 80 }
 
 [[accompaniment.bass.templates]]
 weight = 1
+tag = "bossa"
 bars = 1
 rhythm = [
   { step = 0, duration = 6, velocity = 103 },
@@ -256,6 +253,7 @@ pickup = { when = "bar_end", degree = "fifth", lead = 2, duration = 2, velocity 
 
 [[accompaniment.bass.templates]]
 weight = 6
+tag = "bossa"
 bars = 1
 rhythm = [
   { step = 0, duration = 6, velocity = 103 },
@@ -264,6 +262,59 @@ rhythm = [
   { step = 12, duration = 2, velocity = 70 },
 ]
 cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }, { degree = "fifth" }]
+
+# g2:début basse
+# Sous-styles (021, G2) : gabarits de basse par étiquette (`bossa` : les neuf de 019 ci-dessus plus deux motifs de G2G ; `slow_bossa` : motifs x/. les plus
+# vus dans Groove2Groove, poids = part de mesures, vélocité = moyenne mesurée). Écrits par `specs/021-sous-styles/g2/construire.py`. Un gabarit à
+# `pickup` joue l'anticipation du pas 14 (basse de l'accord suivant).
+[[accompaniment.bass.templates]]
+weight = 2
+tag = "bossa"
+rhythm = [{ step = 0, duration = 5, velocity = 84 }, { step = 6, duration = 2, velocity = 78 }, { step = 8, duration = 6, velocity = 84 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root", octave = 1 }]
+[[accompaniment.bass.templates]]
+weight = 2
+tag = "bossa"
+rhythm = [{ step = 0, duration = 6, velocity = 82 }]
+cycle = [{ degree = "root" }]
+[[accompaniment.bass.templates]]
+weight = 5
+tag = "slow_bossa"
+rhythm = [{ step = 0, duration = 5, velocity = 78 }, { step = 6, duration = 2, velocity = 72 }, { step = 8, duration = 5, velocity = 78 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root", octave = 1 }]
+pickup = { when = "bar_end", lead = 2, duration = 2, velocity = 80 }
+[[accompaniment.bass.templates]]
+weight = 4
+tag = "slow_bossa"
+rhythm = [{ step = 0, duration = 5, velocity = 78 }, { step = 6, duration = 2, velocity = 72 }, { step = 8, duration = 5, velocity = 78 }, { step = 14, duration = 2, velocity = 72 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root", octave = 1 }, { degree = "fifth" }]
+[[accompaniment.bass.templates]]
+weight = 3
+tag = "slow_bossa"
+rhythm = [{ step = 0, duration = 5, velocity = 78 }, { step = 6, duration = 5, velocity = 72 }, { step = 12, duration = 3, velocity = 76 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }]
+[[accompaniment.bass.templates]]
+weight = 3
+tag = "slow_bossa"
+rhythm = [{ step = 6, duration = 3, velocity = 72 }, { step = 10, duration = 2, velocity = 72 }, { step = 12, duration = 2, velocity = 76 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root" }]
+pickup = { when = "bar_end", lead = 2, duration = 2, velocity = 80 }
+[[accompaniment.bass.templates]]
+weight = 3
+tag = "slow_bossa"
+rhythm = [{ step = 0, duration = 5, velocity = 78 }, { step = 6, duration = 2, velocity = 72 }, { step = 8, duration = 3, velocity = 78 }, { step = 12, duration = 2, velocity = 76 }, { step = 14, duration = 2, velocity = 72 }]
+cycle = [{ degree = "root" }, { degree = "fifth" }, { degree = "root", octave = 1 }, { degree = "fifth" }, { degree = "root" }]
+[[accompaniment.bass.templates]]
+weight = 2
+tag = "slow_bossa"
+rhythm = [{ step = 6, duration = 2, velocity = 72 }, { step = 8, duration = 3, velocity = 78 }, { step = 12, duration = 2, velocity = 76 }, { step = 14, duration = 2, velocity = 72 }]
+cycle = [{ degree = "fifth" }, { degree = "root", octave = 1 }, { degree = "fifth" }, { degree = "root" }]
+[[accompaniment.bass.templates]]
+weight = 1
+tag = "slow_bossa"
+rhythm = [{ step = 0, duration = 6, velocity = 78 }, { step = 8, duration = 6, velocity = 78 }]
+cycle = [{ degree = "root" }, { degree = "fifth_if_held" }]
+# g2:fin basse
 
 # Approche d'un changement d'accord : parts mesurées de WJazzD LATIN (approche de la dernière note de la mesure d'avant un
 # changement à la barre, c'est-à-dire du temps 4 : changement à la barre, 1 205 événements, 22 solos) ; une règle par
@@ -314,6 +365,28 @@ comping = [
   { weight = 4, tag = "dense", hits = [{ step = 2, duration = 2, velocity = 49, direction = "up" }, { step = 4, duration = 3, velocity = 62, direction = "down" }, { step = 8, duration = 3, velocity = 63, direction = "down" }, { step = 10, duration = 1, velocity = 32, direction = "up", probability = 0.6 }, { step = 14, duration = 2, velocity = 87, direction = "up", anticipate = true }] },
   { weight = 3, tag = "dense", hits = [{ step = 0, duration = 2, velocity = 80, direction = "down" }, { step = 4, duration = 2, velocity = 58, direction = "down" }, { step = 6, duration = 2, velocity = 87, direction = "up" }, { step = 10, duration = 2, velocity = 51, direction = "down" }, { step = 12, duration = 2, velocity = 58, direction = "down" }, { step = 14, duration = 2, velocity = 83, direction = "up", anticipate = true }] },
   { weight = 2, tag = "dense", hits = [{ step = 0, duration = 3, velocity = 82, direction = "down" }, { step = 6, duration = 3, velocity = 87, direction = "down" }, { step = 8, duration = 2, velocity = 57, direction = "up" }, { step = 12, duration = 2, velocity = 54, direction = "down" }, { step = 15, duration = 1, velocity = 38, direction = "up", probability = 0.25, anticipate = true }] },
+# g2:début motifs
+  # Sous-styles (021, G2), indices 12 et suivants : trois motifs par niveau (`bossa` : mêmes étiquettes que les motifs de 019 ci-dessus ;
+  # `slow_bossa_<niveau>`), motifs x/. les plus vus dans G2G et GuitarSet, vélocité de base = moyenne mesurée de G2G ; coups probabilistes = notes fantômes (métier).
+  { tag = "sparse", hits = [{ step = 0, duration = 12, velocity = 58, direction = "down" }] },
+  { tag = "sparse", hits = [{ step = 2, duration = 3, velocity = 56, direction = "up" }, { step = 6, duration = 3, velocity = 56, direction = "up" }, { step = 10, duration = 3, velocity = 56, direction = "up" }, { step = 14, duration = 2, velocity = 56, direction = "up", anticipate = true }] },
+  { tag = "sparse", hits = [{ step = 0, duration = 3, velocity = 60, direction = "down" }, { step = 4, duration = 3, velocity = 56, direction = "down" }, { step = 10, duration = 3, velocity = 56, direction = "up" }, { step = 14, duration = 2, velocity = 56, direction = "up", anticipate = true }] },
+  { tag = "medium", hits = [{ step = 0, duration = 3, velocity = 62, direction = "down" }, { step = 4, duration = 3, velocity = 58, direction = "down" }, { step = 8, duration = 2, velocity = 58, direction = "down" }, { step = 10, duration = 3, velocity = 58, direction = "up" }, { step = 14, duration = 2, velocity = 64, direction = "up", anticipate = true }] },
+  { tag = "medium", hits = [{ step = 0, duration = 2, velocity = 60, direction = "down" }, { step = 2, duration = 2, velocity = 56, direction = "up" }, { step = 6, duration = 2, velocity = 56, direction = "up" }, { step = 8, duration = 2, velocity = 58, direction = "down" }, { step = 10, duration = 2, velocity = 56, direction = "up" }, { step = 14, duration = 2, velocity = 56, direction = "up", anticipate = true }] },
+  { tag = "medium", hits = [{ step = 0, duration = 3, velocity = 62, direction = "down" }, { step = 4, duration = 3, velocity = 58, direction = "down" }, { step = 8, duration = 2, velocity = 58, direction = "down" }, { step = 10, duration = 3, velocity = 58, direction = "up" }] },
+  { tag = "dense", hits = [{ step = 0, duration = 2, velocity = 64, direction = "down" }, { step = 4, duration = 2, velocity = 60, direction = "down" }, { step = 6, duration = 2, velocity = 64, direction = "up" }, { step = 8, duration = 2, velocity = 60, direction = "down" }, { step = 10, duration = 2, velocity = 60, direction = "up" }, { step = 14, duration = 2, velocity = 66, direction = "up", anticipate = true }] },
+  { tag = "dense", hits = [{ step = 0, duration = 2, velocity = 62, direction = "down" }, { step = 2, duration = 2, velocity = 58, direction = "up" }, { step = 4, duration = 2, velocity = 58, direction = "down" }, { step = 6, duration = 2, velocity = 58, direction = "up" }, { step = 10, duration = 2, velocity = 58, direction = "up" }, { step = 12, duration = 2, velocity = 58, direction = "down" }, { step = 14, duration = 2, velocity = 62, direction = "up", anticipate = true }] },
+  { tag = "dense", hits = [{ step = 2, duration = 2, velocity = 58, direction = "up" }, { step = 6, duration = 2, velocity = 62, direction = "up" }, { step = 8, duration = 2, velocity = 58, direction = "down" }, { step = 12, duration = 2, velocity = 58, direction = "down" }] },
+  { tag = "slow_bossa_sparse", hits = [{ step = 0, duration = 12, velocity = 56, direction = "down" }] },
+  { tag = "slow_bossa_sparse", hits = [{ step = 0, duration = 6, velocity = 56, direction = "down" }, { step = 8, duration = 6, velocity = 56, direction = "down" }] },
+  { tag = "slow_bossa_sparse", hits = [{ step = 2, duration = 3, velocity = 56, direction = "up" }, { step = 6, duration = 3, velocity = 56, direction = "up" }, { step = 10, duration = 3, velocity = 56, direction = "up" }, { step = 14, duration = 2, velocity = 56, direction = "up", anticipate = true }] },
+  { tag = "slow_bossa_medium", hits = [{ step = 0, duration = 3, velocity = 62, direction = "down" }, { step = 4, duration = 3, velocity = 58, direction = "down" }, { step = 8, duration = 2, velocity = 58, direction = "down" }, { step = 10, duration = 3, velocity = 58, direction = "up" }, { step = 14, duration = 2, velocity = 64, direction = "up", anticipate = true }] },
+  { tag = "slow_bossa_medium", hits = [{ step = 0, duration = 2, velocity = 62, direction = "down" }, { step = 2, duration = 2, velocity = 58, direction = "up" }, { step = 6, duration = 2, velocity = 58, direction = "up" }, { step = 8, duration = 2, velocity = 60, direction = "down" }, { step = 10, duration = 2, velocity = 58, direction = "up" }, { step = 14, duration = 2, velocity = 58, direction = "up", anticipate = true }] },
+  { tag = "slow_bossa_medium", hits = [{ step = 0, duration = 2, velocity = 62, direction = "down" }, { step = 2, duration = 2, velocity = 58, direction = "up" }, { step = 6, duration = 2, velocity = 58, direction = "up" }, { step = 10, duration = 2, velocity = 58, direction = "up" }, { step = 14, duration = 2, velocity = 64, direction = "up", anticipate = true }] },
+  { tag = "slow_bossa_dense", hits = [{ step = 0, duration = 2, velocity = 64, direction = "down" }, { step = 3, duration = 1, velocity = 36, direction = "up", probability = 0.6 }, { step = 4, duration = 2, velocity = 60, direction = "down" }, { step = 6, duration = 2, velocity = 60, direction = "up" }, { step = 8, duration = 2, velocity = 60, direction = "down" }, { step = 10, duration = 2, velocity = 60, direction = "up" }, { step = 12, duration = 2, velocity = 60, direction = "down" }, { step = 14, duration = 2, velocity = 64, direction = "up", anticipate = true }] },
+  { tag = "slow_bossa_dense", hits = [{ step = 0, duration = 2, velocity = 64, direction = "down" }, { step = 2, duration = 2, velocity = 60, direction = "up" }, { step = 4, duration = 2, velocity = 60, direction = "down" }, { step = 6, duration = 2, velocity = 60, direction = "up" }, { step = 8, duration = 2, velocity = 62, direction = "down" }, { step = 10, duration = 2, velocity = 60, direction = "up" }, { step = 12, duration = 2, velocity = 60, direction = "down" }, { step = 14, duration = 2, velocity = 64, direction = "up", anticipate = true }] },
+  { tag = "slow_bossa_dense", hits = [{ step = 0, duration = 2, velocity = 64, direction = "down" }, { step = 4, duration = 2, velocity = 60, direction = "down" }, { step = 6, duration = 2, velocity = 64, direction = "up" }, { step = 8, duration = 2, velocity = 60, direction = "down" }, { step = 10, duration = 2, velocity = 60, direction = "up" }, { step = 14, duration = 2, velocity = 66, direction = "up", anticipate = true }] },
+# g2:fin motifs
 ]
 # Phrases de comping de 2 et 4 mesures (indices 0..11) : règles de métier (aucune phrase de comping dans un corpus
 # ouvert). Cycle de deux mesures « trois » puis « deux » (rythmes 4 et 5), répété ; variations aux 3ᵉ et 4ᵉ mesures ;
@@ -335,6 +408,45 @@ phrases = [
   { weight = 2, tag = "dense", motifs = [10, 9, 10, 11] },
   { weight = 2, tag = "dense", motifs = [10, 11] },
   { weight = 3, tag = "dense", at = "part_end", motifs = [8, 9, 10, 11] },
+# g2:début phrases
+  # Sous-styles (021, G2) : phrases des motifs ajoutés.
+  { weight = 2, tag = "sparse", at = "any", motifs = [12, 13] },
+  { weight = 2, tag = "sparse", at = "any", motifs = [13, 12] },
+  { weight = 1, tag = "sparse", at = "any", motifs = [14, 12] },
+  { weight = 2, tag = "sparse", at = "any", motifs = [12, 13, 14, 13] },
+  { weight = 1, tag = "sparse", at = "part_end", motifs = [13, 14] },
+  { weight = 1, tag = "sparse", at = "part_end", motifs = [14, 12] },
+  { weight = 2, tag = "medium", at = "any", motifs = [15, 16] },
+  { weight = 2, tag = "medium", at = "any", motifs = [16, 15] },
+  { weight = 1, tag = "medium", at = "any", motifs = [17, 15] },
+  { weight = 2, tag = "medium", at = "any", motifs = [15, 16, 17, 16] },
+  { weight = 1, tag = "medium", at = "part_end", motifs = [16, 17] },
+  { weight = 1, tag = "medium", at = "part_end", motifs = [17, 15] },
+  { weight = 2, tag = "dense", at = "any", motifs = [18, 19] },
+  { weight = 2, tag = "dense", at = "any", motifs = [19, 18] },
+  { weight = 1, tag = "dense", at = "any", motifs = [20, 18] },
+  { weight = 2, tag = "dense", at = "any", motifs = [18, 19, 20, 19] },
+  { weight = 1, tag = "dense", at = "part_end", motifs = [19, 20] },
+  { weight = 1, tag = "dense", at = "part_end", motifs = [20, 18] },
+  { weight = 2, tag = "slow_bossa_sparse", at = "any", motifs = [21, 22] },
+  { weight = 2, tag = "slow_bossa_sparse", at = "any", motifs = [22, 21] },
+  { weight = 1, tag = "slow_bossa_sparse", at = "any", motifs = [23, 21] },
+  { weight = 2, tag = "slow_bossa_sparse", at = "any", motifs = [21, 22, 23, 22] },
+  { weight = 1, tag = "slow_bossa_sparse", at = "part_end", motifs = [22, 23] },
+  { weight = 1, tag = "slow_bossa_sparse", at = "part_end", motifs = [23, 21] },
+  { weight = 2, tag = "slow_bossa_medium", at = "any", motifs = [24, 25] },
+  { weight = 2, tag = "slow_bossa_medium", at = "any", motifs = [25, 24] },
+  { weight = 1, tag = "slow_bossa_medium", at = "any", motifs = [26, 24] },
+  { weight = 2, tag = "slow_bossa_medium", at = "any", motifs = [24, 25, 26, 25] },
+  { weight = 1, tag = "slow_bossa_medium", at = "part_end", motifs = [25, 26] },
+  { weight = 1, tag = "slow_bossa_medium", at = "part_end", motifs = [26, 24] },
+  { weight = 2, tag = "slow_bossa_dense", at = "any", motifs = [27, 28] },
+  { weight = 2, tag = "slow_bossa_dense", at = "any", motifs = [28, 27] },
+  { weight = 1, tag = "slow_bossa_dense", at = "any", motifs = [29, 27] },
+  { weight = 2, tag = "slow_bossa_dense", at = "any", motifs = [27, 28, 29, 28] },
+  { weight = 1, tag = "slow_bossa_dense", at = "part_end", motifs = [28, 29] },
+  { weight = 1, tag = "slow_bossa_dense", at = "part_end", motifs = [29, 27] },
+# g2:fin phrases
 ]
 
 # Gratté de la guitare nylon (cordes du bas au haut, quelques millisecondes d'écart) : valeurs de départ des profils à
