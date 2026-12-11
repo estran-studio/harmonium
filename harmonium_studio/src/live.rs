@@ -164,6 +164,10 @@ pub struct Desk {
     pub imposed_bpm: Option<f32>,
     /// Swing imposé à la main (`SetSwing`) ; `None` : celui du profil.
     pub imposed_swing: Option<f32>,
+    /// Variantes de session imposées par le studio `(groupe, nom)`, dans l'ordre où le moteur les
+    /// a reçues. Un profil installé les retire (le moteur retire les impositions avec lui) ;
+    /// [`Session`] reprend celles que le même profil, modifié, connaît encore.
+    pub variants: Vec<(String, String)>,
     /// Profil dont les gains choisis valent : le moteur rend à chaque piste le niveau du profil
     /// quand le profil change.
     mix_profile: Arc<str>,
@@ -185,6 +189,7 @@ impl Desk {
             recording: [false; 3],
             playing: false,
             imposed_bpm: None,
+            variants: Vec::new(),
             imposed_swing: None,
             mix_profile: profile,
         }
@@ -205,7 +210,13 @@ impl Desk {
             EngineCommand::SetStyleProfile(_) => {
                 self.imposed_bpm = None;
                 self.imposed_swing = None;
+                self.variants.clear();
             }
+            EngineCommand::ForceSessionVariantNamed { group, name } => {
+                self.variants.retain(|(held, _)| held != group);
+                self.variants.push((group.clone(), name.clone()));
+            }
+            EngineCommand::ClearSessionVariants => self.variants.clear(),
             EngineCommand::SetChannelMute { channel, muted } => {
                 if let Some(slot) = self.sent_mutes.get_mut(usize::from(*channel)) {
                     *slot = *muted;
@@ -277,6 +288,13 @@ pub enum Intent {
     Loop(usize, usize),
     /// Lecture (`true`) ou pause de la sortie audio.
     Play(bool),
+    /// Impose ces variantes de session `(groupe, nom)` ; les groupes non cités gardent leur
+    /// choix. `Session::open` rend les noms inconnus en avertissements ; [`Session::perform`]
+    /// les refuse.
+    Variants(Vec<(String, String)>),
+    /// Impose la variante `name` au groupe `group` ; `None` : rend le groupe au tirage de la
+    /// graine.
+    Variant { group: String, name: Option<String> },
 }
 
 // === Session ===
@@ -351,10 +369,30 @@ impl Session {
                 self.desk.playing = false;
                 Ok(())
             }
+            Intent::Variant { group, name: Some(name) } => {
+                self.apply(EngineCommand::ForceSessionVariantNamed { group, name })
+            }
+            Intent::Variant { group, name: None } => self.release_variant(&group),
+            Intent::Variants(wanted) => {
+                let warnings = self.impose_variants(&wanted)?;
+                if warnings.is_empty() { Ok(()) } else { Err(warnings.join("; ")) }
+            }
         }
     }
 
     fn apply(&mut self, command: EngineCommand) -> Result<(), String> {
+        // Un nouveau profil retire les variantes imposées, sauf si le moteur garde le même
+        // (identique) ; le même profil modifié (même identifiant) reprend les choix encore valides.
+        let held = matches!(command, EngineCommand::SetStyleProfile(_))
+            .then(|| self.desk.variants.clone())
+            .filter(|held| !held.is_empty());
+        let installs = match (&command, &held) {
+            (EngineCommand::SetStyleProfile(new), Some(_)) => {
+                let playing = self.host.profile();
+                Some((**new == *playing, new.meta.id == playing.meta.id))
+            }
+            _ => None,
+        };
         self.host.apply(command.clone())?;
         self.desk.record(&command);
         // Un nouveau profil rend à chaque piste son niveau : les gains choisis ne valent plus.
@@ -362,6 +400,17 @@ impl Session {
         if *profile != self.desk.mix_profile {
             self.desk.mix_profile = profile.clone();
             self.desk.gains = [None; 6];
+        }
+        match (held, installs) {
+            (Some(held), Some((true, _))) => self.desk.variants = held,
+            (Some(held), Some((false, true))) => {
+                let known: Vec<(String, String)> = held
+                    .into_iter()
+                    .filter(|pair| unknown_variant(self.host.profile(), pair).is_none())
+                    .collect();
+                self.impose_variants(&known)?;
+            }
+            _ => {}
         }
         Ok(())
     }
@@ -373,17 +422,22 @@ impl Session {
         Ok(())
     }
 
-    /// Exécute un lien d'ouverture ([`OpenRequest::intents`]) : profil (déjà lu), graine, tempo,
-    /// pistes, mesure, boucle, lecture. S'arrête à la première commande que l'hôte refuse.
+    /// Exécute un lien d'ouverture ([`OpenRequest::intents`]) : profil (déjà lu), variantes,
+    /// graine, tempo, pistes, mesure, boucle, lecture. S'arrête à la première commande que l'hôte
+    /// refuse ; une variante inconnue, elle, n'arrête rien : les avertissements sont rendus.
     pub fn open(
         &mut self,
         request: &OpenRequest,
         profile: Option<StyleProfile>,
-    ) -> Result<(), String> {
+    ) -> Result<Vec<String>, String> {
+        let mut warnings = Vec::new();
         for intent in request.intents(profile) {
-            self.perform(intent)?;
+            match intent {
+                Intent::Variants(wanted) => warnings.extend(self.impose_variants(&wanted)?),
+                other => self.perform(other)?,
+            }
         }
-        Ok(())
+        Ok(warnings)
     }
 
     /// Installe la nouvelle version du profil qui joue (rechargement à chaud) en gardant ce que
@@ -409,8 +463,47 @@ impl Session {
         Ok(())
     }
 
+    /// Impose `wanted` `(groupe, nom)` : les groupes déjà au nom voulu ne bougent pas ; chaque
+    /// autre est imposé par `ForceSessionVariantNamed`, dans l'ordre des groupes du profil (un
+    /// groupe cité par un `when` avant ceux qui en dépendent). Un groupe ou un nom que le profil
+    /// ne connaît pas n'est pas envoyé : il revient en avertissement, le reste est imposé.
+    fn impose_variants(&mut self, wanted: &[(String, String)]) -> Result<Vec<String>, String> {
+        let mut warnings = Vec::new();
+        let mut valid: Vec<&(String, String)> = Vec::new();
+        for pair in wanted {
+            match unknown_variant(self.host.profile(), pair) {
+                Some(problem) => warnings.push(problem),
+                None => valid.push(pair),
+            }
+        }
+        let held = self.desk.variants.clone();
+        valid.retain(|pair| !held.contains(pair));
+        let profile = self.host.profile().clone();
+        valid.sort_by_key(|(group, _)| group_position(&profile, group));
+        for (group, name) in valid {
+            self.apply(EngineCommand::ForceSessionVariantNamed {
+                group: group.clone(),
+                name: name.clone(),
+            })?;
+        }
+        Ok(warnings)
+    }
+
+    /// Rend le groupe `group` au tirage de la graine. Le moteur ne rend au tirage que tous les
+    /// groupes à la fois : les autres choix du studio sont ré-imposés après.
+    fn release_variant(&mut self, group: &str) -> Result<(), String> {
+        if !self.desk.variants.iter().any(|(held, _)| held == group) {
+            return Ok(());
+        }
+        let rest: Vec<(String, String)> =
+            self.desk.variants.iter().filter(|(held, _)| held != group).cloned().collect();
+        self.apply(EngineCommand::ClearSessionVariants)?;
+        self.impose_variants(&rest).map(drop)
+    }
+
     /// Le lien de l'état présent : graine, mesure sous la tête de lecture, boucle, tempo et swing
-    /// imposés, solo et sourdines. `profile` est ce que le studio sait de l'origine du profil.
+    /// imposés, variantes de session choisies, solo et sourdines. `profile` est ce que le studio
+    /// sait de l'origine du profil.
     /// En pause (`play` faux) : ouvrir ce lien ne fait pas de bruit.
     #[must_use]
     pub fn link_state(&self, profile: Option<ProfileRef>) -> OpenRequest {
@@ -422,6 +515,7 @@ impl Session {
             bpm: self.desk.imposed_bpm,
             swing: self.desk.imposed_swing,
             solo: self.desk.solo,
+            variants: self.desk.variants.clone(),
             mute: TRACKS
                 .into_iter()
                 .filter(|track| self.desk.muted[usize::from(track.channel())])
@@ -494,6 +588,25 @@ impl Session {
             })
             .collect();
         let ts = params.time_signature;
+        let drawn_variants: Vec<(String, String)> = sounding
+            .or_else(|| self.score.last().and_then(|last| self.score.bar(last)))
+            .map(|measure| {
+                measure
+                    .session
+                    .iter()
+                    .map(|drawn| {
+                        let name = if drawn.name.is_empty() {
+                            format!("#{}", drawn.index)
+                        } else {
+                            drawn.name.clone()
+                        };
+                        (drawn.group.clone(), name)
+                    })
+                    .collect()
+            })
+            .unwrap_or_default();
+        let variant_groups =
+            variant_groups(self.host.profile(), &self.desk.variants, &drawn_variants);
         let mut view = LiveView {
             profile_id,
             profile_name,
@@ -514,11 +627,41 @@ impl Session {
             state: Vec::new(),
             mixer,
             desk: self.desk.clone(),
+            variant_groups,
+            drawn_variants,
         };
         let position = sounding.and_then(|measure| measure.position);
         view.state =
             state_groups(&view, self.host.poll_state(), position, &part_names, &part_lengths);
         view
+    }
+}
+
+/// Position d'un groupe dans le profil (ordre de première apparition dans `[[session.variants]]`) :
+/// un groupe ne cite dans son `when` que ceux qui le précèdent.
+fn group_position(profile: &StyleProfile, group: &str) -> usize {
+    profile.session.variants.iter().position(|variant| variant.group == group).unwrap_or(usize::MAX)
+}
+
+/// Pourquoi le profil ne peut pas imposer `(groupe, nom)` ; `None` : il le peut.
+fn unknown_variant(profile: &StyleProfile, (group, name): &(String, String)) -> Option<String> {
+    let names: Vec<&str> = profile
+        .session
+        .variants
+        .iter()
+        .filter(|variant| variant.group == *group)
+        .map(|variant| variant.name.as_str())
+        .collect();
+    let id = &profile.meta.id;
+    if names.is_empty() {
+        Some(format!("variant {group}:{name} ignored: {id} has no group `{group}`"))
+    } else if names.contains(&name.as_str()) {
+        None
+    } else {
+        Some(format!(
+            "variant {group}:{name} ignored: group `{group}` of {id} has {}",
+            names.join(", ")
+        ))
     }
 }
 
@@ -568,6 +711,48 @@ pub struct LiveView {
     pub state: Vec<StateGroup>,
     pub mixer: Vec<MixerStrip>,
     pub desk: Desk,
+    /// Les groupes de variantes que le profil expose, avec le choix et la variante tirée.
+    pub variant_groups: Vec<VariantGroup>,
+    /// Les variantes tirées par la graine pour tous les groupes (exposés ou non), lues dans la
+    /// mesure qui sonne : `(groupe, nom)`, l'indice `#n` quand la variante n'a pas de nom.
+    pub drawn_variants: Vec<(String, String)>,
+}
+
+/// Un groupe de variantes de session que le profil expose (`session.exposed`).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct VariantGroup {
+    pub group: String,
+    /// Les noms des variantes du groupe, dans l'ordre du profil.
+    pub names: Vec<String>,
+    /// La variante imposée par le studio ; `None` : le groupe suit la graine.
+    pub chosen: Option<String>,
+    /// La variante que la mesure qui sonne a tirée (ou qui est imposée) pour ce groupe.
+    pub drawn: Option<String>,
+}
+
+/// Les groupes exposés du profil `profile`, avec les choix du studio et le tirage de `measure`.
+fn variant_groups(
+    profile: &StyleProfile,
+    chosen: &[(String, String)],
+    drawn: &[(String, String)],
+) -> Vec<VariantGroup> {
+    profile
+        .session
+        .exposed
+        .iter()
+        .map(|group| VariantGroup {
+            group: group.clone(),
+            names: profile
+                .session
+                .variants
+                .iter()
+                .filter(|variant| variant.group == *group)
+                .map(|variant| variant.name.clone())
+                .collect(),
+            chosen: chosen.iter().find(|(held, _)| held == group).map(|(_, name)| name.clone()),
+            drawn: drawn.iter().find(|(held, _)| held == group).map(|(_, name)| name.clone()),
+        })
+        .collect()
 }
 
 /// L'horloge de pulsation, lue dans `BeatInfo`.

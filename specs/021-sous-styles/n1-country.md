@@ -1,6 +1,7 @@
 # N1 — Profil `gmd_country` (phase 021)
 
 **Statut** : livré sur la branche `feat/021-country` (moteur) et `wquintal/021-n1-country` (labo), fusionné dans `feat/021-sous-styles` par I1 (`TUNING_VERSION` 37 de la phase ; `exposed` et `when` ajoutés, voir « Après la fusion de 021 » et `i1-integration.md`).
+**Suite P4** : la référence du sous-style `train_beat` (groupe « Boom Chick ») était mal classée ; elle est corrigée et le sous-style refait (`p4-train-beat.md`, `TUNING_VERSION` 40). Les chiffres de `train_beat` de ce document sont ceux d'avant.
 **Rien n'a été écouté** (aucun studio, aucun son) : William écoute avant de déclarer le style fini (liens plus bas).
 Tout ce qui est « mesuré » vient d'une exécution de cette tâche sur la banque du labo (`main` du labo au 2026-12-06, banque L2/L3 : échelle corrigée par paires de styles).
 

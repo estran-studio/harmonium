@@ -47,7 +47,10 @@ de l'arc ou de la session est relatif au réglage de l'hôte ; un niveau qui ren
 l'identique du niveau inférieur fait sonner le coup probabiliste le plus probable du pattern
 (`specs/019-bibliotheque-accompagnements/e18-energie-batterie.md`).
 `TUNING_VERSION = 41` (021, H2) : `gmd_afrocuban` joue une banque de boucles d'accords par sous-style, une boucle tirée à chaque chorus
-(étiquettes d'harmonie `tag` / `harmony`, `profiles/README.md`) ; les autres profils gardent leurs notes (le 40 est réservé au train beat).
+(étiquettes d'harmonie `tag` / `harmony`, `profiles/README.md`) ; les autres profils gardent leurs notes (le 40 est le train beat, plus bas).
+`TUNING_VERSION = 40` (021, P4) : le sous-style `train_beat` de `gmd_country` change (batterie : caisse claire en croches ou
+doubles croches, niveau mesuré, sans grosse caisse, coups fantômes au niveau 2 seulement ; comping) ; les autres sous-styles et les autres
+profils gardent leurs notes (`specs/021-sous-styles/p4-train-beat.md`).
 `TUNING_VERSION = 39` (021, P3) : le mambo de `gmd_afrocuban` (kit, basse, comping, maracas et timbale) change ;
 les autres sous-styles et les autres profils gardent leurs notes (`specs/021-sous-styles/p3-mambo.md`).
 `TUNING_VERSION = 38` (021, P2) : la percussion latine du `son` et du `songo` de `gmd_afrocuban` (conga, cloche, güiro, bongo,

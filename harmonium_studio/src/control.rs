@@ -207,7 +207,7 @@ pub fn launch(link: &str, addr: &str) -> Result<(), String> {
 
 const OPEN_USAGE: &str = "usage: harmonium_studio open [--control <addr>] <harmonium://open?… link>\n       \
 harmonium_studio open [--control <addr>] --profile <id|folder> [--seed <n>] [--bar <n>] [--loop <a-b>]\n           \
-[--bpm <n>] [--swing <r>] [--solo <track>] [--mute <track,…>] [--play]";
+[--bpm <n>] [--swing <r>] [--solo <track>] [--mute <track,…>] [--variant <group:name>]… [--play]";
 
 /// La commande `harmonium_studio open …` (les arguments après `open`). Rend le code de sortie :
 /// 0 le lien est ouvert (dans le studio qui tournait, ou dans un studio lancé), 1 refusé, 2 mal
@@ -275,7 +275,8 @@ pub fn parse_open_args(args: &[String]) -> Result<(OpenRequest, String), String>
                     .map_or_else(|| value.to_string(), |path| path.display().to_string());
                 pair("profile", &resolved);
             }
-            "--seed" | "--bar" | "--loop" | "--bpm" | "--swing" | "--solo" | "--mute" => {
+            "--seed" | "--bar" | "--loop" | "--bpm" | "--swing" | "--solo" | "--mute"
+            | "--variant" => {
                 pair(&arg[2..], value()?);
             }
             "--play" => pair("play", "1"),

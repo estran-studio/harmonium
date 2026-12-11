@@ -8,6 +8,7 @@ members = [
     "harmonium_determinism",
     "harmonium_studio",
     "harmonium_bevy",
+    "harmonium_web",
 ]
 # Le studio est toujours compilé avec `odin` (GPL) ; les options s'unifient entre les paquets
 # compilés ensemble. Un `cargo build` ou `cargo test` nu reste donc sans `odin`, comme 1837.

@@ -177,6 +177,22 @@ fn the_open_options_build_the_same_link_as_the_url() -> Result<(), String> {
     let (request, _) = parse_open_args(&args(&["--profile", "valse_quebecoise"]))?;
     assert_eq!(request.profile, Some(ProfileRef::Id("valse_quebecoise".into())));
 
+    // `--variant groupe:nom` se répète, comme `variant=` du lien.
+    let (request, _) = parse_open_args(&args(&[
+        "--variant",
+        "sous_style:bolero",
+        "--variant",
+        "clave:deux_trois",
+    ]))?;
+    assert_eq!(
+        request.variants,
+        [
+            ("sous_style".to_string(), "bolero".to_string()),
+            ("clave".to_string(), "deux_trois".to_string())
+        ]
+    );
+    assert!(parse_open_args(&args(&["--variant", "bolero"])).is_err());
+
     // Un dossier relatif (ici, celui des profils du dépôt, depuis le dossier de la crate) devient
     // absolu : le studio ne tourne pas dans le dossier courant.
     let repo_profile =

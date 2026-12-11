@@ -7,7 +7,7 @@ forme commune. Les fichiers sont **générés** par `specs/021-sous-styles/n1/ge
 
 **Nom (principe VII).** `gmd_country` : la batterie vient du style `country` du Groove MIDI Dataset v1.0.0 (2 fichiers `beat`, 2 batteurs,
 « trop peu » ; 27 relances, « juste »), comme les profils `gmd_*` de la bibliothèque. Ce n'est pas « le country » : le GMD n'en donne
-que deux batteurs (un train beat à 114 BPM, un backbeat lent à 78 BPM) ; les motifs de basse, de comping et de batterie de chaque sous-style
+que deux batteurs (un train beat à 114 BPM, un backbeat lent à 78 BPM ; seul le second est encore joué : le train beat, depuis P4, vient de la banque) ; les motifs de basse, de comping et de batterie de chaque sous-style
 sont **mesurés dans la banque de référence du labo** (`country_bluegrass`, phase 021 L2), côté Band-in-a-Box de Groove2Groove (253 styles,
 1 407 pièces de basse), dont l'étiquette de genre est fine (« Country Classic », « Country Ballad », « Bluegrass »…). Le nom du profil
 n'est pas celui de cette source (un éditeur de logiciel d'accompagnement n'est pas une tradition au sens du principe VII ; XMIDI, la plus
@@ -16,8 +16,8 @@ grosse source de la banque, n'a qu'un genre grossier) : le GMD reste la source n
 ## Mentions de licence
 
 - **Groove MIDI Dataset v1.0.0** (Google LLC) — CC BY 4.0, <https://creativecommons.org/licenses/by/4.0/> : J. Gillick, A. Roberts, J. Engel,
-  D. Eck, D. Bamman, « Learning to Groove with Inverse Sequence Transformations », ICML 2019. Les patterns du train beat et du backbeat
-  lent, les relances et le micro-timing sont des probabilités par pas et des médianes agrégées ; aucune mesure d'enregistrement.
+  D. Eck, D. Bamman, « Learning to Groove with Inverse Sequence Transformations », ICML 2019. Les patterns du backbeat
+  lent (`ballad`), les relances et le micro-timing sont des probabilités par pas et des médianes agrégées ; aucune mesure d'enregistrement.
   SHA256 de l'archive (vérifié par le labo avant toute lecture) : `651cbc524ffb891be1a3e46d89dc82a1cecb09a57c748c7b45b844c4841dcc1e`.
 - **Groove2Groove** (Cífka, Şimşekli, Richard, 2020 ; Zenodo 3958000 ; sorties Band-in-a-Box de PG Music) — **CC BY-NC 4.0**, statistiques seules :
   seuls entrent dans le profil des agrégats sur 10⁴ à 10⁵ mesures par sous-groupe (part des mesures qui ont un rythme de basse, de comping ou
@@ -45,7 +45,7 @@ l'emporte sur sa condition. Le tempo est porté par `sous_style` (pas de groupe 
 | `two_step` | `Country Classic` | 50 / 198 | 100–170 (médiane 135) → 100–165 | 2 | basse en noires `x...x...x...x...` (23 %) avec quinte (39 % des pas autres que le 1) et en blanches (17 %) ; backbeat sans grosse caisse très fréquent |
 | `ballad` | `Country Ballad` | 44 / 203 | 70–120 (médiane 85) | 2 | basse en blanches (19 %) et en rondes (10 %), comping tenu (rondes, blanches), tempo lent ; une part du backbeat lent du GMD (78 BPM) |
 | `bluegrass` | `Bluegrass` | 13 / 52 | 85–165 (médiane 140) | 1 | basse en noires (36 %) alternée fondamentale-quinte (36 % de quinte), comping en contretemps `..x...x...x...x.` (« chop », 71 % d'attaques hors temps), batterie légère (caisse claire en 2 et 4 ou en contretemps) |
-| `train_beat` | `Boom Chick` (3 styles) + GMD `country` 114 BPM | 3 / 12 | 110–135 | 1 | train beat du GMD : grosse caisse sur les 4 temps (96 à 99 %), caisse claire en doubles croches (fantômes ~40, accents ~85-95 sur les contretemps), charleston au pied sur les contretemps ; basse `x.....x.x.....x.` (27 %) et noires (21 %) |
+| `train_beat` | styles « Train Beat » (`C_VINCE`, `C_VINCE2` : le nom long de l'éditeur dit « train beat ») | 2 / 8 | 110–135 | 1 | caisse claire en croches ou en doubles croches (9,1 coups par mesure, vélocité ≈ 45 : balais séquencés), charleston en 1 et 3, **sans grosse caisse** ; comping en croches et doubles croches (7,4 attaques par mesure, 45 % de notes seules) ; basse du groupe `Boom Chick` `x.....x.x.....x.` (27 %) et noires (21 %) |
 
 Plage de tempo du profil : `meter.min_bpm = 70` (ballade), `max_bpm = 165` (bluegrass), défaut 115 (médiane G2G ; LMD 106 ; GMD 78 et 114).
 Les poids sont les parts de pièces des groupes, relevées pour que les petits groupes se tirent sur 16 graines (valeur de service).
@@ -88,18 +88,18 @@ l'accord publié : le moteur ne sait pas jouer une note seule (la banque : 34 à
 | `two_step` | `x.x.x.x.x.x.x.x.` 12,7 % ; `x...x...x...x...` 6,0 % ; `x...x.x.x...x.x.` 5,0 % |
 | `ballad` | `x...............` 7,7 % ; `x.x.x.x.x.x.x.x.` 6,3 % ; `x.......x.......` 5,3 % |
 | `bluegrass` | `x...x...x...x...` 7,8 % ; `..x...x...x...x.` 5,4 % ; `..x...x...x..xxx` 4,0 % |
-| `train_beat` | `x...x...x...x...` 11,0 % ; `x...x...x...x.x.` 7,4 % ; `x...............` 3,0 % |
+| `train_beat` | `x...x.x.x.x.x.x.` 12,4 % ; `x...x.x.x...x.x.` 10,0 % ; `x.x.x.x.x.x.x.x.` 8,4 % (groupe « Train Beat », motifs vus dans un style) |
 
 Égrenage (strum) de la guitare, première corde sur la référence (`anchor = 0`), 7 ms vers le bas, 5 ms vers le haut : valeur de service (la banque, séquencée, n'en mesure aucune).
 Les programmes de comping sont tirés par graine (**règle de métier**, vérifiés dans le `phdr` de GeneralUser GS) : guitare acier 25 (4), claire 27 (3), piano 0 (2), honky-tonk 3 (1), banjo 105 (1).
 
 ## Batterie
 
-`percussion.toml` est **généré**. Quatre origines (trois pour la banque, une pour le GMD, voir la table) :
+`percussion.toml` est **généré**. Origines : la banque (quatre sous-styles), le GMD (le backbeat lent de `ballad` et les relances ; le train beat du GMD n'est plus joué, voir « Corrections P4 ») :
 
 | Étiquette | Origine | Ce qui est mesuré |
 |---|---|---|
-| `train_beat` | GMD `country`, fichier à 114 BPM (73 mesures, un batteur) ; aucun motif `Boom Chick` de la banque n'a au moins quatre attaques et une part ≥ 0,8 % (le plus fréquent : une seule charleston par mesure, 1,7 %) | par pas, sur les 73 mesures : grosse caisse en 0, 4, 8, 12 (0,96–1,00), caisse claire en presque tous les pas (0,53–1,00), charleston au pied en 2, 6, 10, 14 (0,55–0,59) ; vélocité relative à la médiane du rôle ; seuils comme `gmd_pop` (certain ≥ 0,5, sinon `probability`) |
+| `train_beat` | motifs d'une mesure du groupe « Train Beat » (2 styles, 8 pièces), vus dans **un** style (le groupe n'en compte que deux), part ≥ 0,8 % | `Sx.x.x.x.x.x.x.x.` + charleston 1 et 3 (44 %), `Sxxxxxxx...xxxxxx` (15 %), quatre autres figures de caisse claire en doubles croches (8 %) ; la caisse claire EST le timekeeper ; vélocité relative du motif (≈ 45, soit 0,47 du niveau de la voix) ; pas de grosse caisse (la banque n'en a aucune) ; coups fantômes de caisse claire seulement au niveau 2 (au niveau 1 la mesure se répète : couverture 0,98) |
 | `ballad` (20 % du poids) | GMD `country`, fichier à 78 BPM (47 mesures, un autre batteur) | grosse caisse en 0 (0,96), backbeat à la caisse claire en 4 et 12 (0,98 et 0,89), notes fantômes (0,40–0,85), charleston fermée sur les contretemps (0,60–0,72) |
 | `contemporary`, `two_step`, `ballad` | motifs d'une mesure (grosse caisse, caisse claire ou cross-stick, charleston ou ride) des groupes Band-in-a-Box, vus dans ≥ 2 styles, part ≥ 0,8 %, au moins quatre attaques | forme ci-dessous ; poids = part des mesures du groupe |
 | `bluegrass` | couples grosse caisse / caisse claire de `S1` du groupe (vus dans ≥ 2 pièces, part ≥ 3 % : caisse claire en 2 et 4 12,9 %, en contretemps 10,3 %, …) sur une charleston en croches (figure la plus fréquente : 37 %) ; la mesure sans coup (7,1 %) en silence | les 13 styles bluegrass ne partagent presque aucune mesure de batterie complète (≤ 2,7 %) : les motifs à quatre rôles n'existent pas, seuls les couples le permettent |
@@ -195,3 +195,17 @@ cd <labo> && make country-measures                      # references/styles/coun
 ```
 
 Le script lit les JSON du labo et le GMD (cache vérifié) ; `specs/021-sous-styles/n1/mesures.json` garde les poids et parts de quinte retenus pour la basse. Ce README est écrit à la main : à mettre à jour avec le script.
+
+## Corrections P4 (`train_beat`, `TUNING_VERSION` 40)
+
+Phase 021, boucle d'évaluation (`specs/021-sous-styles/boucle-evaluation.md`) ; compte rendu `specs/021-sous-styles/p4-train-beat.md`.
+
+- **Référence corrigée (labo).** Le groupe `Boom Chick` de la banque (Chet Atkins, Judds, « Contemporary Country Brushes ») n'était pas un train beat : pas de caisse
+  claire en doubles croches. La référence du sous-style est désormais `country_train_beat_straight` : les styles dont le nom long dit « train beat » (`C_VINCE`,
+  `C_VINCE2` ; `NR_DIRK+` est classé rock par L2, exclu), 8 pièces, une source (Groove2Groove, séquencé aux balais) — mince, dit tel quel.
+- **Batterie.** Motifs du groupe « Train Beat » (caisse claire en timekeeper, charleston en 1 et 3, vélocité mesurée), coups fantômes seulement au niveau 2 de densité ; le train beat du GMD
+  (114 BPM, un batteur : grosse caisse sur les quatre temps, caisse claire à ≈ 96) est retiré de `train_beat` : ni la grosse caisse ni ce niveau n'existent dans la référence, et le
+  juge L4 entendait le kit comme gênant (retirer le kit faisait monter P(Country)). Les relances du GMD restent. Distance batterie à la référence 2,23 → 0,40.
+- **Comping** depuis le même groupe (1,68 → 1,34). **Basse** inchangée (celle de `Boom Chick`) : calée sur le groupe « Train Beat », elle s'en éloignait (0,67 → 0,76).
+- Les quatre autres sous-styles : MIDI identiques (16 graines × 32 mesures).
+- **Limites.** 8 pièces d'un éditeur ; le train beat de la banque est joué aux balais (vélocité ≈ 45) quel que soit le kit tiré (le kit `balais` n'est pas imposé à `train_beat`) ; à écouter.

@@ -60,6 +60,14 @@ Version publique : <https://harmonium-website.pages.dev/> (page d'accueil) et
   - à droite : horloge, état (équivalent de `state` du REPL), mixeur (gain, mute, solo).
   - Un clic sur une mesure y saute ; glisser fait une boucle (16 mesures au plus).
   - Une piste écartée par la densité du profil (`density_tracks`) est grisée : « off: density < x ».
+- **Sous-styles (variantes de session)** : pour un profil qui déclare `[session] exposed`, la barre du haut
+  montre, à droite du style, un sélecteur par groupe exposé (« sous_style », « clave »…) : « Random (seed) »
+  (la graine décide, avec la variante tirée écrite à côté, « → bolero ») ou l'une des variantes du groupe.
+  Choisir une variante envoie `ForceSessionVariantNamed` (la musique repart de la mesure 1, comme `variant
+  <groupe> <nom>` du REPL). Un changement de style rend tous les groupes à la graine. À gauche, le repli
+  « Session variants (n) » liste la variante tirée de **tous** les groupes (exposés ou non : kit, tempo, arc…) ;
+  il est replié au-delà de 4 groupes. Lien : `variant=<groupe>:<nom>`, répétable (`--variant`, `VARIANT=` du
+  Makefile) ; un nom inconnu est signalé en rouge en bas, sans empêcher le reste du lien.
 - **Valider un réglage de profil** : onglet **Workbench**, sans recompiler. « Fork » copie un profil distribué
   dans un brouillon ; chaque fichier TOML s'édite dans son onglet, une erreur s'affiche sur sa ligne ; « Apply »
   installe le profil, qui s'entend à la mesure suivante. Natif : « Profile folder » ouvre et enregistre un dossier
@@ -77,6 +85,7 @@ Version publique : <https://harmonium-website.pages.dev/> (page d'accueil) et
   rendues et la boucle levée ; sans `bar`, la lecture part de la mesure 1 (ou du début de la boucle).
   ```bash
   make studio/open PROFILE=~/orca/workspaces/harmonium/a2-x/profiles/reel_quebecois SEED=3 BAR=17   # le studio qui tourne le prend, sinon il se lance
+  make studio/open PROFILE=gmd_afrocuban SEED=3 VARIANT="sous_style:bolero clave:deux_trois"   # impose des variantes de session
   make studio/open URL='harmonium://open?profile=reel_quebecois&seed=3&bar=17&loop=17-24'
   target/release/harmonium_studio open --profile profiles/reel_quebecois --seed 3 --bar 17
   make studio/install-handler   # les liens harmonium://… deviennent cliquables (macOS, Linux) ; studio/uninstall-handler les retire
