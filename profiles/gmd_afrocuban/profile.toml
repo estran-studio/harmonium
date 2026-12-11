@@ -105,7 +105,6 @@ model = "loop"
 steps_per_chord = 4
 
 # p1:début harmonie
-# p1:début harmonie
 [harmony.parts.Grille]
 kind = "chord_loop"
 loops = [
@@ -164,7 +163,6 @@ loops = [
   # songo : son_min_montuno (montuno)
   { weight = 6, tag = "songo", chords = [{ semitones = 0, quality = "m", steps = 16 }, { semitones = 7, quality = "7", steps = 16 }, { semitones = 0, quality = "m", steps = 16 }, { semitones = 7, quality = "7", steps = 16 }, { semitones = 0, quality = "m", steps = 16 }, { semitones = 7, quality = "7", steps = 16 }, { semitones = 0, quality = "m", steps = 16 }, { semitones = 7, quality = "7", steps = 16 }, { semitones = 0, quality = "m", steps = 16 }, { semitones = 7, quality = "7", steps = 16 }, { semitones = 0, quality = "m", steps = 16 }, { semitones = 7, quality = "7", steps = 16 }, { semitones = 0, quality = "m", steps = 16 }, { semitones = 7, quality = "7", steps = 16 }, { semitones = 0, quality = "m", steps = 16 }, { semitones = 7, quality = "7", steps = 16 }] },
 ]
-# p1:fin harmonie
 # p1:fin harmonie
 
 [accompaniment]

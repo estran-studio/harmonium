@@ -434,13 +434,25 @@ fn le_train_beat_joue_la_caisse_claire_continue_aux_balais_sur_la_grosse_caisse_
         }
     }
     assert!(bars >= 6 * TUNE / 2, "{bars} mesures de train beat sur {}", 6 * TUNE);
-    assert!(grounded * 10 >= bars * 9, "{grounded} mesures avec la grosse caisse en 1 et 3 sur {bars}");
+    assert!(
+        grounded * 10 >= bars * 9,
+        "{grounded} mesures avec la grosse caisse en 1 et 3 sur {bars}"
+    );
     let per_bar = kicks as f64 / bars as f64;
-    assert!((2.0..=3.9).contains(&per_bar), "{per_bar:.2} coups de grosse caisse par mesure (banque : 2,87)");
+    assert!(
+        (2.0..=3.9).contains(&per_bar),
+        "{per_bar:.2} coups de grosse caisse par mesure (banque : 2,87)"
+    );
     let kick = kick_velocities.iter().sum::<usize>() / kick_velocities.len();
-    assert!((70..=100).contains(&kick), "vélocité moyenne de la grosse caisse {kick} (banque : 84,8)");
+    assert!(
+        (70..=100).contains(&kick),
+        "vélocité moyenne de la grosse caisse {kick} (banque : 84,8)"
+    );
     let snare = snare_velocities.iter().sum::<usize>() / snare_velocities.len();
-    assert!((35..=60).contains(&snare), "vélocité moyenne de la caisse claire {snare} (banque : 44,5)");
+    assert!(
+        (35..=60).contains(&snare),
+        "vélocité moyenne de la caisse claire {snare} (banque : 44,5)"
+    );
     Ok(())
 }
 
