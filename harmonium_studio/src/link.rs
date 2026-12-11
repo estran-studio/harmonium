@@ -1,7 +1,8 @@
 //! Les liens d'ouverture du studio : `harmonium://open?profile=…&seed=…&bar=…`.
 //!
 //! Un lien décrit un état à entendre : un profil (distribué, ou dossier quelconque), une graine,
-//! une mesure, une boucle, un tempo, un swing, des solos et des sourdines. [`OpenRequest`] le lit
+//! une mesure, une boucle, un tempo, un swing, des solos, des sourdines et des variantes de
+//! session (`variant=groupe:nom`). [`OpenRequest`] le lit
 //! ([`OpenRequest::parse`]), l'écrit ([`OpenRequest::to_link`]) et le traduit en intentions de
 //! l'écran Live ([`OpenRequest::intents`]) ; [`Opening`] est une demande dont le profil est déjà
 //! lu et validé.
