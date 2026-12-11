@@ -562,6 +562,86 @@ breaks = [{ start = -2, bars = 2, tracks = ["Chords", "Bass"], keep_steps = [0] 
 """
 
 
+# ── Harmonie : une banque de boucles de seize mesures par sous-style (021/H2) ────────────────────────────────────────
+# Chaque boucle est étiquetée du nom du sous-style ; la variante de session `sous_style` règle `harmony = [{ tag }]` et chaque
+# chorus tire sa boucle dans la banque (mécanisme moteur : README des profils « Boucles d'accords étiquetées »).
+#
+# Les banques sont celles proposées par la tâche H1 (harmonium_lab `references/styles/harmonie/propositions.json` et README § 5),
+# poids en centièmes. MESURÉ (H1 ; Chordonomicon pour le son (« son cubano » 39 pièces, « salsa » 269 en proxy), le bolero
+# (1 518 + 612 chansons), le mambo (31) et le cha-cha-chá (7) : événements d'accord SANS durée ; MIDI d'amateurs à accords
+# inférés — LMD, archives — 4 à 10 pièces par sous-style, biaisés) : part de mineur (son 36–37 %, bolero 29 %, cha-cha 43 %,
+# mambo 33–45 %), suites d'accords les plus vues (bolero V7→I, IIm→V7→I, I→I7→IV, V7→I→V7→I ; son V7→I, I→V7, V7→Im,
+# Im→IVm→V7 ; cha-cha Im→IVm→V7, Im→I7→IVm ; mambo V7→I, Im→bVII, Im→IVm, bVII→bVI→V→Im), accords distincts sur seize
+# événements (5 à 6), dominantes secondaires du bolero ≈ 9 %, vamp rare au bolero (3 %), 10–20 % ailleurs.
+# [INFERENCE] / RÈGLE DE MÉTIER (aucune source ne donne la durée d'un accord ni la forme) : un accord par mesure, deux par mesure
+# aux cadences ; la forme « cuerpo (chanson) », « montuno » (vamp à deux ou trois accords) ou « cuerpo de huit mesures puis montuno
+# de huit mesures » et ses poids ; la banque majeure du cha-cha (aucune source) ; le songo n'a aucune source d'harmonie : il joue
+# la banque du son.
+# Notation : « degré[qualité][:mesures] » (I, bII, II, … VII ; qualité : suffixe d'accord ; mesures : 1 par défaut, 0,5 pour deux
+# accords dans la mesure), séparés par des espaces.
+HARMONIE = {
+    "bolero": [  # (poids, identifiant H1, structure, boucle)
+        (35, "bolero_maj_iiV", "cuerpo", "I VIm IIm7 V7 I I7 IV IVm I VIm IIm7 V7 I IIm7:0.5 V7:0.5 I V7"),
+        (25, "bolero_maj_shuttle", "cuerpo", "I V7 I V7 I I7 IV IVm I V7 I VI7 IIm7 V7 I V7"),
+        (15, "bolero_maj_II7", "cuerpo", "I I II7 V7 I VIm II7 V7 I I7 IV IVm I V7 I V7"),
+        (25, "bolero_min", "cuerpo", "Im Im V7 Im IVm IVm Im V7 Im IVm Im V7 Im bVI IIm7b5 V7"),
+    ],
+    "son": [  # (poids, identifiant H1, structure, boucle)
+        (32, "son_maj_cuerpo", "cuerpo", "I V7 I V7 I I7 IV V7 I VIm IIm7 V7 I IV V7 I"),
+        (20, "son_maj_cuerpo_montuno", "cuerpo+montuno", "I V7 I V7 I I7 IV V7 I IV V7 IV I IV V7 IV"),
+        (8, "son_maj_montuno", "montuno", "I IV V7 IV I IV V7 IV I IV V7 IV I IV V7 IV"),
+        (20, "son_min_cuerpo", "cuerpo", "Im V7 Im V7 Im IVm V7 Im Im bVI IIm7b5 V7 Im IVm V7 Im"),
+        (14, "son_min_cuerpo_montuno", "cuerpo+montuno", "Im IVm V7 Im Im bVI V7 V7 Im IVm V7 Im Im IVm V7 Im"),
+        (6, "son_min_montuno", "montuno", "Im V7 Im V7 Im V7 Im V7 Im V7 Im V7 Im V7 Im V7"),
+    ],
+    "cha_cha": [  # (poids, identifiant H1, structure, boucle)
+        (22, "cha_min_cuerpo", "cuerpo", "Im Im IVm V7 Im Im I7 IVm Im V7 Im Im IVm V7 Im V7"),
+        (8, "cha_min_montuno_dorien", "montuno", "Im IV7 Im IV7 Im IV7 Im IV7 Im IV7 Im IV7 Im IV7 Im IV7"),
+        (10, "cha_min_cuerpo_montuno", "cuerpo+montuno", "Im IVm V7 Im Im I7 IVm V7 Im IV7 Im IV7 Im IV7 Im IV7"),
+        (35, "cha_maj_cuerpo", "cuerpo", "I I IV V7 I VIm IIm7 V7 I I7 IV IVm I V7 I V7"),
+        (25, "cha_maj_cuerpo_montuno", "cuerpo+montuno", "I VIm IIm7 V7 I I7 IV V7 I IV V7 IV I IV V7 IV"),
+    ],
+    "mambo": [  # (poids, identifiant H1, structure, boucle)
+        (20, "mambo_min_cuerpo", "cuerpo", "Im:2 bVII bVI V7:2 Im:2 IVm V7 Im bVII bVI V7 Im V7"),
+        (15, "mambo_min_montuno", "montuno", "Im bVII Im bVII Im bVII Im bVII Im bVII Im bVII Im bVII Im bVII"),
+        (10, "mambo_min_cuerpo_montuno", "cuerpo+montuno", "Im IVm V7 Im Im bVII bVI V7 Im bVII Im bVII Im bVII Im bVII"),
+        (25, "mambo_maj_cuerpo", "cuerpo", "I V7 I V7 I IV I V7 I I7 IV IVm I IIm7 V7 I"),
+        (10, "mambo_maj_montuno", "montuno", "I IV I IV I IV I IV I IV I IV I IV I IV"),
+        (20, "mambo_maj_cuerpo_montuno", "cuerpo+montuno", "I V7 I V7 I I7 IV V7 I IV V7 IV I IV V7 IV"),
+    ],
+}
+HARMONIE["songo"] = HARMONIE["son"]
+DEGREES = {"I": 0, "bII": 1, "II": 2, "bIII": 3, "III": 4, "IV": 5, "bV": 6, "V": 7, "bVI": 8, "VI": 9, "bVII": 10, "VII": 11}
+CHORD = re.compile(r"^(b?(?:VII|VI|IV|V|III|II|I))(.*?)(?::(\d+(?:\.\d+)?))?$")
+
+
+def parse_loop(text: str) -> list[tuple[int, str, int]]:
+    """« I:2 V7 IIm7:0.5 » → [(0, "", 32), (7, "7", 16), (2, "m7", 8)] : (fondamentale, qualité, pas) ; accords identiques adjacents
+    fusionnés ; seize mesures de seize pas."""
+    chords: list[tuple[int, str, int]] = []
+    for token in text.split():
+        m = CHORD.match(token)
+        assert m, f"accord illisible : {token}"
+        root, quality, steps = DEGREES[m.group(1)], m.group(2), round(float(m.group(3) or 1) * 16)
+        if chords and chords[-1][:2] == (root, quality):
+            chords[-1] = (root, quality, chords[-1][2] + steps)
+        else:
+            chords.append((root, quality, steps))
+    assert sum(c[2] for c in chords) == 16 * 16, f"{text} : {sum(c[2] for c in chords) / 16} mesures"
+    return chords
+
+
+def harmonie_block() -> str:
+    out = ['[harmony.parts.Grille]', 'kind = "chord_loop"', 'loops = [']
+    for sub, rows in HARMONIE.items():
+        for weight, ident, part, text in rows:
+            chords = ", ".join(inline(semitones=r, quality=q, steps=steps) for r, q, steps in parse_loop(text))
+            out.append(f"  # {sub} : {ident} ({part})")
+            out.append(f'  {{ weight = {weight}, tag = "{sub}", chords = [{chords}] }},')
+    out.append("]")
+    return "\n".join(out)
+
+
 # ── Session ──────────────────────────────────────────────────────────────────────────────────────────────────────
 # Tempo : plages de L1 § 6 (BPM en noires, convention du moteur) ; poids = répartition entre deux modes quand L1 en voit deux.
 TEMPO = [  # (nom, sous-styles, poids, [bas, haut])
@@ -608,7 +688,7 @@ def session_toml() -> str:
 # 32 jazz, 40 balais).
 #
 # Groupes exposés à l'hôte : `sous_style` (son, cha_cha, bolero, mambo, songo) et `clave` (trois_deux, deux_trois, au_hasard).
-# Le sous-style règle les étiquettes de comping, de batterie et de basse ; `tempo`, `kit`, `energie` et `arc` en dépendent
+# Le sous-style règle les étiquettes de comping, de batterie, de basse et d'harmonie (boucles d'accords) ; `tempo`, `kit`, `energie` et `arc` en dépendent
 # (`when`) : chacun garde, pour tout sous-style, au moins une variante tirable. Une variante imposée par l'hôte l'emporte même
 # hors de sa condition. Plages de tempo : harmonium_lab references/styles/afrocuban-sous-styles.md § 6 (BPM en noires ; le
 # comptage à la blanche donne la moitié). `son` majoritaire (poids 6 sur 10) : sans imposition le profil reste proche de
@@ -627,6 +707,7 @@ weight = {weight}
 comping = [{tg}]
 percussion = [{tg}]
 bass = [{inline(tag=name)}]
+harmony = [{inline(tag=name)}]
 """)
     for name, weight, value in CLAVE:
         out.append(f'[[variants]]\ngroup = "clave"\nname = "{name}"\nweight = {weight}\nclave = "{value}"\n')
@@ -823,6 +904,14 @@ def main() -> None:
     splice(profile, "motifs", COMPING_HEADER + "\n".join(motifs), closing=r"(^comping = \[\n(?:(?!^\]$).*\n)*)")
     splice(profile, "phrases", "\n".join(phrases), before=r"^\[instruments\]")
     splice(profile, "spread", SPREAD, before=r"^\[instruments\]")
+
+    # 3b. harmonie : banque de boucles par sous-style (remplace les cinq boucles de 019, sans étiquette)
+    text = profile.read_text(encoding="utf-8")
+    old = re.compile(r"^\[harmony\.parts\.Grille\]\n.*?^\]\n", re.S | re.M)
+    if old.search(text):
+        profile.write_text(old.sub(lambda _: "# p1:début harmonie\n" + harmonie_block() + "\n# p1:fin harmonie\n", text, count=1), encoding="utf-8")
+    else:
+        splice(profile, "harmonie", harmonie_block(), before=r"^\[accompaniment\]")
 
     # 4. percussion
     perc = PROFIL / "percussion.toml"

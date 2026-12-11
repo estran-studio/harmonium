@@ -1,12 +1,16 @@
 //! Boucles et pédales explicites par partie, résolues dans le mode actif ; boucles générées par
 //! contraintes (voir `loop_generation`).
+use std::{borrow::Cow, collections::BTreeMap};
+
 use rand::SeedableRng;
 use rand_chacha::ChaCha8Rng;
 
 use super::loop_generation::{self, Unsatisfiable};
 use crate::{
     algo::RngCore,
-    compose::{ChordDegree, ChordQuality, DegreeChord, Mode, TunePlan},
+    compose::{
+        ChordDegree, ChordQuality, DegreeChord, Mode, TagWeight, TunePlan, arc::tagged_weight,
+    },
     style_profile::{
         GeneratedLoop, HarmonyPart, KeyFit, LoopChord, ProfileError, RootMotion, StyleProfile,
     },
@@ -15,8 +19,13 @@ use crate::{
 #[derive(Clone, Debug, PartialEq)]
 pub struct LoopHarmony {
     plan: TunePlan,
+    seed: u64,
     /// Une table de mesures par tirage harmonique (`harmony.tour_variants`).
     chords: Vec<Vec<Vec<DegreeChord>>>,
+    /// Boucles générées qui portent une étiquette, par (partie, indice dans `generated`) : elles
+    /// concourent au tirage par chorus sous des étiquettes d'harmonie, sans dépendre de ces
+    /// étiquettes.
+    tagged_generated: BTreeMap<(usize, usize), Vec<LoopChord>>,
 }
 impl LoopHarmony {
     /// Le profil du plan doit avoir été validé avant la construction.
@@ -30,7 +39,26 @@ impl LoopHarmony {
                 Self::draw(&plan, seed)
             })
             .collect();
-        Self { plan, chords }
+        let tagged_generated = plan
+            .profile
+            .form
+            .parts
+            .iter()
+            .enumerate()
+            .filter_map(|(part, configured)| match &plan.profile.harmony.parts[&configured.name] {
+                HarmonyPart::ChordLoop { generated, .. } => Some((part, generated)),
+                HarmonyPart::Pedal { .. } => None,
+            })
+            .flat_map(|(part, generated)| {
+                generated
+                    .iter()
+                    .enumerate()
+                    .filter(|(_, spec)| spec.tag.is_some())
+                    .map(move |(index, _)| (part, index))
+            })
+            .map(|(part, index)| ((part, index), generate_loop(&plan, seed, part, index)))
+            .collect();
+        Self { plan, seed, chords, tagged_generated }
     }
     /// Mesures de matériau d'un tirage harmonique.
     fn draw(plan: &TunePlan, seed: u64) -> Vec<Vec<DegreeChord>> {
@@ -47,7 +75,9 @@ impl LoopHarmony {
                 HarmonyPart::Pedal { weight, alternatives, .. } => draw_alternative(
                     seed,
                     part,
-                    std::iter::once(*weight).chain(alternatives.iter().map(|a| a.weight)),
+                    std::iter::once(*weight)
+                        .chain(alternatives.iter().map(|a| a.weight))
+                        .map(u64::from),
                 ),
                 HarmonyPart::ChordLoop { loops, generated } => {
                     let modes: Vec<&[Mode]> = loops
@@ -67,7 +97,9 @@ impl LoopHarmony {
                             .chain(generated.iter().map(|alternative| alternative.weight))
                             .zip(modes)
                             .map(
-                                |(weight, modes)| if !any_fits || fits(modes) { weight } else { 0 },
+                                |(weight, modes)| {
+                                    if !any_fits || fits(modes) { u64::from(weight) } else { 0 }
+                                },
                             ),
                     )
                 }
@@ -82,27 +114,13 @@ impl LoopHarmony {
             .iter()
             .enumerate()
             .map(|(part, configured)| {
-                let HarmonyPart::ChordLoop { loops, generated } =
+                let HarmonyPart::ChordLoop { loops, .. } =
                     &plan.profile.harmony.parts[&configured.name]
                 else {
                     return None;
                 };
                 let index = selected[part].checked_sub(loops.len())?;
-                let spec = &generated[index];
-                let part_bars = configured.roles.len();
-                let bars = spec.bars.unwrap_or(part_bars);
-                let mut rng = ChaCha8Rng::seed_from_u64(crate::ornaments::mix(
-                    crate::ornaments::mix(crate::ornaments::mix(seed, 0x4745_4E4C), part as u64),
-                    index as u64,
-                ));
-                let one = loop_generation::generate(
-                    spec,
-                    bars * steps_per_bar / period,
-                    period,
-                    plan.mode,
-                    &mut rng,
-                );
-                Some(one.iter().cycle().take(one.len() * (part_bars / bars)).cloned().collect())
+                Some(generate_loop(plan, seed, part, index))
             })
             .collect();
         (0..plan.material_bars())
@@ -138,40 +156,126 @@ impl LoopHarmony {
                         let chords = generated[part]
                             .as_deref()
                             .unwrap_or_else(|| loops[selected[part]].chords.as_slice());
-                        (0..slots)
-                            .map(|slot| {
-                                let mut remaining = offset * steps_per_bar + slot * period;
-                                let chord = chords
-                                    .iter()
-                                    .find(|chord| {
-                                        let steps = chord_steps(chord, period);
-                                        if remaining < steps {
-                                            true
-                                        } else {
-                                            remaining -= steps;
-                                            false
-                                        }
-                                    })
-                                    .unwrap_or_else(|| {
-                                        unreachable!("validated nonempty chord loop")
-                                    });
-                                degree_chord(chord, plan.mode)
-                            })
-                            .collect()
+                        loop_bar(chords, offset, plan)
                     }
                 }
             })
             .collect()
     }
-    /// Accords de la mesure `bar` de l'air : le tirage du chorus qui la contient.
-    pub fn chords_for_bar(&self, bar: usize) -> &[DegreeChord] {
-        let variant = (bar / self.plan.total_bars()) % self.chords.len();
-        &self.chords[variant][self.plan.material_index(bar)]
+    /// Accords de la mesure `bar` de l'air : le tirage du chorus qui la contient. Sous `tags`
+    /// (étiquettes d'harmonie de la session ou du chorus d'arc), chaque chorus tire sa boucle
+    /// parmi celles de la partie qui portent une de ces étiquettes (poids de la boucle fois
+    /// poids de l'étiquette, boucles du mode de l'air d'abord), sur un flux dérivé de la graine
+    /// de l'air et du numéro du chorus : le seek et le rejeu retrouvent le même tirage. Une
+    /// partie dont aucune boucle ne porte une de ces étiquettes (grille posée par l'hôte,
+    /// pédale) garde le tirage de l'air : les étiquettes y sont sans effet.
+    pub fn chords_for_bar(&self, bar: usize, tags: &[TagWeight]) -> Cow<'_, [DegreeChord]> {
+        let tour = bar / self.plan.total_bars();
+        if !tags.is_empty()
+            && let Some(chords) = self.tagged_bar(bar, tour, tags)
+        {
+            return Cow::Owned(chords);
+        }
+        Cow::Borrowed(&self.chords[tour % self.chords.len()][self.plan.material_index(bar)])
     }
+    /// Accords de la mesure `bar` du chorus `tour` sous `tags` ; `None` si aucune boucle de sa
+    /// partie ne porte une de ces étiquettes.
+    fn tagged_bar(&self, bar: usize, tour: usize, tags: &[TagWeight]) -> Option<Vec<DegreeChord>> {
+        let plan = &self.plan;
+        let (part, _, offset, _) = plan.position(bar);
+        let HarmonyPart::ChordLoop { loops, generated } =
+            &plan.profile.harmony.parts[&plan.profile.form.parts[part].name]
+        else {
+            return None;
+        };
+        let candidates = || {
+            loops
+                .iter()
+                .map(|alternative| {
+                    (alternative.weight, alternative.modes.as_slice(), alternative.tag.as_deref())
+                })
+                .chain(generated.iter().map(|alternative| {
+                    (alternative.weight, alternative.modes.as_slice(), alternative.tag.as_deref())
+                }))
+        };
+        let fits = |modes: &[Mode]| modes.is_empty() || modes.contains(&plan.mode);
+        let tagged =
+            |&(weight, _, tag): &(u32, &[Mode], Option<&str>)| tagged_weight(weight, tag, tags);
+        if !candidates().any(|candidate| tagged(&candidate) > 0) {
+            return None;
+        }
+        // Boucles étiquetées du mode de l'air ; à défaut, toutes les étiquetées.
+        let any_fits = candidates().any(|candidate| tagged(&candidate) > 0 && fits(candidate.1));
+        let seed =
+            crate::ornaments::mix(crate::ornaments::mix(self.seed, TAGGED_STREAM), tour as u64);
+        let picked =
+            draw_alternative(
+                seed,
+                part,
+                candidates().map(|candidate| {
+                    if !any_fits || fits(candidate.1) { tagged(&candidate) } else { 0 }
+                }),
+            );
+        let chords = match picked.checked_sub(loops.len()) {
+            None => loops[picked].chords.as_slice(),
+            Some(index) => self.tagged_generated[&(part, index)].as_slice(),
+        };
+        Some(loop_bar(chords, offset, plan))
+    }
+}
+/// Flux du tirage par chorus sous des étiquettes d'harmonie.
+const TAGGED_STREAM: u64 = 0x5441_4753;
+/// Boucle générée de l'alternative `index` de la partie `part` : tirée une fois par (graine,
+/// partie, alternative), répétée jusqu'à la fin de la partie.
+fn generate_loop(plan: &TunePlan, seed: u64, part: usize, index: usize) -> Vec<LoopChord> {
+    let configured = &plan.profile.form.parts[part];
+    let HarmonyPart::ChordLoop { generated, .. } = &plan.profile.harmony.parts[&configured.name]
+    else {
+        unreachable!("boucle générée d'une partie qui n'en a pas");
+    };
+    let spec = &generated[index];
+    let steps_per_bar = plan.profile.meter.steps_per_bar;
+    let period = plan.profile.harmony.steps_per_chord;
+    let part_bars = configured.roles.len();
+    let bars = spec.bars.unwrap_or(part_bars);
+    let mut rng = ChaCha8Rng::seed_from_u64(crate::ornaments::mix(
+        crate::ornaments::mix(crate::ornaments::mix(seed, 0x4745_4E4C), part as u64),
+        index as u64,
+    ));
+    let one =
+        loop_generation::generate(spec, bars * steps_per_bar / period, period, plan.mode, &mut rng);
+    one.iter().cycle().take(one.len() * (part_bars / bars)).cloned().collect()
+}
+/// Accords de la mesure `offset` (0-based dans la partie) d'une boucle qui couvre la partie.
+fn loop_bar(chords: &[LoopChord], offset: usize, plan: &TunePlan) -> Vec<DegreeChord> {
+    let steps_per_bar = plan.profile.meter.steps_per_bar;
+    let period = plan.profile.harmony.steps_per_chord;
+    (0..steps_per_bar / period)
+        .map(|slot| {
+            let mut remaining = offset * steps_per_bar + slot * period;
+            let chord = chords
+                .iter()
+                .find(|chord| {
+                    let steps = chord_steps(chord, period);
+                    if remaining < steps {
+                        true
+                    } else {
+                        remaining -= steps;
+                        false
+                    }
+                })
+                .unwrap_or_else(|| unreachable!("validated nonempty chord loop"));
+            degree_chord(chord, plan.mode)
+        })
+        .collect()
 }
 /// Alternative tirée parmi `weights` avec le flux de la partie ; un candidat unique n'entraîne
 /// aucun tirage.
-fn draw_alternative(seed: u64, part: usize, weights: impl Iterator<Item = u32> + Clone) -> usize {
+fn draw_alternative(
+    seed: u64,
+    part: usize,
+    mut weights: impl Iterator<Item = u64> + Clone,
+) -> usize {
     if weights.clone().nth(1).is_none() {
         return 0;
     }
@@ -179,10 +283,9 @@ fn draw_alternative(seed: u64, part: usize, weights: impl Iterator<Item = u32> +
         crate::ornaments::mix(seed, 0x4841_524D),
         part as u64,
     ));
-    let total: u64 = weights.clone().map(u64::from).sum();
+    let total: u64 = weights.clone().sum();
     let mut pick = rng.next_range_u64(0..total);
     weights
-        .map(u64::from)
         .position(|weight| {
             if pick < weight {
                 true
@@ -308,6 +411,12 @@ pub(crate) fn validate(profile: &StyleProfile) -> Result<(), ProfileError> {
                             "poids strictement positif requis",
                         ));
                     }
+                    if alternative.tag.as_deref() == Some("") {
+                        return Err(ProfileError::new(
+                            format!("{path}.tag"),
+                            "étiquette non vide requise",
+                        ));
+                    }
                     if alternative.chords.is_empty() {
                         return Err(ProfileError::new(
                             format!("{path}.chords"),
@@ -412,6 +521,9 @@ fn validate_generated(
     let field = |name: &str| format!("{path}.{name}");
     if spec.weight == 0 {
         return Err(ProfileError::new(field("weight"), "poids strictement positif requis"));
+    }
+    if spec.tag.as_deref() == Some("") {
+        return Err(ProfileError::new(field("tag"), "étiquette non vide requise"));
     }
     let bars = spec.bars.unwrap_or(part_bars);
     if bars == 0 || !part_bars.is_multiple_of(bars) {

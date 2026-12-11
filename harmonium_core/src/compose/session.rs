@@ -11,8 +11,8 @@
 //!
 //! Surcharges : tempo (valeur ou sous-plage de `meter.min_bpm..max_bpm`), tonalité et mode (ceux
 //! que le profil atteint), programmes par piste, preset Odin par piste, famille de voicings,
-//! rapport de swing, registre par piste (octaves), tags de comping et de batterie (phrases et
-//! relances comprises), arc nommé (`[session.arcs.<nom>]`), multiplicateurs d'intensité et de
+//! rapport de swing, registre par piste (octaves), tags de comping, de batterie (phrases et
+//! relances comprises), de basse et d'harmonie (boucles d'accords, tirées à chaque chorus), arc nommé (`[session.arcs.<nom>]`), multiplicateurs d'intensité et de
 //! densité de base. Algorithme générique : aucun nom de style ni valeur musicale ici.
 //!
 //! **Qui gagne** (hôte contre variante) :
@@ -222,6 +222,12 @@ pub struct SessionVariant {
     /// déclare, passe devant. Sous des tags, le plan de basse se tire à chaque chorus.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub bass: Vec<TagWeight>,
+    /// Étiquettes de boucles d'accords autorisées, pondérées (`harmony.parts.<partie>.loops[].tag`) ;
+    /// l'arc du chorus, s'il en déclare, passe devant. Sous des étiquettes, chaque chorus tire sa
+    /// boucle parmi celles de la partie qui en portent une ; une partie sans boucle étiquetée
+    /// (grille de l'utilisateur) garde la sienne.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub harmony: Vec<TagWeight>,
     /// Arc nommé (`[session.arcs.<nom>]`) qui remplace `[arc]` pour la session.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub arc: Option<String>,
@@ -264,6 +270,7 @@ impl Default for SessionVariant {
             comping: Vec::new(),
             percussion: Vec::new(),
             bass: Vec::new(),
+            harmony: Vec::new(),
             arc: None,
             intensity: None,
             density: None,
@@ -311,6 +318,9 @@ impl SessionVariant {
         }
         if !self.bass.is_empty() {
             claim("bass", "bass".into());
+        }
+        if !self.harmony.is_empty() {
+            claim("harmony", "harmony".into());
         }
         if self.arc.is_some() {
             claim("arc", "arc".into());
@@ -366,6 +376,7 @@ pub(crate) struct SessionBase {
     pub(crate) comping: Vec<TagWeight>,
     pub(crate) percussion: Vec<TagWeight>,
     pub(crate) bass: Vec<TagWeight>,
+    pub(crate) harmony: Vec<TagWeight>,
     pub(crate) percussion_density: Option<u8>,
     pub(crate) neutral: ArcVariant,
 }
@@ -764,7 +775,8 @@ impl ProfileSession {
         };
         let (mut intensity, mut density) = (None, None);
         let mut percussion_density = None;
-        let (mut comping, mut percussion, mut bass): (
+        let (mut comping, mut percussion, mut bass, mut harmony): (
+            Vec<TagWeight>,
             Vec<TagWeight>,
             Vec<TagWeight>,
             Vec<TagWeight>,
@@ -836,6 +848,9 @@ impl ProfileSession {
             if !variant.bass.is_empty() {
                 bass.clone_from(&variant.bass);
             }
+            if !variant.harmony.is_empty() {
+                harmony.clone_from(&variant.harmony);
+            }
             draw.arc = variant.arc.clone().or(draw.arc);
             intensity = variant.intensity.or(intensity);
             density = variant.density.or(density);
@@ -846,6 +861,7 @@ impl ProfileSession {
             || !comping.is_empty()
             || !percussion.is_empty()
             || !bass.is_empty()
+            || !harmony.is_empty()
             || percussion_density.is_some()
         {
             draw.base = Some(SessionBase {
@@ -854,6 +870,7 @@ impl ProfileSession {
                 comping,
                 percussion,
                 bass,
+                harmony,
                 percussion_density,
                 neutral: ArcVariant::default(),
             });
@@ -973,6 +990,7 @@ impl ProfileSession {
             validate_tags(profile, &field, "comping", &variant.comping)?;
             validate_tags(profile, &field, "percussion", &variant.percussion)?;
             validate_tags(profile, &field, "bass", &variant.bass)?;
+            validate_tags(profile, &field, "harmony", &variant.harmony)?;
             if let Some(arc) = &variant.arc {
                 require(
                     self.arcs.contains_key(arc),
