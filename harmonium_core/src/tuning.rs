@@ -10,7 +10,8 @@ use crate::{
     style_profile::StyleProfile,
 };
 
-/// Version du contrat : 41 (021, H2) donne au profil `gmd_afrocuban` une banque de boucles d'accords par sous-style (une boucle
+/// Version du contrat : 44 (021, G3) donne à `wjazzd_swing` des sous-styles (`slow`, `medium`, `medium_up`, `up_tempo` : le groupe `rythme` devient `sous_style`, qui règle
+/// par `when` le tempo, le kit et l'arc de la graine ; mêmes plages, mêmes poids) ; les autres profils gardent leurs notes. 41 (021, H2) donne au profil `gmd_afrocuban` une banque de boucles d'accords par sous-style (une boucle
 /// tirée à chaque chorus sous les étiquettes d'harmonie de la variante `sous_style`) ; les autres profils gardent leurs notes. 40 (021, P4) refait la batterie, le comping et les vélocités du sous-style `train_beat` de `gmd_country`
 /// (références « Train Beat » de la banque : caisse claire en croches ou doubles croches, sans grosse caisse) ; les autres
 /// sous-styles et les autres profils gardent leurs notes. 39 (021, P3) refait le mambo de `gmd_afrocuban` (kit tiré de la référence corrigée, basse à étendue et
@@ -47,7 +48,7 @@ use crate::{
 /// probabilistes. S0 (26) tire la graine d'accompagnement une fois par air après la mélodie ;
 /// R1 (25) intègre P1/P2 aux profils `nt_desert`, `isaac_basement`, `isaac_burning` et
 /// `isaac_downpour`.
-pub const TUNING_VERSION: u32 = 41;
+pub const TUNING_VERSION: u32 = 44;
 
 /// Paramètres de réalisation de la mélodie du profil.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
