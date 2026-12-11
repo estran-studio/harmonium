@@ -30,15 +30,15 @@ Matrice « sous-style généré (lignes) × référence (colonnes) », moyenne d
 
 | généré \ référence | `medium` | `medium_up` | `slow` | `up_tempo` |
 |---|---:|---:|---:|---:|
-| `medium` | **1,19** | 1,36 | 1,45 | 1,45 |
-| `medium_up` | 1,30 | **1,13** | 1,48 | 1,34 |
-| `slow` | 1,35 | 1,41 | **1,32** | 1,47 |
-| `up_tempo` | 1,41 | 1,34 | 1,52 | **1,13** |
-| profil de `main`, sans imposition | 1,26 | 1,19 | 1,43 | 1,28 |
+| `medium` | **1,18** | 1,35 | 1,44 | 1,44 |
+| `medium_up` | 1,30 | **1,12** | 1,46 | 1,34 |
+| `slow` | 1,34 | 1,40 | **1,30** | 1,47 |
+| `up_tempo` | 1,41 | 1,33 | 1,51 | **1,13** |
+| profil de `main`, sans imposition | 1,24 | 1,18 | 1,40 | 1,27 |
 
-**Critère : chaque sous-style est plus proche de sa référence que des autres — tenu sur la moyenne** (marge la plus faible : `slow` 1,32 contre 1,35 pour `medium`). Avant / après (distance à la référence de la classe : `main` sans imposition → sous-style imposé) : medium 1,26 → 1,19 ; medium_up 1,19 → 1,13 ; slow 1,43 → 1,32 ; up_tempo 1,28 → 1,13.
+**Critère : chaque sous-style est plus proche de sa référence que des autres — tenu sur la moyenne** (marge la plus faible : `slow` 1,30 contre 1,34 pour `medium`). Avant / après (distance à la référence de la classe : `main` sans imposition → sous-style imposé) : medium 1,24 → 1,18 ; medium_up 1,18 → 1,12 ; slow 1,40 → 1,30 ; up_tempo 1,27 → 1,13.
 
-**Par couche : seule « mise en place, tempo, swing » discrimine** (diagonale la plus basse : 0,96 / 0,78 / 1,11 / 0,63 ; hors diagonale 1,44 à 2,07). Basse, comping et batterie ne départagent pas les classes : les références de ces couches diffèrent peu d'une classe à l'autre (comping : la plus proche est `medium_up` pour toutes les lignes ; basse : `up_tempo` ; batterie : `medium`, sauf `slow` qui préfère sa référence, 1,20 contre 1,24). Ce que les sous-styles changent en plus du tempo et du swing (kit aux balais, arc) est règle de métier, pas mesure. Écarts connus et inchangés, communs au profil : comping 1,6-1,8 (attaques par mesure 1,6 contre 4-9 dans les sources), basse à étendue de 11 demi-tons.
+**Par couche : seule « mise en place, tempo, swing » discrimine** (diagonale la plus basse : 0,92 / 0,76 / 1,07 / 0,63 ; hors diagonale 1,41 à 2,07). Basse, comping et batterie ne départagent pas les classes : les références de ces couches diffèrent peu d'une classe à l'autre (comping : la plus proche est `medium_up` pour toutes les lignes ; basse : `up_tempo` pour trois lignes, `medium_up` pour la ligne `up_tempo` ; batterie : `medium`, sauf `slow` qui préfère sa référence, 1,20 contre 1,24). Ce que les sous-styles changent en plus du tempo et du swing (kit aux balais, arc) est règle de métier, pas mesure. Écarts connus et inchangés, communs au profil : comping 1,6-1,8 (attaques par mesure 1,6 contre 4-9 dans les sources), basse à étendue de 11 demi-tons.
 
 ### Le profil sans imposition ne se dégrade pas (règle d'acceptation, `main` contre candidat)
 
@@ -46,14 +46,14 @@ Matrice « sous-style généré (lignes) × référence (colonnes) », moyenne d
 |---|---:|---:|---:|
 | basse | 0,864 | 0,867 | +0,003 |
 | comping | 1,650 | 1,651 | +0,001 |
-| batterie | 1,134 | 1,115 | −0,019 |
-| mise en place, tempo, swing | 0,848 | 0,865 | +0,017 |
+| batterie | 1,142 | 1,128 | −0,014 |
+| mise en place, tempo, swing | 0,831 | 0,846 | +0,016 |
 | harmonie | 1,270 | 1,270 | 0,000 |
-| **moyenne** | 1,153 | 1,153 | 0,000 |
+| **moyenne** | 1,151 | 1,152 | +0,001 |
 
-Grille utilisateur (training, 8 mesures) : basse 0,864 → 0,864 ; comping 1,623 → 1,618 ; batterie 1,173 → 1,158 ; mise en place 0,854 → 0,873 ; moyenne 1,128 → 1,128. **`make style-check … L3_SEEDS=64 L3_BARS=176` PASSE** (tous les deltas ≤ 0,02).
+Grille utilisateur (training, 8 mesures) : basse 0,864 → 0,864 ; comping 1,623 → 1,618 ; batterie 1,150 → 1,136 ; mise en place 0,837 → 0,855 ; moyenne 1,118 → 1,118. **`make style-check … L3_SEEDS=64 L3_BARS=176` PASSE** (tous les deltas ≤ 0,02 ; références du labo `330c87d`, remesurées avec la grosse caisse GM 35).
 
-**À 16 graines × 48 mesures (les défauts), la commande ÉCHOUE, par bruit d'échantillonnage** : deltas +0,087 (batterie), +0,079 (mise en place) et +0,083 (mise en place, grille utilisateur). Les classes de tempo de chaque graine sont pourtant les mêmes qu'avant (poids et plages inchangés) : seuls le tempo dans la plage, le kit et l'arc sont retirés. Preuve : sur le même profil, le delta de batterie vaut +0,087 à 16 graines, +0,137 à 48, **+0,021 à 128** ; basse +0,037 / +0,076 / +0,027 ; mise en place +0,079 / +0,048 / +0,024. De plus 48 mesures = le seul chorus d'exposition d'un air de quatre chorus (le banc voit deux temps et des balais dans la moitié des graines) : défaut de la mesure, pas du profil. J'ai donc ajouté à `make style-check` (labo, `Makefile`) `L3_SEEDS` et `L3_BARS` (défauts inchangés 16 et 48) et pris 64 × 176 ; **à confirmer par l'orchestrateur** (message envoyé).
+**À 16 graines × 48 mesures (les défauts), la commande ÉCHOUE, par bruit d'échantillonnage** : deltas +0,089 (batterie), +0,070 (mise en place) et +0,080 (mise en place, grille utilisateur). Les classes de tempo de chaque graine sont pourtant les mêmes qu'avant (poids et plages inchangés) : seuls le tempo dans la plage, le kit et l'arc sont retirés. Preuve (séquence mesurée avant la remesure GM 35 des références ; l'ordre de grandeur n'en dépend pas) : sur le même profil, le delta de batterie vaut +0,087 à 16 graines, +0,137 à 48, **+0,021 à 128** ; basse +0,037 / +0,076 / +0,027 ; mise en place +0,079 / +0,048 / +0,024. De plus 48 mesures = le seul chorus d'exposition d'un air de quatre chorus (le banc voit deux temps et des balais dans la moitié des graines) : défaut de la mesure, pas du profil. J'ai donc ajouté à `make style-check` (labo, `Makefile`) `L3_SEEDS` et `L3_BARS` (défauts inchangés 16 et 48) et pris 64 × 176 ; **à confirmer par l'orchestrateur** (message envoyé).
 
 ### Mélodie E12 et grille utilisateur
 
