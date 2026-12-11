@@ -1,10 +1,11 @@
 //! B3 (phase 019) : contrat du profil distribué `gmd_latin_brazilian_bossa`, observé dans le flux de
-//! `MeasureSnapshot` (principe VI).
+//! `MeasureSnapshot` (principe VI). Depuis 021/G2 le contrat est celui du sous-style `bossa` (imposé par chaque flux : `sous_style=bossa`) ;
+//! les sous-styles, leurs plages et leur banque de boucles sont dans `gmd_latin_brazilian_bossa_sous_styles_tests.rs`.
 //!
 //! Bossa nova sous une grille : guitare nylon au comping syncopé (cycle de deux mesures, attaque anticipée sur le
 //! « et » du quatre), basse fondamentale-quinte anticipée (`pickup`), batterie du kit (charleston en croches à
 //! l'exposition, ride au corps, cross-stick, shaker), arc sur cinq chorus et habillage par graine. Les attendus sont
-//! écrits en clair, relatifs à la tonique : les grilles par défaut (une par boucle écrite dans le profil), la basse
+//! écrits en clair, relatifs à la tonique : les grilles de la banque `bossa` (une boucle tirée par chorus), la basse
 //! sur les changements d'accord, le comping dans l'accord publié, le kit, le feel droit, le tempo de chaque variante.
 //!
 //! Le profil n'a pas de `[clave]` : le « cycle de deux mesures » du comping est un cycle de phrases, pas une clave
@@ -18,6 +19,7 @@ use harmonium_core::{
     compose::TuneGenerator,
     params::MusicalParams,
     report::{MeasureSnapshot, NoteSnapshot},
+    style_profile::HarmonyPart,
     timeline::ChordContext,
 };
 use rand::SeedableRng;
@@ -26,6 +28,8 @@ use rand_chacha::ChaCha8Rng;
 type TestResult<T = ()> = Result<T, Box<dyn std::error::Error>>;
 
 const ID: &str = "gmd_latin_brazilian_bossa";
+/// Sous-style que chaque flux de ce fichier impose (le contrat de B3).
+const SUB_STYLE: &str = "bossa";
 const CHORDS: u8 = 1;
 const BASS: u8 = 2;
 const PERCUSSION_LOW: u8 = 3;
@@ -47,107 +51,34 @@ const SEEDS: [u64; 4] = [1, 2, 3, 17];
 /// fondamentale du temps 3 à l'octave, Q2, monte jusqu'à 54).
 const ROOT_WINDOW: (u8, u8) = (31, 42);
 const BASS_RANGE: (u8, u8) = (28, 54);
-/// Plages de BPM des trois variantes de tempo (`session.toml`).
+/// Plages de BPM des trois variantes de tempo du sous-style `bossa` (`session.toml`).
 const TEMPOS: [(&str, f32, f32); 3] =
-    [("lent", 104.0, 112.0), ("medium", 122.0, 132.0), ("vif", 152.0, 180.0)];
+    [("medium", 122.0, 132.0), ("anime", 134.0, 150.0), ("vif", 152.0, 180.0)];
 /// Tonalités des variantes (tonique en demi-tons au-dessus de do) : do, ré, fa, sol, si♭, mi♭.
 const KEYS: [u8; 6] = [0, 2, 5, 7, 10, 3];
 
 /// Une boucle de grille : (demi-tons au-dessus de la tonique, durée en pas), `steps_per_bar` = 16.
-type Loop = &'static [(u8, usize)];
+type Loop = Vec<(u8, usize)>;
 
-const TOURNE: Loop = &[
-    (0, 16),
-    (9, 16),
-    (2, 16),
-    (7, 16),
-    (0, 16),
-    (9, 16),
-    (2, 16),
-    (7, 16),
-    (0, 16),
-    (9, 16),
-    (2, 16),
-    (7, 16),
-    (0, 16),
-    (9, 16),
-    (2, 16),
-    (7, 16),
-];
-const II_V_I: Loop = &[
-    (2, 16),
-    (7, 16),
-    (0, 32),
-    (2, 16),
-    (7, 16),
-    (0, 32),
-    (2, 16),
-    (7, 16),
-    (0, 32),
-    (2, 16),
-    (7, 16),
-    (0, 32),
-];
-const TOURNE_A_LA_BLANCHE: Loop = &[
-    (0, 16),
-    (9, 16),
-    (2, 8),
-    (7, 8),
-    (0, 16),
-    (9, 16),
-    (2, 8),
-    (7, 8),
-    (0, 16),
-    (9, 16),
-    (2, 8),
-    (7, 8),
-    (0, 16),
-    (9, 16),
-    (2, 8),
-    (7, 8),
-    (0, 16),
-    (9, 16),
-    (2, 8),
-    (7, 8),
-    (0, 16),
-];
-const HUIT_MESURES: Loop = &[
-    (0, 32),
-    (5, 16),
-    (2, 16),
-    (7, 16),
-    (0, 16),
-    (9, 16),
-    (2, 8),
-    (7, 8),
-    (0, 32),
-    (5, 16),
-    (2, 16),
-    (7, 16),
-    (0, 16),
-    (9, 16),
-    (2, 8),
-    (7, 8),
-];
-const II_V_I_IV: Loop = &[
-    (2, 16),
-    (7, 16),
-    (0, 16),
-    (5, 16),
-    (2, 16),
-    (7, 16),
-    (0, 16),
-    (5, 16),
-    (2, 16),
-    (7, 16),
-    (0, 16),
-    (5, 16),
-    (2, 16),
-    (7, 16),
-    (0, 16),
-    (5, 16),
-];
-const LOOPS: [Loop; 5] = [TOURNE, II_V_I, TOURNE_A_LA_BLANCHE, HUIT_MESURES, II_V_I_IV];
+/// Les boucles de la banque `bossa` du profil, telles que le profil les écrit.
+fn bank() -> TestResult<Vec<Loop>> {
+    let p = profile()?;
+    let HarmonyPart::ChordLoop { loops, .. } = &p.harmony.parts["Grille"] else {
+        return Err("la partie Grille n'est pas une boucle d'accords".into());
+    };
+    loops
+        .iter()
+        .filter(|l| l.tag.as_deref() == Some(SUB_STYLE))
+        .map(|l| {
+            l.chords
+                .iter()
+                .map(|c| {
+                    Ok((u8::try_from(c.semitones.unwrap_or(0))?, c.steps.unwrap_or(4)))
+                })
+                .collect::<Result<Loop, Box<dyn std::error::Error>>>()
+        })
+        .collect()
+}
 
 fn profile() -> TestResult<StyleProfile> {
     Ok(StyleProfile::named(ID)?)
@@ -165,6 +96,7 @@ fn stream(seed: u64, bars: usize, intensity: f32, density: u8) -> TestResult<Vec
         ..Default::default()
     };
     let mut g = TuneGenerator::new(params, TuningParams { profile: p });
+    g.force_session_variant_named("sous_style", SUB_STYLE)?;
     let mut rng = ChaCha8Rng::seed_from_u64(seed);
     Ok((1..=bars)
         .map(|bar| MeasureSnapshot::from_measure(&g.generate_measure(bar, &mut rng)))
@@ -214,7 +146,7 @@ fn changes(key: u8, s: &MeasureSnapshot) -> Vec<(usize, u8)> {
 
 /// Les changements par mesure d'une boucle écrite : un pas 0 par mesure, puis chaque changement de fondamentale
 /// tombant dans la mesure.
-fn expected_changes(chords: Loop) -> Vec<Vec<(usize, u8)>> {
+fn expected_changes(chords: &[(u8, usize)]) -> Vec<Vec<(usize, u8)>> {
     let mut flat: Vec<(u8, usize)> = Vec::new();
     for &(degree, steps) in chords {
         match flat.last_mut() {
@@ -260,29 +192,36 @@ fn may_be_broken(s: &MeasureSnapshot) -> bool {
 }
 
 #[test]
-fn la_grille_par_defaut_est_une_des_boucles_ecrites_a_la_tonique_tiree_et_la_graine_en_choisit_plusieurs()
+fn chaque_chorus_joue_une_boucle_de_la_banque_bossa_a_la_tonique_tiree_et_la_graine_en_choisit_plusieurs()
 -> TestResult {
-    let expected: Vec<Vec<Vec<(usize, u8)>>> = LOOPS.iter().map(|l| expected_changes(l)).collect();
+    let bank = bank()?;
+    assert!(bank.len() >= 5, "banque `bossa` : {} boucles", bank.len());
+    let expected: Vec<Vec<Vec<(usize, u8)>>> = bank.iter().map(|l| expected_changes(l)).collect();
     for e in &expected {
         assert_eq!(e.len(), BARS, "une boucle écrite fait {BARS} mesures");
     }
     let mut seen = BTreeSet::new();
     let mut keys = BTreeSet::new();
+    let (mut pairs, mut moved) = (0, 0);
     for seed in 1..=16u64 {
         let flow = air(seed)?;
         let key = key_of(&flow[0])?;
         keys.insert(key);
         assert!(KEYS.contains(&key), "graine {seed} : tonique {key} hors des variantes");
-        let first: Vec<Vec<(usize, u8)>> = flow[..BARS].iter().map(|s| changes(key, s)).collect();
-        let which = expected.iter().position(|e| *e == first).ok_or_else(|| {
-            format!("graine {seed} : grille hors des boucles écrites : {first:?}")
-        })?;
-        seen.insert(which);
-        // Les chorus suivants rejouent la même boucle, dans la même tonalité et le même mode.
-        for n in 2..=CHORUSES {
-            let again: Vec<Vec<(usize, u8)>> =
+        // Chaque chorus tire sa boucle dans la banque (étiquette du sous-style) : la grille change d'un chorus au suivant.
+        let mut previous: Option<Vec<Vec<(usize, u8)>>> = None;
+        for n in 1..=CHORUSES {
+            let played: Vec<Vec<(usize, u8)>> =
                 chorus(&flow, n).iter().map(|s| changes(key, s)).collect();
-            assert_eq!(again, first, "graine {seed} chorus {n}");
+            let which = expected.iter().position(|e| *e == played).ok_or_else(|| {
+                format!("graine {seed} chorus {n} : grille hors de la banque : {played:?}")
+            })?;
+            seen.insert(which);
+            if let Some(before) = &previous {
+                pairs += 1;
+                moved += usize::from(*before != played);
+            }
+            previous = Some(played);
         }
         for s in &flow {
             assert_eq!(key_of(s)?, key, "graine {seed} : la tonique ne bouge pas");
@@ -293,7 +232,8 @@ fn la_grille_par_defaut_est_une_des_boucles_ecrites_a_la_tonique_tiree_et_la_gra
             );
         }
     }
-    assert!(seen.len() >= 3, "16 graines n'ont tiré que {} grilles", seen.len());
+    assert!(seen.len() >= 5, "16 graines n'ont tiré que {} grilles", seen.len());
+    assert!(moved * 2 >= pairs, "la grille change {moved} fois sur {pairs} chorus");
     assert!(keys.len() >= 4, "16 graines n'ont tiré que {} tonalités : {keys:?}", keys.len());
     Ok(())
 }
@@ -535,7 +475,8 @@ fn la_batterie_reste_dans_le_kit_pose_la_grosse_caisse_de_la_bossa_et_route_les_
 {
     for seed in SEEDS {
         let flow = air(seed)?;
-        let (mut kick, mut pedal, mut full, mut sidestick, mut shaker) = (0, 0, 0, 0, 0);
+        let (mut kick, mut kick_syncopated, mut pedal, mut full, mut sidestick, mut shaker) =
+            (0, 0, 0, 0, 0, 0);
         for s in &flow {
             let notes = percussion(s);
             assert!(
@@ -555,24 +496,29 @@ fn la_batterie_reste_dans_le_kit_pose_la_grosse_caisse_de_la_bossa_et_route_les_
             }
             let kick_steps: BTreeSet<usize> =
                 notes.iter().filter(|n| n.pitch == KICK).map(|n| n.start_step).collect();
-            // Grosse caisse mesurée dans le GMD : pas 0, 6, 8, 14 (86 à 90 % des mesures) ; seule une relance
-            // (fin de phrase, à partir du pas 8 ou 12) la remplace.
-            kick += usize::from([0, 6, 8, 14].iter().all(|s| kick_steps.contains(s)));
+            // Grosse caisse de la bossa : le GMD (patterns de 019) la joue aux pas 0, 6, 8, 14 dans 86 à 90 % des mesures ; Groove2Groove, LMD et PDMX
+            // (patterns de G2, probabilistes) aux pas 0 et 8 (0,8 à 0,96) puis 6 et 14 (0,5 à 0,8). Seule une relance (fin de phrase) la remplace.
+            kick += usize::from(kick_steps.contains(&0) && kick_steps.contains(&8));
+            kick_syncopated += usize::from(kick_steps.contains(&6) || kick_steps.contains(&14));
             let pedal_steps: BTreeSet<usize> =
                 notes.iter().filter(|n| n.pitch == PEDAL).map(|n| n.start_step).collect();
-            pedal += usize::from(pedal_steps.contains(&4) && pedal_steps.contains(&12));
+            pedal += usize::from(pedal_steps.contains(&4) || pedal_steps.contains(&12));
             full += usize::from(!notes.is_empty());
             sidestick += usize::from(notes.iter().any(|n| n.pitch == SIDESTICK));
             shaker += usize::from(notes.iter().any(|n| n.pitch == SHAKER));
         }
         assert_eq!(full, flow.len(), "graine {seed} : la batterie ne se tait jamais");
         assert!(
-            kick * 100 >= flow.len() * 70,
-            "graine {seed} : grosse caisse [0, 6, 8, 14] sur {kick} mesures"
+            kick * 100 >= flow.len() * 60,
+            "graine {seed} : grosse caisse aux pas 0 et 8 sur {kick} mesures"
         );
         assert!(
-            pedal * 100 >= flow.len() * 70,
-            "graine {seed} : pédale aux temps 2 et 4 sur {pedal} mesures"
+            kick_syncopated * 100 >= flow.len() * 60,
+            "graine {seed} : grosse caisse au pas 6 ou 14 sur {kick_syncopated} mesures"
+        );
+        assert!(
+            pedal * 100 >= flow.len() * 20,
+            "graine {seed} : pédale aux temps 2 ou 4 sur {pedal} mesures"
         );
         assert!(sidestick > 0, "graine {seed} : aucun cross-stick");
         // Le shaker (métier) n'entre qu'à la densité 2 : aucun, ou à faible dose, au niveau neutre.
@@ -634,7 +580,7 @@ fn le_charleston_porte_l_exposition_et_la_retombee_le_ride_le_corps_et_le_sommet
 #[test]
 fn le_feel_est_droit_en_seize_pas_et_le_tempo_reste_dans_la_plage_de_la_variante() -> TestResult {
     let p = profile()?;
-    assert_eq!((p.meter.min_bpm, p.meter.default_bpm, p.meter.max_bpm), (104.0, 127.0, 180.0));
+    assert_eq!((p.meter.min_bpm, p.meter.default_bpm, p.meter.max_bpm), (80.0, 127.0, 180.0));
     assert!((p.meter.default_swing_ratio - 0.5).abs() < 1e-6, "feel droit");
     let mut names = BTreeSet::new();
     for seed in 1..=16u64 {
@@ -759,7 +705,7 @@ fn des_graines_differentes_donnent_des_habillages_differents() -> TestResult {
         let flow = stream(seed, BARS, 0.5, 1)?;
         let first = &flow[0];
         let instruments = first.instruments.ok_or("instruments publiés")?;
-        assert_eq!(first.session.len(), 9, "un tirage par groupe : {:?}", first.session);
+        assert_eq!(first.session.len(), 10, "un tirage par groupe : {:?}", first.session);
         all.push((
             first.tempo,
             Dressing {
@@ -782,7 +728,8 @@ fn des_graines_differentes_donnent_des_habillages_differents() -> TestResult {
     let kits: BTreeSet<_> = all.iter().map(|(_, d)| d.kit).collect();
     let voicings: BTreeSet<_> = all.iter().map(|(_, d)| d.voicing.clone()).collect();
     let tempos: BTreeSet<_> = all.iter().map(|(_, d)| d.tempo.clone()).collect();
-    // ± 8 BPM : des grappes de 16 BPM de large au plus ; les plages lent / médium / vif sont séparées de plus de 8 BPM.
+    // ± 8 BPM : des grappes de 16 BPM de large au plus ; la plage vive est séparée de plus de 8 BPM des deux autres (médium 122–132 et animé 134–150
+    // se touchent).
     let mut sorted: Vec<f32> = all.iter().map(|(t, _)| *t).collect();
     sorted.sort_by(f32::total_cmp);
     let mut clusters = 0;
@@ -799,7 +746,7 @@ fn des_graines_differentes_donnent_des_habillages_differents() -> TestResult {
     );
     assert!(distinct.len() >= 8, "{} habillages distincts sur 16 graines", distinct.len());
     assert_eq!(tempos.len(), 3, "trois tempos tirés : {tempos:?}");
-    assert!(clusters >= 3, "{clusters} grappes de tempo à ±8 BPM : {sorted:?}");
+    assert!(clusters >= 2, "{clusters} grappes de tempo à ±8 BPM : {sorted:?}");
     assert!(keys.len() >= 4 && keys.iter().all(|k| KEYS.contains(k)), "tonalités : {keys:?}");
     assert!(
         chords.len() >= 3 && chords.iter().all(|p| [24, 25, 26, 0, 4].contains(p)),

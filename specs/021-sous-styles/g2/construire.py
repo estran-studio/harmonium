@@ -42,22 +42,23 @@ LEVELS = ("sparse", "medium", "dense")
 # secondaires, accords diminués de passage, substitution de triton, iv mineur), écrits ici, relatifs à la tonique, aucune œuvre reproduite ni
 # nommée (D4). Cibles (harmonie de `bossa.json`, `harmonie/bossa.json`, WJazzD LATIN, LMD, RWC) : 1,2 changement d'accord par mesure,
 # 7 accords distincts sur 16 mesures, ≈ 0 fenêtre de huit mesures en vamp, septièmes 59–73 %, dominantes 17–44 %, dominantes secondaires 3–13 %,
-# 11 % de racines hors gamme, mineur 30 %.
+# 11 % de racines hors gamme, 30 % de pièces en mode mineur (poids mineurs 37 % et 40 % : un chorus tire sa boucle seul et la pièce de 48 mesures est lue
+# mineure si la plupart de ses chorus le sont ; avec 30 % de poids la mesure en donne 12 %, `afrocuban` : même écart, H2).
 HARMONIE = {
     "bossa": [  # (poids, identifiant, boucle)
         (14, "maj_tourne_cadences", "Imaj7 VIm7 IIm7 V7  Imaj7 VIm7 IIm7:0.5 V7:0.5 Imaj7  IIIm7 VI7 IIm7 V7  IIm7:0.5 V7:0.5 Imaj7 IIm7:0.5 V7:0.5 Imaj7"),
         (12, "maj_dominantes_secondaires", "Imaj7 IIIm7:0.5 VI7:0.5 IIm7 V7  Imaj7 I7 IVmaj7 IVm6:0.5 V7:0.5  Imaj7 VI7 IIm7 V7  IIIm7 bIIIdim7 IIm7 V7"),
         (10, "maj_cycle_des_quintes", "IIIm7 VI7 IIm7 V7  Imaj7 IVmaj7 VIIm7b5 III7b9  VIm7 II7 IIm7 V7  Imaj7 VIm7 IIm7:0.5 V7:0.5 Imaj7"),
         (10, "maj_diminues_et_triton", "Imaj7 bIIdim7 IIm7 V7  IIIm7 bIIIdim7 IIm7 bII7  Imaj7 VIm7 IIm7:0.5 V7:0.5 Imaj7  IVmaj7 IVm7:0.5 bVII7:0.5 IIIm7:0.5 VI7:0.5 IIm7:0.5 V7:0.5"),
-        (8, "maj_quatre_et_demi", "Imaj7 Imaj7:0.5 I7:0.5 IVmaj7 IVm6  IIIm7 VI7 IIm7 V7  Imaj7 VIm7 IIm7 bII7  Imaj7 IIIm7:0.5 VI7:0.5 IIm7:0.5 V7:0.5 Imaj7"),
-        (12, "min_tourne", "Im7 Im6 IIm7b5:0.5 V7b9:0.5 Im7  IVm7 bVII7 bIIImaj7 bVImaj7  IIm7b5 V7b9 Im7 Im6  IVm7 bII7 IIm7b5:0.5 V7b9:0.5 Im7"),
-        (10, "min_cadences", "Im7 IVm7 IIm7b5 V7b9  Im7 bVImaj7 IIm7b5:0.5 V7b9:0.5 Im7  IVm7 bVII7 bIIImaj7 bVImaj7  IIm7b5 V7b9 Im6 Im7"),
+        (8, "maj_i7_iv_mineur", "Imaj7 I7 IVmaj7 IVm6  IIIm7 VI7 IIm7 V7  Imaj7 VIm7 IIm7 bII7  Imaj7 IIIm7:0.5 VI7:0.5 IIm7:0.5 V7:0.5 Imaj7"),
+        (18, "min_tourne", "Im7 Im6 IIm7b5:0.5 V7b9:0.5 Im7  IVm7 bVII7 bIIImaj7 bVImaj7  IIm7b5 V7b9 Im7 Im6  IVm7 bII7 IIm7b5:0.5 V7b9:0.5 Im7"),
+        (14, "min_cadences", "Im7 IVm7 IIm7b5 V7b9  Im7 bVImaj7 IIm7b5:0.5 V7b9:0.5 Im7  IVm7 bVII7 bIIImaj7 bVImaj7  IIm7b5 V7b9 Im6 Im7"),
     ],
     "slow_bossa": [
         (12, "maj_lente_tourne", "Imaj7:2 VIm7:2 IIm7 V7 Imaj7 IVmaj7  IIIm7 VI7 IIm7 V7 Imaj7 VIm7 IIm7 V7"),
         (10, "maj_lente_iv_mineur", "Imaj7:2 IVmaj7:2 IIIm7 VI7 IIm7 V7  Imaj7 I7 IVmaj7 IVm6 IIIm7 bIIIdim7 IIm7 V7"),
         (8, "maj_lente_cadences", "Imaj7 IIIm7 IVmaj7 IVm6  Imaj7 VIm7 IIm7 V7  IIIm7 VI7 IIm7 V7  Imaj7 VI7 IIm7:0.5 V7:0.5 Imaj7"),
-        (12, "min_lente", "Im6 Im7 IVm7:2 IIm7b5 V7b9 Im6:2 bVImaj7 bVII7 bIIImaj7 bVImaj7 IIm7b5 V7b9 Im6 V7b9"),
+        (20, "min_lente", "Im6 Im7 IVm7:2 IIm7b5 V7b9 Im6:2 bVImaj7 bVII7 bIIImaj7 bVImaj7 IIm7b5 V7b9 Im6 V7b9"),
     ],
 }
 DEGREES = {"I": 0, "bII": 1, "II": 2, "bIII": 3, "III": 4, "IV": 5, "bV": 6, "V": 7, "bVI": 8, "VI": 9, "bVII": 10, "VII": 11}
@@ -108,7 +109,7 @@ BASS = {
         (3, "x.....x.....x...", ["root", "fifth", "root"], False, 74),
         (3, "......x...x.x.x.", ["root", "fifth", "root"], True, 74),
         (3, "x.....x.x...x.x.", ["root", "fifth", "root+1", "fifth", "root"], False, 74),
-        (2, "......x.x...x.x.", ["fifth", "root+1", "fifth", "root"], False, 74),
+        (2, "......x.x...x.x.", ["fifth", "root+1", "fifth"], True, 74),
         (1, "x.......x.......", ["root", "fifth_if_held"], False, 74),
     ],
 }
@@ -126,7 +127,7 @@ def bass_template(sub: str, weight: int, pattern: str, cycle: list[str], pickup:
     for i, step in enumerate(hits):
         nxt = hits[i + 1] if i + 1 < len(hits) else (14 if pickup else 16)
         duration = max(1, min(round((nxt - step) * 0.85), 6))
-        velocity = vel + (4 if step % 8 == 0 else (-2 if step % 4 else 2))
+        velocity = vel + (8 if step % 8 == 0 else (-8 if step % 4 else 2))
         rhythm.append(inline(step=step, duration=duration, velocity=velocity))
 
     def note(d: str) -> str:
@@ -183,7 +184,7 @@ def motif(tag: str, pattern: str, vel: int, dur: int, accents: dict[int, int], g
     pas = steps(pattern)
     for i, step in enumerate(pas):
         nxt = pas[i + 1] if i + 1 < len(pas) else 16
-        fields = dict(step=step, duration=max(1, min(dur, nxt - step)), velocity=vel + accents.get(step, 0))
+        fields = dict(step=step, duration=max(1, min(dur, nxt - step)), velocity=vel + accents.get(step, 2 if step % 4 == 0 else -5))
         fields["direction"] = "down" if step % 4 == 0 else "up"
         if step in ghosts:
             fields["probability"] = 0.6
@@ -201,7 +202,7 @@ def motif(tag: str, pattern: str, vel: int, dur: int, accents: dict[int, int], g
 KIT_VOICE = {"kick": "kick", "snare": "snare", "sidestick": "sidestick", "hat_closed": "hat", "hat_pedal": "pedal", "ride": "ride", "tom": "tom_mid"}
 KIT_THRESHOLD = {
     0: {"kick": 0.35, "hat_pedal": 0.5, "hat_closed": 0.45, "ride": 0.4},
-    1: {"kick": 0.2, "hat_pedal": 0.25, "hat_closed": 0.25, "ride": 0.2, "sidestick": 0.15, "snare": 0.25},
+    1: {"kick": 0.2, "hat_pedal": 0.25, "hat_closed": 0.25, "ride": 0.2, "sidestick": 0.15, "snare": 0.18},
     2: {"kick": 0.12, "hat_pedal": 0.15, "hat_closed": 0.15, "ride": 0.12, "sidestick": 0.1, "snare": 0.12, "tom": 0.06},
 }
 KIT_SOURCES = {"bossa": {"groove2groove": 2, "lmd": 1, "pdmx": 1}, "slow_bossa": {"groove2groove": 2, "lmd": 1}}
@@ -278,7 +279,7 @@ def percussion_block(refs: Path) -> str:
 
 # ── Arcs par sous-style ─────────────────────────────────────────────────────────────────────────────────
 # (poids, intensité, densité, comping, percussion, breaks, instruments) : mêmes valeurs de métier que `arc.toml` (étiquettes préfixées par sous-style).
-def arc_block(name: str, prefix: str, k: float, orchestra: bool) -> str:
+def arc_block(name: str, prefix: str, k: float, orchestra: bool, body: tuple[int, int] = (3, 1)) -> str:
     def f(x: float) -> str:
         return scalar(round(min(x * k, 1.6), 2))
 
@@ -307,7 +308,7 @@ variants = [
 [[arcs.{name}.stages]]
 choruses = 2
 variants = [
-  {{ weight = 2, comping = [{tg("medium", 2)}, {tg("dense", 1)}], percussion = [{pf("ride", 3)}, {pf("hat", 1)}], breaks = [{{ start = 9, bars = 1, chance = 0.4, tracks = ["Chords"] }}] }},
+  {{ weight = 2, comping = [{tg("medium", 2)}, {tg("dense", 1)}], percussion = [{pf("ride", body[0])}, {pf("hat", body[1])}], breaks = [{{ start = 9, bars = 1, chance = 0.4, tracks = ["Chords"] }}] }},
   {{ weight = 1, intensity = {f(1.15)}, density = {f(1.1)}, comping = [{tg("dense")}], percussion = [{pf("ride")}], breaks = [{{ start = -1, bars = 1, chance = 0.5, tracks = ["Chords", "Bass"] }}] }},
 ]
 
@@ -349,8 +350,11 @@ ENERGIE = [  # (nom, poids, sous-styles, intensité, densité)
     ("moyen", 1, ["bossa"], 1.0, 1.0),
     ("plein", 1, ["bossa"], 1.1, 1.1),
 ]
+# Corps du chorus de l'arc `charleston` : poids (ride, charleston). Groove2Groove donne la pulsation au charleston (70 %) plus qu'au ride (28 %) pour `bossa`,
+# le GMD (un batteur) au ride (88 %) : l'arc de 019 (`intime`, ride 3 contre 1) reste, l'arc `charleston` est plus proche des sources de la banque.
+CHARLESTON_BODY = (1, 2)
 ARC_VARIANTS = [  # (nom, poids, sous-style, arc nommé ou None = arc.toml)
-    ("intime", 2, "bossa", None), ("orchestre", 1, "bossa", "orchestre"),
+    ("intime", 1, "bossa", None), ("charleston", 2, "bossa", "charleston"), ("orchestre", 1, "bossa", "orchestre"),
     ("lent", 2, "slow_bossa", "slow_bossa"), ("lent_orchestre", 1, "slow_bossa", "slow_bossa_orchestre"),
 ]
 
@@ -408,10 +412,16 @@ def session_toml() -> str:
     out += group("registre", [("normal", 2, ""), ("grave", 1, "register_octaves = { Chords = -1 }\n")])
     out += group("energie", [(n, w, when(subs) + f"intensity = {scalar(i)}\ndensity = {scalar(d)}\n") for n, w, subs, i, d in ENERGIE])
     out += group("arc", [(n, w, when([sub]) + (f'arc = "{arc}"\n' if arc else "")) for n, w, sub, arc in ARC_VARIANTS])
+    out.append(arc_block("charleston", "", 1.0, False, body=CHARLESTON_BODY))
     out.append(arc_block("orchestre", "", 1.0, True))
     out.append(arc_block("slow_bossa", "slow_bossa_", 0.85, False))
     out.append(arc_block("slow_bossa_orchestre", "slow_bossa_", 0.85, True))
     return "\n".join(out)
+
+
+# Micro-timing du comping (en pas, `performance.tracks.Chords.offsets`) : GuitarSet (guitaristes, 36 pièces) joue la médiane à +7,9 ms de la grille, Groove2Groove
+# à +3,9 ms ; l'avance de 019 (−0,09 à −0,11 pas, copiée du ride du GMD : un batteur, pas un guitariste) donnait −12 ms. +0,05 pas = +6 ms à 127 BPM.
+CHORDS_OFFSET = 0.05
 
 
 # ── Insertion dans les fichiers du profil ───────────────────────────────────────────────────────────────
@@ -452,6 +462,8 @@ def main() -> None:
     text = re.sub(r'(\[\[accompaniment\.bass\.templates\]\]\nweight = \d+\n)(?!tag = )', r'\1tag = "bossa"\n', text)
     # 2. tempo : le sous-style lent descend sous 104 (min_bpm = 80)
     text = re.sub(r"^min_bpm = [\d.]+$", "min_bpm = 80.0", text, flags=re.M)
+    # 3. micro-timing du comping : retard de +0,05 pas (≈ +6 ms à 127 BPM) au lieu de l'avance de 019 (voir CHORDS_OFFSET)
+    text = re.sub(r"(\[performance\.tracks\.Chords\]\noffsets = )\[[^\]]*\]", lambda m: m.group(1) + scalar([CHORDS_OFFSET] * 16), text)
     profile.write_text(text, encoding="utf-8")
     templates = BASS_HEADER + "\n" + "\n".join(bass_template(sub, *row) for sub, rows in BASS.items() for row in rows)
     splice(profile, "basse", templates, before=r"^# Approche d'un changement d'accord")

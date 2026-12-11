@@ -246,8 +246,15 @@ density = 1.1
 [[variants]]
 group = "arc"
 name = "intime"
+weight = 1
+when = { sous_style = ["bossa"] }
+
+[[variants]]
+group = "arc"
+name = "charleston"
 weight = 2
 when = { sous_style = ["bossa"] }
+arc = "charleston"
 
 [[variants]]
 group = "arc"
@@ -269,6 +276,37 @@ name = "lent_orchestre"
 weight = 1
 when = { sous_style = ["slow_bossa"] }
 arc = "slow_bossa_orchestre"
+
+
+[arcs.charleston]
+repeat_from = 1
+
+[[arcs.charleston.stages]]
+choruses = 1
+variants = [
+  { weight = 3, intensity = 0.7, density = 0.6, comping = [{ tag = "sparse", weight = 3 }, { tag = "medium", weight = 1 }], percussion = [{ tag = "hat" }] },
+  { weight = 1, intensity = 0.8, density = 0.7, comping = [{ tag = "medium" }], percussion = [{ tag = "hat" }] },
+]
+
+[[arcs.charleston.stages]]
+choruses = 2
+variants = [
+  { weight = 2, comping = [{ tag = "medium", weight = 2 }, { tag = "dense", weight = 1 }], percussion = [{ tag = "ride", weight = 1 }, { tag = "hat", weight = 2 }], breaks = [{ start = 9, bars = 1, chance = 0.4, tracks = ["Chords"] }] },
+  { weight = 1, intensity = 1.15, density = 1.1, comping = [{ tag = "dense" }], percussion = [{ tag = "ride" }], breaks = [{ start = -1, bars = 1, chance = 0.5, tracks = ["Chords", "Bass"] }] },
+]
+
+[[arcs.charleston.stages]]
+choruses = 1
+variants = [
+  { intensity = 1.3, density = 1.3, comping = [{ tag = "dense" }], percussion = [{ tag = "ride" }], breaks = [{ start = -2, bars = 2, chance = 0.5, tracks = ["Chords", "Bass"], keep_steps = [0] }] },
+]
+
+[[arcs.charleston.fall]]
+intensity = 0.6
+density = 0.5
+comping = [{ tag = "sparse" }]
+percussion = [{ tag = "hat" }]
+breaks = [{ start = -2, bars = 2, tracks = ["Chords", "Bass"], keep_steps = [0] }]
 
 
 [arcs.orchestre]
