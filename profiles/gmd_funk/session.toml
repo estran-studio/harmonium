@@ -9,6 +9,10 @@
 # 32 jazz. Aucune zone Odin (D1). Le tempo de l'hôte (`SetBpm`), son swing et son `[fixed_tonality]` gagnent sur la
 # variante.
 
+# g1:début exposed
+exposed = ["grille"]
+# g1:fin exposed
+
 [[variants]]
 group = "tempo"
 name = "lent"
@@ -278,3 +282,27 @@ comping = [{ tag = "sparse" }]
 percussion = [{ tag = "sparse" }]
 instruments = { chords_program = 27 }
 breaks = [{ start = -2, bars = 2, tracks = ["Chords", "Bass"], keep_steps = [0] }]
+
+# g1:début grille
+# Groupe `grille` (021/G1, exposé à l'hôte) : il règle les étiquettes d'harmonie ; chaque chorus tire sa boucle parmi celles des étiquettes de la
+# variante (specs/021-sous-styles/g1-harmonie-funk-blues.md). Poids et formes : `construire.py` du même dossier ; sources : harmonium_lab
+# references/styles/harmonie/README.md § 6. La grille de l'hôte (training) reste prioritaire.
+
+[[variants]]
+group = "grille"
+name = "vamp"
+weight = 3
+harmony = [{ tag = "vamp", weight = 5 }, { tag = "vamp_un", weight = 1 }, { tag = "pont", weight = 1 }]
+
+[[variants]]
+group = "grille"
+name = "pont"
+weight = 3
+harmony = [{ tag = "pont", weight = 4 }, { tag = "vamp", weight = 1 }]
+
+[[variants]]
+group = "grille"
+name = "mobile"
+weight = 4
+harmony = [{ tag = "mobile", weight = 4 }, { tag = "pont", weight = 1 }]
+# g1:fin grille
