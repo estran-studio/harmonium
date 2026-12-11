@@ -80,6 +80,10 @@ Aucune cible du juge pour `wjazzd_swing` (ni profil ni sous-styles) : pas de L4 
 
 `harmonium://open?profile=<worktree>/profiles/wjazzd_swing&seed=<n>&variant=sous_style:<nom>` avec `<worktree>` = `/Users/wq/Project/bascanada/harmonium_project/worktrees/feat-021-swing/harmonium` : `slow` graine 8 (100 BPM, balais, orgue) ; `medium` graine 3 (130 BPM, guitare, exposition à deux temps) ; `medium_up` graine 3 (168 BPM, marche dès le chorus 1) ; `up_tempo` graine 3 (260 BPM, arc `rapide`).
 
+## Grosse caisse : « plume » inchangée, à trancher à l'écoute
+
+Depuis le correctif de mesure GM 35 / tom 41 (`references/styles/correctif-batterie-gm.md`), les cibles de grosse caisse du swing montent : coups par mesure, par classe de tempo et par source (pièces ≥ 2) : `slow` 0,68 (RWC) à 3,47 (GMD, 2 pièces), Groove2Groove 2,24, LMD 1,79 ; `medium` 0,66 (RWC) à 2,48 (GMD), Groove2Groove 1,08 ; `medium_up` 0,21 (RWC) à 2,55 (LMD), Groove2Groove 1,39 ; `up_tempo` 0,35 (McKenzie, 3 pièces) à 1,99 (LMD), Groove2Groove 1,25. Le moteur joue 0,13-0,38 par mesure (grosse caisse « plume » des balais et des baguettes jazz, choix de métier A6) : **je n'y touche pas** (hors périmètre, décision donnée). L'écart de batterie des tableaux ci-dessus la contient déjà ; si William la veut plus présente à l'écoute, c'est un réglage du profil (`drums`), pas des sous-styles.
+
 ## Limites
 
 - Les sous-styles diffèrent surtout par le tempo, le swing, le kit et l'arc ; les références de basse, de comping et de batterie ne se distinguent pas par classe (sources séquencées, JTD sans comping séparé, WJazzD sans attaques).
