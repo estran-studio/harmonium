@@ -72,9 +72,7 @@ fn bank() -> TestResult<Vec<Loop>> {
         .map(|l| {
             l.chords
                 .iter()
-                .map(|c| {
-                    Ok((u8::try_from(c.semitones.unwrap_or(0))?, c.steps.unwrap_or(4)))
-                })
+                .map(|c| Ok((u8::try_from(c.semitones.unwrap_or(0))?, c.steps.unwrap_or(4))))
                 .collect::<Result<Loop, Box<dyn std::error::Error>>>()
         })
         .collect()

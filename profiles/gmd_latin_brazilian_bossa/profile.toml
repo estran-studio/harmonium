@@ -1,4 +1,4 @@
-# Profil `gmd_latin_brazilian_bossa` (phase 019, B3) : bossa nova sous une grille d'accords.
+# Profil `gmd_latin_brazilian_bossa` (phase 019, B3 ; sous-styles `bossa` et `slow_bossa` : phase 021, G2) : bossa nova sous une grille d'accords.
 #
 # Le nom est celui de la source qui définit le style (principe VII) : le style `latin/brazilian-bossa` du Groove
 # MIDI Dataset v1.0.0, soit DEUX fichiers `beat` d'UN seul batteur (631 mesures, 127 BPM, kit Roland TD-11),
@@ -13,8 +13,13 @@
 # guitare (rythmes syncopés de deux mesures, anticipation sur le 4 et), la basse fondamentale-quinte anticipée, le
 # shaker, les relances, l'arc, le mixage, les grilles par défaut et l'habillage par graine.
 #
+# SOUS-STYLES (021, G2) : `bossa` (existant) et `slow_bossa` (lent, ballade) règlent tempo, étiquettes de basse, de comping, de batterie et
+# d'harmonie (`session.toml`) ; motifs de basse et de comping, probabilités par pas du kit et tempos de la banque du labo (Groove2Groove, GuitarSet,
+# LMD, PDMX : `bossa_medium.json`, `bossa_slow.json`) ; grilles de métier. Les blocs `# g2:début` … `# g2:fin` sont écrits par
+# `specs/021-sous-styles/g2/construire.py`.
+#
 # Fait pour jouer sous une grille fournie par l'utilisateur (training) : basse, comping et batterie ne dépendent que
-# de l'accord publié. Sans grille, cinq boucles de seize mesures de formes communes écrites ici, relatives à la
+# de l'accord publié. Sans grille, une boucle de seize mesures par chorus tirée dans la banque du sous-style (formes communes écrites ici), relatives à la
 # tonique (D4 : aucune réharmonisation ; aucune œuvre nommée). Pas de `[fixed_tonality]` : la tonalité se tire par
 # graine (`session.toml`). Aucune piste Melody. Tout sonne avec GeneralUser GS (guitare nylon, basse acoustique, kit
 # GM) : aucune banque ni preset Odin.
@@ -36,6 +41,7 @@ corpus = """\
 Groove MIDI Dataset v1.0.0 (Google LLC), CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ : Gillick, Roberts, Engel, Eck, Bamman, Learning to Groove with Inverse Sequence Transformations, ICML 2019 ; Groove MIDI Dataset v1.0.0, Google LLC, CC BY 4.0. Probabilités par pas, groupes de mesures et micro-timing de la batterie bossa, agrégés, jamais un enregistrement. \
 Contains information from the Weimar Jazz Database (Jazzomat Research Project, HfM Weimar), which is made available here under the Open Database License (ODbL); individual contents under the Database Contents License (DbCL 1.0). \
 Statistiques agrégées seulement (registre de basse, approches avant un changement d'accord, rythme harmonique, tempos, longueurs de chorus) ; aucune note de solo ni de ligne de basse copiée. \
+Sous-styles (021, G2) : motifs x/. de basse et de comping, probabilités par pas du kit et tempos de Groove2Groove (CC BY-NC 4.0, statistiques seules), GuitarSet (CC BY 4.0), LMD et PDMX (agrégats) ; classement par sous-style : harmonium_lab references/styles/bossa-sous-styles.md. \
 Comping de guitare, basse fondamentale-quinte anticipée, shaker, relances, arc, mixage : règles de métier écrites pour ce profil. Grilles par défaut : formes communes écrites ici, relatives à la tonique, aucune œuvre reproduite ni nommée, aucune réharmonisation. \
 Manifestes et mesures : harmonium_lab corpus/gmd, corpus/wjazzd, references/gmd-latin-brazilian-bossa/, references/wjazzd-latin/."""
 
@@ -87,11 +93,11 @@ base_velocity = 80
 strong_eighth_velocity_offset = 8
 even_eighth_velocity_offset = -6
 
-# Grilles relatives à la tonique ; un créneau de quatre pas (une noire). Formes communes de bossa écrites pour ce
-# profil (tournes I–vi–ii–V, cycles ii–V–I) : AUCUNE n'est une œuvre ni une réharmonisation (D4). WJazzD LATIN :
-# 87 % des mesures n'ont qu'un accord (IC 79 à 93 %), le changement tombe au temps 1 dans 85 % des cas et au temps 3
-# dans 15 %, l'accord dure quatre temps (59 %), deux (30 %) ou huit (8 %) : les grilles changent d'accord à la mesure et,
-# deux fois sur dix, à la blanche.
+# Grilles relatives à la tonique ; un créneau de quatre pas (une noire). Banques de seize mesures par sous-style (boucles étiquetées `bossa` et
+# `slow_bossa`, une boucle tirée à chaque chorus). Formes communes de jazz-bossa écrites pour ce profil (tournes I–vi–ii–V, cadences ii–V à la blanche,
+# dominantes secondaires, diminués de passage, substitution de triton, iv mineur) : AUCUNE n'est une œuvre ni une réharmonisation (D4) ; la durée des
+# accords et la forme sont de MÉTIER (aucune source ne les donne). Cibles mesurées : 1,2 changement d'accord par mesure, 7 à 8 accords distincts sur
+# seize mesures, aucun vamp (WJazzD LATIN 1 mesure par accord dans 58 % des cas, une blanche dans 29 % ; LMD, RWC, Chordonomicon « bossa nova »).
 [harmony]
 model = "loop"
 steps_per_chord = 4

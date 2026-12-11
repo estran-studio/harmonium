@@ -97,8 +97,13 @@ fn track(s: &MeasureSnapshot, id: u8) -> Vec<&NoteSnapshot> {
 fn le_groupe_expose_et_ses_variantes_sont_ceux_du_profil() -> TestResult {
     let p = profile()?;
     assert_eq!(p.session.exposed, ["sous_style"]);
-    let names: Vec<&str> =
-        p.session.variants.iter().filter(|v| v.group == "sous_style").map(|v| v.name.as_str()).collect();
+    let names: Vec<&str> = p
+        .session
+        .variants
+        .iter()
+        .filter(|v| v.group == "sous_style")
+        .map(|v| v.name.as_str())
+        .collect();
     assert_eq!(names, SUB_STYLES);
     assert_eq!((p.meter.min_bpm, p.meter.max_bpm), (80.0, 180.0));
     Ok(())
@@ -195,7 +200,10 @@ fn la_basse_du_sous_style_lent_saute_parfois_le_un_et_celle_de_la_bossa_jamais()
         Ok((skipped, bars))
     };
     let (bossa, bossa_bars) = skipped("bossa")?;
-    assert_eq!(bossa, 0, "la bossa joue le un dans chaque mesure de gabarit ({bossa} sur {bossa_bars})");
+    assert_eq!(
+        bossa, 0,
+        "la bossa joue le un dans chaque mesure de gabarit ({bossa} sur {bossa_bars})"
+    );
     let (slow, slow_bars) = skipped("slow_bossa")?;
     assert!(
         slow * 100 >= slow_bars * 5 && slow * 100 <= slow_bars * 45,
@@ -279,20 +287,28 @@ fn chaque_sous_style_joue_les_boucles_de_sa_banque_et_la_progression_change_d_un
 }
 
 /// La grille de la bossa est riche (rythme harmonique mesuré par la banque : 1,2 changement d'accord par mesure, jamais un vamp de huit mesures) ;
-/// celle du sous-style lent change moins vite, et chaque banque a sa grille mineure et ses cadences II–V.
+/// celle du sous-style lent change moins vite ; aucune banque n'est la copie de l'autre.
 #[test]
-fn la_grille_de_la_bossa_est_riche_sans_vamp_et_celle_du_sous_style_lent_change_moins_vite() -> TestResult {
+fn la_grille_de_la_bossa_est_riche_sans_vamp_et_celle_du_sous_style_lent_change_moins_vite()
+-> TestResult {
     let mean_chords = |sub: &str| -> TestResult<f64> {
         let b = bank(sub)?;
         Ok(b.iter().map(|(_, n)| *n as f64).sum::<f64>() / b.len() as f64)
     };
     let (bossa, slow) = (mean_chords("bossa")?, mean_chords("slow_bossa")?);
-    assert!(bossa >= 17.0, "bossa : {bossa} accords par boucle de seize mesures (≥ 1,06 par mesure)");
+    assert!(
+        bossa >= 17.0,
+        "bossa : {bossa} accords par boucle de seize mesures (≥ 1,06 par mesure)"
+    );
     assert!(slow < bossa, "le sous-style lent change moins vite : {slow} contre {bossa}");
     // Huit mesures de suite sur deux fondamentales au plus : un vamp.
-    let vamp = |roots: &Vec<i32>| roots.windows(8).any(|w| w.iter().collect::<BTreeSet<_>>().len() <= 2);
+    let vamp =
+        |roots: &Vec<i32>| roots.windows(8).any(|w| w.iter().collect::<BTreeSet<_>>().len() <= 2);
     for sub in SUB_STYLES {
-        assert!(bank(sub)?.iter().all(|(roots, _)| !vamp(roots)), "{sub} : aucun vamp (5 % des fenêtres mesurées)");
+        assert!(
+            bank(sub)?.iter().all(|(roots, _)| !vamp(roots)),
+            "{sub} : aucun vamp (5 % des fenêtres mesurées)"
+        );
     }
     assert_ne!(
         bank("bossa")?.iter().map(|(r, _)| r.clone()).collect::<Vec<_>>(),
