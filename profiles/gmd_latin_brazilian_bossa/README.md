@@ -1,4 +1,4 @@
-# Profil `gmd_latin_brazilian_bossa` (phase 019, B3)
+# Profil `gmd_latin_brazilian_bossa` (phase 019, B3 ; sous-styles : phase 021, G2)
 
 > **Limite de la source, en tête.** La batterie vient du style `latin/brazilian-bossa` du Groove MIDI Dataset : **deux
 > fichiers `beat`, un seul batteur** (631 mesures, 19,9 minutes, 127 BPM dans les deux fichiers, kit électronique Roland
@@ -9,7 +9,7 @@
 
 Bossa nova sous une grille d'accords : guitare nylon au comping syncopé, basse fondamentale-quinte anticipée, ride ou
 charleston en croches, pédale aux temps 2 et 4, grosse caisse sur 1, « et » du 2, 3 et « et » du 4, cross-stick. Fait pour
-training : l'utilisateur fournit sa grille, le profil joue dessous ; sans grille, cinq boucles de seize mesures. Le nom est
+training : l'utilisateur fournit sa grille, le profil joue dessous ; sans grille, une boucle de seize mesures **par chorus**, tirée dans la banque du sous-style (`bossa` : 7 boucles, `slow_bossa` : 4). Le nom est
 celui de la source qui définit le style (principe VII). Feel droit (16 pas, swing 0,5), aucune piste `Melody`, aucun Odin :
 GeneralUser GS seulement (programmes GM, kit banque 128).
 
@@ -71,39 +71,63 @@ GMD ; `assez` pour WJazzD tous solos, `juste` dans la classe de tempo 120–180,
 
 ## Ce que le profil joue
 
-- **Grille** : cinq boucles de seize mesures, tonique tirée par la graine (do par défaut ; ré, fa, sol, si♭, mi♭ par la session), mode ionien.
-  Tourne I–vi–ii–V ×4 (poids 3) ; cycle ii–V–I de quatre mesures ×4 (3) ; tourne à la blanche I, vi, ii–V ×5 puis I (3) ; huit mesures
-  I (2), IV, ii, V, I, vi, ii–V jouées deux fois (2) ; vamp ii–V–I–IV ×4 (2). Mesures à un accord : 86 % dans le rendu (WJazzD 86,9 %).
+- **Grille** : une boucle de seize mesures **par chorus**, tirée dans la banque du sous-style (voir « Sous-styles »), tonique tirée par la graine (do par
+  défaut ; ré, fa, sol, si♭, mi♭ par la session), mode ionien : les boucles mineures sont écrites en demi-tons depuis la tonique, comme celles de
+  `gmd_afrocuban`. Depuis G2 la grille bouge (1,1 changement d'accord par mesure, 8 accords distincts sur seize mesures, aucun vamp) ; en 019 c'étaient
+  cinq boucles de quatre mesures répétées (1,0 changement par mesure, 3,5 accords distincts, répétition à 16 mesures : 1,00).
 - **Basse** : voir ci-dessus ; arrivée sur la basse publiée à chaque changement, approche chromatique ou diatonique avec les parts de WJazzD
   (le moteur l'applique à toute note qui change de hauteur, pas seulement avant un changement d'accord à la barre : plus souvent que la mesure).
 - **Comping** : voir ci-dessus. Voicings : notes guides par défaut ; la session tire aussi drop 2, shell, structure supérieure, sans fondamentale.
   `color` tire une tension naturelle (9, 11, 13) jamais en conflit avec la grille.
-- **Batterie** (kit jazz 128/32 par défaut) : 9 patterns (3 groupes × 3 densités), 30 phrases, 8 relances. Densité 0 : timekeeper, grosse caisse et
+- **Batterie** (kit jazz 128/32 par défaut) : 21 patterns (9 du GMD, 6 de `bossa` et 6 de `slow_bossa` tirés de la banque), 54 phrases, 8 relances. Densité 0 : timekeeper, grosse caisse et
   pédale ; 1 : plus grosse caisse fantôme et cross-stick probabiliste ; 2 : plus caisse claire fantôme, tom médium, shaker.
 - **Arc** (cinq chorus par air) : exposition (comping `sparse` ou `medium`, **charleston en croches**, doux), deux chorus de corps (comping
   `medium` ou `dense`, **ride**, un break de la guitare à mi-chorus ou un break guitare + basse avant le chorus suivant), sommet (`dense`, plus
   fort, stop-time sur les deux dernières mesures une fois sur deux), retombée (`sparse`, charleston, stop-time). Au-delà de cinq chorus : sommet puis
   corps et sommet en boucle.
 
-## Habillage par graine (`session.toml`, D6)
+## Habillage par graine et sous-styles (`session.toml`, D6, phase 021)
 
-Neuf groupes tirés indépendamment, 33 variantes, **64 800 habillages possibles** ; aucun groupe ne règle le champ d'un autre.
+Dix groupes tirés par graine, 40 variantes ; aucun groupe ne règle le champ d'un autre. `sous_style` est **exposé à l'hôte** (`[session] exposed`) ;
+`tempo`, `kit`, `énergie` et `arc` en dépendent (`when`).
 
 | Groupe | Variantes | Source |
 |---|---|---|
-| tempo | lent 104–112, médium 122–132 (poids 2), vif 152–180 | WJazzD LATIN et GMD (voir plus haut) |
+| **sous_style** (exposé) | `bossa` (poids 3), `slow_bossa` (1) : règlent les étiquettes de comping, de batterie, de basse et d'harmonie | voir « Sous-styles » |
+| tempo | `bossa` : médium 122–132 (2), animé 134–150 (2), vif 152–180 ; `slow_bossa` : lent 90–112 (3), très lent 80–90 | Groove2Groove (tempo nominal), GuitarSet, LMD, GMD, WJazzD LATIN (voir « Sous-styles ») |
 | tonalité | do, ré, fa, sol, si♭, mi♭ (ionien) | métier |
 | comping | guitare nylon 24 (3), acier 25, jazz 26, piano 0, piano électrique « Tine » 4 | métier |
 | basse | contrebasse 32 (3), basse aux doigts 33 (2), fretless 35 | métier |
-| kit | standard 0, room 8, jazz 32 (2), balais 40 (2) | métier |
+| kit | standard 0, room 8, jazz 32 (2, `bossa`), balais 40 (2) | métier |
 | voicing | notes guides, drop 2, shell, structure supérieure, sans fondamentale | métier |
 | registre | normal (2), comping une octave plus bas | métier |
-| énergie | doux (0,85 / 0,8), moyen, plein (1,1 / 1,1) | métier |
-| arc | `arc.toml` (2), « orchestre » : exposition aux balais, sommet au piano électrique, retombée balais et guitare nylon | métier |
+| énergie | `bossa` : doux (0,85 / 0,8), moyen, plein (1,1 / 1,1) ; `slow_bossa` : très doux (0,75 / 0,75), doux | métier |
+| arc | `bossa` : `arc.toml` « intime », « charleston » (2), « orchestre » ; `slow_bossa` : « lent » (2), « lent_orchestre » | métier |
 
-Seize graines montrent **16 habillages distincts** (6 tonalités, 15 triplets de programmes comping/basse/kit, 4 kits, 5 voicings, 3 tempos, 5 grappes
-de tempo à ± 8 BPM parce que la plage vive couvre 28 BPM). Le programme de chaque piste est publié dans `MeasureSnapshot.instruments` et la
-variante de chaque groupe dans `MeasureSnapshot.session`.
+Le timbre du comping (groupe `comping`) n'est **pas** exposé : « Bossa Electric », « Bossa Acoustic » d'iReal Pro se règlent, côté hôte, en imposant par
+nom `comping=piano_electrique` ou `comping=nylon` (`ForceSessionVariantNamed`, sans condition). Le programme de chaque piste est publié dans
+`MeasureSnapshot.instruments` et la variante de chaque groupe dans `MeasureSnapshot.session`.
+
+## Sous-styles (phase 021, G2, `TUNING_VERSION` 43)
+
+Deux sous-styles, deux références du labo (`harmonium_lab references/styles/bossa_medium.json`, `bossa_slow.json`, règle de classement dans
+`src/harmonium_lab/styles/bossa_build.py` : style d'éditeur Band-in-a-Box « slow » ou tempo nominal ≤ 112 BPM → `slow_bossa`, tout le reste → `bossa` ; les
+autres sources par le tempo seul). Un troisième, `bossa_electrique`, **n'est pas créé** : aucune source n'étiquette l'« électrique » ; la seule différence
+des styles d'éditeur est le timbre (piano 4 ou 5), qui ne se mesure pas en symbolique (séparation des deux groupes par les probabilités par pas :
+0,060 contre 0,044 en moyenne, 0,055 au maximum pour 12 partitions au hasard, pas une différence de motif) ; le groupe « pop rock » de Band-in-a-Box
+(genre secondaire « Lite Pop ») se sépare, mais il n'a que trois styles à tempo médium et ce n'est pas l'électrique. Le timbre reste le groupe `comping`.
+
+| | `bossa` | `slow_bossa` |
+|---|---|---|
+| **Tempo** (noires par minute) | 122–180 en trois plages ; M : Groove2Groove nominal 120–190 (p50 140), GuitarSet 119–166 (p50 147), LMD p50 129, GMD 127, RWC 116–164, WJazzD LATIN p50 153 | 80–112 ; M : Groove2Groove 85–120 (p50 110), LMD 70–105 |
+| **Basse** | les 9 gabarits de 019 (fondamentale, quinte au « et » du 2, fondamentale au 3, anticipation du pas 14 une mesure sur quatre) plus `x.....x.x.......` et `x.......x.......` (G2G 5,8 et 10 % ; tout gabarit de `bossa` attaque le pas 8, un changement d'accord à la blanche reçoit sa basse) ; M : `x.....x.x.....x.` 41 % | 7 gabarits de G2G (36 pièces) : `x.....x.x.....x.` 34 % (2 versions), `x.....x.....x...` 8,7 %, `......x...x.x.x.` 8,3 %, `x.....x.x...x.x.` 7,3 %, `......x.x...x.x.` 5,9 % : la basse saute le un dans 28 % des mesures ; vélocité 74 |
+| **Comping** | les 12 motifs de 019 plus 9 motifs mesurés (G2G : `x...x...x.x...x.` 9,2 %, `x.x...x.x.x...x.` 8 % ; GuitarSet : `x...x.x.x.x...x.` 6,6 %), mêmes étiquettes `sparse`, `medium`, `dense` | 9 motifs de G2G (`x...x...x.x...x.` 15,5 %, `x.x...x.x.x...x.` 14,5 %, `x.x...x...x...x.` 7,7 %) en étiquettes `slow_bossa_sparse`, `_medium`, `_dense` |
+| **Batterie** | patterns du GMD (ride 88 %) plus 6 patterns tirés de la banque (G2G 2, LMD 1, PDMX 1 : charleston 70 %, ride 28 %, cross-stick 1,9 par mesure) ; l'arc « charleston » donne la pulsation au charleston | 6 patterns de G2G 2 et LMD 1 (ride 57 %, charleston 43 %, caisse claire en 2 et 4, pédale) en étiquettes `slow_bossa_hat` et `slow_bossa_ride` ; balais permis, énergie basse |
+| **Grilles** | 7 boucles de 16 mesures (5 majeures, poids 54 ; 2 mineures, 32) : tournes I–VIm–IIm–V, cadences II–V à la blanche, dominantes secondaires, I7 → IV, IV mineur, diminué de passage bII°7, substitution de triton, cycle des quintes | 4 boucles (3 majeures, 30 ; 1 mineure, 12) : même vocabulaire, un accord par mesure ou par deux mesures |
+
+**Mesures** (M) : labo (`bossa-sous-styles.md`) ; **règles de métier** : la forme et la durée des accords (aucune source ne les donne : Chordonomicon n'a pas de
+durée, les MIDI d'amateurs ont des accords inférés), les poids des boucles, les arcs, le choix des kits, le niveau des voix. Rien n'est copié : des motifs
+x/. et des probabilités par pas seulement (principe VII) ; Groove2Groove est CC BY-NC (agrégats seulement, **statut à confirmer par le propriétaire**).
 
 ## Mixage
 
@@ -125,14 +149,13 @@ la vélocité de sa voix (47 + écarts mesurés), plus douce que le reste du kit
 
 ## Contrat et preuves
 
-`harmonium_core/tests/gmd_latin_brazilian_bossa_profile_tests.rs` : 12 tests sur le flux de `MeasureSnapshot` (graines 1, 2, 3, 17 et 1 à 16) : grille par
-défaut = une des cinq boucles à la tonique tirée, reprise à l'identique à chaque chorus (≥ 3 grilles, ≥ 4 tonalités sur 16 graines) ; basse sur la
+`harmonium_core/tests/gmd_latin_brazilian_bossa_profile_tests.rs` : 12 tests sur le flux de `MeasureSnapshot` (graines 1, 2, 3, 17 et 1 à 16, **sous-style `bossa` imposé**) : chaque chorus joue une boucle de la banque `bossa` à la tonique tirée (≥ 5 grilles, la grille change d'un chorus au suivant, ≥ 4 tonalités sur 16 graines) ; basse sur la
 basse publiée à chaque changement, dans la fenêtre 34..45 ; basse limitée à fondamentale, quinte, anticipation du pas 14 et approches ; comping dans
 l'accord publié (celui de la mesure suivante pour une attaque anticipée), tessiture, sans fondamentale sauf drop 2 et structure supérieure ; cycle de
-deux mesures « trois » puis « deux » ; batterie dans le kit, grosse caisse [0, 6, 8, 14], pédale 4 et 12, shaker GM sur `PercussionHigh`, à la densité 2 aussi ;
+deux mesures « trois » puis « deux » ; batterie dans le kit, grosse caisse aux pas 0 et 8 (60 % des mesures) et 6 ou 14, pédale 4 ou 12, shaker GM sur `PercussionHigh`, à la densité 2 aussi ;
 charleston à l'exposition et à la retombée, ride au corps et au sommet ; feel droit, tempo dans la plage de la variante tirée ; arc : exposition et
 retombée plus légères que le sommet, stop-time de la retombée ; arc « orchestre » : instruments par chorus ; ≥ 8 habillages distincts sur 16 graines ;
-même graine, même sortie, ≥ 14 comping, ≥ 14 batteries, ≥ 12 basses distincts. Preuves chiffrées (variété, basse contre WJazzD, distance au GMD,
+même graine, même sortie, ≥ 14 comping, ≥ 14 batteries, ≥ 12 basses distincts. `gmd_latin_brazilian_bossa_sous_styles_tests.rs` (G2, 9 tests) : groupe exposé, plages de tempo, de kit, d'énergie et d'arc de chaque sous-style, banque de boucles jouée à chaque chorus, grille sans vamp, basse du sous-style lent, grille de l'utilisateur prioritaire, rejeu. Preuves chiffrées (variété, basse contre WJazzD, distance au GMD,
 mutations) : `specs/019-bibliotheque-accompagnements/b3/gmd_latin_brazilian_bossa.md`.
 
 ## Limites
@@ -147,6 +170,7 @@ mutations) : `specs/019-bibliotheque-accompagnements/b3/gmd_latin_brazilian_boss
   toujours sur la basse publiée (100 %). L'anticipation du pas 14 est de métier ; le moteur réattaque ensuite cette note au temps 1 (une bossa liée ne
   la rejouerait pas). L'approche est appliquée à toute note qui change de hauteur : plus souvent que la mesure (WJazzD : avant un changement à la barre).
   Registre plus étroit que WJazzD (p1 34, p99 45 contre 31 et 50) : la fondamentale et la quinte se placent dans une fenêtre de douze demi-tons.
+  Sous-style `slow_bossa` : trois de ses sept gabarits (motifs de Groove2Groove) n'attaquent pas le pas 8 ; ses grilles par défaut n'ont donc aucun changement à la blanche, mais une grille fournie par l'utilisateur qui en a un peut rester sans basse sur ce changement avec ces gabarits.
 - **Tempos.** Le GMD n'a qu'un tempo (127). La plage lente (104–112) est le p10 de WJazzD, classe « trop peu » (un solo) ; la plage vive (152–180) est la moitié
   haute de la classe « juste ». Rien n'est étendu au-delà de la mesure ; l'étendue des tempos de bossa est une limite de la source.
 - **La grille ne dépend pas de la tonalité tirée.** La tonalité (do, ré, fa, sol, si♭, mi♭) transpose la grille relative ; le mode est une étiquette (ionien) : les

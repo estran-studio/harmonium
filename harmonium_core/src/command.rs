@@ -139,8 +139,8 @@ pub enum EngineCommand {
     ForceSessionVariant { group: String, index: usize },
 
     /// Comme `ForceSessionVariant`, la variante étant désignée par son nom (`name` de
-    /// `[[session.variants]]`) : p. ex. `{ group: "rythme", name: "up_rapide" }` impose tempo, kit
-    /// et arc du groupe, que `SetBpm` seul ne change pas.
+    /// `[[session.variants]]`) : p. ex. `{ group: "sous_style", name: "up_tempo" }` impose le sous-style
+    /// de `wjazzd_swing`, donc le tempo, le kit et l'arc qui en dépendent, que `SetBpm` seul ne change pas.
     ForceSessionVariantNamed { group: String, name: String },
 
     /// Rend tous les groupes de session au tirage de la graine ; rejoue depuis la mesure 1.

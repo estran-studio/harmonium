@@ -9,6 +9,10 @@
 # GeneralUser GS, banque 0 ; kits de la banque 128 : 0 standard, 8 room, 16 power, 32 jazz, 40 balais. Aucune zone Odin (D1).
 # Le tempo de l'hôte (`SetBpm`), son swing et son `[fixed_tonality]` gagnent sur la variante.
 
+# g1:début exposed
+exposed = ["grille"]
+# g1:fin exposed
+
 [[variants]]
 group = "tempo"
 name = "lent"
@@ -313,3 +317,30 @@ comping = [{ tag = "sparse" }]
 percussion = [{ tag = "hat" }]
 instruments = { chords_program = 0 }
 breaks = [{ start = -2, bars = 2, tracks = ["Chords", "Bass"], keep_steps = [0] }]
+
+# g1:début grille
+# Groupe `grille` (021/G1, exposé à l'hôte) : il règle les étiquettes d'harmonie ; chaque chorus tire sa boucle parmi celles des étiquettes de la
+# variante (specs/021-sous-styles/g1-harmonie-funk-blues.md). Poids et formes : `construire.py` du même dossier ; sources : harmonium_lab
+# references/styles/harmonie/README.md § 6. La grille de l'hôte (training) reste prioritaire.
+
+[[variants]]
+group = "grille"
+name = "classique"
+updated = "2026-12-11"
+weight = 5
+harmony = [{ tag = "basique", weight = 1 }, { tag = "changement_rapide", weight = 1 }]
+
+[[variants]]
+group = "grille"
+name = "jazz"
+updated = "2026-12-11"
+weight = 3
+harmony = [{ tag = "jazz", weight = 1 }]
+
+[[variants]]
+group = "grille"
+name = "mineur"
+updated = "2026-12-11"
+weight = 2
+harmony = [{ tag = "mineur", weight = 1 }]
+# g1:fin grille

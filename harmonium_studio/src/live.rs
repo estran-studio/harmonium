@@ -718,12 +718,20 @@ pub struct LiveView {
     pub drawn_variants: Vec<(String, String)>,
 }
 
+/// Une variante d'un groupe exposé : son nom et sa date de dernière modification.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct VariantChoice {
+    pub name: String,
+    /// `SessionVariant::updated` (`AAAA-MM-JJ`), tel que le profil le publie.
+    pub updated: Option<String>,
+}
+
 /// Un groupe de variantes de session que le profil expose (`session.exposed`).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct VariantGroup {
     pub group: String,
-    /// Les noms des variantes du groupe, dans l'ordre du profil.
-    pub names: Vec<String>,
+    /// Les variantes du groupe, dans l'ordre du profil.
+    pub variants: Vec<VariantChoice>,
     /// La variante imposée par le studio ; `None` : le groupe suit la graine.
     pub chosen: Option<String>,
     /// La variante que la mesure qui sonne a tirée (ou qui est imposée) pour ce groupe.
@@ -742,12 +750,15 @@ fn variant_groups(
         .iter()
         .map(|group| VariantGroup {
             group: group.clone(),
-            names: profile
+            variants: profile
                 .session
                 .variants
                 .iter()
                 .filter(|variant| variant.group == *group)
-                .map(|variant| variant.name.clone())
+                .map(|variant| VariantChoice {
+                    name: variant.name.clone(),
+                    updated: variant.updated.clone(),
+                })
                 .collect(),
             chosen: chosen.iter().find(|(held, _)| held == group).map(|(_, name)| name.clone()),
             drawn: drawn.iter().find(|(held, _)| held == group).map(|(_, name)| name.clone()),

@@ -15,6 +15,7 @@ exposed = ["sous_style", "clave"]
 [[variants]]
 group = "sous_style"
 name = "son"
+updated = "2026-12-10"
 weight = 6
 comping = [{ tag = "sparse" }, { tag = "medium" }, { tag = "dense" }]
 percussion = [{ tag = "sparse" }, { tag = "medium" }, { tag = "dense" }]
@@ -24,6 +25,7 @@ harmony = [{ tag = "son" }]
 [[variants]]
 group = "sous_style"
 name = "cha_cha"
+updated = "2026-12-11"
 weight = 1
 comping = [{ tag = "cha_cha_sparse" }, { tag = "cha_cha_medium" }, { tag = "cha_cha_dense" }]
 percussion = [{ tag = "cha_cha_sparse" }, { tag = "cha_cha_medium" }, { tag = "cha_cha_dense" }]
@@ -33,6 +35,7 @@ harmony = [{ tag = "cha_cha" }]
 [[variants]]
 group = "sous_style"
 name = "bolero"
+updated = "2026-12-11"
 weight = 1
 comping = [{ tag = "bolero_sparse" }, { tag = "bolero_medium" }, { tag = "bolero_dense" }]
 percussion = [{ tag = "bolero_sparse" }, { tag = "bolero_medium" }, { tag = "bolero_dense" }]
@@ -42,6 +45,7 @@ harmony = [{ tag = "bolero" }]
 [[variants]]
 group = "sous_style"
 name = "mambo"
+updated = "2026-12-11"
 weight = 1
 comping = [{ tag = "mambo_sparse" }, { tag = "mambo_medium" }, { tag = "mambo_dense" }]
 percussion = [{ tag = "mambo_sparse" }, { tag = "mambo_medium" }, { tag = "mambo_dense" }]
@@ -51,6 +55,7 @@ harmony = [{ tag = "mambo" }]
 [[variants]]
 group = "sous_style"
 name = "songo"
+updated = "2026-12-11"
 weight = 1
 comping = [{ tag = "songo_sparse" }, { tag = "songo_medium" }, { tag = "songo_dense" }]
 percussion = [{ tag = "songo_sparse" }, { tag = "songo_medium" }, { tag = "songo_dense" }]
@@ -60,18 +65,21 @@ harmony = [{ tag = "songo" }]
 [[variants]]
 group = "clave"
 name = "trois_deux"
+updated = "2026-12-06"
 weight = 1
 clave = "three_two"
 
 [[variants]]
 group = "clave"
 name = "deux_trois"
+updated = "2026-12-06"
 weight = 1
 clave = "two_three"
 
 [[variants]]
 group = "clave"
 name = "au_hasard"
+updated = "2026-12-06"
 weight = 2
 clave = "either"
 

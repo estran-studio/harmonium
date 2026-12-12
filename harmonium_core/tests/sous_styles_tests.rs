@@ -758,3 +758,91 @@ fn un_nouveau_tirage_ne_retire_que_des_variantes_permises_et_garde_ce_qui_regle_
     assert!(changed > 0, "l'énergie est retirée quand une autre variante est permise");
     Ok(())
 }
+
+// ---------------------------------------------------------------------------
+// Date de dernière modification d'une variante (`updated`)
+// ---------------------------------------------------------------------------
+
+/// Même profil, chaque variante de session portant `updated = date`.
+fn dated(p: &StyleProfile, date: &str) -> TestResult<StyleProfile> {
+    let mut value: toml::Value = toml::from_str(&p.to_toml()?)?;
+    let variants = value
+        .get_mut("session")
+        .and_then(|session| session.get_mut("variants"))
+        .and_then(toml::Value::as_array_mut)
+        .ok_or("session.variants")?;
+    for variant in variants {
+        variant.as_table_mut().ok_or("variante")?.insert("updated".into(), date.into());
+    }
+    Ok(StyleProfile::from_toml(&toml::to_string(&value)?)?)
+}
+
+#[test]
+fn la_date_d_une_variante_est_publiee_sans_agir_sur_la_musique() -> TestResult {
+    let plain = fixture()?;
+    assert!(plain.session.variants.iter().all(|variant| variant.updated.is_none()));
+    assert!(!plain.to_toml()?.contains("updated"), "sans date, rien n'est sérialisé");
+    let stamped = dated(&plain, "2026-12-10")?;
+    assert!(
+        stamped
+            .session
+            .variants
+            .iter()
+            .all(|variant| variant.updated.as_deref() == Some("2026-12-10"))
+    );
+    // Aller-retour TOML.
+    assert_eq!(StyleProfile::from_toml(&stamped.to_toml()?)?.session, stamped.session);
+    // Mêmes snapshots, mêmes notes : la date n'est pas une donnée musicale.
+    for seed in [1, 2, 7] {
+        let before = serde_json::to_string(&stream(&plain, &[], seed, BARS)?)?;
+        let after = serde_json::to_string(&stream(&stamped, &[], seed, BARS)?)?;
+        assert_eq!(before, after, "graine {seed}");
+    }
+    Ok(())
+}
+
+#[test]
+fn une_date_de_variante_invalide_est_refusee_avec_son_chemin() -> TestResult {
+    let with =
+        |date: &str| format!("[[variants]]\ngroup = \"a\"\nname = \"x\"\nupdated = \"{date}\"\n");
+    for bad in [
+        "",
+        "2026-12-1",
+        "26-12-10",
+        "2026/12/10",
+        "2026-13-01",
+        "2026-00-10",
+        "2026-12-32",
+        "2026-02-29",
+        "2026-04-31",
+        "2026-12-1a",
+        "+026-12-10",
+    ] {
+        assert_refused(&with(bad), "session.variants[0].updated", "AAAA-MM-JJ")?;
+    }
+    for good in ["2026-12-10", "2024-02-29", "2000-02-29", "2026-01-31"] {
+        with_session(&fixture()?, &with(good))?;
+    }
+    // 1900 n'est pas bissextile, 2000 l'est.
+    assert_refused(&with("1900-02-29"), "session.variants[0].updated", "AAAA-MM-JJ")?;
+    Ok(())
+}
+
+#[test]
+fn tout_groupe_expose_d_un_profil_distribue_date_chacune_de_ses_variantes() {
+    let mut checked = 0;
+    for profile in StyleProfile::distributed() {
+        for group in &profile.session.exposed {
+            for variant in profile.session.variants.iter().filter(|v| v.group == *group) {
+                assert!(
+                    variant.updated.is_some(),
+                    "{} : la variante « {} » du groupe exposé « {group} » n'a pas de `updated`",
+                    profile.meta.id,
+                    variant.name
+                );
+                checked += 1;
+            }
+        }
+    }
+    assert!(checked > 0, "aucun groupe exposé parmi les profils distribués");
+}

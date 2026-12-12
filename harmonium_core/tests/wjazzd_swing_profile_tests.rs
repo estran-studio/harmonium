@@ -27,15 +27,27 @@ const RIDE: u8 = 51;
 const SWIRL: u8 = 40;
 const CHORUS: usize = 44;
 const CHORUSES: usize = 4;
-/// Plages de tempo des variantes (`session.toml`, groupe `rythme`), en noires par minute.
+/// Plages de tempo des variantes (`session.toml`, groupe `tempo`), en noires par minute.
 const TEMPO_RANGES: [(f32, f32); 5] =
     [(100.0, 118.0), (122.0, 142.0), (148.0, 186.0), (192.0, 225.0), (232.0, 265.0)];
+/// Sous-styles exposés (G3) et la plage de tempo de leurs variantes de graine.
+const SOUS_STYLES: [(&str, (f32, f32)); 4] = [
+    ("slow", (100.0, 118.0)),
+    ("medium", (122.0, 142.0)),
+    ("medium_up", (148.0, 186.0)),
+    ("up_tempo", (192.0, 265.0)),
+];
 
 fn profile() -> TestResult<StyleProfile> {
     Ok(StyleProfile::named("wjazzd_swing")?)
 }
 
-fn stream_of(p: &StyleProfile, seed: u64, bars: usize) -> TestResult<Vec<MeasureSnapshot>> {
+fn stream_forced(
+    p: &StyleProfile,
+    seed: u64,
+    bars: usize,
+    forced: &[(&str, &str)],
+) -> TestResult<Vec<MeasureSnapshot>> {
     let params = MusicalParams {
         bpm: p.meter.default_bpm,
         time_signature: p.meter.time_signature,
@@ -46,10 +58,17 @@ fn stream_of(p: &StyleProfile, seed: u64, bars: usize) -> TestResult<Vec<Measure
         ..Default::default()
     };
     let mut g = TuneGenerator::new(params, TuningParams { profile: p.clone() });
+    for (group, name) in forced {
+        g.force_session_variant_named(group, name)?;
+    }
     let mut rng = ChaCha8Rng::seed_from_u64(seed);
     Ok((1..=bars)
         .map(|bar| MeasureSnapshot::from_measure(&g.generate_measure(bar, &mut rng)))
         .collect())
+}
+
+fn stream_of(p: &StyleProfile, seed: u64, bars: usize) -> TestResult<Vec<MeasureSnapshot>> {
+    stream_forced(p, seed, bars, &[])
 }
 
 fn stream(seed: u64, bars: usize) -> TestResult<Vec<MeasureSnapshot>> {
@@ -90,15 +109,15 @@ fn changes(s: &MeasureSnapshot) -> Vec<(usize, u8)> {
     s.chord_changes.iter().map(|c| (c.start_step, degree(s, &c.context))).collect()
 }
 
-/// Premier snapshot d'une graine dont le groupe `rythme` porte `name`, parmi les graines 1..=200.
-fn seed_with(rhythm: &str) -> TestResult<u64> {
+/// Première graine, parmi 1..=200, dont le groupe `group` tire la variante `name`.
+fn seed_with(group: &str, name: &str) -> TestResult<u64> {
     let p = profile()?;
     for seed in 1..=200 {
-        if drawn(&stream_of(&p, seed, 1)?[0], "rythme") == rhythm {
+        if drawn(&stream_of(&p, seed, 1)?[0], group) == name {
             return Ok(seed);
         }
     }
-    Err(format!("aucune graine de 1 à 200 ne tire {rhythm}").into())
+    Err(format!("aucune graine de 1 à 200 ne tire {group} = {name}").into())
 }
 
 // ---------------------------------------------------------------------------
@@ -324,8 +343,8 @@ fn le_comping_reste_dans_l_accord_publie_et_dans_la_tessiture() -> TestResult {
 
 #[test]
 fn le_kit_et_les_patterns_vont_ensemble_balais_et_baguettes() -> TestResult {
-    // `lent_balais_exposition` : exposition aux balais (balayage, jamais de ride), baguettes au sommet.
-    let seed = seed_with("lent_balais_exposition")?;
+    // `exposition_balais` : exposition aux balais (balayage, jamais de ride), baguettes au sommet.
+    let seed = seed_with("arc", "exposition_balais")?;
     let flow = stream(seed, CHORUSES * CHORUS)?;
     let pitches = |chorus: usize| -> BTreeSet<u8> {
         flow.iter()
@@ -345,7 +364,7 @@ fn le_kit_et_les_patterns_vont_ensemble_balais_et_baguettes() -> TestResult {
     assert!(pitches(3).contains(&RIDE), "{:?}", pitches(3));
     assert_eq!(kit(4), Some(40), "retombée : le kit de la session revient");
     // Aux baguettes, aucun balayage.
-    let seed = seed_with("medium_baguettes_exposition")?;
+    let seed = seed_with("arc", "exposition_baguettes")?;
     let flow = stream(seed, CHORUSES * CHORUS)?;
     assert!(flow.iter().flat_map(percussion).all(|n| n.pitch != SWIRL));
     Ok(())
@@ -385,7 +404,7 @@ fn seize_graines_donnent_au_moins_douze_habillages_distincts_dans_les_bornes_du_
         voicings.insert(drawn(&first, "voicing"));
         clusters.insert(cluster);
         dressings.insert(dressing);
-        assert_eq!(first.session.len(), 7, "un tirage par groupe");
+        assert_eq!(first.session.len(), 10, "un tirage par groupe");
     }
     assert!(dressings.len() >= 12, "{} habillages distincts sur 16 graines", dressings.len());
     assert!(keys.len() >= 5, "tonalités : {keys:?}");
@@ -403,7 +422,7 @@ fn les_balais_sont_plus_probables_aux_tempos_lents_et_absents_au_dela_de_cent_qu
     let (mut slow, mut slow_brush, mut fast_brush) = (0, 0, 0);
     for seed in 1..=200 {
         let first = stream_of(&p, seed, 1)?.remove(0);
-        let brush = drawn(&first, "rythme").contains("balais");
+        let brush = drawn(&first, "kit") == "balais";
         if first.composition_bpm < 120.0 {
             slow += 1;
             slow_brush += usize::from(brush);
@@ -454,7 +473,7 @@ fn mean_notes(flow: &[MeasureSnapshot], chorus: usize, id: u8) -> f64 {
 
 #[test]
 fn l_arc_passe_du_deux_temps_a_la_marche_puis_au_sommet_et_retombe_en_stop_time() -> TestResult {
-    let seed = seed_with("medium_baguettes_exposition")?;
+    let seed = seed_with("arc", "exposition_baguettes")?;
     let flow = stream(seed, CHORUSES * CHORUS)?;
     let bass_steps = |s: &MeasureSnapshot| -> BTreeSet<usize> {
         track(s, BASS).iter().map(|n| n.start_step).collect()
@@ -493,8 +512,8 @@ fn l_arc_passe_du_deux_temps_a_la_marche_puis_au_sommet_et_retombe_en_stop_time(
 
 #[test]
 fn le_kit_change_a_la_frontiere_des_chorus_de_l_arc_orchestre() -> TestResult {
-    // `lent_orchestre` : balais en exposition, baguettes au corps, retour aux balais à la retombée.
-    let seed = seed_with("lent_orchestre")?;
+    // `orchestre` : balais en exposition, baguettes au corps, retour aux balais à la retombée.
+    let seed = seed_with("arc", "orchestre")?;
     let flow = stream(seed, CHORUSES * CHORUS)?;
     let kits: Vec<_> = (1..=CHORUSES)
         .map(|c| {
@@ -670,6 +689,146 @@ fn la_melodie_swing_joue_dans_l_accord_et_la_tessiture_du_profil_et_se_coupe() -
         let snap = MeasureSnapshot::from_measure(&g.generate_measure(bar, &mut rng));
         assert!(track(&snap, MELODY).is_empty(), "mesure {bar} : mélodie coupée");
         assert!(!track(&snap, BASS).is_empty(), "mesure {bar} : la basse joue");
+    }
+    Ok(())
+}
+
+// ---------------------------------------------------------------------------
+// Sous-styles (phase 021, G3) : `sous_style` exposé ; `tempo`, `kit` et `arc` en dépendent (`when`)
+// ---------------------------------------------------------------------------
+
+#[test]
+fn le_groupe_sous_style_est_expose_et_ses_quatre_classes_de_tempo_se_tirent_sans_imposition()
+-> TestResult {
+    let p = profile()?;
+    assert_eq!(p.session.exposed, ["sous_style"]);
+    let names: Vec<&str> = p
+        .session
+        .variants
+        .iter()
+        .filter(|v| v.group == "sous_style")
+        .map(|v| v.name.as_str())
+        .collect();
+    assert_eq!(names, SOUS_STYLES.map(|(n, _)| n));
+    // Aller-retour TOML : `exposed` et `when` survivent.
+    assert_eq!(StyleProfile::from_toml(&p.to_toml()?)?.session, p.session);
+    let mut seen = std::collections::BTreeMap::<String, usize>::new();
+    for seed in 1..=200 {
+        *seen.entry(drawn(&stream_of(&p, seed, 1)?[0], "sous_style")).or_default() += 1;
+    }
+    // Poids 5 / 7 / 7 / 8 sur 27 : chaque classe sort, aucune ne domine.
+    for (name, _) in SOUS_STYLES {
+        let n = seen.get(name).copied().unwrap_or(0);
+        assert!((20..=80).contains(&n), "{name} : {n} graines sur 200 ({seen:?})");
+    }
+    Ok(())
+}
+
+#[test]
+fn chaque_sous_style_impose_joue_dans_sa_plage_de_tempo_avec_un_kit_et_un_arc_coherents()
+-> TestResult {
+    let p = profile()?;
+    for (name, (lo, hi)) in SOUS_STYLES {
+        let (mut kits, mut arcs) = (BTreeSet::new(), BTreeSet::new());
+        for seed in 1..=64 {
+            let first = stream_forced(&p, seed, 1, &[("sous_style", name)])?.remove(0);
+            assert_eq!(drawn(&first, "sous_style"), name, "{name} graine {seed}");
+            assert!(
+                (lo..=hi).contains(&first.composition_bpm),
+                "{name} graine {seed} : {} BPM hors de {lo}..{hi}",
+                first.composition_bpm
+            );
+            let (kit, arc) = (drawn(&first, "kit"), drawn(&first, "arc"));
+            // Un arc aux balais ne se joue qu'aux balais, un arc aux baguettes qu'aux baguettes.
+            assert_eq!(
+                arc.contains("balais"),
+                kit == "balais",
+                "{name} graine {seed} : {kit} / {arc}"
+            );
+            let program = first.instruments.ok_or("programmes publiés")?.percussion_program;
+            // Premier chorus : l'arc `orchestre` ouvre aux balais malgré le kit de session aux baguettes.
+            let brushes = kit == "balais" || arc == "orchestre";
+            assert_eq!(program, if brushes { 40 } else { 32 }, "{name} graine {seed}");
+            kits.insert(kit);
+            arcs.insert(arc);
+        }
+        match name {
+            "slow" => {
+                assert_eq!(kits, BTreeSet::from(["balais".into(), "baguettes".into()]));
+                assert!(arcs.len() >= 4, "slow : {arcs:?}");
+            }
+            "medium" => {
+                assert_eq!(kits, BTreeSet::from(["balais".into(), "baguettes".into()]));
+                assert!(arcs.contains("directe_baguettes") && arcs.len() >= 3, "medium : {arcs:?}");
+            }
+            "medium_up" => {
+                assert_eq!(kits, BTreeSet::from(["baguettes".into()]), "pas de balais à ce tempo");
+                assert_eq!(
+                    arcs,
+                    BTreeSet::from([
+                        "directe_baguettes".into(),
+                        "exposition_baguettes".into(),
+                        "orchestre".into()
+                    ])
+                );
+            }
+            _ => {
+                assert_eq!(kits, BTreeSet::from(["baguettes".into()]));
+                assert_eq!(arcs, BTreeSet::from(["rapide".into()]), "up_tempo joue l'arc rapide");
+            }
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn une_variante_imposee_l_emporte_sur_la_condition_et_les_autres_groupes_gardent_leur_tirage()
+-> TestResult {
+    let p = profile()?;
+    // Les balais hors condition (sous-style rapide) : imposés, ils jouent, avec leur arc.
+    let flow = stream_forced(
+        &p,
+        3,
+        1,
+        &[("sous_style", "up_tempo"), ("kit", "balais"), ("arc", "exposition_balais")],
+    )?;
+    assert_eq!(drawn(&flow[0], "sous_style"), "up_tempo");
+    assert_eq!(drawn(&flow[0], "kit"), "balais");
+    assert_eq!(flow[0].instruments.ok_or("programmes")?.percussion_program, 40);
+    // Imposer le sous-style ne déplace ni la tonalité, ni le comping, ni la basse, ni les voicings.
+    let free = stream_of(&p, 3, 1)?;
+    for group in ["tonalite", "comping", "basse", "voicing", "registre", "energie"] {
+        assert_eq!(
+            drawn(&stream_forced(&p, 3, 1, &[("sous_style", "slow")])?[0], group),
+            drawn(&free[0], group),
+            "{group}"
+        );
+    }
+    Ok(())
+}
+
+#[test]
+fn le_sous_style_impose_garde_le_rapport_de_swing_de_son_tempo() -> TestResult {
+    let p = profile()?;
+    let swing = |name: &str| -> TestResult<f32> {
+        Ok(stream_forced(&p, 5, 1, &[("sous_style", name)])?[0].swing_ratio)
+    };
+    let (slow, fast) = (swing("slow")?, swing("up_tempo")?);
+    assert!((slow - 0.7213).abs() < 0.002, "slow : {slow}");
+    assert!(slow - fast > 0.05, "slow {slow} contre up_tempo {fast}");
+    Ok(())
+}
+
+#[test]
+fn le_sous_style_ne_se_change_pas_a_chaud_mais_les_groupes_d_habillage_independants_oui()
+-> TestResult {
+    let p = profile()?;
+    // `sous_style` conditionne le tempo, le kit et l'arc : `ForceSessionVariantNamed` depuis la mesure 1 seulement.
+    for group in ["sous_style", "tempo", "kit", "arc", "tonalite"] {
+        assert!(p.session.check_hot_swap(group).is_err(), "{group} ne se change pas à chaud");
+    }
+    for group in ["comping", "basse", "voicing", "registre", "energie"] {
+        assert!(p.session.check_hot_swap(group).is_ok(), "{group} se change à chaud");
     }
     Ok(())
 }

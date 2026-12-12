@@ -41,6 +41,9 @@ struct Spec {
     /// Mesures d'un chorus.
     bars: usize,
     loops: &'static [Loop],
+    /// Grille tirée par chorus dans un cycle de quatre (`harmony.tour_variants`) ; faux sous des étiquettes d'harmonie (G1) : chaque chorus tire
+    /// sa boucle, sans cycle.
+    tour_cycle: bool,
     bpm: (f32, f32, f32),
     /// Fenêtre de la fondamentale de basse (`low..=high` du profil) et plus haute note jouée.
     root_window: (u8, u8),
@@ -53,11 +56,155 @@ struct Spec {
 const FUNK: Spec = Spec {
     id: "gmd_funk",
     bars: 16,
+    tour_cycle: false,
     loops: &[
+        // G1 (021) : treize grilles de seize mesures, étiquetées `vamp_un`, `vamp`, `pont` et `mobile` dans le profil (un accord, deux accords
+        // alternés, vamp puis pont, un accord par mesure) ; les poids et les étiquettes se lisent dans `session.toml`.
         &[(0, 256)],
-        &[(0, 64), (5, 64), (0, 64), (5, 32), (0, 32)],
-        &[(0, 64), (5, 64), (0, 64), (5, 32), (10, 32)],
-        &[(0, 32), (10, 32), (0, 32), (10, 32), (0, 32), (10, 32), (0, 32), (10, 32)],
+        &[
+            (0, 16),
+            (3, 16),
+            (0, 16),
+            (3, 16),
+            (0, 16),
+            (3, 16),
+            (0, 16),
+            (3, 16),
+            (0, 16),
+            (3, 16),
+            (0, 16),
+            (3, 16),
+            (0, 16),
+            (3, 16),
+            (0, 16),
+            (3, 16),
+        ],
+        &[
+            (0, 16),
+            (5, 16),
+            (0, 16),
+            (5, 16),
+            (0, 16),
+            (5, 16),
+            (0, 16),
+            (5, 16),
+            (0, 16),
+            (5, 16),
+            (0, 16),
+            (5, 16),
+            (0, 16),
+            (5, 16),
+            (0, 16),
+            (5, 16),
+        ],
+        &[(0, 32), (5, 32), (0, 32), (5, 32), (0, 32), (5, 32), (0, 32), (5, 32)],
+        &[
+            (0, 16),
+            (10, 16),
+            (0, 16),
+            (10, 16),
+            (0, 16),
+            (10, 16),
+            (0, 16),
+            (10, 16),
+            (0, 16),
+            (10, 16),
+            (0, 16),
+            (10, 16),
+            (0, 16),
+            (10, 16),
+            (0, 16),
+            (10, 16),
+        ],
+        &[
+            (0, 16),
+            (10, 16),
+            (0, 16),
+            (10, 16),
+            (0, 16),
+            (10, 16),
+            (0, 16),
+            (10, 16),
+            (5, 32),
+            (0, 32),
+            (8, 16),
+            (10, 16),
+            (7, 32),
+        ],
+        &[(0, 64), (5, 64), (0, 64), (5, 32), (7, 32)],
+        &[(0, 128), (5, 64), (0, 48), (7, 16)],
+        &[
+            (0, 16),
+            (5, 16),
+            (0, 16),
+            (10, 16),
+            (0, 16),
+            (5, 16),
+            (0, 16),
+            (10, 16),
+            (0, 16),
+            (5, 16),
+            (0, 16),
+            (10, 16),
+            (0, 16),
+            (5, 16),
+            (0, 16),
+            (10, 16),
+        ],
+        &[
+            (0, 16),
+            (5, 16),
+            (0, 16),
+            (7, 16),
+            (0, 16),
+            (5, 16),
+            (0, 16),
+            (7, 16),
+            (0, 16),
+            (5, 16),
+            (0, 16),
+            (7, 16),
+            (0, 16),
+            (5, 16),
+            (0, 16),
+            (7, 16),
+        ],
+        &[
+            (0, 16),
+            (8, 16),
+            (10, 16),
+            (0, 16),
+            (0, 16),
+            (8, 16),
+            (10, 16),
+            (0, 16),
+            (0, 16),
+            (8, 16),
+            (10, 16),
+            (0, 16),
+            (0, 16),
+            (8, 16),
+            (10, 16),
+            (0, 16),
+        ],
+        &[
+            (0, 16),
+            (10, 16),
+            (8, 16),
+            (10, 16),
+            (0, 16),
+            (10, 16),
+            (8, 16),
+            (10, 16),
+            (0, 16),
+            (10, 16),
+            (8, 16),
+            (10, 16),
+            (0, 16),
+            (10, 16),
+            (8, 16),
+            (10, 16),
+        ],
         &[
             (0, 32),
             (5, 32),
@@ -83,6 +230,7 @@ const FUNK: Spec = Spec {
 const NEW_ORLEANS: Spec = Spec {
     id: "gmd_neworleans_funk_secondline",
     bars: 12,
+    tour_cycle: true,
     loops: &[
         &[(0, 16), (5, 16), (0, 32), (5, 32), (0, 32), (7, 16), (5, 16), (0, 24), (7, 8)],
         &[(0, 16), (5, 16), (0, 32), (5, 32), (0, 32), (7, 16), (5, 16), (0, 32)],
@@ -245,7 +393,7 @@ fn la_grille_par_defaut_est_une_des_boucles_ecrites_et_la_graine_en_choisit_plus
             })?;
             seen.insert(which);
             // Chaque chorus joue une des boucles écrites (un tirage par chorus, `tour_variants`,
-            // A7) ; le chorus 5 rejoue le tirage du chorus 1 (cycle de quatre).
+            // A7, ou les étiquettes d'harmonie de la session, G1) ; sans étiquettes, le chorus 5 rejoue le tirage du chorus 1 (cycle de quatre).
             let mut chorus_choices = Vec::new();
             for n in 1..=CHORUSES {
                 let again: Vec<Vec<(usize, u8)>> =
@@ -255,7 +403,7 @@ fn la_grille_par_defaut_est_une_des_boucles_ecrites_et_la_graine_en_choisit_plus
                 })?;
                 chorus_choices.push(which);
             }
-            if CHORUSES >= 5 {
+            if spec.tour_cycle && CHORUSES >= 5 {
                 assert_eq!(chorus_choices[0], chorus_choices[4], "{} graine {seed}", spec.id);
             }
         }
