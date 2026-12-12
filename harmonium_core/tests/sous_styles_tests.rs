@@ -783,7 +783,13 @@ fn la_date_d_une_variante_est_publiee_sans_agir_sur_la_musique() -> TestResult {
     assert!(plain.session.variants.iter().all(|variant| variant.updated.is_none()));
     assert!(!plain.to_toml()?.contains("updated"), "sans date, rien n'est sérialisé");
     let stamped = dated(&plain, "2026-12-10")?;
-    assert!(stamped.session.variants.iter().all(|variant| variant.updated.as_deref() == Some("2026-12-10")));
+    assert!(
+        stamped
+            .session
+            .variants
+            .iter()
+            .all(|variant| variant.updated.as_deref() == Some("2026-12-10"))
+    );
     // Aller-retour TOML.
     assert_eq!(StyleProfile::from_toml(&stamped.to_toml()?)?.session, stamped.session);
     // Mêmes snapshots, mêmes notes : la date n'est pas une donnée musicale.
@@ -797,8 +803,21 @@ fn la_date_d_une_variante_est_publiee_sans_agir_sur_la_musique() -> TestResult {
 
 #[test]
 fn une_date_de_variante_invalide_est_refusee_avec_son_chemin() -> TestResult {
-    let with = |date: &str| format!("[[variants]]\ngroup = \"a\"\nname = \"x\"\nupdated = \"{date}\"\n");
-    for bad in ["", "2026-12-1", "26-12-10", "2026/12/10", "2026-13-01", "2026-00-10", "2026-12-32", "2026-02-29", "2026-04-31", "2026-12-1a", "+026-12-10"] {
+    let with =
+        |date: &str| format!("[[variants]]\ngroup = \"a\"\nname = \"x\"\nupdated = \"{date}\"\n");
+    for bad in [
+        "",
+        "2026-12-1",
+        "26-12-10",
+        "2026/12/10",
+        "2026-13-01",
+        "2026-00-10",
+        "2026-12-32",
+        "2026-02-29",
+        "2026-04-31",
+        "2026-12-1a",
+        "+026-12-10",
+    ] {
         assert_refused(&with(bad), "session.variants[0].updated", "AAAA-MM-JJ")?;
     }
     for good in ["2026-12-10", "2024-02-29", "2000-02-29", "2026-01-31"] {

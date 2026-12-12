@@ -56,8 +56,12 @@ impl StyleStamp {
     #[must_use]
     pub fn hover(&self) -> &'static str {
         match self.source {
-            StampSource::History => "Date of the last commit that touched this style's profile folder (README excluded).",
-            StampSource::Files => "Newest modification time of the files loaded from the profile folder (local time).",
+            StampSource::History => {
+                "Date of the last commit that touched this style's profile folder (README excluded)."
+            }
+            StampSource::Files => {
+                "Newest modification time of the files loaded from the profile folder (local time)."
+            }
         }
     }
 }

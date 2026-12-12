@@ -188,9 +188,12 @@ impl LiveScreen {
         match self.session.with(|session| session.open(&request, profile.clone())) {
             Ok(warnings) => {
                 if let Some(profile_id) = profile_id {
-                    self.folder = watch
-                        .clone()
-                        .map(|watch| Watched { watch, explicit, profile_id, status: None });
+                    self.folder = watch.clone().map(|watch| Watched {
+                        watch,
+                        explicit,
+                        profile_id,
+                        status: None,
+                    });
                 }
                 // La piste ouverte devient la première bulle ; un avis périmé s'efface.
                 let profile =
@@ -712,9 +715,12 @@ impl LiveScreen {
         let command = Intent::Command(EngineCommand::SetStyleProfile(Box::new(resolved.profile)));
         match self.session.with(|session| session.perform(command)) {
             Ok(()) => {
-                self.folder = resolved
-                    .watch
-                    .map(|watch| Watched { watch, explicit: true, profile_id, status: None });
+                self.folder = resolved.watch.map(|watch| Watched {
+                    watch,
+                    explicit: true,
+                    profile_id,
+                    status: None,
+                });
             }
             Err(error) => self.notify(error, true),
         }

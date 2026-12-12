@@ -634,7 +634,8 @@ fn the_view_lists_the_exposed_groups_and_every_drawn_variant() -> Result<(), Str
     let names: Vec<&str> = sous_style.variants.iter().map(|v| v.name.as_str()).collect();
     assert_eq!(names, ["bolero", "mambo", "son"]);
     // La date de chaque variante est celle que le profil publie (`updated`), sans date : rien.
-    let dates: Vec<Option<&str>> = sous_style.variants.iter().map(|v| v.updated.as_deref()).collect();
+    let dates: Vec<Option<&str>> =
+        sous_style.variants.iter().map(|v| v.updated.as_deref()).collect();
     assert_eq!(dates, [Some("2026-12-01"), Some("2026-12-09"), None]);
     let clave = group_of(&view, "clave").ok_or("clave")?;
     assert!(clave.variants.iter().all(|variant| variant.updated.is_none()));

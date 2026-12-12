@@ -94,7 +94,9 @@ fn the_live_view_lists_the_dates_of_a_distributed_profiles_sub_styles() -> Resul
                 .variants
                 .iter()
                 .filter(|variant| variant.group == *group)
-                .map(|variant| format!("{} · {}", variant.name, variant.updated.clone().unwrap_or_default()))
+                .map(|variant| {
+                    format!("{} · {}", variant.name, variant.updated.clone().unwrap_or_default())
+                })
                 .collect()
         })
         .collect();
