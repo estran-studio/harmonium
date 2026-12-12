@@ -6,7 +6,7 @@
 use std::{
     fs,
     path::{Path, PathBuf},
-    time::Duration,
+    time::{Duration, UNIX_EPOCH},
 };
 
 use eframe::egui::{self, Vec2};
@@ -17,6 +17,7 @@ use egui_kittest::{
 use harmonium::{LiveHost, playback::PlaybackEngine};
 use harmonium_core::{EngineCommand, StyleProfile, timeline::TrackId};
 use harmonium_studio::{
+    dates::{HISTORY_AVAILABLE, profile_updated},
     link::{OpenRequest, Opening},
     live::{Intent, Session},
     live_screen::{Credits, LiveScreen},
@@ -442,6 +443,41 @@ fn the_screen_keeps_the_previous_profile_when_the_new_one_is_invalid() -> Result
     rig.wait_for("reloaded")?;
     assert_eq!(rig.profile_name(), "Fixed");
     assert!(!rig.has_label("reload failed"), "l'erreur est levée de la barre du haut");
+    Ok(())
+}
+
+#[test]
+fn a_folder_named_by_path_shows_the_modification_date_of_its_files() -> Result<(), String> {
+    let (_temp, dir) = profile_copy()?;
+    // 2024-03-15 12:00 UTC : le même jour civil sous tous les fuseaux.
+    let noon = UNIX_EPOCH + Duration::from_secs(1_710_504_000);
+    for entry in fs::read_dir(&dir).map_err(|e| e.to_string())? {
+        let file = fs::File::options()
+            .write(true)
+            .open(entry.map_err(|e| e.to_string())?.path())
+            .map_err(|e| e.to_string())?;
+        file.set_modified(noon).map_err(|e| e.to_string())?;
+    }
+    let mut rig = Rig::new()?;
+    rig.open(&format!("harmonium://open?profile={}&seed=9", dir.display()), &repo_profiles())?;
+    rig.harness.step();
+    assert!(rig.has_label("updated 2024-03-15 (files)"));
+    Ok(())
+}
+
+#[test]
+fn a_profile_named_by_id_keeps_the_date_of_the_repository_history() -> Result<(), String> {
+    let mut rig = Rig::new()?;
+    // Le dossier `profiles/reel_quebecois` du dépôt est surveillé, mais désigné par son id : ses
+    // fichiers n'ont que la date du dernier checkout, la date affichée est celle de l'historique.
+    rig.open("harmonium://open?profile=reel_quebecois&seed=9", &repo_profiles())?;
+    rig.harness.step();
+    assert!(rig.has_label("Watching reel_quebecois"));
+    assert!(!rig.has_label("(files)"));
+    match profile_updated("reel_quebecois") {
+        Some(date) => assert!(rig.has_label(&format!("updated {date}"))),
+        None => assert!(!HISTORY_AVAILABLE && !rig.has_label("updated ")),
+    }
     Ok(())
 }
 

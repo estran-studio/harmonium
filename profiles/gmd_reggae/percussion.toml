@@ -1,19 +1,13 @@
-# Batterie du profil `gmd_reggae` (phase 019, B8) : GÉNÉRÉ par `specs/019-bibliotheque-accompagnements/b8/generer.py`
-# (`gmd_batterie.py`) depuis le Groove MIDI Dataset v1.0.0 (Google LLC, CC BY 4.0 ; Gillick, Roberts, Engel, Eck,
-# Bamman, ICML 2019) : styles reggae, 4/4 droit, 2 fichiers `beat`, 132 mesures,
-# 2 batteur(s) ; 16 fichiers `fill`. Aucune mesure d'un enregistrement n'est copiée.
-# Un pattern = un groupe de mesures de même geste de timekeeper (mêmes pas exactement, ou même figure nette) ;
-# chaque coup est un (rôle, pas) dont la probabilité par pas dans le groupe atteint le seuil de la densité
-# (0 : timekeeper ≥ 0,5 ; 1 : + charleston pédale et ouverte, grosse caisse, caisse claire, cross-stick ≥ 0,5 ;
-# 2 : + crash ≥ 0,5). Sous le seuil certain (0,5), un coup de grosse caisse, de caisse claire, de cross-stick (dès
-# 0,25 à la densité 1, dès 0,08 à 0,10 à la densité 2) et de charleston ouverte (dès 0,20, densité 2) joue avec sa
-# fréquence mesurée dans le groupe (`probability`, A6 : tirage sans état, stable par graine). Poids = effectif
-# de mesures du groupe. `delta_velocity` = accent relatif du groupe sur le niveau de rendu de la voix
-# (vélocités du TD-11 non transposées, réglage de service). Étiquettes : `hat` charleston fermée, `ride`,
-# `open` charleston ouverte (le timekeeper du groupe), nommées par `arc.toml`.
-# `[[phrases]]` : suites de groupes de 2 ou 4 mesures vues dans plusieurs fichiers du corpus (mesurées : suites de groupes vues ≥ 3 fois (≥ 2 si la suite change de groupe) dans ≥ 2 fichiers ; 6 phrases de groove tenu 4 mesures ajoutées pour les groupes sans suite mesurée (règle de métier)).
-# `[[fills]]` : relances de 1 ou 2 mesures, groupées par longueur et pas de départ, moyenne seuillée des fichiers `fill`
-# (au moins 2 fichiers sur 3 d'accord dans un petit groupe, 0,25 au-delà) ; `fills_none_weight` : valeur de service.
+# Batterie du profil `gmd_reggae` par sous-style (phase 021, G4) : GÉNÉRÉ par `specs/021-sous-styles/g4/construire.py` depuis les mesures du
+# labo (`references/styles/reggae_<sous_style>.json`, `make reggae-measures`). Les patterns de 019 (groupes de timekeeper du GMD, deux
+# fichiers) sont remplacés : le GMD n'est plus qu'une source parmi d'autres (voir plus bas) et les relances restent celles du GMD.
+# Un pattern = les probabilités par pas de chaque rôle de **une source** pour **un sous-style** (grosse caisse, caisse claire, cross-stick,
+# charleston fermée et ouverte ; seuils par densité : 0 le timekeeper, 1 l'ossature, 2 les notes fantômes ; un coup sous 0,9 joue avec sa
+# probabilité mesurée, tirage sans état). Les sources ne sont jamais sommées : chaque phrase (2 ou 4 mesures) tient les patterns d'une seule
+# source, la graine tire la source. Sources par sous-style : Dubroom (CC BY-NC-SA, séquences), Groove2Groove (CC BY-NC, Band-in-a-Box),
+# Lakh MIDI Dataset (LMD), le GMD (CC BY 4.0) pour `steppers` ; seules des probabilités agrégées entrent dans le profil. Vélocités des voix :
+# celles de 019 (niveau de service : celles des sources séquencées sont saturées). Rien n'est joué à la ride, au crash ni aux toms
+# (voix absentes du profil, rôles marginaux dans les sources).
 
 low_note = 36
 high_note = 38
@@ -72,283 +66,4138 @@ note = 43
 velocity = 92
 track = "PercussionHigh"
 
-# 0 : hat_closed:quarters_plus, hat_closed:pas:0,2,4,6,8,10,12
+# g4:début patterns
+# 0 : one_drop, source dubroom, densité 0, motif K........x.......|S................|X........x.......|Hx.x.....x.x.....|O....x.......x...|R................ (part 12.6% des mesures de la source, 3 pièces).
 [[patterns]]
 density = 0
-tag = "hat"
-weight = 25
+tag = "one_drop"
+weight = 1
 hits = [
-  { step = 0, voice = "hat", delta_velocity = -19 },
-  { step = 2, voice = "hat", delta_velocity = 57 },
-  { step = 4, voice = "hat", delta_velocity = -12 },
-  { step = 6, voice = "hat", delta_velocity = 29 },
-  { step = 8, voice = "hat", delta_velocity = 10 },
-  { step = 10, voice = "hat", delta_velocity = 37 },
-  { step = 12, voice = "hat", delta_velocity = 10 },
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "hat" },
 ]
 
-# 1 : hat_closed:quarters_plus
-[[patterns]]
-density = 1
-tag = "hat"
-weight = 19
-hits = [
-  { step = 6, voice = "sidestick", delta_velocity = -24, probability = 0.05 },
-  { step = 0, voice = "kick", delta_velocity = 11, probability = 0.42 },
-  { step = 0, voice = "hat", delta_velocity = -19 },
-  { step = 0, voice = "pedal", delta_velocity = 20 },
-  { step = 2, voice = "hat", delta_velocity = 57 },
-  { step = 2, voice = "sidestick", delta_velocity = -1, probability = 0.32 },
-  { step = 4, voice = "kick", delta_velocity = 27 },
-  { step = 4, voice = "hat", delta_velocity = -12 },
-  { step = 4, voice = "sidestick", delta_velocity = -27, probability = 0.47 },
-  { step = 6, voice = "hat", delta_velocity = 29 },
-  { step = 8, voice = "kick", delta_velocity = 11, probability = 0.42 },
-  { step = 8, voice = "hat", delta_velocity = 10 },
-  { step = 8, voice = "sidestick", delta_velocity = -14 },
-  { step = 10, voice = "hat", delta_velocity = 37 },
-  { step = 11, voice = "sidestick", delta_velocity = -24, probability = 0.32 },
-  { step = 11, voice = "snare", delta_velocity = 29, probability = 0.32 },
-  { step = 12, voice = "kick", delta_velocity = 27 },
-  { step = 12, voice = "hat", delta_velocity = 10 },
-  { step = 14, voice = "open", delta_velocity = 3 },
-  { step = 14, voice = "sidestick", delta_velocity = -6, probability = 0.26 },
-]
-
-# 2 : hat_closed:quarters_plus
-[[patterns]]
-density = 2
-tag = "hat"
-weight = 19
-hits = [
-  { step = 0, voice = "kick", delta_velocity = 11, probability = 0.42 },
-  { step = 0, voice = "hat", delta_velocity = -19 },
-  { step = 0, voice = "pedal", delta_velocity = 20 },
-  { step = 2, voice = "hat", delta_velocity = 57 },
-  { step = 2, voice = "sidestick", delta_velocity = -1, probability = 0.32 },
-  { step = 4, voice = "kick", delta_velocity = 27 },
-  { step = 4, voice = "hat", delta_velocity = -12 },
-  { step = 4, voice = "sidestick", delta_velocity = -27, probability = 0.47 },
-  { step = 4, voice = "snare", delta_velocity = -21, probability = 0.11 },
-  { step = 5, voice = "snare", delta_velocity = -70, probability = 0.16 },
-  { step = 6, voice = "hat", delta_velocity = 29 },
-  { step = 6, voice = "snare", delta_velocity = -49, probability = 0.16 },
-  { step = 7, voice = "sidestick", delta_velocity = -15, probability = 0.11 },
-  { step = 8, voice = "kick", delta_velocity = 11, probability = 0.42 },
-  { step = 8, voice = "hat", delta_velocity = 10 },
-  { step = 8, voice = "sidestick", delta_velocity = -14 },
-  { step = 8, voice = "snare", delta_velocity = 31, probability = 0.16 },
-  { step = 10, voice = "hat", delta_velocity = 37 },
-  { step = 10, voice = "open", delta_velocity = -36, probability = 0.21 },
-  { step = 10, voice = "sidestick", delta_velocity = -21, probability = 0.11 },
-  { step = 11, voice = "sidestick", delta_velocity = -24, probability = 0.32 },
-  { step = 11, voice = "snare", delta_velocity = 29, probability = 0.32 },
-  { step = 12, voice = "kick", delta_velocity = 27 },
-  { step = 12, voice = "hat", delta_velocity = 10 },
-  { step = 12, voice = "sidestick", delta_velocity = -21, probability = 0.16 },
-  { step = 14, voice = "open", delta_velocity = 3 },
-  { step = 14, voice = "sidestick", delta_velocity = -6, probability = 0.26 },
-  { step = 14, voice = "snare", delta_velocity = 31, probability = 0.16 },
-  { step = 15, voice = "snare", delta_velocity = -51, probability = 0.16 },
-]
-
-# 3 : hat_closed:eighths
+# 1 : one_drop, source dubroom, densité 0, motif K........x.......|S................|X........x.......|Hx.x.x.x.x.x.x.x.|O................|R................ (part 11.8% des mesures de la source, 2 pièces).
 [[patterns]]
 density = 0
-tag = "hat"
-weight = 16
+tag = "one_drop"
+weight = 1
 hits = [
-  { step = 0, voice = "hat", delta_velocity = -16 },
-  { step = 2, voice = "hat", delta_velocity = 57 },
-  { step = 4, voice = "hat", delta_velocity = -19 },
-  { step = 6, voice = "hat", delta_velocity = 3 },
-  { step = 8, voice = "hat", delta_velocity = 41 },
-  { step = 10, voice = "hat", delta_velocity = -5 },
-  { step = 12, voice = "hat", delta_velocity = 2 },
-  { step = 14, voice = "hat", delta_velocity = 54 },
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 14, voice = "hat" },
 ]
 
-# 4 : hat_closed:eighths
+# 2 : one_drop, source dubroom, densité 0, probabilités par pas.
+[[patterns]]
+density = 0
+tag = "one_drop"
+weight = 1
+hits = [
+  { step = 0, voice = "hat", probability = 0.77 },
+  { step = 2, voice = "hat", probability = 0.74 },
+  { step = 4, voice = "hat", probability = 0.6 },
+  { step = 6, voice = "hat", probability = 0.54 },
+  { step = 8, voice = "hat", probability = 0.79 },
+  { step = 10, voice = "hat", probability = 0.81 },
+  { step = 12, voice = "hat", probability = 0.54 },
+  { step = 14, voice = "hat", probability = 0.48 },
+]
+
+# 3 : one_drop, source dubroom, densité 1, motif K........x.......|S................|X........x.......|Hx.x.....x.x.....|O....x.......x...|R................ (part 12.6% des mesures de la source, 3 pièces).
 [[patterns]]
 density = 1
-tag = "hat"
-weight = 16
+tag = "one_drop"
+weight = 1
 hits = [
-  { step = 6, voice = "sidestick", delta_velocity = -24, probability = 0.05 },
-  { step = 0, voice = "kick", delta_velocity = 2 },
-  { step = 0, voice = "hat", delta_velocity = -16 },
-  { step = 2, voice = "hat", delta_velocity = 57 },
-  { step = 2, voice = "sidestick", delta_velocity = 2, probability = 0.38 },
-  { step = 2, voice = "snare", delta_velocity = 31, probability = 0.44 },
-  { step = 4, voice = "kick", delta_velocity = 27 },
-  { step = 4, voice = "hat", delta_velocity = -19 },
-  { step = 4, voice = "snare", delta_velocity = -38, probability = 0.44 },
-  { step = 5, voice = "snare", delta_velocity = -78, probability = 0.38 },
-  { step = 6, voice = "hat", delta_velocity = 3 },
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "open" },
+  { step = 8, voice = "hat" },
   { step = 8, voice = "kick" },
-  { step = 8, voice = "hat", delta_velocity = 41 },
-  { step = 8, voice = "sidestick", delta_velocity = -3, probability = 0.44 },
-  { step = 8, voice = "snare", delta_velocity = 31, probability = 0.38 },
-  { step = 10, voice = "hat", delta_velocity = -5 },
-  { step = 11, voice = "sidestick", delta_velocity = -8, probability = 0.31 },
-  { step = 11, voice = "snare", delta_velocity = -84, probability = 0.25 },
-  { step = 12, voice = "kick", delta_velocity = 27 },
-  { step = 12, voice = "hat", delta_velocity = 2 },
-  { step = 14, voice = "hat", delta_velocity = 54 },
-  { step = 14, voice = "sidestick", delta_velocity = 3 },
-  { step = 14, voice = "snare", delta_velocity = 30, probability = 0.25 },
+  { step = 8, voice = "sidestick" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "open" },
 ]
 
-# 5 : hat_closed:eighths
+# 4 : one_drop, source dubroom, densité 1, motif K........x.......|S................|X........x.......|Hx.x.x.x.x.x.x.x.|O................|R................ (part 11.8% des mesures de la source, 2 pièces).
 [[patterns]]
-density = 2
-tag = "hat"
-weight = 16
+density = 1
+tag = "one_drop"
+weight = 1
 hits = [
-  { step = 6, voice = "sidestick", delta_velocity = -24, probability = 0.05 },
-  { step = 0, voice = "kick", delta_velocity = 2 },
-  { step = 0, voice = "hat", delta_velocity = -16 },
-  { step = 2, voice = "hat", delta_velocity = 57 },
-  { step = 2, voice = "sidestick", delta_velocity = 2, probability = 0.38 },
-  { step = 2, voice = "snare", delta_velocity = 31, probability = 0.44 },
-  { step = 4, voice = "kick", delta_velocity = 27 },
-  { step = 4, voice = "hat", delta_velocity = -19 },
-  { step = 4, voice = "snare", delta_velocity = -38, probability = 0.44 },
-  { step = 5, voice = "snare", delta_velocity = -78, probability = 0.38 },
-  { step = 6, voice = "hat", delta_velocity = 3 },
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
   { step = 8, voice = "kick" },
-  { step = 8, voice = "hat", delta_velocity = 41 },
-  { step = 8, voice = "sidestick", delta_velocity = -3, probability = 0.44 },
-  { step = 8, voice = "snare", delta_velocity = 31, probability = 0.38 },
-  { step = 9, voice = "snare", delta_velocity = -25, probability = 0.12 },
-  { step = 10, voice = "hat", delta_velocity = -5 },
-  { step = 10, voice = "snare", delta_velocity = -72, probability = 0.12 },
-  { step = 11, voice = "sidestick", delta_velocity = -8, probability = 0.31 },
-  { step = 11, voice = "snare", delta_velocity = -84, probability = 0.25 },
-  { step = 12, voice = "kick", delta_velocity = 27 },
-  { step = 12, voice = "hat", delta_velocity = 2 },
-  { step = 12, voice = "sidestick", delta_velocity = -20, probability = 0.12 },
-  { step = 14, voice = "hat", delta_velocity = 54 },
-  { step = 14, voice = "sidestick", delta_velocity = 3 },
-  { step = 14, voice = "snare", delta_velocity = 30, probability = 0.25 },
-  { step = 15, voice = "snare", delta_velocity = -46, probability = 0.12 },
+  { step = 8, voice = "sidestick" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 14, voice = "hat" },
 ]
 
-# 6 : hat_closed:pas:0,2,4,6,8,10,12
+# 5 : one_drop, source dubroom, densité 1, probabilités par pas.
 [[patterns]]
 density = 1
-tag = "hat"
-weight = 6
+tag = "one_drop"
+weight = 1
 hits = [
-  { step = 6, voice = "sidestick", delta_velocity = -24, probability = 0.05 },
-  { step = 0, voice = "kick", delta_velocity = -5, probability = 0.33 },
-  { step = 0, voice = "hat", delta_velocity = -27 },
-  { step = 0, voice = "pedal", delta_velocity = 20 },
-  { step = 2, voice = "hat", delta_velocity = 55 },
-  { step = 2, voice = "sidestick", probability = 0.33 },
-  { step = 4, voice = "kick", delta_velocity = 27 },
-  { step = 4, voice = "hat", delta_velocity = -20 },
-  { step = 4, voice = "sidestick", delta_velocity = -33 },
-  { step = 6, voice = "hat", delta_velocity = 30 },
-  { step = 8, voice = "kick", delta_velocity = -9, probability = 0.33 },
-  { step = 8, voice = "hat", delta_velocity = 2 },
-  { step = 8, voice = "sidestick", delta_velocity = -16 },
-  { step = 10, voice = "hat", delta_velocity = 17 },
-  { step = 11, voice = "sidestick", delta_velocity = -21 },
-  { step = 12, voice = "kick", delta_velocity = 27 },
-  { step = 12, voice = "hat", delta_velocity = 6 },
-  { step = 14, voice = "open", delta_velocity = 3 },
-  { step = 14, voice = "sidestick", delta_velocity = -4 },
+  { step = 0, voice = "hat", probability = 0.77 },
+  { step = 2, voice = "hat", probability = 0.74 },
+  { step = 2, voice = "sidestick", probability = 0.18 },
+  { step = 4, voice = "hat", probability = 0.6 },
+  { step = 4, voice = "open", probability = 0.27 },
+  { step = 6, voice = "hat", probability = 0.54 },
+  { step = 8, voice = "hat", probability = 0.79 },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "sidestick", probability = 0.86 },
+  { step = 10, voice = "hat", probability = 0.81 },
+  { step = 12, voice = "hat", probability = 0.54 },
+  { step = 12, voice = "open", probability = 0.39 },
+  { step = 14, voice = "hat", probability = 0.48 },
+  { step = 14, voice = "open", probability = 0.12 },
 ]
 
-# 7 : hat_closed:pas:0,2,4,6,8,10,12
+# 6 : one_drop, source dubroom, densité 2, motif K........x.......|S................|X........x.......|Hx.x.....x.x.....|O....x.......x...|R................ (part 12.6% des mesures de la source, 3 pièces).
 [[patterns]]
 density = 2
-tag = "hat"
-weight = 6
+tag = "one_drop"
+weight = 1
 hits = [
-  { step = 6, voice = "sidestick", delta_velocity = -24, probability = 0.05 },
-  { step = 0, voice = "kick", delta_velocity = -5, probability = 0.33 },
-  { step = 0, voice = "hat", delta_velocity = -27 },
-  { step = 0, voice = "pedal", delta_velocity = 20 },
-  { step = 2, voice = "hat", delta_velocity = 55 },
-  { step = 2, voice = "sidestick", probability = 0.33 },
-  { step = 4, voice = "kick", delta_velocity = 27 },
-  { step = 4, voice = "hat", delta_velocity = -20 },
-  { step = 4, voice = "sidestick", delta_velocity = -33 },
-  { step = 5, voice = "snare", delta_velocity = -67, probability = 0.17 },
-  { step = 6, voice = "hat", delta_velocity = 30 },
-  { step = 8, voice = "kick", delta_velocity = -9, probability = 0.33 },
-  { step = 8, voice = "hat", delta_velocity = 2 },
-  { step = 8, voice = "sidestick", delta_velocity = -16 },
-  { step = 9, voice = "snare", delta_velocity = -79, probability = 0.17 },
-  { step = 10, voice = "hat", delta_velocity = 17 },
-  { step = 11, voice = "sidestick", delta_velocity = -21 },
-  { step = 11, voice = "snare", delta_velocity = 31, probability = 0.17 },
-  { step = 12, voice = "kick", delta_velocity = 27 },
-  { step = 12, voice = "hat", delta_velocity = 6 },
-  { step = 12, voice = "sidestick", delta_velocity = -35, probability = 0.17 },
-  { step = 14, voice = "open", delta_velocity = 3 },
-  { step = 14, voice = "sidestick", delta_velocity = -4 },
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick", probability = 0.12 },
+  { step = 0, voice = "sidestick", probability = 0.11 },
+  { step = 0, voice = "snare", probability = 0.08 },
+  { step = 1, voice = "hat", probability = 0.15 },
+  { step = 2, voice = "hat" },
+  { step = 2, voice = "sidestick", probability = 0.18 },
+  { step = 3, voice = "hat", probability = 0.12 },
+  { step = 3, voice = "open", probability = 0.08 },
+  { step = 3, voice = "sidestick", probability = 0.06 },
+  { step = 4, voice = "open" },
+  { step = 4, voice = "sidestick", probability = 0.07 },
+  { step = 5, voice = "hat", probability = 0.08 },
+  { step = 5, voice = "open", probability = 0.08 },
+  { step = 5, voice = "sidestick", probability = 0.09 },
+  { step = 6, voice = "sidestick", probability = 0.1 },
+  { step = 7, voice = "hat", probability = 0.06 },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "open", probability = 0.07 },
+  { step = 8, voice = "sidestick" },
+  { step = 9, voice = "open", probability = 0.1 },
+  { step = 10, voice = "hat" },
+  { step = 10, voice = "sidestick", probability = 0.08 },
+  { step = 11, voice = "hat", probability = 0.1 },
+  { step = 11, voice = "sidestick", probability = 0.08 },
+  { step = 12, voice = "open" },
+  { step = 12, voice = "sidestick", probability = 0.07 },
+  { step = 13, voice = "sidestick", probability = 0.07 },
+  { step = 14, voice = "hat", probability = 0.48 },
+  { step = 14, voice = "open", probability = 0.12 },
+  { step = 14, voice = "sidestick", probability = 0.14 },
+  { step = 15, voice = "hat", probability = 0.12 },
+  { step = 15, voice = "sidestick", probability = 0.06 },
+]
+
+# 7 : one_drop, source dubroom, densité 2, motif K........x.......|S................|X........x.......|Hx.x.x.x.x.x.x.x.|O................|R................ (part 11.8% des mesures de la source, 2 pièces).
+[[patterns]]
+density = 2
+tag = "one_drop"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick", probability = 0.12 },
+  { step = 0, voice = "sidestick", probability = 0.11 },
+  { step = 0, voice = "snare", probability = 0.08 },
+  { step = 1, voice = "hat", probability = 0.15 },
+  { step = 2, voice = "hat" },
+  { step = 2, voice = "sidestick", probability = 0.18 },
+  { step = 3, voice = "hat", probability = 0.12 },
+  { step = 3, voice = "open", probability = 0.08 },
+  { step = 3, voice = "sidestick", probability = 0.06 },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "open", probability = 0.27 },
+  { step = 4, voice = "sidestick", probability = 0.07 },
+  { step = 5, voice = "hat", probability = 0.08 },
+  { step = 5, voice = "open", probability = 0.08 },
+  { step = 5, voice = "sidestick", probability = 0.09 },
+  { step = 6, voice = "hat" },
+  { step = 6, voice = "sidestick", probability = 0.1 },
+  { step = 7, voice = "hat", probability = 0.06 },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "open", probability = 0.07 },
+  { step = 8, voice = "sidestick" },
+  { step = 9, voice = "open", probability = 0.1 },
+  { step = 10, voice = "hat" },
+  { step = 10, voice = "sidestick", probability = 0.08 },
+  { step = 11, voice = "hat", probability = 0.1 },
+  { step = 11, voice = "sidestick", probability = 0.08 },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "open", probability = 0.39 },
+  { step = 12, voice = "sidestick", probability = 0.07 },
+  { step = 13, voice = "sidestick", probability = 0.07 },
+  { step = 14, voice = "hat" },
+  { step = 14, voice = "open", probability = 0.12 },
+  { step = 14, voice = "sidestick", probability = 0.14 },
+  { step = 15, voice = "hat", probability = 0.12 },
+  { step = 15, voice = "sidestick", probability = 0.06 },
+]
+
+# 8 : one_drop, source dubroom, densité 2, probabilités par pas.
+[[patterns]]
+density = 2
+tag = "one_drop"
+weight = 1
+hits = [
+  { step = 0, voice = "hat", probability = 0.77 },
+  { step = 0, voice = "kick", probability = 0.12 },
+  { step = 0, voice = "sidestick", probability = 0.11 },
+  { step = 1, voice = "hat", probability = 0.15 },
+  { step = 2, voice = "hat", probability = 0.74 },
+  { step = 2, voice = "sidestick", probability = 0.18 },
+  { step = 3, voice = "open", probability = 0.08 },
+  { step = 4, voice = "hat", probability = 0.6 },
+  { step = 4, voice = "open", probability = 0.27 },
+  { step = 5, voice = "open", probability = 0.08 },
+  { step = 5, voice = "sidestick", probability = 0.09 },
+  { step = 6, voice = "hat", probability = 0.54 },
+  { step = 6, voice = "sidestick", probability = 0.1 },
+  { step = 8, voice = "hat", probability = 0.79 },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "open", probability = 0.07 },
+  { step = 8, voice = "sidestick", probability = 0.86 },
+  { step = 9, voice = "open", probability = 0.1 },
+  { step = 10, voice = "hat", probability = 0.81 },
+  { step = 11, voice = "sidestick", probability = 0.08 },
+  { step = 12, voice = "hat", probability = 0.54 },
+  { step = 12, voice = "open", probability = 0.39 },
+  { step = 14, voice = "hat", probability = 0.48 },
+  { step = 14, voice = "open", probability = 0.12 },
+  { step = 14, voice = "sidestick", probability = 0.14 },
+]
+
+# 9 : one_drop, source groove2groove, densité 0, motif K........x.......|S................|Xx.......x.......|Hx.x.x.x.x.x.....|O............x...|R....x...x...x... (part 17.2% des mesures de la source, 2 pièces).
+[[patterns]]
+density = 0
+tag = "one_drop"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "hat" },
+]
+
+# 10 : one_drop, source groove2groove, densité 0, motif K......x.x.......|S................|X............x...|Hx.x.x...x...x...|O................|R................ (part 11.6% des mesures de la source, 2 pièces).
+[[patterns]]
+density = 0
+tag = "one_drop"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 12, voice = "hat" },
+]
+
+# 11 : one_drop, source groove2groove, densité 0, motif K........x.......|S................|Xx.......x.......|Hx.x.x.x.x.x.....|O............x...|R........x...x... (part 11.2% des mesures de la source, 2 pièces).
+[[patterns]]
+density = 0
+tag = "one_drop"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "hat" },
+]
+
+# 12 : one_drop, source groove2groove, densité 0, motif K......x.x.......|S................|X............x...|Hx...x...x.x.x...|O................|R................ (part 8.7% des mesures de la source, 2 pièces).
+[[patterns]]
+density = 0
+tag = "one_drop"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+]
+
+# 13 : one_drop, source groove2groove, densité 0, probabilités par pas.
+[[patterns]]
+density = 0
+tag = "one_drop"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat", probability = 0.65 },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "hat", probability = 0.52 },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "hat", probability = 0.61 },
+  { step = 12, voice = "hat", probability = 0.37 },
+]
+
+# 14 : one_drop, source groove2groove, densité 1, motif K........x.......|S................|Xx.......x.......|Hx.x.x.x.x.x.....|O............x...|R....x...x...x... (part 17.2% des mesures de la source, 2 pièces).
+[[patterns]]
+density = 1
+tag = "one_drop"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "sidestick" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "sidestick" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "open" },
+]
+
+# 15 : one_drop, source groove2groove, densité 1, motif K......x.x.......|S................|X............x...|Hx.x.x...x...x...|O................|R................ (part 11.6% des mesures de la source, 2 pièces).
+[[patterns]]
+density = 1
+tag = "one_drop"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "kick" },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "sidestick" },
+]
+
+# 16 : one_drop, source groove2groove, densité 1, motif K........x.......|S................|Xx.......x.......|Hx.x.x.x.x.x.....|O............x...|R........x...x... (part 11.2% des mesures de la source, 2 pièces).
+[[patterns]]
+density = 1
+tag = "one_drop"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "sidestick" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "sidestick" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "open" },
+]
+
+# 17 : one_drop, source groove2groove, densité 1, motif K......x.x.......|S................|X............x...|Hx...x...x.x.x...|O................|R................ (part 8.7% des mesures de la source, 2 pièces).
+[[patterns]]
+density = 1
+tag = "one_drop"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "kick" },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "sidestick" },
+]
+
+# 18 : one_drop, source groove2groove, densité 1, probabilités par pas.
+[[patterns]]
+density = 1
+tag = "one_drop"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "sidestick", probability = 0.49 },
+  { step = 2, voice = "hat", probability = 0.65 },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "hat", probability = 0.52 },
+  { step = 6, voice = "kick", probability = 0.57 },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "sidestick", probability = 0.47 },
+  { step = 10, voice = "hat", probability = 0.61 },
+  { step = 12, voice = "hat", probability = 0.37 },
+  { step = 12, voice = "open", probability = 0.54 },
+  { step = 12, voice = "sidestick", probability = 0.41 },
+]
+
+# 19 : one_drop, source groove2groove, densité 2, motif K........x.......|S................|Xx.......x.......|Hx.x.x.x.x.x.....|O............x...|R....x...x...x... (part 17.2% des mesures de la source, 2 pièces).
+[[patterns]]
+density = 2
+tag = "one_drop"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "sidestick" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "sidestick" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat", probability = 0.37 },
+  { step = 12, voice = "open" },
+  { step = 12, voice = "sidestick", probability = 0.41 },
+  { step = 12, voice = "snare", probability = 0.08 },
+  { step = 14, voice = "hat", probability = 0.05 },
+  { step = 14, voice = "kick", probability = 0.07 },
+]
+
+# 20 : one_drop, source groove2groove, densité 2, motif K......x.x.......|S................|X............x...|Hx.x.x...x...x...|O................|R................ (part 11.6% des mesures de la source, 2 pièces).
+[[patterns]]
+density = 2
+tag = "one_drop"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "sidestick", probability = 0.49 },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "kick" },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "sidestick", probability = 0.47 },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "sidestick" },
+  { step = 12, voice = "snare", probability = 0.08 },
+  { step = 14, voice = "hat", probability = 0.05 },
+  { step = 14, voice = "kick", probability = 0.07 },
+]
+
+# 21 : one_drop, source groove2groove, densité 2, motif K........x.......|S................|Xx.......x.......|Hx.x.x.x.x.x.....|O............x...|R........x...x... (part 11.2% des mesures de la source, 2 pièces).
+[[patterns]]
+density = 2
+tag = "one_drop"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "sidestick" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "sidestick" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat", probability = 0.37 },
+  { step = 12, voice = "open" },
+  { step = 12, voice = "sidestick", probability = 0.41 },
+  { step = 12, voice = "snare", probability = 0.08 },
+  { step = 14, voice = "hat", probability = 0.05 },
+  { step = 14, voice = "kick", probability = 0.07 },
+]
+
+# 22 : one_drop, source groove2groove, densité 2, motif K......x.x.......|S................|X............x...|Hx...x...x.x.x...|O................|R................ (part 8.7% des mesures de la source, 2 pièces).
+[[patterns]]
+density = 2
+tag = "one_drop"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "sidestick", probability = 0.49 },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "kick" },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "sidestick", probability = 0.47 },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "sidestick" },
+  { step = 12, voice = "snare", probability = 0.08 },
+  { step = 14, voice = "hat", probability = 0.05 },
+  { step = 14, voice = "kick", probability = 0.07 },
+]
+
+# 23 : one_drop, source groove2groove, densité 2, probabilités par pas.
+[[patterns]]
+density = 2
+tag = "one_drop"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "sidestick", probability = 0.49 },
+  { step = 2, voice = "hat", probability = 0.65 },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "hat", probability = 0.52 },
+  { step = 6, voice = "kick", probability = 0.57 },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "sidestick", probability = 0.47 },
+  { step = 10, voice = "hat", probability = 0.61 },
+  { step = 12, voice = "hat", probability = 0.37 },
+  { step = 12, voice = "open", probability = 0.54 },
+  { step = 12, voice = "sidestick", probability = 0.41 },
 ]
 
 [[phrases]]
 density = 0
-tag = "hat"
-weight = 256
-patterns = [3, 3]
-
-[[phrases]]
-density = 1
-tag = "hat"
-weight = 256
-patterns = [4, 4]
-
-[[phrases]]
-density = 2
-tag = "hat"
-weight = 256
-patterns = [5, 5]
-
-[[phrases]]
-density = 0
-tag = "hat"
-weight = 1216
-patterns = [0, 0, 0, 0]
-
-[[phrases]]
-density = 1
-tag = "hat"
-weight = 1216
-patterns = [1, 1, 1, 1]
-
-[[phrases]]
-density = 2
-tag = "hat"
-weight = 1216
+tag = "one_drop"
+weight = 91
 patterns = [2, 2, 2, 2]
 
 [[phrases]]
 density = 0
-tag = "hat"
-weight = 384
+tag = "one_drop"
+weight = 10
 patterns = [0, 0, 0, 0]
 
 [[phrases]]
+density = 0
+tag = "one_drop"
+weight = 4
+patterns = [0, 0]
+
+[[phrases]]
+density = 0
+tag = "one_drop"
+weight = 10
+patterns = [1, 1, 1, 1]
+
+[[phrases]]
+density = 0
+tag = "one_drop"
+weight = 4
+patterns = [1, 1]
+
+[[phrases]]
 density = 1
-tag = "hat"
-weight = 384
+tag = "one_drop"
+weight = 91
+patterns = [5, 5, 5, 5]
+
+[[phrases]]
+density = 1
+tag = "one_drop"
+weight = 10
+patterns = [3, 3, 3, 3]
+
+[[phrases]]
+density = 1
+tag = "one_drop"
+weight = 4
+patterns = [3, 3]
+
+[[phrases]]
+density = 1
+tag = "one_drop"
+weight = 10
+patterns = [4, 4, 4, 4]
+
+[[phrases]]
+density = 1
+tag = "one_drop"
+weight = 4
+patterns = [4, 4]
+
+[[phrases]]
+density = 2
+tag = "one_drop"
+weight = 91
+patterns = [8, 8, 8, 8]
+
+[[phrases]]
+density = 2
+tag = "one_drop"
+weight = 10
 patterns = [6, 6, 6, 6]
 
 [[phrases]]
 density = 2
-tag = "hat"
-weight = 384
+tag = "one_drop"
+weight = 4
+patterns = [6, 6]
+
+[[phrases]]
+density = 2
+tag = "one_drop"
+weight = 10
 patterns = [7, 7, 7, 7]
+
+[[phrases]]
+density = 2
+tag = "one_drop"
+weight = 4
+patterns = [7, 7]
+
+[[phrases]]
+density = 0
+tag = "one_drop"
+weight = 62
+patterns = [13, 13, 13, 13]
+
+[[phrases]]
+density = 0
+tag = "one_drop"
+weight = 14
+patterns = [9, 9, 9, 9]
+
+[[phrases]]
+density = 0
+tag = "one_drop"
+weight = 6
+patterns = [9, 9]
+
+[[phrases]]
+density = 0
+tag = "one_drop"
+weight = 10
+patterns = [10, 10, 10, 10]
+
+[[phrases]]
+density = 0
+tag = "one_drop"
+weight = 4
+patterns = [10, 10]
+
+[[phrases]]
+density = 0
+tag = "one_drop"
+weight = 9
+patterns = [11, 11, 11, 11]
+
+[[phrases]]
+density = 0
+tag = "one_drop"
+weight = 4
+patterns = [11, 11]
+
+[[phrases]]
+density = 0
+tag = "one_drop"
+weight = 7
+patterns = [12, 12, 12, 12]
+
+[[phrases]]
+density = 0
+tag = "one_drop"
+weight = 3
+patterns = [12, 12]
+
+[[phrases]]
+density = 1
+tag = "one_drop"
+weight = 62
+patterns = [18, 18, 18, 18]
+
+[[phrases]]
+density = 1
+tag = "one_drop"
+weight = 14
+patterns = [14, 14, 14, 14]
+
+[[phrases]]
+density = 1
+tag = "one_drop"
+weight = 6
+patterns = [14, 14]
+
+[[phrases]]
+density = 1
+tag = "one_drop"
+weight = 10
+patterns = [15, 15, 15, 15]
+
+[[phrases]]
+density = 1
+tag = "one_drop"
+weight = 4
+patterns = [15, 15]
+
+[[phrases]]
+density = 1
+tag = "one_drop"
+weight = 9
+patterns = [16, 16, 16, 16]
+
+[[phrases]]
+density = 1
+tag = "one_drop"
+weight = 4
+patterns = [16, 16]
+
+[[phrases]]
+density = 1
+tag = "one_drop"
+weight = 7
+patterns = [17, 17, 17, 17]
+
+[[phrases]]
+density = 1
+tag = "one_drop"
+weight = 3
+patterns = [17, 17]
+
+[[phrases]]
+density = 2
+tag = "one_drop"
+weight = 62
+patterns = [23, 23, 23, 23]
+
+[[phrases]]
+density = 2
+tag = "one_drop"
+weight = 14
+patterns = [19, 19, 19, 19]
+
+[[phrases]]
+density = 2
+tag = "one_drop"
+weight = 6
+patterns = [19, 19]
+
+[[phrases]]
+density = 2
+tag = "one_drop"
+weight = 10
+patterns = [20, 20, 20, 20]
+
+[[phrases]]
+density = 2
+tag = "one_drop"
+weight = 4
+patterns = [20, 20]
+
+[[phrases]]
+density = 2
+tag = "one_drop"
+weight = 9
+patterns = [21, 21, 21, 21]
+
+[[phrases]]
+density = 2
+tag = "one_drop"
+weight = 4
+patterns = [21, 21]
+
+[[phrases]]
+density = 2
+tag = "one_drop"
+weight = 7
+patterns = [22, 22, 22, 22]
+
+[[phrases]]
+density = 2
+tag = "one_drop"
+weight = 3
+patterns = [22, 22]
+
+# 24 : rockers, source dubroom, densité 0, motif Kx.......x.......|S........x.......|X................|Hx.x.x.x.x.x.x.x.|O................|R................ (part 12.4% des mesures de la source, 9 pièces).
+[[patterns]]
+density = 0
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 14, voice = "hat" },
+]
+
+# 25 : rockers, source dubroom, densité 0, motif Kx.......x.......|S........x.......|X................|Hx.x.....x.x.....|O....x.......x...|R................ (part 4.3% des mesures de la source, 2 pièces).
+[[patterns]]
+density = 0
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "hat" },
+]
+
+# 26 : rockers, source dubroom, densité 0, motif Kx.......x.......|S........x.......|X................|Hx...x...x...x.xx|O................|R................ (part 3.2% des mesures de la source, 3 pièces).
+[[patterns]]
+density = 0
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 14, voice = "hat" },
+  { step = 15, voice = "hat" },
+]
+
+# 27 : rockers, source dubroom, densité 0, motif Kx.......x...x...|S........x.......|X................|Hx.x.x...x.x.x...|O................|R................ (part 3.1% des mesures de la source, 4 pièces).
+[[patterns]]
+density = 0
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+]
+
+# 28 : rockers, source dubroom, densité 0, probabilités par pas.
+[[patterns]]
+density = 0
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat", probability = 0.83 },
+  { step = 2, voice = "hat", probability = 0.65 },
+  { step = 4, voice = "hat", probability = 0.83 },
+  { step = 6, voice = "hat", probability = 0.59 },
+  { step = 8, voice = "hat", probability = 0.85 },
+  { step = 10, voice = "hat", probability = 0.6 },
+  { step = 12, voice = "hat", probability = 0.77 },
+  { step = 14, voice = "hat", probability = 0.57 },
+]
+
+# 29 : rockers, source dubroom, densité 1, motif Kx.......x.......|S........x.......|X................|Hx.x.x.x.x.x.x.x.|O................|R................ (part 12.4% des mesures de la source, 9 pièces).
+[[patterns]]
+density = 1
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "snare" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 14, voice = "hat" },
+]
+
+# 30 : rockers, source dubroom, densité 1, motif Kx.......x.......|S........x.......|X................|Hx.x.....x.x.....|O....x.......x...|R................ (part 4.3% des mesures de la source, 2 pièces).
+[[patterns]]
+density = 1
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "open" },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "snare" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "open" },
+]
+
+# 31 : rockers, source dubroom, densité 1, motif Kx.......x.......|S........x.......|X................|Hx...x...x...x.xx|O................|R................ (part 3.2% des mesures de la source, 3 pièces).
+[[patterns]]
+density = 1
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 4, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "snare" },
+  { step = 12, voice = "hat" },
+  { step = 14, voice = "hat" },
+  { step = 15, voice = "hat" },
+]
+
+# 32 : rockers, source dubroom, densité 1, motif Kx.......x...x...|S........x.......|X................|Hx.x.x...x.x.x...|O................|R................ (part 3.1% des mesures de la source, 4 pièces).
+[[patterns]]
+density = 1
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "snare" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "kick" },
+]
+
+# 33 : rockers, source dubroom, densité 1, probabilités par pas.
+[[patterns]]
+density = 1
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat", probability = 0.83 },
+  { step = 0, voice = "kick" },
+  { step = 2, voice = "hat", probability = 0.65 },
+  { step = 4, voice = "hat", probability = 0.83 },
+  { step = 6, voice = "hat", probability = 0.59 },
+  { step = 8, voice = "hat", probability = 0.85 },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "snare", probability = 0.84 },
+  { step = 10, voice = "hat", probability = 0.6 },
+  { step = 12, voice = "hat", probability = 0.77 },
+  { step = 12, voice = "open", probability = 0.11 },
+  { step = 14, voice = "hat", probability = 0.57 },
+]
+
+# 34 : rockers, source dubroom, densité 2, motif Kx.......x.......|S........x.......|X................|Hx.x.x.x.x.x.x.x.|O................|R................ (part 12.4% des mesures de la source, 9 pièces).
+[[patterns]]
+density = 2
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "snare", probability = 0.09 },
+  { step = 1, voice = "hat", probability = 0.06 },
+  { step = 2, voice = "hat" },
+  { step = 2, voice = "open", probability = 0.06 },
+  { step = 3, voice = "hat", probability = 0.14 },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "open", probability = 0.1 },
+  { step = 4, voice = "snare", probability = 0.05 },
+  { step = 6, voice = "hat" },
+  { step = 6, voice = "kick", probability = 0.07 },
+  { step = 6, voice = "snare", probability = 0.12 },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "snare" },
+  { step = 10, voice = "hat" },
+  { step = 10, voice = "snare", probability = 0.07 },
+  { step = 11, voice = "hat", probability = 0.08 },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "kick", probability = 0.13 },
+  { step = 12, voice = "open", probability = 0.11 },
+  { step = 12, voice = "snare", probability = 0.09 },
+  { step = 14, voice = "hat" },
+  { step = 14, voice = "kick", probability = 0.05 },
+  { step = 14, voice = "open", probability = 0.06 },
+  { step = 14, voice = "snare", probability = 0.11 },
+  { step = 15, voice = "hat", probability = 0.13 },
+  { step = 15, voice = "snare", probability = 0.05 },
+]
+
+# 35 : rockers, source dubroom, densité 2, motif Kx.......x.......|S........x.......|X................|Hx.x.....x.x.....|O....x.......x...|R................ (part 4.3% des mesures de la source, 2 pièces).
+[[patterns]]
+density = 2
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "snare", probability = 0.09 },
+  { step = 1, voice = "hat", probability = 0.06 },
+  { step = 2, voice = "hat" },
+  { step = 2, voice = "open", probability = 0.06 },
+  { step = 3, voice = "hat", probability = 0.14 },
+  { step = 4, voice = "open" },
+  { step = 4, voice = "snare", probability = 0.05 },
+  { step = 6, voice = "kick", probability = 0.07 },
+  { step = 6, voice = "snare", probability = 0.12 },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "snare" },
+  { step = 10, voice = "hat" },
+  { step = 10, voice = "snare", probability = 0.07 },
+  { step = 11, voice = "hat", probability = 0.08 },
+  { step = 12, voice = "kick", probability = 0.13 },
+  { step = 12, voice = "open" },
+  { step = 12, voice = "snare", probability = 0.09 },
+  { step = 14, voice = "kick", probability = 0.05 },
+  { step = 14, voice = "open", probability = 0.06 },
+  { step = 14, voice = "snare", probability = 0.11 },
+  { step = 15, voice = "hat", probability = 0.13 },
+  { step = 15, voice = "snare", probability = 0.05 },
+]
+
+# 36 : rockers, source dubroom, densité 2, motif Kx.......x.......|S........x.......|X................|Hx...x...x...x.xx|O................|R................ (part 3.2% des mesures de la source, 3 pièces).
+[[patterns]]
+density = 2
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "snare", probability = 0.09 },
+  { step = 1, voice = "hat", probability = 0.06 },
+  { step = 2, voice = "open", probability = 0.06 },
+  { step = 3, voice = "hat", probability = 0.14 },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "open", probability = 0.1 },
+  { step = 4, voice = "snare", probability = 0.05 },
+  { step = 6, voice = "kick", probability = 0.07 },
+  { step = 6, voice = "snare", probability = 0.12 },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "snare" },
+  { step = 10, voice = "snare", probability = 0.07 },
+  { step = 11, voice = "hat", probability = 0.08 },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "kick", probability = 0.13 },
+  { step = 12, voice = "open", probability = 0.11 },
+  { step = 12, voice = "snare", probability = 0.09 },
+  { step = 14, voice = "hat" },
+  { step = 14, voice = "kick", probability = 0.05 },
+  { step = 14, voice = "open", probability = 0.06 },
+  { step = 14, voice = "snare", probability = 0.11 },
+  { step = 15, voice = "hat" },
+  { step = 15, voice = "snare", probability = 0.05 },
+]
+
+# 37 : rockers, source dubroom, densité 2, motif Kx.......x...x...|S........x.......|X................|Hx.x.x...x.x.x...|O................|R................ (part 3.1% des mesures de la source, 4 pièces).
+[[patterns]]
+density = 2
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "snare", probability = 0.09 },
+  { step = 1, voice = "hat", probability = 0.06 },
+  { step = 2, voice = "hat" },
+  { step = 2, voice = "open", probability = 0.06 },
+  { step = 3, voice = "hat", probability = 0.14 },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "open", probability = 0.1 },
+  { step = 4, voice = "snare", probability = 0.05 },
+  { step = 6, voice = "kick", probability = 0.07 },
+  { step = 6, voice = "snare", probability = 0.12 },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "snare" },
+  { step = 10, voice = "hat" },
+  { step = 10, voice = "snare", probability = 0.07 },
+  { step = 11, voice = "hat", probability = 0.08 },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "kick" },
+  { step = 12, voice = "open", probability = 0.11 },
+  { step = 12, voice = "snare", probability = 0.09 },
+  { step = 14, voice = "kick", probability = 0.05 },
+  { step = 14, voice = "open", probability = 0.06 },
+  { step = 14, voice = "snare", probability = 0.11 },
+  { step = 15, voice = "hat", probability = 0.13 },
+  { step = 15, voice = "snare", probability = 0.05 },
+]
+
+# 38 : rockers, source dubroom, densité 2, probabilités par pas.
+[[patterns]]
+density = 2
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat", probability = 0.83 },
+  { step = 0, voice = "kick" },
+  { step = 2, voice = "hat", probability = 0.65 },
+  { step = 2, voice = "open", probability = 0.06 },
+  { step = 4, voice = "hat", probability = 0.83 },
+  { step = 4, voice = "open", probability = 0.1 },
+  { step = 6, voice = "hat", probability = 0.59 },
+  { step = 6, voice = "snare", probability = 0.12 },
+  { step = 8, voice = "hat", probability = 0.85 },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "snare", probability = 0.84 },
+  { step = 10, voice = "hat", probability = 0.6 },
+  { step = 12, voice = "hat", probability = 0.77 },
+  { step = 12, voice = "kick", probability = 0.13 },
+  { step = 12, voice = "open", probability = 0.11 },
+  { step = 14, voice = "hat", probability = 0.57 },
+  { step = 14, voice = "snare", probability = 0.11 },
+]
+
+# 39 : rockers, source groove2groove, densité 0, motif Kx.....x.x.......|S....x.......x...|X................|Hx.x.x.x.x.x.x.x.|O................|R................ (part 8.1% des mesures de la source, 4 pièces).
+[[patterns]]
+density = 0
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 14, voice = "hat" },
+]
+
+# 40 : rockers, source groove2groove, densité 0, motif Kx.......x.......|S....x.......x...|X................|Hxxxxxxxxxxxxxxxx|O................|R................ (part 6.4% des mesures de la source, 30 pièces).
+[[patterns]]
+density = 0
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 1, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 3, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 5, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 7, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 9, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 11, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 13, voice = "hat" },
+  { step = 14, voice = "hat" },
+  { step = 15, voice = "hat" },
+]
+
+# 41 : rockers, source groove2groove, densité 0, motif Kx.....x.x......x|S....x.......x...|X................|Hxxxxxxxxxxxxxxxx|O................|R................ (part 3.7% des mesures de la source, 30 pièces).
+[[patterns]]
+density = 0
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 1, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 3, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 5, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 7, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 9, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 11, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 13, voice = "hat" },
+  { step = 14, voice = "hat" },
+  { step = 15, voice = "hat" },
+]
+
+# 42 : rockers, source groove2groove, densité 0, motif Kx.......x.x.....|S................|X................|H................|O................|Rx.x.x.x.x.x.x.x. (part 3.0% des mesures de la source, 2 pièces).
+[[patterns]]
+density = 0
+tag = "rockers"
+weight = 1
+hits = [
+]
+
+# 43 : rockers, source groove2groove, densité 0, probabilités par pas.
+[[patterns]]
+density = 0
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat", probability = 0.61 },
+  { step = 2, voice = "hat", probability = 0.53 },
+  { step = 4, voice = "hat", probability = 0.59 },
+  { step = 6, voice = "hat", probability = 0.55 },
+  { step = 8, voice = "hat", probability = 0.58 },
+  { step = 10, voice = "hat", probability = 0.51 },
+  { step = 12, voice = "hat", probability = 0.56 },
+  { step = 14, voice = "hat", probability = 0.51 },
+]
+
+# 44 : rockers, source groove2groove, densité 1, motif Kx.....x.x.......|S....x.......x...|X................|Hx.x.x.x.x.x.x.x.|O................|R................ (part 8.1% des mesures de la source, 4 pièces).
+[[patterns]]
+density = 1
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "snare" },
+  { step = 6, voice = "hat" },
+  { step = 6, voice = "kick" },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "snare" },
+  { step = 14, voice = "hat" },
+]
+
+# 45 : rockers, source groove2groove, densité 1, motif Kx.......x.......|S....x.......x...|X................|Hxxxxxxxxxxxxxxxx|O................|R................ (part 6.4% des mesures de la source, 30 pièces).
+[[patterns]]
+density = 1
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 1, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 3, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "snare" },
+  { step = 5, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 7, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 9, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 11, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "snare" },
+  { step = 13, voice = "hat" },
+  { step = 14, voice = "hat" },
+  { step = 15, voice = "hat" },
+]
+
+# 46 : rockers, source groove2groove, densité 1, motif Kx.....x.x......x|S....x.......x...|X................|Hxxxxxxxxxxxxxxxx|O................|R................ (part 3.7% des mesures de la source, 30 pièces).
+[[patterns]]
+density = 1
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 1, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 3, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "snare" },
+  { step = 5, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 6, voice = "kick" },
+  { step = 7, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 9, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 11, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "snare" },
+  { step = 13, voice = "hat" },
+  { step = 14, voice = "hat" },
+  { step = 15, voice = "hat" },
+  { step = 15, voice = "kick" },
+]
+
+# 47 : rockers, source groove2groove, densité 1, motif Kx.......x.x.....|S................|X................|H................|O................|Rx.x.x.x.x.x.x.x. (part 3.0% des mesures de la source, 2 pièces).
+[[patterns]]
+density = 1
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "kick" },
+  { step = 8, voice = "kick" },
+  { step = 10, voice = "kick" },
+]
+
+# 48 : rockers, source groove2groove, densité 1, probabilités par pas.
+[[patterns]]
+density = 1
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat", probability = 0.61 },
+  { step = 0, voice = "kick" },
+  { step = 1, voice = "hat", probability = 0.33 },
+  { step = 2, voice = "hat", probability = 0.53 },
+  { step = 3, voice = "hat", probability = 0.3 },
+  { step = 4, voice = "hat", probability = 0.59 },
+  { step = 4, voice = "snare", probability = 0.69 },
+  { step = 5, voice = "hat", probability = 0.33 },
+  { step = 6, voice = "hat", probability = 0.55 },
+  { step = 6, voice = "kick", probability = 0.59 },
+  { step = 7, voice = "hat", probability = 0.3 },
+  { step = 8, voice = "hat", probability = 0.58 },
+  { step = 8, voice = "kick" },
+  { step = 9, voice = "hat", probability = 0.3 },
+  { step = 10, voice = "hat", probability = 0.51 },
+  { step = 10, voice = "kick", probability = 0.4 },
+  { step = 11, voice = "hat", probability = 0.29 },
+  { step = 12, voice = "hat", probability = 0.56 },
+  { step = 12, voice = "snare", probability = 0.85 },
+  { step = 13, voice = "hat", probability = 0.31 },
+  { step = 14, voice = "hat", probability = 0.51 },
+  { step = 14, voice = "kick", probability = 0.28 },
+  { step = 15, voice = "hat", probability = 0.28 },
+]
+
+# 49 : rockers, source groove2groove, densité 2, motif Kx.....x.x.......|S....x.......x...|X................|Hx.x.x.x.x.x.x.x.|O................|R................ (part 8.1% des mesures de la source, 4 pièces).
+[[patterns]]
+density = 2
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 1, voice = "hat", probability = 0.33 },
+  { step = 2, voice = "hat" },
+  { step = 2, voice = "kick", probability = 0.08 },
+  { step = 2, voice = "snare", probability = 0.13 },
+  { step = 3, voice = "hat", probability = 0.3 },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "sidestick", probability = 0.11 },
+  { step = 4, voice = "snare" },
+  { step = 5, voice = "hat", probability = 0.33 },
+  { step = 6, voice = "hat" },
+  { step = 6, voice = "kick" },
+  { step = 6, voice = "snare", probability = 0.14 },
+  { step = 7, voice = "hat", probability = 0.3 },
+  { step = 7, voice = "kick", probability = 0.1 },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 9, voice = "hat", probability = 0.3 },
+  { step = 9, voice = "snare", probability = 0.12 },
+  { step = 10, voice = "hat" },
+  { step = 10, voice = "kick", probability = 0.4 },
+  { step = 10, voice = "snare", probability = 0.15 },
+  { step = 11, voice = "hat", probability = 0.29 },
+  { step = 11, voice = "snare", probability = 0.06 },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "sidestick", probability = 0.1 },
+  { step = 12, voice = "snare" },
+  { step = 13, voice = "hat", probability = 0.31 },
+  { step = 13, voice = "snare", probability = 0.13 },
+  { step = 14, voice = "hat" },
+  { step = 14, voice = "kick", probability = 0.28 },
+  { step = 14, voice = "open", probability = 0.07 },
+  { step = 14, voice = "snare", probability = 0.07 },
+  { step = 15, voice = "hat", probability = 0.28 },
+  { step = 15, voice = "kick", probability = 0.08 },
+]
+
+# 50 : rockers, source groove2groove, densité 2, motif Kx.......x.......|S....x.......x...|X................|Hxxxxxxxxxxxxxxxx|O................|R................ (part 6.4% des mesures de la source, 30 pièces).
+[[patterns]]
+density = 2
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 1, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 2, voice = "kick", probability = 0.08 },
+  { step = 2, voice = "snare", probability = 0.13 },
+  { step = 3, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "sidestick", probability = 0.11 },
+  { step = 4, voice = "snare" },
+  { step = 5, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 6, voice = "snare", probability = 0.14 },
+  { step = 7, voice = "hat" },
+  { step = 7, voice = "kick", probability = 0.1 },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 9, voice = "hat" },
+  { step = 9, voice = "snare", probability = 0.12 },
+  { step = 10, voice = "hat" },
+  { step = 10, voice = "kick", probability = 0.4 },
+  { step = 10, voice = "snare", probability = 0.15 },
+  { step = 11, voice = "hat" },
+  { step = 11, voice = "snare", probability = 0.06 },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "sidestick", probability = 0.1 },
+  { step = 12, voice = "snare" },
+  { step = 13, voice = "hat" },
+  { step = 13, voice = "snare", probability = 0.13 },
+  { step = 14, voice = "hat" },
+  { step = 14, voice = "kick", probability = 0.28 },
+  { step = 14, voice = "open", probability = 0.07 },
+  { step = 14, voice = "snare", probability = 0.07 },
+  { step = 15, voice = "hat" },
+  { step = 15, voice = "kick", probability = 0.08 },
+]
+
+# 51 : rockers, source groove2groove, densité 2, motif Kx.....x.x......x|S....x.......x...|X................|Hxxxxxxxxxxxxxxxx|O................|R................ (part 3.7% des mesures de la source, 30 pièces).
+[[patterns]]
+density = 2
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 1, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 2, voice = "kick", probability = 0.08 },
+  { step = 2, voice = "snare", probability = 0.13 },
+  { step = 3, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "sidestick", probability = 0.11 },
+  { step = 4, voice = "snare" },
+  { step = 5, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 6, voice = "kick" },
+  { step = 6, voice = "snare", probability = 0.14 },
+  { step = 7, voice = "hat" },
+  { step = 7, voice = "kick", probability = 0.1 },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 9, voice = "hat" },
+  { step = 9, voice = "snare", probability = 0.12 },
+  { step = 10, voice = "hat" },
+  { step = 10, voice = "kick", probability = 0.4 },
+  { step = 10, voice = "snare", probability = 0.15 },
+  { step = 11, voice = "hat" },
+  { step = 11, voice = "snare", probability = 0.06 },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "sidestick", probability = 0.1 },
+  { step = 12, voice = "snare" },
+  { step = 13, voice = "hat" },
+  { step = 13, voice = "snare", probability = 0.13 },
+  { step = 14, voice = "hat" },
+  { step = 14, voice = "kick", probability = 0.28 },
+  { step = 14, voice = "open", probability = 0.07 },
+  { step = 14, voice = "snare", probability = 0.07 },
+  { step = 15, voice = "hat" },
+  { step = 15, voice = "kick" },
+]
+
+# 52 : rockers, source groove2groove, densité 2, motif Kx.......x.x.....|S................|X................|H................|O................|Rx.x.x.x.x.x.x.x. (part 3.0% des mesures de la source, 2 pièces).
+[[patterns]]
+density = 2
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "kick" },
+  { step = 1, voice = "hat", probability = 0.33 },
+  { step = 2, voice = "kick", probability = 0.08 },
+  { step = 2, voice = "snare", probability = 0.13 },
+  { step = 3, voice = "hat", probability = 0.3 },
+  { step = 4, voice = "sidestick", probability = 0.11 },
+  { step = 5, voice = "hat", probability = 0.33 },
+  { step = 6, voice = "snare", probability = 0.14 },
+  { step = 7, voice = "hat", probability = 0.3 },
+  { step = 7, voice = "kick", probability = 0.1 },
+  { step = 8, voice = "kick" },
+  { step = 9, voice = "hat", probability = 0.3 },
+  { step = 9, voice = "snare", probability = 0.12 },
+  { step = 10, voice = "kick" },
+  { step = 10, voice = "snare", probability = 0.15 },
+  { step = 11, voice = "hat", probability = 0.29 },
+  { step = 11, voice = "snare", probability = 0.06 },
+  { step = 12, voice = "sidestick", probability = 0.1 },
+  { step = 13, voice = "hat", probability = 0.31 },
+  { step = 13, voice = "snare", probability = 0.13 },
+  { step = 14, voice = "kick", probability = 0.28 },
+  { step = 14, voice = "open", probability = 0.07 },
+  { step = 14, voice = "snare", probability = 0.07 },
+  { step = 15, voice = "hat", probability = 0.28 },
+  { step = 15, voice = "kick", probability = 0.08 },
+]
+
+# 53 : rockers, source groove2groove, densité 2, probabilités par pas.
+[[patterns]]
+density = 2
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat", probability = 0.61 },
+  { step = 0, voice = "kick" },
+  { step = 1, voice = "hat", probability = 0.33 },
+  { step = 2, voice = "hat", probability = 0.53 },
+  { step = 2, voice = "kick", probability = 0.08 },
+  { step = 2, voice = "snare", probability = 0.13 },
+  { step = 3, voice = "hat", probability = 0.3 },
+  { step = 4, voice = "hat", probability = 0.59 },
+  { step = 4, voice = "sidestick", probability = 0.11 },
+  { step = 4, voice = "snare", probability = 0.69 },
+  { step = 5, voice = "hat", probability = 0.33 },
+  { step = 6, voice = "hat", probability = 0.55 },
+  { step = 6, voice = "kick", probability = 0.59 },
+  { step = 6, voice = "snare", probability = 0.14 },
+  { step = 7, voice = "hat", probability = 0.3 },
+  { step = 7, voice = "kick", probability = 0.1 },
+  { step = 8, voice = "hat", probability = 0.58 },
+  { step = 8, voice = "kick" },
+  { step = 9, voice = "hat", probability = 0.3 },
+  { step = 9, voice = "snare", probability = 0.12 },
+  { step = 10, voice = "hat", probability = 0.51 },
+  { step = 10, voice = "kick", probability = 0.4 },
+  { step = 10, voice = "snare", probability = 0.15 },
+  { step = 11, voice = "hat", probability = 0.29 },
+  { step = 12, voice = "hat", probability = 0.56 },
+  { step = 12, voice = "sidestick", probability = 0.1 },
+  { step = 12, voice = "snare", probability = 0.85 },
+  { step = 13, voice = "hat", probability = 0.31 },
+  { step = 13, voice = "snare", probability = 0.13 },
+  { step = 14, voice = "hat", probability = 0.51 },
+  { step = 14, voice = "kick", probability = 0.28 },
+  { step = 14, voice = "open", probability = 0.07 },
+  { step = 15, voice = "hat", probability = 0.28 },
+  { step = 15, voice = "kick", probability = 0.08 },
+]
+
+# 54 : rockers, source lmd, densité 0, motif Kx.......x.......|S................|X....x.......x...|Hx.x.x.x.x.x.x.x.|O................|R................ (part 10.6% des mesures de la source, 6 pièces).
+[[patterns]]
+density = 0
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 14, voice = "hat" },
+]
+
+# 55 : rockers, source lmd, densité 0, motif Kx.......x.......|S....x.......x...|X................|Hxxx.xxx.xxx.xxx.|O................|R................ (part 8.4% des mesures de la source, 4 pièces).
+[[patterns]]
+density = 0
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 1, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 5, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 9, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 13, voice = "hat" },
+  { step = 14, voice = "hat" },
+]
+
+# 56 : rockers, source lmd, densité 0, motif Kx.......x.......|S....xxx.....xxx.|X....xxx.....xxx.|Hxxx.x.x.x.x.x.x.|O................|R................ (part 5.3% des mesures de la source, 7 pièces).
+[[patterns]]
+density = 0
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 1, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 14, voice = "hat" },
+]
+
+# 57 : rockers, source lmd, densité 0, motif Kx.......x.......|S....x.......x...|X................|H....x.......x...|O................|R................ (part 5.0% des mesures de la source, 2 pièces).
+[[patterns]]
+density = 0
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 4, voice = "hat" },
+  { step = 12, voice = "hat" },
+]
+
+# 58 : rockers, source lmd, densité 0, probabilités par pas.
+[[patterns]]
+density = 0
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat", probability = 0.65 },
+  { step = 2, voice = "hat", probability = 0.68 },
+  { step = 4, voice = "hat", probability = 0.78 },
+  { step = 6, voice = "hat", probability = 0.69 },
+  { step = 8, voice = "hat", probability = 0.75 },
+  { step = 10, voice = "hat", probability = 0.7 },
+  { step = 12, voice = "hat", probability = 0.74 },
+  { step = 14, voice = "hat", probability = 0.62 },
+]
+
+# 59 : rockers, source lmd, densité 1, motif Kx.......x.......|S................|X....x.......x...|Hx.x.x.x.x.x.x.x.|O................|R................ (part 10.6% des mesures de la source, 6 pièces).
+[[patterns]]
+density = 1
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "sidestick" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "sidestick" },
+  { step = 14, voice = "hat" },
+]
+
+# 60 : rockers, source lmd, densité 1, motif Kx.......x.......|S....x.......x...|X................|Hxxx.xxx.xxx.xxx.|O................|R................ (part 8.4% des mesures de la source, 4 pièces).
+[[patterns]]
+density = 1
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 1, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "snare" },
+  { step = 5, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 9, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "snare" },
+  { step = 13, voice = "hat" },
+  { step = 14, voice = "hat" },
+]
+
+# 61 : rockers, source lmd, densité 1, motif Kx.......x.......|S....xxx.....xxx.|X....xxx.....xxx.|Hxxx.x.x.x.x.x.x.|O................|R................ (part 5.3% des mesures de la source, 7 pièces).
+[[patterns]]
+density = 1
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 1, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "sidestick" },
+  { step = 4, voice = "snare" },
+  { step = 5, voice = "sidestick" },
+  { step = 5, voice = "snare" },
+  { step = 6, voice = "hat" },
+  { step = 6, voice = "sidestick" },
+  { step = 6, voice = "snare" },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "sidestick" },
+  { step = 12, voice = "snare" },
+  { step = 13, voice = "sidestick" },
+  { step = 13, voice = "snare" },
+  { step = 14, voice = "hat" },
+  { step = 14, voice = "sidestick" },
+  { step = 14, voice = "snare" },
+]
+
+# 62 : rockers, source lmd, densité 1, motif Kx.......x.......|S....x.......x...|X................|H....x.......x...|O................|R................ (part 5.0% des mesures de la source, 2 pièces).
+[[patterns]]
+density = 1
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "kick" },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "snare" },
+  { step = 8, voice = "kick" },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "snare" },
+]
+
+# 63 : rockers, source lmd, densité 1, probabilités par pas.
+[[patterns]]
+density = 1
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat", probability = 0.65 },
+  { step = 0, voice = "kick" },
+  { step = 1, voice = "hat", probability = 0.3 },
+  { step = 2, voice = "hat", probability = 0.68 },
+  { step = 4, voice = "hat", probability = 0.78 },
+  { step = 4, voice = "sidestick", probability = 0.34 },
+  { step = 4, voice = "snare", probability = 0.69 },
+  { step = 5, voice = "sidestick", probability = 0.15 },
+  { step = 6, voice = "hat", probability = 0.69 },
+  { step = 6, voice = "kick", probability = 0.26 },
+  { step = 6, voice = "sidestick", probability = 0.18 },
+  { step = 6, voice = "snare", probability = 0.21 },
+  { step = 8, voice = "hat", probability = 0.75 },
+  { step = 8, voice = "kick" },
+  { step = 9, voice = "hat", probability = 0.26 },
+  { step = 10, voice = "hat", probability = 0.7 },
+  { step = 12, voice = "hat", probability = 0.74 },
+  { step = 12, voice = "sidestick", probability = 0.33 },
+  { step = 12, voice = "snare", probability = 0.7 },
+  { step = 13, voice = "sidestick", probability = 0.16 },
+  { step = 14, voice = "hat", probability = 0.62 },
+  { step = 14, voice = "open", probability = 0.13 },
+  { step = 14, voice = "sidestick", probability = 0.17 },
+  { step = 14, voice = "snare", probability = 0.23 },
+]
+
+# 64 : rockers, source lmd, densité 2, motif Kx.......x.......|S................|X....x.......x...|Hx.x.x.x.x.x.x.x.|O................|R................ (part 10.6% des mesures de la source, 6 pièces).
+[[patterns]]
+density = 2
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 1, voice = "hat", probability = 0.3 },
+  { step = 2, voice = "hat" },
+  { step = 2, voice = "open", probability = 0.09 },
+  { step = 3, voice = "hat", probability = 0.07 },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "sidestick" },
+  { step = 5, voice = "hat", probability = 0.18 },
+  { step = 5, voice = "sidestick", probability = 0.15 },
+  { step = 5, voice = "snare", probability = 0.16 },
+  { step = 6, voice = "hat" },
+  { step = 6, voice = "kick", probability = 0.26 },
+  { step = 6, voice = "sidestick", probability = 0.18 },
+  { step = 6, voice = "snare", probability = 0.21 },
+  { step = 7, voice = "hat", probability = 0.1 },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "snare", probability = 0.09 },
+  { step = 9, voice = "hat", probability = 0.26 },
+  { step = 10, voice = "hat" },
+  { step = 10, voice = "kick", probability = 0.09 },
+  { step = 10, voice = "sidestick", probability = 0.07 },
+  { step = 11, voice = "hat", probability = 0.09 },
+  { step = 11, voice = "kick", probability = 0.08 },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "sidestick" },
+  { step = 13, voice = "hat", probability = 0.18 },
+  { step = 13, voice = "sidestick", probability = 0.16 },
+  { step = 13, voice = "snare", probability = 0.16 },
+  { step = 14, voice = "hat" },
+  { step = 14, voice = "kick", probability = 0.12 },
+  { step = 14, voice = "open", probability = 0.13 },
+  { step = 14, voice = "sidestick", probability = 0.17 },
+  { step = 14, voice = "snare", probability = 0.23 },
+  { step = 15, voice = "hat", probability = 0.12 },
+  { step = 15, voice = "snare", probability = 0.07 },
+]
+
+# 65 : rockers, source lmd, densité 2, motif Kx.......x.......|S....x.......x...|X................|Hxxx.xxx.xxx.xxx.|O................|R................ (part 8.4% des mesures de la source, 4 pièces).
+[[patterns]]
+density = 2
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 1, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 2, voice = "open", probability = 0.09 },
+  { step = 3, voice = "hat", probability = 0.07 },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "sidestick", probability = 0.34 },
+  { step = 4, voice = "snare" },
+  { step = 5, voice = "hat" },
+  { step = 5, voice = "sidestick", probability = 0.15 },
+  { step = 5, voice = "snare", probability = 0.16 },
+  { step = 6, voice = "hat" },
+  { step = 6, voice = "kick", probability = 0.26 },
+  { step = 6, voice = "sidestick", probability = 0.18 },
+  { step = 6, voice = "snare", probability = 0.21 },
+  { step = 7, voice = "hat", probability = 0.1 },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "snare", probability = 0.09 },
+  { step = 9, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 10, voice = "kick", probability = 0.09 },
+  { step = 10, voice = "sidestick", probability = 0.07 },
+  { step = 11, voice = "hat", probability = 0.09 },
+  { step = 11, voice = "kick", probability = 0.08 },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "sidestick", probability = 0.33 },
+  { step = 12, voice = "snare" },
+  { step = 13, voice = "hat" },
+  { step = 13, voice = "sidestick", probability = 0.16 },
+  { step = 13, voice = "snare", probability = 0.16 },
+  { step = 14, voice = "hat" },
+  { step = 14, voice = "kick", probability = 0.12 },
+  { step = 14, voice = "open", probability = 0.13 },
+  { step = 14, voice = "sidestick", probability = 0.17 },
+  { step = 14, voice = "snare", probability = 0.23 },
+  { step = 15, voice = "hat", probability = 0.12 },
+  { step = 15, voice = "snare", probability = 0.07 },
+]
+
+# 66 : rockers, source lmd, densité 2, motif Kx.......x.......|S....xxx.....xxx.|X....xxx.....xxx.|Hxxx.x.x.x.x.x.x.|O................|R................ (part 5.3% des mesures de la source, 7 pièces).
+[[patterns]]
+density = 2
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 1, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 2, voice = "open", probability = 0.09 },
+  { step = 3, voice = "hat", probability = 0.07 },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "sidestick" },
+  { step = 4, voice = "snare" },
+  { step = 5, voice = "hat", probability = 0.18 },
+  { step = 5, voice = "sidestick" },
+  { step = 5, voice = "snare" },
+  { step = 6, voice = "hat" },
+  { step = 6, voice = "kick", probability = 0.26 },
+  { step = 6, voice = "sidestick" },
+  { step = 6, voice = "snare" },
+  { step = 7, voice = "hat", probability = 0.1 },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "snare", probability = 0.09 },
+  { step = 9, voice = "hat", probability = 0.26 },
+  { step = 10, voice = "hat" },
+  { step = 10, voice = "kick", probability = 0.09 },
+  { step = 10, voice = "sidestick", probability = 0.07 },
+  { step = 11, voice = "hat", probability = 0.09 },
+  { step = 11, voice = "kick", probability = 0.08 },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "sidestick" },
+  { step = 12, voice = "snare" },
+  { step = 13, voice = "hat", probability = 0.18 },
+  { step = 13, voice = "sidestick" },
+  { step = 13, voice = "snare" },
+  { step = 14, voice = "hat" },
+  { step = 14, voice = "kick", probability = 0.12 },
+  { step = 14, voice = "open", probability = 0.13 },
+  { step = 14, voice = "sidestick" },
+  { step = 14, voice = "snare" },
+  { step = 15, voice = "hat", probability = 0.12 },
+  { step = 15, voice = "snare", probability = 0.07 },
+]
+
+# 67 : rockers, source lmd, densité 2, motif Kx.......x.......|S....x.......x...|X................|H....x.......x...|O................|R................ (part 5.0% des mesures de la source, 2 pièces).
+[[patterns]]
+density = 2
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "kick" },
+  { step = 1, voice = "hat", probability = 0.3 },
+  { step = 2, voice = "open", probability = 0.09 },
+  { step = 3, voice = "hat", probability = 0.07 },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "sidestick", probability = 0.34 },
+  { step = 4, voice = "snare" },
+  { step = 5, voice = "hat", probability = 0.18 },
+  { step = 5, voice = "sidestick", probability = 0.15 },
+  { step = 5, voice = "snare", probability = 0.16 },
+  { step = 6, voice = "kick", probability = 0.26 },
+  { step = 6, voice = "sidestick", probability = 0.18 },
+  { step = 6, voice = "snare", probability = 0.21 },
+  { step = 7, voice = "hat", probability = 0.1 },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "snare", probability = 0.09 },
+  { step = 9, voice = "hat", probability = 0.26 },
+  { step = 10, voice = "kick", probability = 0.09 },
+  { step = 10, voice = "sidestick", probability = 0.07 },
+  { step = 11, voice = "hat", probability = 0.09 },
+  { step = 11, voice = "kick", probability = 0.08 },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "sidestick", probability = 0.33 },
+  { step = 12, voice = "snare" },
+  { step = 13, voice = "hat", probability = 0.18 },
+  { step = 13, voice = "sidestick", probability = 0.16 },
+  { step = 13, voice = "snare", probability = 0.16 },
+  { step = 14, voice = "kick", probability = 0.12 },
+  { step = 14, voice = "open", probability = 0.13 },
+  { step = 14, voice = "sidestick", probability = 0.17 },
+  { step = 14, voice = "snare", probability = 0.23 },
+  { step = 15, voice = "hat", probability = 0.12 },
+  { step = 15, voice = "snare", probability = 0.07 },
+]
+
+# 68 : rockers, source lmd, densité 2, probabilités par pas.
+[[patterns]]
+density = 2
+tag = "rockers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat", probability = 0.65 },
+  { step = 0, voice = "kick" },
+  { step = 1, voice = "hat", probability = 0.3 },
+  { step = 2, voice = "hat", probability = 0.68 },
+  { step = 2, voice = "open", probability = 0.09 },
+  { step = 4, voice = "hat", probability = 0.78 },
+  { step = 4, voice = "sidestick", probability = 0.34 },
+  { step = 4, voice = "snare", probability = 0.69 },
+  { step = 5, voice = "hat", probability = 0.18 },
+  { step = 5, voice = "sidestick", probability = 0.15 },
+  { step = 5, voice = "snare", probability = 0.16 },
+  { step = 6, voice = "hat", probability = 0.69 },
+  { step = 6, voice = "kick", probability = 0.26 },
+  { step = 6, voice = "sidestick", probability = 0.18 },
+  { step = 6, voice = "snare", probability = 0.21 },
+  { step = 8, voice = "hat", probability = 0.75 },
+  { step = 8, voice = "kick" },
+  { step = 9, voice = "hat", probability = 0.26 },
+  { step = 10, voice = "hat", probability = 0.7 },
+  { step = 10, voice = "kick", probability = 0.09 },
+  { step = 12, voice = "hat", probability = 0.74 },
+  { step = 12, voice = "sidestick", probability = 0.33 },
+  { step = 12, voice = "snare", probability = 0.7 },
+  { step = 13, voice = "hat", probability = 0.18 },
+  { step = 13, voice = "sidestick", probability = 0.16 },
+  { step = 13, voice = "snare", probability = 0.16 },
+  { step = 14, voice = "hat", probability = 0.62 },
+  { step = 14, voice = "kick", probability = 0.12 },
+  { step = 14, voice = "open", probability = 0.13 },
+  { step = 14, voice = "sidestick", probability = 0.17 },
+  { step = 14, voice = "snare", probability = 0.23 },
+]
+
+[[phrases]]
+density = 0
+tag = "rockers"
+weight = 92
+patterns = [28, 28, 28, 28]
+
+[[phrases]]
+density = 0
+tag = "rockers"
+weight = 11
+patterns = [24, 24, 24, 24]
+
+[[phrases]]
+density = 0
+tag = "rockers"
+weight = 5
+patterns = [24, 24]
+
+[[phrases]]
+density = 0
+tag = "rockers"
+weight = 4
+patterns = [25, 25, 25, 25]
+
+[[phrases]]
+density = 0
+tag = "rockers"
+weight = 2
+patterns = [25, 25]
+
+[[phrases]]
+density = 0
+tag = "rockers"
+weight = 3
+patterns = [26, 26, 26, 26]
+
+[[phrases]]
+density = 0
+tag = "rockers"
+weight = 1
+patterns = [26, 26]
+
+[[phrases]]
+density = 0
+tag = "rockers"
+weight = 3
+patterns = [27, 27, 27, 27]
+
+[[phrases]]
+density = 0
+tag = "rockers"
+weight = 1
+patterns = [27, 27]
+
+[[phrases]]
+density = 1
+tag = "rockers"
+weight = 92
+patterns = [33, 33, 33, 33]
+
+[[phrases]]
+density = 1
+tag = "rockers"
+weight = 11
+patterns = [29, 29, 29, 29]
+
+[[phrases]]
+density = 1
+tag = "rockers"
+weight = 5
+patterns = [29, 29]
+
+[[phrases]]
+density = 1
+tag = "rockers"
+weight = 4
+patterns = [30, 30, 30, 30]
+
+[[phrases]]
+density = 1
+tag = "rockers"
+weight = 2
+patterns = [30, 30]
+
+[[phrases]]
+density = 1
+tag = "rockers"
+weight = 3
+patterns = [31, 31, 31, 31]
+
+[[phrases]]
+density = 1
+tag = "rockers"
+weight = 1
+patterns = [31, 31]
+
+[[phrases]]
+density = 1
+tag = "rockers"
+weight = 3
+patterns = [32, 32, 32, 32]
+
+[[phrases]]
+density = 1
+tag = "rockers"
+weight = 1
+patterns = [32, 32]
+
+[[phrases]]
+density = 2
+tag = "rockers"
+weight = 92
+patterns = [38, 38, 38, 38]
+
+[[phrases]]
+density = 2
+tag = "rockers"
+weight = 11
+patterns = [34, 34, 34, 34]
+
+[[phrases]]
+density = 2
+tag = "rockers"
+weight = 5
+patterns = [34, 34]
+
+[[phrases]]
+density = 2
+tag = "rockers"
+weight = 4
+patterns = [35, 35, 35, 35]
+
+[[phrases]]
+density = 2
+tag = "rockers"
+weight = 2
+patterns = [35, 35]
+
+[[phrases]]
+density = 2
+tag = "rockers"
+weight = 3
+patterns = [36, 36, 36, 36]
+
+[[phrases]]
+density = 2
+tag = "rockers"
+weight = 1
+patterns = [36, 36]
+
+[[phrases]]
+density = 2
+tag = "rockers"
+weight = 3
+patterns = [37, 37, 37, 37]
+
+[[phrases]]
+density = 2
+tag = "rockers"
+weight = 1
+patterns = [37, 37]
+
+[[phrases]]
+density = 0
+tag = "rockers"
+weight = 95
+patterns = [43, 43, 43, 43]
+
+[[phrases]]
+density = 0
+tag = "rockers"
+weight = 7
+patterns = [39, 39, 39, 39]
+
+[[phrases]]
+density = 0
+tag = "rockers"
+weight = 3
+patterns = [39, 39]
+
+[[phrases]]
+density = 0
+tag = "rockers"
+weight = 5
+patterns = [40, 40, 40, 40]
+
+[[phrases]]
+density = 0
+tag = "rockers"
+weight = 2
+patterns = [40, 40]
+
+[[phrases]]
+density = 0
+tag = "rockers"
+weight = 3
+patterns = [41, 41, 41, 41]
+
+[[phrases]]
+density = 0
+tag = "rockers"
+weight = 1
+patterns = [41, 41]
+
+[[phrases]]
+density = 0
+tag = "rockers"
+weight = 3
+patterns = [42, 42, 42, 42]
+
+[[phrases]]
+density = 0
+tag = "rockers"
+weight = 1
+patterns = [42, 42]
+
+[[phrases]]
+density = 1
+tag = "rockers"
+weight = 95
+patterns = [48, 48, 48, 48]
+
+[[phrases]]
+density = 1
+tag = "rockers"
+weight = 7
+patterns = [44, 44, 44, 44]
+
+[[phrases]]
+density = 1
+tag = "rockers"
+weight = 3
+patterns = [44, 44]
+
+[[phrases]]
+density = 1
+tag = "rockers"
+weight = 5
+patterns = [45, 45, 45, 45]
+
+[[phrases]]
+density = 1
+tag = "rockers"
+weight = 2
+patterns = [45, 45]
+
+[[phrases]]
+density = 1
+tag = "rockers"
+weight = 3
+patterns = [46, 46, 46, 46]
+
+[[phrases]]
+density = 1
+tag = "rockers"
+weight = 1
+patterns = [46, 46]
+
+[[phrases]]
+density = 1
+tag = "rockers"
+weight = 3
+patterns = [47, 47, 47, 47]
+
+[[phrases]]
+density = 1
+tag = "rockers"
+weight = 1
+patterns = [47, 47]
+
+[[phrases]]
+density = 2
+tag = "rockers"
+weight = 95
+patterns = [53, 53, 53, 53]
+
+[[phrases]]
+density = 2
+tag = "rockers"
+weight = 7
+patterns = [49, 49, 49, 49]
+
+[[phrases]]
+density = 2
+tag = "rockers"
+weight = 3
+patterns = [49, 49]
+
+[[phrases]]
+density = 2
+tag = "rockers"
+weight = 5
+patterns = [50, 50, 50, 50]
+
+[[phrases]]
+density = 2
+tag = "rockers"
+weight = 2
+patterns = [50, 50]
+
+[[phrases]]
+density = 2
+tag = "rockers"
+weight = 3
+patterns = [51, 51, 51, 51]
+
+[[phrases]]
+density = 2
+tag = "rockers"
+weight = 1
+patterns = [51, 51]
+
+[[phrases]]
+density = 2
+tag = "rockers"
+weight = 3
+patterns = [52, 52, 52, 52]
+
+[[phrases]]
+density = 2
+tag = "rockers"
+weight = 1
+patterns = [52, 52]
+
+[[phrases]]
+density = 0
+tag = "rockers"
+weight = 85
+patterns = [58, 58, 58, 58]
+
+[[phrases]]
+density = 0
+tag = "rockers"
+weight = 9
+patterns = [54, 54, 54, 54]
+
+[[phrases]]
+density = 0
+tag = "rockers"
+weight = 4
+patterns = [54, 54]
+
+[[phrases]]
+density = 0
+tag = "rockers"
+weight = 7
+patterns = [55, 55, 55, 55]
+
+[[phrases]]
+density = 0
+tag = "rockers"
+weight = 3
+patterns = [55, 55]
+
+[[phrases]]
+density = 0
+tag = "rockers"
+weight = 4
+patterns = [56, 56, 56, 56]
+
+[[phrases]]
+density = 0
+tag = "rockers"
+weight = 2
+patterns = [56, 56]
+
+[[phrases]]
+density = 0
+tag = "rockers"
+weight = 4
+patterns = [57, 57, 57, 57]
+
+[[phrases]]
+density = 0
+tag = "rockers"
+weight = 2
+patterns = [57, 57]
+
+[[phrases]]
+density = 1
+tag = "rockers"
+weight = 85
+patterns = [63, 63, 63, 63]
+
+[[phrases]]
+density = 1
+tag = "rockers"
+weight = 9
+patterns = [59, 59, 59, 59]
+
+[[phrases]]
+density = 1
+tag = "rockers"
+weight = 4
+patterns = [59, 59]
+
+[[phrases]]
+density = 1
+tag = "rockers"
+weight = 7
+patterns = [60, 60, 60, 60]
+
+[[phrases]]
+density = 1
+tag = "rockers"
+weight = 3
+patterns = [60, 60]
+
+[[phrases]]
+density = 1
+tag = "rockers"
+weight = 4
+patterns = [61, 61, 61, 61]
+
+[[phrases]]
+density = 1
+tag = "rockers"
+weight = 2
+patterns = [61, 61]
+
+[[phrases]]
+density = 1
+tag = "rockers"
+weight = 4
+patterns = [62, 62, 62, 62]
+
+[[phrases]]
+density = 1
+tag = "rockers"
+weight = 2
+patterns = [62, 62]
+
+[[phrases]]
+density = 2
+tag = "rockers"
+weight = 85
+patterns = [68, 68, 68, 68]
+
+[[phrases]]
+density = 2
+tag = "rockers"
+weight = 9
+patterns = [64, 64, 64, 64]
+
+[[phrases]]
+density = 2
+tag = "rockers"
+weight = 4
+patterns = [64, 64]
+
+[[phrases]]
+density = 2
+tag = "rockers"
+weight = 7
+patterns = [65, 65, 65, 65]
+
+[[phrases]]
+density = 2
+tag = "rockers"
+weight = 3
+patterns = [65, 65]
+
+[[phrases]]
+density = 2
+tag = "rockers"
+weight = 4
+patterns = [66, 66, 66, 66]
+
+[[phrases]]
+density = 2
+tag = "rockers"
+weight = 2
+patterns = [66, 66]
+
+[[phrases]]
+density = 2
+tag = "rockers"
+weight = 4
+patterns = [67, 67, 67, 67]
+
+[[phrases]]
+density = 2
+tag = "rockers"
+weight = 2
+patterns = [67, 67]
+
+# 69 : steppers, source dubroom, densité 0, motif Kx...x...x...x...|S........x.......|X................|Hx.x.x.x.x.x.x.x.|O................|R................ (part 8.3% des mesures de la source, 6 pièces).
+[[patterns]]
+density = 0
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 14, voice = "hat" },
+]
+
+# 70 : steppers, source dubroom, densité 0, motif Kx...x...x...x...|S................|X................|Hx.x.x.x.x.x.x.x.|O................|R................ (part 7.4% des mesures de la source, 4 pièces).
+[[patterns]]
+density = 0
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 14, voice = "hat" },
+]
+
+# 71 : steppers, source dubroom, densité 0, motif Kx...x...x...x...|S........x.....x.|X................|Hx.xxx.x.x.xxx.x.|O................|R................ (part 5.4% des mesures de la source, 2 pièces).
+[[patterns]]
+density = 0
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 3, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 11, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 14, voice = "hat" },
+]
+
+# 72 : steppers, source dubroom, densité 0, probabilités par pas.
+[[patterns]]
+density = 0
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat", probability = 0.86 },
+  { step = 2, voice = "hat", probability = 0.83 },
+  { step = 4, voice = "hat", probability = 0.83 },
+  { step = 6, voice = "hat", probability = 0.77 },
+  { step = 8, voice = "hat", probability = 0.86 },
+  { step = 10, voice = "hat", probability = 0.8 },
+  { step = 12, voice = "hat", probability = 0.77 },
+  { step = 14, voice = "hat", probability = 0.66 },
+]
+
+# 73 : steppers, source dubroom, densité 1, motif Kx...x...x...x...|S........x.......|X................|Hx.x.x.x.x.x.x.x.|O................|R................ (part 8.3% des mesures de la source, 6 pièces).
+[[patterns]]
+density = 1
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "kick" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "snare" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "kick" },
+  { step = 14, voice = "hat" },
+]
+
+# 74 : steppers, source dubroom, densité 1, motif Kx...x...x...x...|S................|X................|Hx.x.x.x.x.x.x.x.|O................|R................ (part 7.4% des mesures de la source, 4 pièces).
+[[patterns]]
+density = 1
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "kick" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "kick" },
+  { step = 14, voice = "hat" },
+]
+
+# 75 : steppers, source dubroom, densité 1, motif Kx...x...x...x...|S........x.....x.|X................|Hx.xxx.x.x.xxx.x.|O................|R................ (part 5.4% des mesures de la source, 2 pièces).
+[[patterns]]
+density = 1
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 2, voice = "hat" },
+  { step = 3, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "kick" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "snare" },
+  { step = 10, voice = "hat" },
+  { step = 11, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "kick" },
+  { step = 14, voice = "hat" },
+  { step = 14, voice = "snare" },
+]
+
+# 76 : steppers, source dubroom, densité 1, probabilités par pas.
+[[patterns]]
+density = 1
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat", probability = 0.86 },
+  { step = 0, voice = "kick" },
+  { step = 2, voice = "hat", probability = 0.83 },
+  { step = 4, voice = "hat", probability = 0.83 },
+  { step = 4, voice = "kick", probability = 0.85 },
+  { step = 6, voice = "hat", probability = 0.77 },
+  { step = 8, voice = "hat", probability = 0.86 },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "snare", probability = 0.6 },
+  { step = 10, voice = "hat", probability = 0.8 },
+  { step = 12, voice = "hat", probability = 0.77 },
+  { step = 12, voice = "kick", probability = 0.89 },
+  { step = 12, voice = "open", probability = 0.11 },
+  { step = 14, voice = "hat", probability = 0.66 },
+  { step = 14, voice = "snare", probability = 0.23 },
+]
+
+# 77 : steppers, source dubroom, densité 2, motif Kx...x...x...x...|S........x.......|X................|Hx.x.x.x.x.x.x.x.|O................|R................ (part 8.3% des mesures de la source, 6 pièces).
+[[patterns]]
+density = 2
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "open", probability = 0.05 },
+  { step = 0, voice = "snare", probability = 0.08 },
+  { step = 1, voice = "hat", probability = 0.06 },
+  { step = 2, voice = "hat" },
+  { step = 2, voice = "sidestick", probability = 0.07 },
+  { step = 2, voice = "snare", probability = 0.11 },
+  { step = 3, voice = "hat", probability = 0.24 },
+  { step = 3, voice = "snare", probability = 0.06 },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "kick" },
+  { step = 4, voice = "open", probability = 0.08 },
+  { step = 4, voice = "snare", probability = 0.08 },
+  { step = 5, voice = "snare", probability = 0.05 },
+  { step = 6, voice = "hat" },
+  { step = 6, voice = "sidestick", probability = 0.1 },
+  { step = 6, voice = "snare", probability = 0.09 },
+  { step = 7, voice = "hat", probability = 0.06 },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "sidestick", probability = 0.14 },
+  { step = 8, voice = "snare" },
+  { step = 9, voice = "hat", probability = 0.05 },
+  { step = 10, voice = "hat" },
+  { step = 10, voice = "kick", probability = 0.06 },
+  { step = 10, voice = "snare", probability = 0.06 },
+  { step = 11, voice = "hat", probability = 0.18 },
+  { step = 11, voice = "sidestick", probability = 0.07 },
+  { step = 11, voice = "snare", probability = 0.09 },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "kick" },
+  { step = 12, voice = "open", probability = 0.11 },
+  { step = 12, voice = "snare", probability = 0.08 },
+  { step = 14, voice = "hat" },
+  { step = 14, voice = "kick", probability = 0.07 },
+  { step = 14, voice = "open", probability = 0.05 },
+  { step = 14, voice = "sidestick", probability = 0.1 },
+  { step = 14, voice = "snare", probability = 0.23 },
+  { step = 15, voice = "hat", probability = 0.17 },
+  { step = 15, voice = "snare", probability = 0.05 },
+]
+
+# 78 : steppers, source dubroom, densité 2, motif Kx...x...x...x...|S................|X................|Hx.x.x.x.x.x.x.x.|O................|R................ (part 7.4% des mesures de la source, 4 pièces).
+[[patterns]]
+density = 2
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "open", probability = 0.05 },
+  { step = 0, voice = "snare", probability = 0.08 },
+  { step = 1, voice = "hat", probability = 0.06 },
+  { step = 2, voice = "hat" },
+  { step = 2, voice = "sidestick", probability = 0.07 },
+  { step = 2, voice = "snare", probability = 0.11 },
+  { step = 3, voice = "hat", probability = 0.24 },
+  { step = 3, voice = "snare", probability = 0.06 },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "kick" },
+  { step = 4, voice = "open", probability = 0.08 },
+  { step = 4, voice = "snare", probability = 0.08 },
+  { step = 5, voice = "snare", probability = 0.05 },
+  { step = 6, voice = "hat" },
+  { step = 6, voice = "sidestick", probability = 0.1 },
+  { step = 6, voice = "snare", probability = 0.09 },
+  { step = 7, voice = "hat", probability = 0.06 },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "sidestick", probability = 0.14 },
+  { step = 9, voice = "hat", probability = 0.05 },
+  { step = 10, voice = "hat" },
+  { step = 10, voice = "kick", probability = 0.06 },
+  { step = 10, voice = "snare", probability = 0.06 },
+  { step = 11, voice = "hat", probability = 0.18 },
+  { step = 11, voice = "sidestick", probability = 0.07 },
+  { step = 11, voice = "snare", probability = 0.09 },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "kick" },
+  { step = 12, voice = "open", probability = 0.11 },
+  { step = 12, voice = "snare", probability = 0.08 },
+  { step = 14, voice = "hat" },
+  { step = 14, voice = "kick", probability = 0.07 },
+  { step = 14, voice = "open", probability = 0.05 },
+  { step = 14, voice = "sidestick", probability = 0.1 },
+  { step = 14, voice = "snare", probability = 0.23 },
+  { step = 15, voice = "hat", probability = 0.17 },
+  { step = 15, voice = "snare", probability = 0.05 },
+]
+
+# 79 : steppers, source dubroom, densité 2, motif Kx...x...x...x...|S........x.....x.|X................|Hx.xxx.x.x.xxx.x.|O................|R................ (part 5.4% des mesures de la source, 2 pièces).
+[[patterns]]
+density = 2
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "open", probability = 0.05 },
+  { step = 0, voice = "snare", probability = 0.08 },
+  { step = 1, voice = "hat", probability = 0.06 },
+  { step = 2, voice = "hat" },
+  { step = 2, voice = "sidestick", probability = 0.07 },
+  { step = 2, voice = "snare", probability = 0.11 },
+  { step = 3, voice = "hat" },
+  { step = 3, voice = "snare", probability = 0.06 },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "kick" },
+  { step = 4, voice = "open", probability = 0.08 },
+  { step = 4, voice = "snare", probability = 0.08 },
+  { step = 5, voice = "snare", probability = 0.05 },
+  { step = 6, voice = "hat" },
+  { step = 6, voice = "sidestick", probability = 0.1 },
+  { step = 6, voice = "snare", probability = 0.09 },
+  { step = 7, voice = "hat", probability = 0.06 },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "sidestick", probability = 0.14 },
+  { step = 8, voice = "snare" },
+  { step = 9, voice = "hat", probability = 0.05 },
+  { step = 10, voice = "hat" },
+  { step = 10, voice = "kick", probability = 0.06 },
+  { step = 10, voice = "snare", probability = 0.06 },
+  { step = 11, voice = "hat" },
+  { step = 11, voice = "sidestick", probability = 0.07 },
+  { step = 11, voice = "snare", probability = 0.09 },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "kick" },
+  { step = 12, voice = "open", probability = 0.11 },
+  { step = 12, voice = "snare", probability = 0.08 },
+  { step = 14, voice = "hat" },
+  { step = 14, voice = "kick", probability = 0.07 },
+  { step = 14, voice = "open", probability = 0.05 },
+  { step = 14, voice = "sidestick", probability = 0.1 },
+  { step = 14, voice = "snare" },
+  { step = 15, voice = "hat", probability = 0.17 },
+  { step = 15, voice = "snare", probability = 0.05 },
+]
+
+# 80 : steppers, source dubroom, densité 2, probabilités par pas.
+[[patterns]]
+density = 2
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat", probability = 0.86 },
+  { step = 0, voice = "kick" },
+  { step = 2, voice = "hat", probability = 0.83 },
+  { step = 2, voice = "snare", probability = 0.11 },
+  { step = 3, voice = "hat", probability = 0.24 },
+  { step = 4, voice = "hat", probability = 0.83 },
+  { step = 4, voice = "kick", probability = 0.85 },
+  { step = 4, voice = "open", probability = 0.08 },
+  { step = 6, voice = "hat", probability = 0.77 },
+  { step = 6, voice = "sidestick", probability = 0.1 },
+  { step = 8, voice = "hat", probability = 0.86 },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "sidestick", probability = 0.14 },
+  { step = 8, voice = "snare", probability = 0.6 },
+  { step = 10, voice = "hat", probability = 0.8 },
+  { step = 11, voice = "hat", probability = 0.18 },
+  { step = 12, voice = "hat", probability = 0.77 },
+  { step = 12, voice = "kick", probability = 0.89 },
+  { step = 12, voice = "open", probability = 0.11 },
+  { step = 14, voice = "hat", probability = 0.66 },
+  { step = 14, voice = "sidestick", probability = 0.1 },
+  { step = 14, voice = "snare", probability = 0.23 },
+  { step = 15, voice = "hat", probability = 0.17 },
+]
+
+# 81 : steppers, source gmd, densité 0, probabilités par pas.
+[[patterns]]
+density = 0
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat", probability = 0.61 },
+  { step = 2, voice = "hat", probability = 0.49 },
+  { step = 4, voice = "hat", probability = 0.64 },
+  { step = 6, voice = "hat", probability = 0.55 },
+  { step = 8, voice = "hat", probability = 0.59 },
+  { step = 10, voice = "hat", probability = 0.46 },
+  { step = 12, voice = "hat", probability = 0.73 },
+  { step = 14, voice = "hat", probability = 0.4 },
+]
+
+# 82 : steppers, source gmd, densité 1, probabilités par pas.
+[[patterns]]
+density = 1
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat", probability = 0.61 },
+  { step = 0, voice = "kick", probability = 0.88 },
+  { step = 2, voice = "hat", probability = 0.49 },
+  { step = 2, voice = "open", probability = 0.29 },
+  { step = 2, voice = "sidestick", probability = 0.23 },
+  { step = 2, voice = "snare", probability = 0.42 },
+  { step = 3, voice = "snare", probability = 0.22 },
+  { step = 4, voice = "hat", probability = 0.64 },
+  { step = 4, voice = "kick" },
+  { step = 4, voice = "open", probability = 0.19 },
+  { step = 4, voice = "sidestick", probability = 0.2 },
+  { step = 4, voice = "snare", probability = 0.39 },
+  { step = 5, voice = "snare", probability = 0.54 },
+  { step = 6, voice = "hat", probability = 0.55 },
+  { step = 6, voice = "open", probability = 0.32 },
+  { step = 7, voice = "hat", probability = 0.32 },
+  { step = 8, voice = "hat", probability = 0.59 },
+  { step = 8, voice = "kick", probability = 0.83 },
+  { step = 8, voice = "open", probability = 0.26 },
+  { step = 8, voice = "sidestick", probability = 0.31 },
+  { step = 8, voice = "snare", probability = 0.45 },
+  { step = 9, voice = "snare", probability = 0.39 },
+  { step = 10, voice = "hat", probability = 0.46 },
+  { step = 10, voice = "open", probability = 0.38 },
+  { step = 10, voice = "snare", probability = 0.25 },
+  { step = 11, voice = "snare", probability = 0.65 },
+  { step = 12, voice = "hat", probability = 0.73 },
+  { step = 12, voice = "kick" },
+  { step = 14, voice = "hat", probability = 0.4 },
+  { step = 14, voice = "open", probability = 0.32 },
+  { step = 14, voice = "sidestick", probability = 0.31 },
+  { step = 14, voice = "snare", probability = 0.32 },
+  { step = 15, voice = "snare", probability = 0.36 },
+]
+
+# 83 : steppers, source gmd, densité 2, probabilités par pas.
+[[patterns]]
+density = 2
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat", probability = 0.61 },
+  { step = 0, voice = "kick", probability = 0.88 },
+  { step = 0, voice = "open", probability = 0.09 },
+  { step = 1, voice = "hat", probability = 0.23 },
+  { step = 1, voice = "snare", probability = 0.15 },
+  { step = 2, voice = "hat", probability = 0.49 },
+  { step = 2, voice = "open", probability = 0.29 },
+  { step = 2, voice = "sidestick", probability = 0.23 },
+  { step = 2, voice = "snare", probability = 0.42 },
+  { step = 3, voice = "hat", probability = 0.22 },
+  { step = 3, voice = "snare", probability = 0.22 },
+  { step = 4, voice = "hat", probability = 0.64 },
+  { step = 4, voice = "kick" },
+  { step = 4, voice = "open", probability = 0.19 },
+  { step = 4, voice = "sidestick", probability = 0.2 },
+  { step = 4, voice = "snare", probability = 0.39 },
+  { step = 5, voice = "hat", probability = 0.24 },
+  { step = 5, voice = "snare", probability = 0.54 },
+  { step = 6, voice = "hat", probability = 0.55 },
+  { step = 6, voice = "open", probability = 0.32 },
+  { step = 6, voice = "snare", probability = 0.13 },
+  { step = 7, voice = "hat", probability = 0.32 },
+  { step = 7, voice = "snare", probability = 0.16 },
+  { step = 8, voice = "hat", probability = 0.59 },
+  { step = 8, voice = "kick", probability = 0.83 },
+  { step = 8, voice = "open", probability = 0.26 },
+  { step = 8, voice = "sidestick", probability = 0.31 },
+  { step = 8, voice = "snare", probability = 0.45 },
+  { step = 9, voice = "hat", probability = 0.24 },
+  { step = 9, voice = "snare", probability = 0.39 },
+  { step = 10, voice = "hat", probability = 0.46 },
+  { step = 10, voice = "open", probability = 0.38 },
+  { step = 10, voice = "snare", probability = 0.25 },
+  { step = 11, voice = "hat", probability = 0.18 },
+  { step = 11, voice = "sidestick", probability = 0.14 },
+  { step = 11, voice = "snare", probability = 0.65 },
+  { step = 12, voice = "hat", probability = 0.73 },
+  { step = 12, voice = "kick" },
+  { step = 12, voice = "sidestick", probability = 0.12 },
+  { step = 12, voice = "snare", probability = 0.15 },
+  { step = 13, voice = "hat", probability = 0.19 },
+  { step = 13, voice = "snare", probability = 0.12 },
+  { step = 14, voice = "hat", probability = 0.4 },
+  { step = 14, voice = "kick", probability = 0.09 },
+  { step = 14, voice = "open", probability = 0.32 },
+  { step = 14, voice = "sidestick", probability = 0.31 },
+  { step = 14, voice = "snare", probability = 0.32 },
+  { step = 15, voice = "hat", probability = 0.17 },
+  { step = 15, voice = "snare", probability = 0.36 },
+]
+
+# 84 : steppers, source groove2groove, densité 0, motif Kx...x...x...x...|S....x.......x...|X................|Hxxxxxxxxxxxxxxxx|O................|R................ (part 19.4% des mesures de la source, 2 pièces).
+[[patterns]]
+density = 0
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 1, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 3, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 5, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 7, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 9, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 11, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 13, voice = "hat" },
+  { step = 14, voice = "hat" },
+  { step = 15, voice = "hat" },
+]
+
+# 85 : steppers, source groove2groove, densité 0, motif Kx...x...x...x...|S....x.......x...|X................|Hx.x.x.x.x.x.x.x.|O................|R................ (part 19.3% des mesures de la source, 4 pièces).
+[[patterns]]
+density = 0
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 14, voice = "hat" },
+]
+
+# 86 : steppers, source groove2groove, densité 0, motif Kx...x...x...x...|S....x.......x...|X................|Hx.x.x.x.x.x.x...|O..............x.|R................ (part 9.5% des mesures de la source, 2 pièces).
+[[patterns]]
+density = 0
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+]
+
+# 87 : steppers, source groove2groove, densité 0, motif Kx...x...x...x...|S....x.......x...|X................|Hx.x.x...x.x.x.x.|O......x.........|R................ (part 7.7% des mesures de la source, 4 pièces).
+[[patterns]]
+density = 0
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 14, voice = "hat" },
+]
+
+# 88 : steppers, source groove2groove, densité 0, probabilités par pas.
+[[patterns]]
+density = 0
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "hat", probability = 0.76 },
+  { step = 8, voice = "hat" },
+  { step = 9, voice = "hat", probability = 0.36 },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 14, voice = "hat", probability = 0.72 },
+]
+
+# 89 : steppers, source groove2groove, densité 1, motif Kx...x...x...x...|S....x.......x...|X................|Hxxxxxxxxxxxxxxxx|O................|R................ (part 19.4% des mesures de la source, 2 pièces).
+[[patterns]]
+density = 1
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 1, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 3, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "kick" },
+  { step = 4, voice = "snare" },
+  { step = 5, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 7, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 9, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 11, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "kick" },
+  { step = 12, voice = "snare" },
+  { step = 13, voice = "hat" },
+  { step = 14, voice = "hat" },
+  { step = 15, voice = "hat" },
+]
+
+# 90 : steppers, source groove2groove, densité 1, motif Kx...x...x...x...|S....x.......x...|X................|Hx.x.x.x.x.x.x.x.|O................|R................ (part 19.3% des mesures de la source, 4 pièces).
+[[patterns]]
+density = 1
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "kick" },
+  { step = 4, voice = "snare" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "kick" },
+  { step = 12, voice = "snare" },
+  { step = 14, voice = "hat" },
+]
+
+# 91 : steppers, source groove2groove, densité 1, motif Kx...x...x...x...|S....x.......x...|X................|Hx.x.x.x.x.x.x...|O..............x.|R................ (part 9.5% des mesures de la source, 2 pièces).
+[[patterns]]
+density = 1
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "kick" },
+  { step = 4, voice = "snare" },
+  { step = 6, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "kick" },
+  { step = 12, voice = "snare" },
+  { step = 14, voice = "open" },
+]
+
+# 92 : steppers, source groove2groove, densité 1, motif Kx...x...x...x...|S....x.......x...|X................|Hx.x.x...x.x.x.x.|O......x.........|R................ (part 7.7% des mesures de la source, 4 pièces).
+[[patterns]]
+density = 1
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 2, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "kick" },
+  { step = 4, voice = "snare" },
+  { step = 6, voice = "open" },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 10, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "kick" },
+  { step = 12, voice = "snare" },
+  { step = 14, voice = "hat" },
+]
+
+# 93 : steppers, source groove2groove, densité 1, probabilités par pas.
+[[patterns]]
+density = 1
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 1, voice = "hat", probability = 0.33 },
+  { step = 2, voice = "hat" },
+  { step = 3, voice = "hat", probability = 0.3 },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "kick" },
+  { step = 4, voice = "snare" },
+  { step = 5, voice = "hat", probability = 0.3 },
+  { step = 6, voice = "hat", probability = 0.76 },
+  { step = 6, voice = "open", probability = 0.15 },
+  { step = 7, voice = "hat", probability = 0.29 },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 9, voice = "hat", probability = 0.36 },
+  { step = 10, voice = "hat" },
+  { step = 11, voice = "hat", probability = 0.29 },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "kick" },
+  { step = 12, voice = "snare" },
+  { step = 13, voice = "hat", probability = 0.33 },
+  { step = 14, voice = "hat", probability = 0.72 },
+  { step = 14, voice = "open", probability = 0.21 },
+  { step = 15, voice = "hat", probability = 0.26 },
+]
+
+# 94 : steppers, source groove2groove, densité 2, motif Kx...x...x...x...|S....x.......x...|X................|Hxxxxxxxxxxxxxxxx|O................|R................ (part 19.4% des mesures de la source, 2 pièces).
+[[patterns]]
+density = 2
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 1, voice = "hat" },
+  { step = 2, voice = "hat" },
+  { step = 3, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "kick" },
+  { step = 4, voice = "snare" },
+  { step = 5, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 6, voice = "open", probability = 0.15 },
+  { step = 7, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 9, voice = "hat" },
+  { step = 10, voice = "hat" },
+  { step = 11, voice = "hat" },
+  { step = 11, voice = "open", probability = 0.07 },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "kick" },
+  { step = 12, voice = "snare" },
+  { step = 13, voice = "hat" },
+  { step = 14, voice = "hat" },
+  { step = 14, voice = "open", probability = 0.21 },
+  { step = 15, voice = "hat" },
+  { step = 15, voice = "open", probability = 0.08 },
+]
+
+# 95 : steppers, source groove2groove, densité 2, motif Kx...x...x...x...|S....x.......x...|X................|Hx.x.x.x.x.x.x.x.|O................|R................ (part 19.3% des mesures de la source, 4 pièces).
+[[patterns]]
+density = 2
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 1, voice = "hat", probability = 0.33 },
+  { step = 2, voice = "hat" },
+  { step = 3, voice = "hat", probability = 0.3 },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "kick" },
+  { step = 4, voice = "snare" },
+  { step = 5, voice = "hat", probability = 0.3 },
+  { step = 6, voice = "hat" },
+  { step = 6, voice = "open", probability = 0.15 },
+  { step = 7, voice = "hat", probability = 0.29 },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 9, voice = "hat", probability = 0.36 },
+  { step = 10, voice = "hat" },
+  { step = 11, voice = "hat", probability = 0.29 },
+  { step = 11, voice = "open", probability = 0.07 },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "kick" },
+  { step = 12, voice = "snare" },
+  { step = 13, voice = "hat", probability = 0.33 },
+  { step = 14, voice = "hat" },
+  { step = 14, voice = "open", probability = 0.21 },
+  { step = 15, voice = "hat", probability = 0.26 },
+  { step = 15, voice = "open", probability = 0.08 },
+]
+
+# 96 : steppers, source groove2groove, densité 2, motif Kx...x...x...x...|S....x.......x...|X................|Hx.x.x.x.x.x.x...|O..............x.|R................ (part 9.5% des mesures de la source, 2 pièces).
+[[patterns]]
+density = 2
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 1, voice = "hat", probability = 0.33 },
+  { step = 2, voice = "hat" },
+  { step = 3, voice = "hat", probability = 0.3 },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "kick" },
+  { step = 4, voice = "snare" },
+  { step = 5, voice = "hat", probability = 0.3 },
+  { step = 6, voice = "hat" },
+  { step = 6, voice = "open", probability = 0.15 },
+  { step = 7, voice = "hat", probability = 0.29 },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 9, voice = "hat", probability = 0.36 },
+  { step = 10, voice = "hat" },
+  { step = 11, voice = "hat", probability = 0.29 },
+  { step = 11, voice = "open", probability = 0.07 },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "kick" },
+  { step = 12, voice = "snare" },
+  { step = 13, voice = "hat", probability = 0.33 },
+  { step = 14, voice = "open" },
+  { step = 15, voice = "hat", probability = 0.26 },
+  { step = 15, voice = "open", probability = 0.08 },
+]
+
+# 97 : steppers, source groove2groove, densité 2, motif Kx...x...x...x...|S....x.......x...|X................|Hx.x.x...x.x.x.x.|O......x.........|R................ (part 7.7% des mesures de la source, 4 pièces).
+[[patterns]]
+density = 2
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 1, voice = "hat", probability = 0.33 },
+  { step = 2, voice = "hat" },
+  { step = 3, voice = "hat", probability = 0.3 },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "kick" },
+  { step = 4, voice = "snare" },
+  { step = 5, voice = "hat", probability = 0.3 },
+  { step = 6, voice = "open" },
+  { step = 7, voice = "hat", probability = 0.29 },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 9, voice = "hat", probability = 0.36 },
+  { step = 10, voice = "hat" },
+  { step = 11, voice = "hat", probability = 0.29 },
+  { step = 11, voice = "open", probability = 0.07 },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "kick" },
+  { step = 12, voice = "snare" },
+  { step = 13, voice = "hat", probability = 0.33 },
+  { step = 14, voice = "hat" },
+  { step = 14, voice = "open", probability = 0.21 },
+  { step = 15, voice = "hat", probability = 0.26 },
+  { step = 15, voice = "open", probability = 0.08 },
+]
+
+# 98 : steppers, source groove2groove, densité 2, probabilités par pas.
+[[patterns]]
+density = 2
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 1, voice = "hat", probability = 0.33 },
+  { step = 2, voice = "hat" },
+  { step = 3, voice = "hat", probability = 0.3 },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "kick" },
+  { step = 4, voice = "snare" },
+  { step = 5, voice = "hat", probability = 0.3 },
+  { step = 6, voice = "hat", probability = 0.76 },
+  { step = 6, voice = "open", probability = 0.15 },
+  { step = 7, voice = "hat", probability = 0.29 },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 9, voice = "hat", probability = 0.36 },
+  { step = 10, voice = "hat" },
+  { step = 11, voice = "hat", probability = 0.29 },
+  { step = 11, voice = "open", probability = 0.07 },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "kick" },
+  { step = 12, voice = "snare" },
+  { step = 13, voice = "hat", probability = 0.33 },
+  { step = 14, voice = "hat", probability = 0.72 },
+  { step = 14, voice = "open", probability = 0.21 },
+  { step = 15, voice = "hat", probability = 0.26 },
+  { step = 15, voice = "open", probability = 0.08 },
+]
+
+# 99 : steppers, source lmd, densité 0, motif Kx...x...x...x...|S....x.......x...|X................|Hxx.xx.xxxx.xx.xx|O................|R................ (part 10.8% des mesures de la source, 2 pièces).
+[[patterns]]
+density = 0
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 1, voice = "hat" },
+  { step = 3, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 6, voice = "hat" },
+  { step = 7, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 9, voice = "hat" },
+  { step = 11, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 14, voice = "hat" },
+  { step = 15, voice = "hat" },
+]
+
+# 100 : steppers, source lmd, densité 0, motif Kx.xxx.xxx.xxx.xx|S................|X................|H................|O................|R................ (part 8.8% des mesures de la source, 2 pièces).
+[[patterns]]
+density = 0
+tag = "steppers"
+weight = 1
+hits = [
+]
+
+# 101 : steppers, source lmd, densité 0, motif Kx...x...x...x...|S................|X................|H................|O................|R................ (part 4.4% des mesures de la source, 9 pièces).
+[[patterns]]
+density = 0
+tag = "steppers"
+weight = 1
+hits = [
+]
+
+# 102 : steppers, source lmd, densité 0, motif K................|S................|X................|H................|O................|R................ (part 3.4% des mesures de la source, 14 pièces).
+[[patterns]]
+density = 0
+tag = "steppers"
+weight = 1
+hits = [
+]
+
+# 103 : steppers, source lmd, densité 0, probabilités par pas.
+[[patterns]]
+density = 0
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat", probability = 0.6 },
+  { step = 1, voice = "hat", probability = 0.37 },
+  { step = 4, voice = "hat", probability = 0.59 },
+  { step = 6, voice = "hat", probability = 0.41 },
+  { step = 8, voice = "hat", probability = 0.59 },
+  { step = 9, voice = "hat", probability = 0.37 },
+  { step = 12, voice = "hat", probability = 0.58 },
+  { step = 14, voice = "hat", probability = 0.41 },
+]
+
+# 104 : steppers, source lmd, densité 1, motif Kx...x...x...x...|S....x.......x...|X................|Hxx.xx.xxxx.xx.xx|O................|R................ (part 10.8% des mesures de la source, 2 pièces).
+[[patterns]]
+density = 1
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 1, voice = "hat" },
+  { step = 3, voice = "hat" },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "kick" },
+  { step = 4, voice = "snare" },
+  { step = 6, voice = "hat" },
+  { step = 7, voice = "hat" },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 9, voice = "hat" },
+  { step = 11, voice = "hat" },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "kick" },
+  { step = 12, voice = "snare" },
+  { step = 14, voice = "hat" },
+  { step = 15, voice = "hat" },
+]
+
+# 105 : steppers, source lmd, densité 1, motif Kx.xxx.xxx.xxx.xx|S................|X................|H................|O................|R................ (part 8.8% des mesures de la source, 2 pièces).
+[[patterns]]
+density = 1
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "kick" },
+  { step = 2, voice = "kick" },
+  { step = 3, voice = "kick" },
+  { step = 4, voice = "kick" },
+  { step = 6, voice = "kick" },
+  { step = 7, voice = "kick" },
+  { step = 8, voice = "kick" },
+  { step = 10, voice = "kick" },
+  { step = 11, voice = "kick" },
+  { step = 12, voice = "kick" },
+  { step = 14, voice = "kick" },
+  { step = 15, voice = "kick" },
+]
+
+# 106 : steppers, source lmd, densité 1, motif Kx...x...x...x...|S................|X................|H................|O................|R................ (part 4.4% des mesures de la source, 9 pièces).
+[[patterns]]
+density = 1
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "kick" },
+  { step = 4, voice = "kick" },
+  { step = 8, voice = "kick" },
+  { step = 12, voice = "kick" },
+]
+
+# 107 : steppers, source lmd, densité 1, motif K................|S................|X................|H................|O................|R................ (part 3.4% des mesures de la source, 14 pièces).
+[[patterns]]
+density = 1
+tag = "steppers"
+weight = 1
+hits = [
+]
+
+# 108 : steppers, source lmd, densité 1, probabilités par pas.
+[[patterns]]
+density = 1
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat", probability = 0.6 },
+  { step = 0, voice = "kick" },
+  { step = 1, voice = "hat", probability = 0.37 },
+  { step = 2, voice = "hat", probability = 0.31 },
+  { step = 2, voice = "open", probability = 0.17 },
+  { step = 3, voice = "hat", probability = 0.3 },
+  { step = 3, voice = "kick", probability = 0.15 },
+  { step = 4, voice = "hat", probability = 0.59 },
+  { step = 4, voice = "kick" },
+  { step = 4, voice = "snare", probability = 0.39 },
+  { step = 5, voice = "hat", probability = 0.26 },
+  { step = 6, voice = "hat", probability = 0.41 },
+  { step = 6, voice = "open", probability = 0.22 },
+  { step = 7, voice = "hat", probability = 0.31 },
+  { step = 8, voice = "hat", probability = 0.59 },
+  { step = 8, voice = "kick" },
+  { step = 9, voice = "hat", probability = 0.37 },
+  { step = 10, voice = "hat", probability = 0.31 },
+  { step = 10, voice = "open", probability = 0.17 },
+  { step = 11, voice = "hat", probability = 0.3 },
+  { step = 12, voice = "hat", probability = 0.58 },
+  { step = 12, voice = "kick" },
+  { step = 12, voice = "snare", probability = 0.37 },
+  { step = 14, voice = "hat", probability = 0.41 },
+  { step = 14, voice = "open", probability = 0.22 },
+  { step = 15, voice = "hat", probability = 0.29 },
+]
+
+# 109 : steppers, source lmd, densité 2, motif Kx...x...x...x...|S....x.......x...|X................|Hxx.xx.xxxx.xx.xx|O................|R................ (part 10.8% des mesures de la source, 2 pièces).
+[[patterns]]
+density = 2
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat" },
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "snare", probability = 0.15 },
+  { step = 1, voice = "hat" },
+  { step = 2, voice = "hat", probability = 0.31 },
+  { step = 2, voice = "kick", probability = 0.11 },
+  { step = 2, voice = "open", probability = 0.17 },
+  { step = 2, voice = "snare", probability = 0.16 },
+  { step = 3, voice = "hat" },
+  { step = 3, voice = "kick", probability = 0.15 },
+  { step = 3, voice = "open", probability = 0.1 },
+  { step = 3, voice = "snare", probability = 0.13 },
+  { step = 4, voice = "hat" },
+  { step = 4, voice = "kick" },
+  { step = 4, voice = "sidestick", probability = 0.06 },
+  { step = 4, voice = "snare" },
+  { step = 5, voice = "hat", probability = 0.26 },
+  { step = 6, voice = "hat" },
+  { step = 6, voice = "kick", probability = 0.13 },
+  { step = 6, voice = "open", probability = 0.22 },
+  { step = 6, voice = "snare", probability = 0.17 },
+  { step = 7, voice = "hat" },
+  { step = 7, voice = "kick", probability = 0.09 },
+  { step = 7, voice = "open", probability = 0.09 },
+  { step = 7, voice = "snare", probability = 0.09 },
+  { step = 8, voice = "hat" },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "sidestick", probability = 0.07 },
+  { step = 8, voice = "snare", probability = 0.11 },
+  { step = 9, voice = "hat" },
+  { step = 9, voice = "snare", probability = 0.05 },
+  { step = 10, voice = "hat", probability = 0.31 },
+  { step = 10, voice = "kick", probability = 0.13 },
+  { step = 10, voice = "open", probability = 0.17 },
+  { step = 10, voice = "snare", probability = 0.17 },
+  { step = 11, voice = "hat" },
+  { step = 11, voice = "kick", probability = 0.14 },
+  { step = 11, voice = "open", probability = 0.09 },
+  { step = 11, voice = "snare", probability = 0.15 },
+  { step = 12, voice = "hat" },
+  { step = 12, voice = "kick" },
+  { step = 12, voice = "snare" },
+  { step = 13, voice = "hat", probability = 0.25 },
+  { step = 13, voice = "snare", probability = 0.06 },
+  { step = 14, voice = "hat" },
+  { step = 14, voice = "kick", probability = 0.14 },
+  { step = 14, voice = "open", probability = 0.22 },
+  { step = 14, voice = "snare", probability = 0.2 },
+  { step = 15, voice = "hat" },
+  { step = 15, voice = "kick", probability = 0.09 },
+  { step = 15, voice = "open", probability = 0.09 },
+  { step = 15, voice = "snare", probability = 0.11 },
+]
+
+# 110 : steppers, source lmd, densité 2, motif Kx.xxx.xxx.xxx.xx|S................|X................|H................|O................|R................ (part 8.8% des mesures de la source, 2 pièces).
+[[patterns]]
+density = 2
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "snare", probability = 0.15 },
+  { step = 1, voice = "hat", probability = 0.37 },
+  { step = 2, voice = "hat", probability = 0.31 },
+  { step = 2, voice = "kick" },
+  { step = 2, voice = "open", probability = 0.17 },
+  { step = 2, voice = "snare", probability = 0.16 },
+  { step = 3, voice = "hat", probability = 0.3 },
+  { step = 3, voice = "kick" },
+  { step = 3, voice = "open", probability = 0.1 },
+  { step = 3, voice = "snare", probability = 0.13 },
+  { step = 4, voice = "kick" },
+  { step = 4, voice = "sidestick", probability = 0.06 },
+  { step = 4, voice = "snare", probability = 0.39 },
+  { step = 5, voice = "hat", probability = 0.26 },
+  { step = 6, voice = "hat", probability = 0.41 },
+  { step = 6, voice = "kick" },
+  { step = 6, voice = "open", probability = 0.22 },
+  { step = 6, voice = "snare", probability = 0.17 },
+  { step = 7, voice = "hat", probability = 0.31 },
+  { step = 7, voice = "kick" },
+  { step = 7, voice = "open", probability = 0.09 },
+  { step = 7, voice = "snare", probability = 0.09 },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "sidestick", probability = 0.07 },
+  { step = 8, voice = "snare", probability = 0.11 },
+  { step = 9, voice = "hat", probability = 0.37 },
+  { step = 9, voice = "snare", probability = 0.05 },
+  { step = 10, voice = "hat", probability = 0.31 },
+  { step = 10, voice = "kick" },
+  { step = 10, voice = "open", probability = 0.17 },
+  { step = 10, voice = "snare", probability = 0.17 },
+  { step = 11, voice = "hat", probability = 0.3 },
+  { step = 11, voice = "kick" },
+  { step = 11, voice = "open", probability = 0.09 },
+  { step = 11, voice = "snare", probability = 0.15 },
+  { step = 12, voice = "kick" },
+  { step = 12, voice = "snare", probability = 0.37 },
+  { step = 13, voice = "hat", probability = 0.25 },
+  { step = 13, voice = "snare", probability = 0.06 },
+  { step = 14, voice = "hat", probability = 0.41 },
+  { step = 14, voice = "kick" },
+  { step = 14, voice = "open", probability = 0.22 },
+  { step = 14, voice = "snare", probability = 0.2 },
+  { step = 15, voice = "hat", probability = 0.29 },
+  { step = 15, voice = "kick" },
+  { step = 15, voice = "open", probability = 0.09 },
+  { step = 15, voice = "snare", probability = 0.11 },
+]
+
+# 111 : steppers, source lmd, densité 2, motif Kx...x...x...x...|S................|X................|H................|O................|R................ (part 4.4% des mesures de la source, 9 pièces).
+[[patterns]]
+density = 2
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "snare", probability = 0.15 },
+  { step = 1, voice = "hat", probability = 0.37 },
+  { step = 2, voice = "hat", probability = 0.31 },
+  { step = 2, voice = "kick", probability = 0.11 },
+  { step = 2, voice = "open", probability = 0.17 },
+  { step = 2, voice = "snare", probability = 0.16 },
+  { step = 3, voice = "hat", probability = 0.3 },
+  { step = 3, voice = "kick", probability = 0.15 },
+  { step = 3, voice = "open", probability = 0.1 },
+  { step = 3, voice = "snare", probability = 0.13 },
+  { step = 4, voice = "kick" },
+  { step = 4, voice = "sidestick", probability = 0.06 },
+  { step = 4, voice = "snare", probability = 0.39 },
+  { step = 5, voice = "hat", probability = 0.26 },
+  { step = 6, voice = "hat", probability = 0.41 },
+  { step = 6, voice = "kick", probability = 0.13 },
+  { step = 6, voice = "open", probability = 0.22 },
+  { step = 6, voice = "snare", probability = 0.17 },
+  { step = 7, voice = "hat", probability = 0.31 },
+  { step = 7, voice = "kick", probability = 0.09 },
+  { step = 7, voice = "open", probability = 0.09 },
+  { step = 7, voice = "snare", probability = 0.09 },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "sidestick", probability = 0.07 },
+  { step = 8, voice = "snare", probability = 0.11 },
+  { step = 9, voice = "hat", probability = 0.37 },
+  { step = 9, voice = "snare", probability = 0.05 },
+  { step = 10, voice = "hat", probability = 0.31 },
+  { step = 10, voice = "kick", probability = 0.13 },
+  { step = 10, voice = "open", probability = 0.17 },
+  { step = 10, voice = "snare", probability = 0.17 },
+  { step = 11, voice = "hat", probability = 0.3 },
+  { step = 11, voice = "kick", probability = 0.14 },
+  { step = 11, voice = "open", probability = 0.09 },
+  { step = 11, voice = "snare", probability = 0.15 },
+  { step = 12, voice = "kick" },
+  { step = 12, voice = "snare", probability = 0.37 },
+  { step = 13, voice = "hat", probability = 0.25 },
+  { step = 13, voice = "snare", probability = 0.06 },
+  { step = 14, voice = "hat", probability = 0.41 },
+  { step = 14, voice = "kick", probability = 0.14 },
+  { step = 14, voice = "open", probability = 0.22 },
+  { step = 14, voice = "snare", probability = 0.2 },
+  { step = 15, voice = "hat", probability = 0.29 },
+  { step = 15, voice = "kick", probability = 0.09 },
+  { step = 15, voice = "open", probability = 0.09 },
+  { step = 15, voice = "snare", probability = 0.11 },
+]
+
+# 112 : steppers, source lmd, densité 2, motif K................|S................|X................|H................|O................|R................ (part 3.4% des mesures de la source, 14 pièces).
+[[patterns]]
+density = 2
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "snare", probability = 0.15 },
+  { step = 1, voice = "hat", probability = 0.37 },
+  { step = 2, voice = "hat", probability = 0.31 },
+  { step = 2, voice = "kick", probability = 0.11 },
+  { step = 2, voice = "open", probability = 0.17 },
+  { step = 2, voice = "snare", probability = 0.16 },
+  { step = 3, voice = "hat", probability = 0.3 },
+  { step = 3, voice = "kick", probability = 0.15 },
+  { step = 3, voice = "open", probability = 0.1 },
+  { step = 3, voice = "snare", probability = 0.13 },
+  { step = 4, voice = "sidestick", probability = 0.06 },
+  { step = 4, voice = "snare", probability = 0.39 },
+  { step = 5, voice = "hat", probability = 0.26 },
+  { step = 6, voice = "hat", probability = 0.41 },
+  { step = 6, voice = "kick", probability = 0.13 },
+  { step = 6, voice = "open", probability = 0.22 },
+  { step = 6, voice = "snare", probability = 0.17 },
+  { step = 7, voice = "hat", probability = 0.31 },
+  { step = 7, voice = "kick", probability = 0.09 },
+  { step = 7, voice = "open", probability = 0.09 },
+  { step = 7, voice = "snare", probability = 0.09 },
+  { step = 8, voice = "sidestick", probability = 0.07 },
+  { step = 8, voice = "snare", probability = 0.11 },
+  { step = 9, voice = "hat", probability = 0.37 },
+  { step = 9, voice = "snare", probability = 0.05 },
+  { step = 10, voice = "hat", probability = 0.31 },
+  { step = 10, voice = "kick", probability = 0.13 },
+  { step = 10, voice = "open", probability = 0.17 },
+  { step = 10, voice = "snare", probability = 0.17 },
+  { step = 11, voice = "hat", probability = 0.3 },
+  { step = 11, voice = "kick", probability = 0.14 },
+  { step = 11, voice = "open", probability = 0.09 },
+  { step = 11, voice = "snare", probability = 0.15 },
+  { step = 12, voice = "snare", probability = 0.37 },
+  { step = 13, voice = "hat", probability = 0.25 },
+  { step = 13, voice = "snare", probability = 0.06 },
+  { step = 14, voice = "hat", probability = 0.41 },
+  { step = 14, voice = "kick", probability = 0.14 },
+  { step = 14, voice = "open", probability = 0.22 },
+  { step = 14, voice = "snare", probability = 0.2 },
+  { step = 15, voice = "hat", probability = 0.29 },
+  { step = 15, voice = "kick", probability = 0.09 },
+  { step = 15, voice = "open", probability = 0.09 },
+  { step = 15, voice = "snare", probability = 0.11 },
+]
+
+# 113 : steppers, source lmd, densité 2, probabilités par pas.
+[[patterns]]
+density = 2
+tag = "steppers"
+weight = 1
+hits = [
+  { step = 0, voice = "hat", probability = 0.6 },
+  { step = 0, voice = "kick" },
+  { step = 0, voice = "snare", probability = 0.15 },
+  { step = 1, voice = "hat", probability = 0.37 },
+  { step = 2, voice = "hat", probability = 0.31 },
+  { step = 2, voice = "kick", probability = 0.11 },
+  { step = 2, voice = "open", probability = 0.17 },
+  { step = 2, voice = "pedal", probability = 0.22 },
+  { step = 2, voice = "snare", probability = 0.16 },
+  { step = 3, voice = "hat", probability = 0.3 },
+  { step = 3, voice = "kick", probability = 0.15 },
+  { step = 3, voice = "open", probability = 0.1 },
+  { step = 3, voice = "snare", probability = 0.13 },
+  { step = 4, voice = "hat", probability = 0.59 },
+  { step = 4, voice = "kick" },
+  { step = 4, voice = "snare", probability = 0.39 },
+  { step = 5, voice = "hat", probability = 0.26 },
+  { step = 6, voice = "hat", probability = 0.41 },
+  { step = 6, voice = "kick", probability = 0.13 },
+  { step = 6, voice = "open", probability = 0.22 },
+  { step = 6, voice = "snare", probability = 0.17 },
+  { step = 7, voice = "hat", probability = 0.31 },
+  { step = 7, voice = "kick", probability = 0.09 },
+  { step = 7, voice = "open", probability = 0.09 },
+  { step = 8, voice = "hat", probability = 0.59 },
+  { step = 8, voice = "kick" },
+  { step = 8, voice = "snare", probability = 0.11 },
+  { step = 9, voice = "hat", probability = 0.37 },
+  { step = 10, voice = "hat", probability = 0.31 },
+  { step = 10, voice = "kick", probability = 0.13 },
+  { step = 10, voice = "open", probability = 0.17 },
+  { step = 10, voice = "pedal", probability = 0.21 },
+  { step = 10, voice = "snare", probability = 0.17 },
+  { step = 11, voice = "hat", probability = 0.3 },
+  { step = 11, voice = "kick", probability = 0.14 },
+  { step = 11, voice = "open", probability = 0.09 },
+  { step = 11, voice = "snare", probability = 0.15 },
+  { step = 12, voice = "hat", probability = 0.58 },
+  { step = 12, voice = "kick" },
+  { step = 12, voice = "snare", probability = 0.37 },
+  { step = 13, voice = "hat", probability = 0.25 },
+  { step = 14, voice = "hat", probability = 0.41 },
+  { step = 14, voice = "kick", probability = 0.14 },
+  { step = 14, voice = "open", probability = 0.22 },
+  { step = 14, voice = "snare", probability = 0.2 },
+  { step = 15, voice = "hat", probability = 0.29 },
+  { step = 15, voice = "kick", probability = 0.09 },
+  { step = 15, voice = "open", probability = 0.09 },
+  { step = 15, voice = "snare", probability = 0.11 },
+]
+
+[[phrases]]
+density = 0
+tag = "steppers"
+weight = 95
+patterns = [72, 72, 72, 72]
+
+[[phrases]]
+density = 0
+tag = "steppers"
+weight = 7
+patterns = [69, 69, 69, 69]
+
+[[phrases]]
+density = 0
+tag = "steppers"
+weight = 3
+patterns = [69, 69]
+
+[[phrases]]
+density = 0
+tag = "steppers"
+weight = 6
+patterns = [70, 70, 70, 70]
+
+[[phrases]]
+density = 0
+tag = "steppers"
+weight = 3
+patterns = [70, 70]
+
+[[phrases]]
+density = 0
+tag = "steppers"
+weight = 4
+patterns = [71, 71, 71, 71]
+
+[[phrases]]
+density = 0
+tag = "steppers"
+weight = 2
+patterns = [71, 71]
+
+[[phrases]]
+density = 1
+tag = "steppers"
+weight = 95
+patterns = [76, 76, 76, 76]
+
+[[phrases]]
+density = 1
+tag = "steppers"
+weight = 7
+patterns = [73, 73, 73, 73]
+
+[[phrases]]
+density = 1
+tag = "steppers"
+weight = 3
+patterns = [73, 73]
+
+[[phrases]]
+density = 1
+tag = "steppers"
+weight = 6
+patterns = [74, 74, 74, 74]
+
+[[phrases]]
+density = 1
+tag = "steppers"
+weight = 3
+patterns = [74, 74]
+
+[[phrases]]
+density = 1
+tag = "steppers"
+weight = 4
+patterns = [75, 75, 75, 75]
+
+[[phrases]]
+density = 1
+tag = "steppers"
+weight = 2
+patterns = [75, 75]
+
+[[phrases]]
+density = 2
+tag = "steppers"
+weight = 95
+patterns = [80, 80, 80, 80]
+
+[[phrases]]
+density = 2
+tag = "steppers"
+weight = 7
+patterns = [77, 77, 77, 77]
+
+[[phrases]]
+density = 2
+tag = "steppers"
+weight = 3
+patterns = [77, 77]
+
+[[phrases]]
+density = 2
+tag = "steppers"
+weight = 6
+patterns = [78, 78, 78, 78]
+
+[[phrases]]
+density = 2
+tag = "steppers"
+weight = 3
+patterns = [78, 78]
+
+[[phrases]]
+density = 2
+tag = "steppers"
+weight = 4
+patterns = [79, 79, 79, 79]
+
+[[phrases]]
+density = 2
+tag = "steppers"
+weight = 2
+patterns = [79, 79]
+
+[[phrases]]
+density = 0
+tag = "steppers"
+weight = 120
+patterns = [81, 81, 81, 81]
+
+[[phrases]]
+density = 1
+tag = "steppers"
+weight = 120
+patterns = [82, 82, 82, 82]
+
+[[phrases]]
+density = 2
+tag = "steppers"
+weight = 120
+patterns = [83, 83, 83, 83]
+
+[[phrases]]
+density = 0
+tag = "steppers"
+weight = 53
+patterns = [88, 88, 88, 88]
+
+[[phrases]]
+density = 0
+tag = "steppers"
+weight = 16
+patterns = [84, 84, 84, 84]
+
+[[phrases]]
+density = 0
+tag = "steppers"
+weight = 7
+patterns = [84, 84]
+
+[[phrases]]
+density = 0
+tag = "steppers"
+weight = 16
+patterns = [85, 85, 85, 85]
+
+[[phrases]]
+density = 0
+tag = "steppers"
+weight = 7
+patterns = [85, 85]
+
+[[phrases]]
+density = 0
+tag = "steppers"
+weight = 8
+patterns = [86, 86, 86, 86]
+
+[[phrases]]
+density = 0
+tag = "steppers"
+weight = 3
+patterns = [86, 86]
+
+[[phrases]]
+density = 0
+tag = "steppers"
+weight = 6
+patterns = [87, 87, 87, 87]
+
+[[phrases]]
+density = 0
+tag = "steppers"
+weight = 3
+patterns = [87, 87]
+
+[[phrases]]
+density = 1
+tag = "steppers"
+weight = 53
+patterns = [93, 93, 93, 93]
+
+[[phrases]]
+density = 1
+tag = "steppers"
+weight = 16
+patterns = [89, 89, 89, 89]
+
+[[phrases]]
+density = 1
+tag = "steppers"
+weight = 7
+patterns = [89, 89]
+
+[[phrases]]
+density = 1
+tag = "steppers"
+weight = 16
+patterns = [90, 90, 90, 90]
+
+[[phrases]]
+density = 1
+tag = "steppers"
+weight = 7
+patterns = [90, 90]
+
+[[phrases]]
+density = 1
+tag = "steppers"
+weight = 8
+patterns = [91, 91, 91, 91]
+
+[[phrases]]
+density = 1
+tag = "steppers"
+weight = 3
+patterns = [91, 91]
+
+[[phrases]]
+density = 1
+tag = "steppers"
+weight = 6
+patterns = [92, 92, 92, 92]
+
+[[phrases]]
+density = 1
+tag = "steppers"
+weight = 3
+patterns = [92, 92]
+
+[[phrases]]
+density = 2
+tag = "steppers"
+weight = 53
+patterns = [98, 98, 98, 98]
+
+[[phrases]]
+density = 2
+tag = "steppers"
+weight = 16
+patterns = [94, 94, 94, 94]
+
+[[phrases]]
+density = 2
+tag = "steppers"
+weight = 7
+patterns = [94, 94]
+
+[[phrases]]
+density = 2
+tag = "steppers"
+weight = 16
+patterns = [95, 95, 95, 95]
+
+[[phrases]]
+density = 2
+tag = "steppers"
+weight = 7
+patterns = [95, 95]
+
+[[phrases]]
+density = 2
+tag = "steppers"
+weight = 8
+patterns = [96, 96, 96, 96]
+
+[[phrases]]
+density = 2
+tag = "steppers"
+weight = 3
+patterns = [96, 96]
+
+[[phrases]]
+density = 2
+tag = "steppers"
+weight = 6
+patterns = [97, 97, 97, 97]
+
+[[phrases]]
+density = 2
+tag = "steppers"
+weight = 3
+patterns = [97, 97]
+
+[[phrases]]
+density = 0
+tag = "steppers"
+weight = 87
+patterns = [103, 103, 103, 103]
+
+[[phrases]]
+density = 0
+tag = "steppers"
+weight = 9
+patterns = [99, 99, 99, 99]
+
+[[phrases]]
+density = 0
+tag = "steppers"
+weight = 4
+patterns = [99, 99]
+
+[[phrases]]
+density = 0
+tag = "steppers"
+weight = 7
+patterns = [100, 100, 100, 100]
+
+[[phrases]]
+density = 0
+tag = "steppers"
+weight = 3
+patterns = [100, 100]
+
+[[phrases]]
+density = 0
+tag = "steppers"
+weight = 4
+patterns = [101, 101, 101, 101]
+
+[[phrases]]
+density = 0
+tag = "steppers"
+weight = 2
+patterns = [101, 101]
+
+[[phrases]]
+density = 0
+tag = "steppers"
+weight = 3
+patterns = [102, 102, 102, 102]
+
+[[phrases]]
+density = 0
+tag = "steppers"
+weight = 1
+patterns = [102, 102]
+
+[[phrases]]
+density = 1
+tag = "steppers"
+weight = 87
+patterns = [108, 108, 108, 108]
+
+[[phrases]]
+density = 1
+tag = "steppers"
+weight = 9
+patterns = [104, 104, 104, 104]
+
+[[phrases]]
+density = 1
+tag = "steppers"
+weight = 4
+patterns = [104, 104]
+
+[[phrases]]
+density = 1
+tag = "steppers"
+weight = 7
+patterns = [105, 105, 105, 105]
+
+[[phrases]]
+density = 1
+tag = "steppers"
+weight = 3
+patterns = [105, 105]
+
+[[phrases]]
+density = 1
+tag = "steppers"
+weight = 4
+patterns = [106, 106, 106, 106]
+
+[[phrases]]
+density = 1
+tag = "steppers"
+weight = 2
+patterns = [106, 106]
+
+[[phrases]]
+density = 1
+tag = "steppers"
+weight = 3
+patterns = [107, 107, 107, 107]
+
+[[phrases]]
+density = 1
+tag = "steppers"
+weight = 1
+patterns = [107, 107]
+
+[[phrases]]
+density = 2
+tag = "steppers"
+weight = 87
+patterns = [113, 113, 113, 113]
+
+[[phrases]]
+density = 2
+tag = "steppers"
+weight = 9
+patterns = [109, 109, 109, 109]
+
+[[phrases]]
+density = 2
+tag = "steppers"
+weight = 4
+patterns = [109, 109]
+
+[[phrases]]
+density = 2
+tag = "steppers"
+weight = 7
+patterns = [110, 110, 110, 110]
+
+[[phrases]]
+density = 2
+tag = "steppers"
+weight = 3
+patterns = [110, 110]
+
+[[phrases]]
+density = 2
+tag = "steppers"
+weight = 4
+patterns = [111, 111, 111, 111]
+
+[[phrases]]
+density = 2
+tag = "steppers"
+weight = 2
+patterns = [111, 111]
+
+[[phrases]]
+density = 2
+tag = "steppers"
+weight = 3
+patterns = [112, 112, 112, 112]
+
+[[phrases]]
+density = 2
+tag = "steppers"
+weight = 1
+patterns = [112, 112]
+# g4:fin patterns
+
+# `[[fills]]` : relances de 1 mesure du GMD (16 fichiers `fill`, moyenne seuillée des fichiers, 019), communes aux trois sous-styles ;
+# `fills_none_weight` : valeur de service.
 
 [[fills]]
 density = 1
-tag = "hat"
+tag = "one_drop"
+tags = ["rockers", "steppers"]
 weight = 15
 bars = [
   { hits = [
@@ -367,7 +4216,8 @@ bars = [
 
 [[fills]]
 density = 2
-tag = "hat"
+tag = "one_drop"
+tags = ["rockers", "steppers"]
 weight = 15
 bars = [
   { hits = [

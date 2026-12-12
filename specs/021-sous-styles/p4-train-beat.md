@@ -1,5 +1,7 @@
 # P4 — `train_beat` de `gmd_country` (phase 021, boucle d'évaluation)
 
+> **Corrigé par `r2-reprises-batterie.md` (021/R2).** La prémisse « sans grosse caisse » de cette page est fausse : la mesure du labo ne lisait pas la grosse caisse GM 35. Le groupe « Train Beat » joue 2,87 coups de grosse caisse par mesure (vélocité 84,8) ; le profil les rejoue depuis `TUNING_VERSION` 46. Les tableaux ci-dessous sont gardés comme historique de la mesure d'alors.
+
 **Statut** : branche `feat/021-train-beat` (base `main` `512b0ac`), `TUNING_VERSION` 40 (39 est pris par la PR mambo). Labo : branche locale `wquintal/021-p4-train-beat`
 (rebasée sur le `main` du labo avec L5, **non poussée** : le générateur lit `references/styles/country_train_beat_straight.json` et `country-motifs.json` de cette branche).
 **Rien n'a été écouté** (aucun studio, aucun son) : William écoute avant la fusion (liens plus bas). Méthode : celle de [`p2-percussions-latines.md`](p2-percussions-latines.md)

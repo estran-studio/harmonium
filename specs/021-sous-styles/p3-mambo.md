@@ -1,5 +1,7 @@
 # P3 — Mambo de `gmd_afrocuban` (boucle d'évaluation de la phase 021)
 
+> **Note R2 (`r2-reprises-batterie.md`).** Le kit du mambo est remesuré avec la grosse caisse GM 35 (G2G 0,00 → 1,36 par mesure ; `TUNING_VERSION` 46) ; « sans grosse caisse » ci-dessous est l'ancienne mesure.
+
 **Statut** : branche `feat/021-mambo` (base `main` `512b0ac`), `TUNING_VERSION` 39. **Écoute de William en attente** (rien n'a été joué). Boucle : [`boucle-evaluation.md`](boucle-evaluation.md) ;
 labo : branche `wquintal/021-p3-mambo` (non poussée), `afrocuban-sous-styles.md` § 9. Données écrites par [`p1/construire.py`](p1/construire.py).
 

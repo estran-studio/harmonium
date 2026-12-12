@@ -1,5 +1,7 @@
 # P1 — Profil pilote `gmd_afrocuban` : cinq sous-styles et une clave imposable
 
+> **Note R2 (`r2-reprises-batterie.md`).** Le kit de `cha_cha`, `bolero`, `mambo` et `songo` est remesuré avec la grosse caisse GM 35 (`TUNING_VERSION` 46) ; les valeurs de kit ci-dessous sont celles d'avant.
+
 **Statut** : livrée le 2026-12-06 sur `feat/021-sous-styles` (après M1, `01fd097`), `TUNING_VERSION` 36. **Écoute de William en
 attente** : le pilote n'est pas déclaré fini avant. Plan : [`plan.md`](plan.md) ; moteur : [`m1-moteur.md`](m1-moteur.md) ;
 mesures : `harmonium_lab references/styles/afrocuban-sous-styles.md` (L1) ; profil : `profiles/gmd_afrocuban/README.md`,

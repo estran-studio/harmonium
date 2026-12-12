@@ -2,6 +2,8 @@
 //!
 //! - [`manifest`], [`packager`], [`loading`] : ressources (manifeste, générateur, logique du
 //!   chargement). Pures : sans eframe, sans navigateur, sans disque pour le chargement.
+//! - [`dates`] : la date de dernière modification du style (historique git embarqué, ou fichiers
+//!   du dossier chargé).
 //! - [`link`] : les liens d'ouverture `harmonium://open?…` (profil, graine, mesure, boucle…).
 //! - [`reload`] : rechargement à chaud des fichiers d'un profil. [`control`] (natif) : canal de
 //!   commande local et commande `open`.
@@ -27,6 +29,8 @@ pub mod packager;
 mod app;
 #[cfg(all(feature = "app", not(target_arch = "wasm32")))]
 pub mod control;
+#[cfg(feature = "app")]
+pub mod dates;
 #[cfg(feature = "app")]
 pub mod link;
 #[cfg(feature = "app")]

@@ -115,6 +115,16 @@ pub fn clock_time() -> String {
     format!("{:02}:{:02}:{:02}", now.get_hours(), now.get_minutes(), now.get_seconds())
 }
 
+/// La date locale de `time`, « AAAA-MM-JJ ».
+#[must_use]
+pub fn local_date(time: std::time::SystemTime) -> String {
+    let millis = time
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0.0, |elapsed| elapsed.as_secs_f64() * 1000.0);
+    let date = js_sys::Date::new(&wasm_bindgen::JsValue::from_f64(millis));
+    format!("{:04}-{:02}-{:02}", date.get_full_year(), date.get_month() + 1, date.get_date())
+}
+
 /// L'adresse de la page qui rouvre `request` : la page sans sa requête, plus celle de la demande
 /// (le web n'a pas de schéma `harmonium://`).
 #[must_use]

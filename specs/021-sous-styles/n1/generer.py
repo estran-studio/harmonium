@@ -38,6 +38,9 @@ import gmd_batterie as B  # noqa: E402
 import habillage as H  # noqa: E402
 
 ID = "gmd_country"
+# Date de dernière modification des cinq sous-styles (`updated`, affichée par le studio) : R2 (11 déc.) a regénéré la batterie de tous.
+# À mettre à jour quand un sous-style change (profiles/README.md, « Date d'une variante »).
+UPDATED = "2026-12-11"
 CHORD_TONES = ("root", "fifth")
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -347,7 +350,9 @@ def drum_data(lab: Path, motifs: dict[str, Any], stats: dict[str, Any]) -> dict[
 
     patterns: list[dict[str, Any]] = []
     # GMD : backbeat lent (charleston sur les contretemps) pour `ballad`. Le train beat du GMD (fichier à 114 BPM) n'entre plus dans
-    # `train_beat` depuis P4 : grosse caisse sur les quatre temps et caisse claire à 96 contre une banque sans grosse caisse à 44 (README du profil).
+    # `train_beat` depuis P4 : sa caisse claire est à 96 contre 44,5 dans la banque (aux balais) ; sa grosse caisse, elle, n'était pas fausse :
+    # la banque la joue aussi (2,87 coups par mesure ; 021/R2, la première mesure ne lisait pas la grosse caisse GM 35), et les patterns de la
+    # banque la portent (README du profil).
     patterns += gmd_file_patterns(slow.measures, "ballad", "hat_closed", "GMD country, fichier à 78 BPM (backbeat lent, 47 mesures)", 4, G)
     for s in SUBS:
         patterns += bank_drum_patterns(s, motifs, stats)
@@ -662,7 +667,7 @@ def session_toml(ctx: dict[str, Any]) -> str:
 exposed = ["sous_style"]
 """]
     for s in SUBS:
-        out += ["[[variants]]", 'group = "sous_style"', f'name = "{s["name"]}"', f"weight = {s['weight']}", f"bpm = [{s['bpm'][0]}, {s['bpm'][1]}]",
+        out += ["[[variants]]", 'group = "sous_style"', f'name = "{s["name"]}"', f'updated = "{UPDATED}"', f"weight = {s['weight']}", f"bpm = [{s['bpm'][0]}, {s['bpm'][1]}]",
                 f"comping = [{{ tag = \"{s['name']}\" }}]", f"percussion = [{{ tag = \"{s['name']}\" }}]", f"bass = [{{ tag = \"{s['name']}\" }}]", ""]
     for name, key, w in KEYS:
         out += ["[[variants]]", 'group = "tonalite"', f'name = "{name}_ionian"', f"weight = {w}", f'tonality = {{ key = {key}, mode = "ionian" }}', ""]
@@ -774,12 +779,12 @@ def percussion_header(data: dict[str, Any]) -> str:
     return "\n".join([
         f"# Batterie du profil `{ID}` (phase 021, N1) : GÉNÉRÉE par `specs/021-sous-styles/n1/generer.py`. Quatre origines, dites ici :",
         "#  - `train_beat` : motifs de la banque seulement (styles Band-in-a-Box « Train Beat », voir plus bas) ; le train beat du GMD v1.0.0 (fichier à 114 BPM, un batteur)",
-        "#    n'y est plus joué depuis P4 (grosse caisse sur les quatre temps, caisse claire à ~96 : aucune des deux dans la référence) ; ses relances restent ;",
+        "#    n'y est plus joué depuis P4 (caisse claire à ~96 contre ≈ 45 dans la référence) ; la grosse caisse vient des mesures de la banque (R2 : 2,87 coups par mesure) ; ses relances restent ;",
         "#  - `ballad` (une part) : GMD `country`, fichier à 78 BPM (47 mesures, un autre batteur) : grosse caisse sur le 1, backbeat à la caisse claire",
         "#    sur 2 et 4 avec notes fantômes, charleston fermée sur les contretemps ;",
         "#  - `contemporary`, `two_step`, `ballad`, `train_beat` : motifs d'une mesure (grosse caisse, caisse claire ou cross-stick, charleston ou ride) mesurés",
         "#    dans les styles Band-in-a-Box du groupe (Groove2Groove ; poids = part des mesures du groupe ; vus dans ≥ 2 styles, 1 pour `train_beat` qui n'en a que deux ; les motifs sans timekeeper ou de moins de quatre attaques sont écartés ;",
-        "#    `train_beat` : la caisse claire en croches ou doubles croches est le timekeeper, à la vélocité mesurée du motif (≈ 45, jeu aux balais séquencé), coups fantômes seulement au niveau 2 : la banque répète la même mesure),",
+        "#    `train_beat` : la caisse claire en croches ou doubles croches est le timekeeper, à la vélocité mesurée du motif (≈ 45, jeu aux balais séquencé), la grosse caisse (quatre temps ou 1 et 3, ≈ 80–87) au niveau 1, coups fantômes seulement au niveau 2 : la banque répète la même mesure),",
         "#    sur trois niveaux : 0 timekeeper, 1 + grosse caisse et caisse claire, 2 + charleston ouverte à la fréquence mesurée par pas (`probability`) ;",
         "#  - `bluegrass` : couples grosse caisse / caisse claire mesurés (part ≥ 3 %) sur une charleston en croches, et la mesure sans coup (7 %) ; batterie légère.",
         "# Les vélocités des patterns de la banque sont celles des voix (`delta_velocity` 0) : la banque est séquencée (vélocités de style), non mesurable en nuances.",

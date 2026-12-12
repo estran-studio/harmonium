@@ -9,6 +9,9 @@ de WJazzD joue par-dessus, coupable par `EnableMelody(false)` (voir « Mélodie 
 
 Depuis B1 (phase 019, `TUNING_VERSION` 28) **une graine change tout ce qui s'entend** : tempo, tonalité,
 instruments, voicings, kit, arc sur quatre chorus (`session.toml`, A2 et A3). Voir « Habillage par graine ».
+Depuis G3 (phase 021, `TUNING_VERSION` 44) **le sous-style est un choix** : le groupe exposé `sous_style`
+(`slow`, `medium`, `medium_up`, `up_tempo`) règle le tempo, le kit et l'arc de la graine ; l'hôte l'impose
+(`ForceSessionVariantNamed`). Voir « Sous-styles ».
 
 **Nom (principe VII).** Le profil nomme la source qui définit son style : le **sous-ensemble
 `rhythmfeel = SWING` de la Weimar Jazz Database v2.1** (361 solos, parutions de 1937 à 2007, styles
@@ -71,19 +74,27 @@ grille s'écrit relative à la tonique, et celle d'un hôte gagne.
 
 Odin n'est pas utilisé : aucune zone `[[odin.<Piste>.zones]]`, les timbres sont ceux de GeneralUser GS.
 
-## Habillage par graine (`session.toml`, B1)
+## Habillage par graine (`session.toml`, B1 puis G3)
 
-Une graine tire une variante par groupe (A2) : **sept groupes, 19 656 habillages possibles**.
+Une graine tire une variante par groupe (A2) : **dix groupes**, quatre sous-styles ; les trois groupes qui
+en dépendent (`tempo`, `kit`, `arc`) ne tirent que parmi les variantes permises par `when`.
 
 | Groupe | Variantes (poids) | Source |
 |---|---|---|
-| `rythme` : tempo, kit, arc ensemble | lent 100-118 (5), medium 122-142 (7), medium-up 148-186 (7), up 192-225 (5), très rapide 232-265 (3) ; balais en majorité au tempo lent (3 sur 5), 1 sur 7 au medium, jamais au-delà de 142 | tempos : WJazzD (centiles 10 / 25 / 50 / 75 / 90 = 93 / 132 / 177,5 / 242,6 / 284,5 BPM) ; ballade (< 100) = B2 ; poids aplatis |
+| `sous_style` (exposé) | `slow` 5, `medium` 7, `medium_up` 7, `up_tempo` 8 | poids des classes de tempo de B1 (parts des solos de WJazzD, aplaties) |
+| `tempo` (selon `sous_style`) | slow 100-118 ; medium 122-142 ; medium_up 148-186 ; up_tempo 192-225 (5) ou 232-265 (3) | WJazzD : centiles 10 / 25 / 50 / 75 / 90 des tempos moyens par solo = 93 / 132 / 177,5 / 242,6 / 284,5 BPM ; ballade (< 100) = B2 |
+| `kit` (selon `sous_style`) | slow : balais 3, baguettes 2 ; medium : balais 1, baguettes 6 ; medium_up et up_tempo : baguettes | métier (un kit aux balais n'a de sens qu'à tempo lent ou modéré) |
+| `arc` (selon `sous_style` et `kit`) | aux balais : `exposition_balais` (slow 2, medium 1), `directe_balais` (slow 1) ; aux baguettes : slow `orchestre` 1 + `exposition_baguettes` 1 ; medium `exposition_baguettes` 3, `directe_baguettes` 2, `orchestre` 1 ; medium_up `directe_baguettes` 3, `exposition_baguettes` 3, `orchestre` 1 ; up_tempo `rapide` | métier (aucune mesure de la dynamique d'un chorus) |
 | `tonalite` | fa, si♭, mi♭, do (3), sol (2), la♭, ré (1) | métier (tonalités courantes du répertoire) |
 | `comping` | piano 4, guitare 3, orgue 2 | métier |
 | `basse` | contrebasse 14, basse aux doigts 1 | métier |
 | `voicing` | `rootless` 4, `guide_tones` 2, `drop2` 2, `drop3`, `fourths`, `shell` 1 | A5 |
 | `registre` | normal 4, comping une octave plus bas 1 | métier |
 | `energie` | doux 0,85, neutre, fort 1,12 (intensité et densité de base) | métier |
+
+Les groupes dépendants sont déclarés après les groupes indépendants : le flux de tirage d'un groupe est dérivé de son
+rang, donc pour une graine donnée la classe de tempo, la tonalité, le comping, la basse, les voicings, le registre et
+l'énergie sont ceux d'avant G3 ; seuls le tempo dans la plage, le kit et l'arc de la classe sont tirés de nouveau.
 
 Six arcs nommés (quatre chorus ; au-delà, corps et sommet en boucle) : `exposition_baguettes` et
 `exposition_balais` (chorus 1 à deux temps, comping clairsemé), `directe_baguettes` et `directe_balais` (la
@@ -92,27 +103,26 @@ ou orgue au corps ou au sommet), `rapide` (≥ 190 BPM : comping d'une ou deux a
 (plus fort, comping dense, stop-time de deux mesures une fois sur deux) et une retombée au dernier chorus
 (deux temps ou marche selon le tempo, stop-time).
 
-## Swing rapide : le choix pour T1 (B1)
+## Sous-styles (phase 021, G3) : le choix pour T1
 
-**Décision : pas de profil frère.** `wjazzd_swing` couvre les styles iReal « Medium Swing », « Medium Up
-Swing » et « Up Tempo Swing » ; le tempo vient de l'hôte (`SetBpm`, il gagne sur la variante) et le rapport
-de swing suit alors la courbe JTD de chaque piste (0,72 à 100-140 BPM, 0,64 à 220, 0,59 à 270 : mesuré sur
-le MIDI, voir le compte rendu). Preuves :
+**Décision : pas de profil frère.** `wjazzd_swing` couvre « Slow Swing », « Medium Swing », « Medium Up Swing »
+et « Up Tempo Swing » par le groupe exposé `sous_style` ; le tempo vient de l'hôte (`SetBpm`, il gagne sur la
+variante) et le rapport de swing suit alors la courbe JTD de chaque piste (0,72 à 100-140 BPM, 0,64 à 220, 0,59
+à 270 : mesuré sur le MIDI). Preuves, de B1 :
 
 - distance de la basse à WJazzD par tranche de tempo (8 graines × 88 mesures, `make backing-validate`) : de
   0,141 (< 130 BPM) à 0,182 (≥ 235 BPM), contre 0,217 à 0,274 avant B1 : un seul jeu de poids, calibré sur
-  toutes les tranches, tient chacune à moins de 0,05 de la moyenne (0,158). Un profil frère calibré sur le
-  rapide gagnerait au plus l'écart entre 0,182 et 0,141 (non mesuré : aucun profil frère n'a été calibré) ;
-- les réglages qui dépendent du tempo (kit, arc, densité du comping) se tirent dans le même groupe
-  `rythme` que le tempo, donc une graine rapide est cohérente.
+  toutes les tranches, tient chacune à moins de 0,05 de la moyenne (0,158) ;
+- les réglages qui dépendent du tempo (kit, arc) sont couplés à la classe de tempo par `when` : une graine
+  rapide est cohérente, et un sous-style imposé aussi.
 
-**Limite, et usage pour T1.** L'hôte qui impose un tempo n'impose pas la variante : une graine tirée à 120 BPM
-(balais, exposition à deux temps) jouée à 230 BPM reste aux balais. Training lit `MeasureSnapshot.session`
-(groupe `rythme`) : **pour « Up Tempo Swing », choisir une graine dont `rythme` est `up_rapide` ou
-`tres_rapide`** ; pour « Medium Swing », `medium_*` ; pour « Medium Up Swing », `medium_up_*` ; hors du
-tempo de la variante, rien ne casse mais l'habillage n'est plus à l'échelle du tempo. Ne pas imposer `SetSwing` :
-la commande désactive les courbes par piste. Manque de schéma (A7) : une commande qui impose une variante
-(« balais, quelle que soit la graine »), et des poids de basse ou de comping qui dépendent du tempo.
+**Usage pour T1.** L'hôte impose la classe : `ForceSessionVariantNamed { group: "sous_style", name }` avec `name` =
+`slow`, `medium`, `medium_up` ou `up_tempo` ; puis `SetBpm` pour le tempo du morceau (il gagne sur la plage de la
+variante, le kit et l'arc restent ceux de la classe). Lignes iReal : « Slow Swing » → `slow`, « Medium Swing » →
+`medium`, « Medium Up Swing » → `medium_up`, « Up Tempo Swing » et « Double Time Swing » → `up_tempo`. Ne pas
+imposer `SetSwing` : la commande désactive les courbes par piste. Un groupe dont dépendent `tempo`, `kit` et `arc`
+ne se change pas à chaud (`ForceSessionVariantNamedAtBoundary` est refusé pour `sous_style`) : `ForceSessionVariantNamed`
+depuis la mesure 1. Limites de schéma : pas d'alternance par section (« Swing Two/Four »), voir `specs/021-sous-styles/g3-swing.md`.
 
 ## Mesures → paramètres
 

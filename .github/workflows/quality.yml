@@ -58,7 +58,11 @@ jobs:
     name: Unit Tests
     runs-on: ubuntu-latest
     steps:
+      # Historique complet : le studio y lit la date de dernière modification de chaque profil
+      # (harmonium_studio/build.rs) et ses tests la comparent à celle des sous-styles.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       # harmonium_studio (eframe) : bibliothèques de fenêtrage en plus de libasound2.
       - name: Install System Dependencies
         run: |

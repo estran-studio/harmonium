@@ -1,5 +1,7 @@
 # P2 — Percussions latines du `son` et du `songo`
 
+> **Note R2 (`r2-reprises-batterie.md`).** « Le `son` de G2G n'a presque pas de kit » reste vrai pour Groove2Groove (0,57 coup par mesure) mais pas pour LMD salsa (2,74), LMD clean (3,56) et les archives (1,21), que la mesure d'origine sous-estimait ; `KIT_DELTA["son"] = -18` est gardé tel quel, à réécouter.
+
 **Statut** : livrée sur `feat/021-percu-latines` (base `main` `34cd3a6`), `TUNING_VERSION` 38. **Écoute de William en attente** : rien n'a été joué ;
 tout est mesuré hors ligne, en fichiers. Plan : [`plan.md`](plan.md) ; profil : `profiles/gmd_afrocuban/README.md` ; mesure :
 [`p2/mesurer.py`](p2/mesurer.py) ; données écrites par [`p1/construire.py`](p1/construire.py) (réécrit les 36 patterns du `son`, ajoute les figures du `songo`).

@@ -14,8 +14,8 @@
 # harmonique (92 % de mesures à un accord), proportions des approches du temps 4.
 #
 # Profil fait pour jouer sous une grille fournie par l'utilisateur : basse, comping et batterie ne dépendent que de l'accord
-# publié. Sans grille : cinq blues de douze mesures (forme commune, changement rapide, retournement I-VI-ii-V, mineur,
-# fin posée), écrits relatifs à la tonique tirée par la graine (`session.toml`). Aucune réharmonisation (D4) : les accords
+# publié. Sans grille : onze blues de douze mesures (forme de base, changement rapide, blues de jazz à ii-V, blues mineurs ; fin
+# posée ou retournement), tirés à chaque chorus sous le groupe `grille` de `session.toml` (021/G1), écrits relatifs à la tonique tirée par la graine (`session.toml`). Aucune réharmonisation (D4) : les accords
 # publiés ne changent jamais. Aucune mélodie (piste `Melody` absente de l'arrangement). Tout sonne avec GeneralUser GS :
 # aucune banque ni preset Odin.
 [files]
@@ -89,16 +89,17 @@ even_eighth_velocity_offset = -6
 
 # Grilles de douze mesures relatives à la tonique ; un créneau de trois pas (un temps). WJazzD, groupe blues : 92 % de
 # mesures à un accord, changement d'accord sur le temps 1 dans 89 % des cas, sur le temps 3 dans 11 % : les grilles ci-dessous
-# changent à la mesure. Sommes de pas : douze mesures × douze pas = 144.
+# changent à la mesure (deux accords dans les mesures à ii-V). Sommes de pas : douze mesures × douze pas = 144.
 [harmony]
 model = "loop"
 steps_per_chord = 3
 
+# g1:début harmonie
 [harmony.parts.Blues]
 kind = "chord_loop"
 loops = [
-  # Blues de douze mesures, forme commune : I7 (4), IV7 (2), I7 (2), V7, IV7, I7, V7 (retournement : la dernière mesure sur le V).
-  { weight = 5, chords = [
+  # Forme de base : I7 (4), IV7 (2), I7 (2), V7, IV7, I7, V7 (la dernière mesure sur le V : retournement).
+  { weight = 4, tag = "basique", chords = [
     { semitones = 0, quality = "7", steps = 48 },
     { semitones = 5, quality = "7", steps = 24 },
     { semitones = 0, quality = "7", steps = 24 },
@@ -107,8 +108,17 @@ loops = [
     { semitones = 0, quality = "7", steps = 12 },
     { semitones = 7, quality = "7", steps = 12 },
   ] },
-  # Blues à changement rapide (quick change) : IV7 dès la deuxième mesure, V7 IV7 I7 V7 aux mesures 9 à 12.
-  { weight = 5, chords = [
+  # Forme de base qui se pose : les mesures 11 et 12 restent sur I7 (fin de chanson, sans retournement).
+  { weight = 1, tag = "basique", chords = [
+    { semitones = 0, quality = "7", steps = 48 },
+    { semitones = 5, quality = "7", steps = 24 },
+    { semitones = 0, quality = "7", steps = 24 },
+    { semitones = 7, quality = "7", steps = 12 },
+    { semitones = 5, quality = "7", steps = 12 },
+    { semitones = 0, quality = "7", steps = 24 },
+  ] },
+  # Changement rapide (quick change) : IV7 dès la mesure 2 ; V7 IV7 I7 V7 aux mesures 9 à 12.
+  { weight = 4, tag = "changement_rapide", chords = [
     { semitones = 0, quality = "7", steps = 12 },
     { semitones = 5, quality = "7", steps = 12 },
     { semitones = 0, quality = "7", steps = 24 },
@@ -119,8 +129,19 @@ loops = [
     { semitones = 0, quality = "7", steps = 12 },
     { semitones = 7, quality = "7", steps = 12 },
   ] },
-  # Blues à retournement I-VI-ii-V : VI7 à la mesure 8, ii7, V7, I7, V7 aux mesures 9 à 12.
-  { weight = 3, chords = [
+  # Changement rapide qui se pose : mesures 11 et 12 sur I7.
+  { weight = 1, tag = "changement_rapide", chords = [
+    { semitones = 0, quality = "7", steps = 12 },
+    { semitones = 5, quality = "7", steps = 12 },
+    { semitones = 0, quality = "7", steps = 24 },
+    { semitones = 5, quality = "7", steps = 24 },
+    { semitones = 0, quality = "7", steps = 24 },
+    { semitones = 7, quality = "7", steps = 12 },
+    { semitones = 5, quality = "7", steps = 12 },
+    { semitones = 0, quality = "7", steps = 24 },
+  ] },
+  # Blues à retournement I-VI-ii-V : VI7 à la mesure 8, IIm7, V7, I7, V7 aux mesures 9 à 12.
+  { weight = 3, tag = "jazz", chords = [
     { semitones = 0, quality = "7", steps = 12 },
     { semitones = 5, quality = "7", steps = 12 },
     { semitones = 0, quality = "7", steps = 24 },
@@ -132,8 +153,35 @@ loops = [
     { semitones = 0, quality = "7", steps = 12 },
     { semitones = 7, quality = "7", steps = 12 },
   ] },
+  # Blues de jazz : changement rapide, IIIm7-VI7 à la mesure 8, IIm7 V7 aux mesures 9 et 10, I7 puis IIm7-V7 à la mesure 12.
+  { weight = 4, tag = "jazz", chords = [
+    { semitones = 0, quality = "7", steps = 12 },
+    { semitones = 5, quality = "7", steps = 12 },
+    { semitones = 0, quality = "7", steps = 24 },
+    { semitones = 5, quality = "7", steps = 24 },
+    { semitones = 0, quality = "7", steps = 12 },
+    { semitones = 4, quality = "m7", steps = 6 },
+    { semitones = 9, quality = "7", steps = 6 },
+    { semitones = 2, quality = "m7", steps = 12 },
+    { semitones = 7, quality = "7", steps = 12 },
+    { semitones = 0, quality = "7", steps = 12 },
+    { semitones = 2, quality = "m7", steps = 6 },
+    { semitones = 7, quality = "7", steps = 6 },
+  ] },
+  # Blues de jazz sans mesure 8 mobile : changement rapide, I7 aux mesures 7 et 8, IIm7 V7 aux mesures 9 et 10, I7, V7.
+  { weight = 3, tag = "jazz", chords = [
+    { semitones = 0, quality = "7", steps = 12 },
+    { semitones = 5, quality = "7", steps = 12 },
+    { semitones = 0, quality = "7", steps = 24 },
+    { semitones = 5, quality = "7", steps = 24 },
+    { semitones = 0, quality = "7", steps = 24 },
+    { semitones = 2, quality = "m7", steps = 12 },
+    { semitones = 7, quality = "7", steps = 12 },
+    { semitones = 0, quality = "7", steps = 12 },
+    { semitones = 7, quality = "7", steps = 12 },
+  ] },
   # Blues mineur : Im7 (4), IVm7 (2), Im7 (2), bVI7, V7, Im7, V7.
-  { weight = 2, chords = [
+  { weight = 4, tag = "mineur", chords = [
     { semitones = 0, quality = "m7", steps = 48 },
     { semitones = 5, quality = "m7", steps = 24 },
     { semitones = 0, quality = "m7", steps = 24 },
@@ -142,16 +190,39 @@ loops = [
     { semitones = 0, quality = "m7", steps = 12 },
     { semitones = 7, quality = "7", steps = 12 },
   ] },
-  # Blues qui se pose : comme la forme commune, mais les mesures 11 et 12 restent sur I7 (fin de chanson, sans retournement).
-  { weight = 2, chords = [
-    { semitones = 0, quality = "7", steps = 48 },
-    { semitones = 5, quality = "7", steps = 24 },
-    { semitones = 0, quality = "7", steps = 24 },
+  # Blues mineur à ii-V : IIm7b5 puis V7 aux mesures 9 et 10, Im7, V7.
+  { weight = 3, tag = "mineur", chords = [
+    { semitones = 0, quality = "m7", steps = 48 },
+    { semitones = 5, quality = "m7", steps = 24 },
+    { semitones = 0, quality = "m7", steps = 24 },
+    { semitones = 2, quality = "m7b5", steps = 12 },
     { semitones = 7, quality = "7", steps = 12 },
-    { semitones = 5, quality = "7", steps = 12 },
-    { semitones = 0, quality = "7", steps = 24 },
+    { semitones = 0, quality = "m7", steps = 12 },
+    { semitones = 7, quality = "7", steps = 12 },
+  ] },
+  # Blues mineur qui se pose : bVI7, V7, puis Im7 aux mesures 11 et 12.
+  { weight = 2, tag = "mineur", chords = [
+    { semitones = 0, quality = "m7", steps = 48 },
+    { semitones = 5, quality = "m7", steps = 24 },
+    { semitones = 0, quality = "m7", steps = 24 },
+    { semitones = 8, quality = "7", steps = 12 },
+    { semitones = 7, quality = "7", steps = 12 },
+    { semitones = 0, quality = "m7", steps = 24 },
+  ] },
+  # Blues mineur à changement rapide : IVm7 dès la mesure 2.
+  { weight = 1, tag = "mineur", chords = [
+    { semitones = 0, quality = "m7", steps = 12 },
+    { semitones = 5, quality = "m7", steps = 12 },
+    { semitones = 0, quality = "m7", steps = 24 },
+    { semitones = 5, quality = "m7", steps = 24 },
+    { semitones = 0, quality = "m7", steps = 24 },
+    { semitones = 8, quality = "7", steps = 12 },
+    { semitones = 7, quality = "7", steps = 12 },
+    { semitones = 0, quality = "m7", steps = 12 },
+    { semitones = 7, quality = "7", steps = 12 },
   ] },
 ]
+# g1:fin harmonie
 
 [accompaniment]
 strong_steps = [0, 6]

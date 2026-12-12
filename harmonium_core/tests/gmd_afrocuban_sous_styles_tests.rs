@@ -373,6 +373,43 @@ fn chaque_sous_style_joue_ses_figures_de_percussion_et_sa_basse() -> TestResult 
     Ok(())
 }
 
+/// 021/R2 : la grosse caisse du kit rejoue les motifs de MESURE de la banque (`kick_patterns` de Groove2Groove, des archives, de LMD et du GMD,
+/// remesurés avec la grosse caisse GM 35), non des pas tirés un à un : une mesure sur deux au moins est l'un des trois motifs retenus du
+/// sous-style (les autres mesures sont les densités faibles de l'arc, les relances et les breaks).
+#[test]
+fn la_grosse_caisse_du_kit_rejoue_les_motifs_de_mesure_de_la_banque() -> TestResult {
+    const KICK: u8 = 36;
+    let motifs: [(&str, [&[usize]; 3]); 4] = [
+        ("cha_cha", [&[], &[0, 6, 8, 14], &[0, 6, 8]]),
+        ("bolero", [&[0, 6, 8], &[], &[0, 6, 8, 12]]),
+        ("mambo", [&[], &[0, 4, 8, 12], &[6, 12]]),
+        ("songo", [&[3, 6, 11, 14], &[0, 3, 6, 8, 11, 14], &[0, 6, 8, 14]]),
+    ];
+    for (sub, known) in motifs {
+        let known: Vec<BTreeSet<usize>> =
+            known.iter().map(|m| m.iter().copied().collect()).collect();
+        let (mut bars, mut matching, mut distinct) = (0usize, 0usize, BTreeSet::new());
+        for seed in 1..=16u64 {
+            for s in stream(seed, CHORUSES * BARS, &[("sous_style", sub)])? {
+                let kick = drum_steps(&s, KICK);
+                bars += 1;
+                matching += usize::from(known.contains(&kick));
+                distinct.insert(kick);
+            }
+        }
+        assert!(
+            matching * 2 >= bars,
+            "{sub} : {matching} mesures sur {bars} jouent un motif de la banque"
+        );
+        assert!(
+            known.iter().all(|m| distinct.contains(m)),
+            "{sub} : les trois motifs de grosse caisse ne sortent pas tous ({} figures vues)",
+            distinct.len()
+        );
+    }
+    Ok(())
+}
+
 /// P2 : la percussion latine du `son` et du `songo` suit les figures mesurées (Groove2Groove, IEMP) : tumbao de conga aux pas 4, 12 et 14
 /// (`son`), cloche sur les temps 1 et 3, et elle se tient au niveau de la source (vélocité moyenne de la conga).
 #[test]

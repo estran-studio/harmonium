@@ -12,9 +12,9 @@
 # comping). Valeurs et mesures : `README.md`, table « mesure → valeur ».
 #
 # Ce profil est fait pour jouer sous une grille fournie par l'utilisateur : basse, comping et
-# batterie ne dépendent que de l'accord publié. Les cinq grilles par défaut, quand l'utilisateur
+# batterie ne dépendent que de l'accord publié. Les dix-sept grilles par défaut, quand l'utilisateur
 # n'en fournit pas, sont des formes communes écrites ici (pas des partitions) : vamps à un ou deux
-# accords de seize mesures. Tonique tirée par la graine (session.toml ; mi par défaut) : la grille s'écrit
+# accords, vamps suivis d'un pont, grilles à un accord par mesure, tirées à chaque chorus sous le groupe `grille` de session.toml (021/G1). Tonique tirée par la graine (session.toml ; mi par défaut) : la grille s'écrit
 # relative. Aucune réharmonisation (D4) : les accords publiés ne changent jamais.
 #
 # Aucune mélodie (piste `Melody` absente de l'arrangement). Tout sonne avec GeneralUser GS (guitare
@@ -93,49 +93,252 @@ even_eighth_velocity_offset = -6
 # changement d'accord tombe sur le temps 1 dans 74 % des cas et sur le temps 3 dans 25 %, 82 % des
 # mesures n'ont qu'un accord (IC 61 à 97 %), la durée d'un accord est de deux temps (49 %) ou
 # quatre (46 %) : les grilles ci-dessous changent d'accord à la mesure, une fois à la blanche.
+# Étiquetées (021/G1, specs/021-sous-styles/g1/construire.py) : sous le groupe `grille` de session.toml chaque chorus tire sa boucle
+# parmi celles des étiquettes de la variante ; `tour_variants` ne sert que sans étiquettes (grille de l'hôte).
 [harmony]
 model = "loop"
 steps_per_chord = 4
 # Un tirage de grille par chorus (A7) : le chorus n joue le tirage n mod 4 (le premier est celui de l\'air).
 tour_variants = 4
 
+# g1:début harmonie
 [harmony.parts.Grille]
 kind = "chord_loop"
 loops = [
   # Vamp sur un accord de neuvième : seize mesures de I9.
-  { weight = 3, chords = [
+  { weight = 1, tag = "vamp_un", chords = [
     { semitones = 0, quality = "9", steps = 256 },
   ] },
-  # Vamp I9 avec relance sur IV9 : 4 + 4 + 4 + 2 + 2 mesures.
-  { weight = 3, chords = [
-    { semitones = 0, quality = "9", steps = 64 },
-    { semitones = 5, quality = "9", steps = 64 },
-    { semitones = 0, quality = "9", steps = 64 },
-    { semitones = 5, quality = "9", steps = 32 },
-    { semitones = 0, quality = "9", steps = 32 },
+  # Vamp sur un accord mineur de septième : seize mesures de Im7.
+  { weight = 1, tag = "vamp_un", chords = [
+    { semitones = 0, quality = "m7", steps = 256 },
   ] },
-  # Vamp mineur dorien : Im7, IV7, retour, bVII7.
-  { weight = 3, chords = [
+  # Vamp à deux accords, alternance à la mesure : Im7, bIIImaj7 (la suite Im-bIII est la plus fréquente de WJazzD FUNK).
+  { weight = 3, tag = "vamp", chords = [
+    { semitones = 0, quality = "m7", steps = 16 },
+    { semitones = 3, quality = "maj7", steps = 16 },
+    { semitones = 0, quality = "m7", steps = 16 },
+    { semitones = 3, quality = "maj7", steps = 16 },
+    { semitones = 0, quality = "m7", steps = 16 },
+    { semitones = 3, quality = "maj7", steps = 16 },
+    { semitones = 0, quality = "m7", steps = 16 },
+    { semitones = 3, quality = "maj7", steps = 16 },
+    { semitones = 0, quality = "m7", steps = 16 },
+    { semitones = 3, quality = "maj7", steps = 16 },
+    { semitones = 0, quality = "m7", steps = 16 },
+    { semitones = 3, quality = "maj7", steps = 16 },
+    { semitones = 0, quality = "m7", steps = 16 },
+    { semitones = 3, quality = "maj7", steps = 16 },
+    { semitones = 0, quality = "m7", steps = 16 },
+    { semitones = 3, quality = "maj7", steps = 16 },
+  ] },
+  # Vamp à deux accords, alternance à la mesure : I9, IV9 (I7-IV7 et IV-I : suites de Chordonomicon et de LMD).
+  { weight = 3, tag = "vamp", chords = [
+    { semitones = 0, quality = "9", steps = 16 },
+    { semitones = 5, quality = "9", steps = 16 },
+    { semitones = 0, quality = "9", steps = 16 },
+    { semitones = 5, quality = "9", steps = 16 },
+    { semitones = 0, quality = "9", steps = 16 },
+    { semitones = 5, quality = "9", steps = 16 },
+    { semitones = 0, quality = "9", steps = 16 },
+    { semitones = 5, quality = "9", steps = 16 },
+    { semitones = 0, quality = "9", steps = 16 },
+    { semitones = 5, quality = "9", steps = 16 },
+    { semitones = 0, quality = "9", steps = 16 },
+    { semitones = 5, quality = "9", steps = 16 },
+    { semitones = 0, quality = "9", steps = 16 },
+    { semitones = 5, quality = "9", steps = 16 },
+    { semitones = 0, quality = "9", steps = 16 },
+    { semitones = 5, quality = "9", steps = 16 },
+  ] },
+  # Vamp à deux accords, deux mesures chacun : Im7, IV7.
+  { weight = 2, tag = "vamp", chords = [
+    { semitones = 0, quality = "m7", steps = 32 },
+    { semitones = 5, quality = "7", steps = 32 },
+    { semitones = 0, quality = "m7", steps = 32 },
+    { semitones = 5, quality = "7", steps = 32 },
+    { semitones = 0, quality = "m7", steps = 32 },
+    { semitones = 5, quality = "7", steps = 32 },
+    { semitones = 0, quality = "m7", steps = 32 },
+    { semitones = 5, quality = "7", steps = 32 },
+  ] },
+  # Vamp à deux accords, alternance à la mesure : Im7, bVII7.
+  { weight = 2, tag = "vamp", chords = [
+    { semitones = 0, quality = "m7", steps = 16 },
+    { semitones = 10, quality = "7", steps = 16 },
+    { semitones = 0, quality = "m7", steps = 16 },
+    { semitones = 10, quality = "7", steps = 16 },
+    { semitones = 0, quality = "m7", steps = 16 },
+    { semitones = 10, quality = "7", steps = 16 },
+    { semitones = 0, quality = "m7", steps = 16 },
+    { semitones = 10, quality = "7", steps = 16 },
+    { semitones = 0, quality = "m7", steps = 16 },
+    { semitones = 10, quality = "7", steps = 16 },
+    { semitones = 0, quality = "m7", steps = 16 },
+    { semitones = 10, quality = "7", steps = 16 },
+    { semitones = 0, quality = "m7", steps = 16 },
+    { semitones = 10, quality = "7", steps = 16 },
+    { semitones = 0, quality = "m7", steps = 16 },
+    { semitones = 10, quality = "7", steps = 16 },
+  ] },
+  # Vamp à deux accords, deux mesures chacun : Im7, IVm7 (Im-IVm : WJazzD FUNK et Chordonomicon).
+  { weight = 1, tag = "vamp", chords = [
+    { semitones = 0, quality = "m7", steps = 32 },
+    { semitones = 5, quality = "m7", steps = 32 },
+    { semitones = 0, quality = "m7", steps = 32 },
+    { semitones = 5, quality = "m7", steps = 32 },
+    { semitones = 0, quality = "m7", steps = 32 },
+    { semitones = 5, quality = "m7", steps = 32 },
+    { semitones = 0, quality = "m7", steps = 32 },
+    { semitones = 5, quality = "m7", steps = 32 },
+  ] },
+  # Vamp à deux triades, alternance à la mesure : I, bVII (rock-funk mixolydien).
+  { weight = 1, tag = "vamp", chords = [
+    { semitones = 0, quality = "", steps = 16 },
+    { semitones = 10, quality = "", steps = 16 },
+    { semitones = 0, quality = "", steps = 16 },
+    { semitones = 10, quality = "", steps = 16 },
+    { semitones = 0, quality = "", steps = 16 },
+    { semitones = 10, quality = "", steps = 16 },
+    { semitones = 0, quality = "", steps = 16 },
+    { semitones = 10, quality = "", steps = 16 },
+    { semitones = 0, quality = "", steps = 16 },
+    { semitones = 10, quality = "", steps = 16 },
+    { semitones = 0, quality = "", steps = 16 },
+    { semitones = 10, quality = "", steps = 16 },
+    { semitones = 0, quality = "", steps = 16 },
+    { semitones = 10, quality = "", steps = 16 },
+    { semitones = 0, quality = "", steps = 16 },
+    { semitones = 10, quality = "", steps = 16 },
+  ] },
+  # Vamp de huit mesures (Im7, bVII7 à la mesure) puis pont : IVm7 (2), Im7 (2), bVImaj7, bVII7, V7 (2).
+  { weight = 3, tag = "pont", chords = [
+    { semitones = 0, quality = "m7", steps = 16 },
+    { semitones = 10, quality = "7", steps = 16 },
+    { semitones = 0, quality = "m7", steps = 16 },
+    { semitones = 10, quality = "7", steps = 16 },
+    { semitones = 0, quality = "m7", steps = 16 },
+    { semitones = 10, quality = "7", steps = 16 },
+    { semitones = 0, quality = "m7", steps = 16 },
+    { semitones = 10, quality = "7", steps = 16 },
+    { semitones = 5, quality = "m7", steps = 32 },
+    { semitones = 0, quality = "m7", steps = 32 },
+    { semitones = 8, quality = "maj7", steps = 16 },
+    { semitones = 10, quality = "7", steps = 16 },
+    { semitones = 7, quality = "7", steps = 32 },
+  ] },
+  # Im7 (4), IV7 (4), Im7 (4), puis IVm7 (2) et V7 (2) : le pont sur le IV, relance sur la dominante.
+  { weight = 3, tag = "pont", chords = [
     { semitones = 0, quality = "m7", steps = 64 },
     { semitones = 5, quality = "7", steps = 64 },
     { semitones = 0, quality = "m7", steps = 64 },
-    { semitones = 5, quality = "7", steps = 32 },
-    { semitones = 10, quality = "7", steps = 32 },
+    { semitones = 5, quality = "m7", steps = 32 },
+    { semitones = 7, quality = "7", steps = 32 },
   ] },
-  # Deux accords alternés, deux mesures chacun : Im7 et bVII7.
-  { weight = 2, chords = [
-    { semitones = 0, quality = "m7", steps = 32 },
-    { semitones = 10, quality = "7", steps = 32 },
-    { semitones = 0, quality = "m7", steps = 32 },
-    { semitones = 10, quality = "7", steps = 32 },
-    { semitones = 0, quality = "m7", steps = 32 },
-    { semitones = 10, quality = "7", steps = 32 },
-    { semitones = 0, quality = "m7", steps = 32 },
-    { semitones = 10, quality = "7", steps = 32 },
+  # I9 (8), IV9 (4), I9 (3), V7 : verse sur un accord, pont sur le IV.
+  { weight = 2, tag = "pont", chords = [
+    { semitones = 0, quality = "9", steps = 128 },
+    { semitones = 5, quality = "9", steps = 64 },
+    { semitones = 0, quality = "9", steps = 48 },
+    { semitones = 7, quality = "7", steps = 16 },
   ] },
-  # Huit mesures répétées : Im7 (2), IVm7 (2), Im7 (2), bVII7 (1), V7 à la blanche (1, changement
-  # au temps 3).
-  { weight = 2, chords = [
+  # Un accord par mesure : Im7, IVm7, Im7, bVII7 (trois accords sur huit mesures, pas de vamp).
+  { weight = 3, tag = "mobile", chords = [
+    { semitones = 0, quality = "m7", steps = 16 },
+    { semitones = 5, quality = "m7", steps = 16 },
+    { semitones = 0, quality = "m7", steps = 16 },
+    { semitones = 10, quality = "7", steps = 16 },
+    { semitones = 0, quality = "m7", steps = 16 },
+    { semitones = 5, quality = "m7", steps = 16 },
+    { semitones = 0, quality = "m7", steps = 16 },
+    { semitones = 10, quality = "7", steps = 16 },
+    { semitones = 0, quality = "m7", steps = 16 },
+    { semitones = 5, quality = "m7", steps = 16 },
+    { semitones = 0, quality = "m7", steps = 16 },
+    { semitones = 10, quality = "7", steps = 16 },
+    { semitones = 0, quality = "m7", steps = 16 },
+    { semitones = 5, quality = "m7", steps = 16 },
+    { semitones = 0, quality = "m7", steps = 16 },
+    { semitones = 10, quality = "7", steps = 16 },
+  ] },
+  # Un accord par mesure : I9, IV9, I9, V7 (I-IV-I-V, la suite la plus fréquente de Chordonomicon FUNK).
+  { weight = 3, tag = "mobile", chords = [
+    { semitones = 0, quality = "9", steps = 16 },
+    { semitones = 5, quality = "9", steps = 16 },
+    { semitones = 0, quality = "9", steps = 16 },
+    { semitones = 7, quality = "7", steps = 16 },
+    { semitones = 0, quality = "9", steps = 16 },
+    { semitones = 5, quality = "9", steps = 16 },
+    { semitones = 0, quality = "9", steps = 16 },
+    { semitones = 7, quality = "7", steps = 16 },
+    { semitones = 0, quality = "9", steps = 16 },
+    { semitones = 5, quality = "9", steps = 16 },
+    { semitones = 0, quality = "9", steps = 16 },
+    { semitones = 7, quality = "7", steps = 16 },
+    { semitones = 0, quality = "9", steps = 16 },
+    { semitones = 5, quality = "9", steps = 16 },
+    { semitones = 0, quality = "9", steps = 16 },
+    { semitones = 7, quality = "7", steps = 16 },
+  ] },
+  # Un accord par mesure : Im7, bVImaj7, bVII7, Im7 (i-VI-VII).
+  { weight = 2, tag = "mobile", chords = [
+    { semitones = 0, quality = "m7", steps = 16 },
+    { semitones = 8, quality = "maj7", steps = 16 },
+    { semitones = 10, quality = "7", steps = 16 },
+    { semitones = 0, quality = "m7", steps = 16 },
+    { semitones = 0, quality = "m7", steps = 16 },
+    { semitones = 8, quality = "maj7", steps = 16 },
+    { semitones = 10, quality = "7", steps = 16 },
+    { semitones = 0, quality = "m7", steps = 16 },
+    { semitones = 0, quality = "m7", steps = 16 },
+    { semitones = 8, quality = "maj7", steps = 16 },
+    { semitones = 10, quality = "7", steps = 16 },
+    { semitones = 0, quality = "m7", steps = 16 },
+    { semitones = 0, quality = "m7", steps = 16 },
+    { semitones = 8, quality = "maj7", steps = 16 },
+    { semitones = 10, quality = "7", steps = 16 },
+    { semitones = 0, quality = "m7", steps = 16 },
+  ] },
+  # Triades : I, IV, I, V à la mesure (accords majeurs sans septième : 47 % des accords de Chordonomicon FUNK).
+  { weight = 2, tag = "mobile", chords = [
+    { semitones = 0, quality = "", steps = 16 },
+    { semitones = 5, quality = "", steps = 16 },
+    { semitones = 0, quality = "", steps = 16 },
+    { semitones = 7, quality = "", steps = 16 },
+    { semitones = 0, quality = "", steps = 16 },
+    { semitones = 5, quality = "", steps = 16 },
+    { semitones = 0, quality = "", steps = 16 },
+    { semitones = 7, quality = "", steps = 16 },
+    { semitones = 0, quality = "", steps = 16 },
+    { semitones = 5, quality = "", steps = 16 },
+    { semitones = 0, quality = "", steps = 16 },
+    { semitones = 7, quality = "", steps = 16 },
+    { semitones = 0, quality = "", steps = 16 },
+    { semitones = 5, quality = "", steps = 16 },
+    { semitones = 0, quality = "", steps = 16 },
+    { semitones = 7, quality = "", steps = 16 },
+  ] },
+  # Triades : Im, bVII, bVI, bVII à la mesure (andalouse : bVI et bVII, 5 et 6 % des accords de Chordonomicon FUNK).
+  { weight = 2, tag = "mobile", chords = [
+    { semitones = 0, quality = "m", steps = 16 },
+    { semitones = 10, quality = "", steps = 16 },
+    { semitones = 8, quality = "", steps = 16 },
+    { semitones = 10, quality = "", steps = 16 },
+    { semitones = 0, quality = "m", steps = 16 },
+    { semitones = 10, quality = "", steps = 16 },
+    { semitones = 8, quality = "", steps = 16 },
+    { semitones = 10, quality = "", steps = 16 },
+    { semitones = 0, quality = "m", steps = 16 },
+    { semitones = 10, quality = "", steps = 16 },
+    { semitones = 8, quality = "", steps = 16 },
+    { semitones = 10, quality = "", steps = 16 },
+    { semitones = 0, quality = "m", steps = 16 },
+    { semitones = 10, quality = "", steps = 16 },
+    { semitones = 8, quality = "", steps = 16 },
+    { semitones = 10, quality = "", steps = 16 },
+  ] },
+  # Huit mesures répétées : Im7 (2), IVm7 (2), Im7 (2), bVII7, V7 à la blanche (changement au temps 3).
+  { weight = 2, tag = "mobile", chords = [
     { semitones = 0, quality = "m7", steps = 32 },
     { semitones = 5, quality = "m7", steps = 32 },
     { semitones = 0, quality = "m7", steps = 32 },
@@ -150,6 +353,7 @@ loops = [
     { semitones = 10, quality = "7", steps = 8 },
   ] },
 ]
+# g1:fin harmonie
 
 [accompaniment]
 strong_steps = [0, 8]

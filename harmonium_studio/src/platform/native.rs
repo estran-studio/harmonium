@@ -363,6 +363,12 @@ pub fn clock_time() -> String {
     chrono::Local::now().format("%H:%M:%S").to_string()
 }
 
+/// La date locale de `time`, « AAAA-MM-JJ ».
+#[must_use]
+pub fn local_date(time: std::time::SystemTime) -> String {
+    chrono::DateTime::<chrono::Local>::from(time).format("%Y-%m-%d").to_string()
+}
+
 /// Le lien qui rouvre `request` : `harmonium://open?…`.
 #[must_use]
 pub fn share_link(request: &OpenRequest) -> String {
