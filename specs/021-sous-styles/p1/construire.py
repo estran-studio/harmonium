@@ -283,18 +283,25 @@ KIT_VOICE = {"kick": "kick", "hat_pedal": "hat_pedal", "hat_closed": "hat_closed
 NEW_VOICES = [("hat_open", 46, 44), ("crash", 49, 52)]
 KIT_THRESHOLD = {
     0: {"kick": 0.35, "hat_pedal": 0.5, "hat_closed": 0.45, "ride": 0.4, "sidestick": 0.3, "ride_bell": 0.3},
-    1: {"kick": 0.2, "hat_pedal": 0.25, "hat_closed": 0.25, "ride": 0.2, "sidestick": 0.15, "snare": 0.25, "ride_bell": 0.12,
+    1: {"hat_pedal": 0.25, "hat_closed": 0.25, "ride": 0.2, "sidestick": 0.15, "snare": 0.25, "ride_bell": 0.12,
         "tom": 0.1, "hat_open": 0.1, "crash": 0.15},
-    2: {"kick": 0.12, "hat_pedal": 0.15, "hat_closed": 0.15, "ride": 0.12, "sidestick": 0.1, "snare": 0.12, "ride_bell": 0.06,
+    2: {"hat_pedal": 0.15, "hat_closed": 0.15, "ride": 0.12, "sidestick": 0.1, "snare": 0.12, "ride_bell": 0.06,
         "tom": 0.06, "hat_open": 0.06, "crash": 0.1},
 }
+# 021/R2 : aux densités 1 et 2 la grosse caisse n'est plus tirée pas par pas (des pas indépendants à 0,2–0,5 donnent des mesures que la banque
+# ne contient pas : couverture des motifs de grosse caisse 0,74 → 0,46 pour le mambo) mais jouée en MOTIFS DE MESURE de la banque (`kick_patterns`
+# de chaque source du kit, motif vide compris), un pattern par motif, tirés au poids mesuré ; la densité 0 garde les seuils par pas.
+KICK_MIN_SHARE = 0.05  # part minimale d'un motif (moyenne pondérée des sources, renormalisée sur les motifs de la grille) pour entrer
+KICK_MAX_MOTIFS = 3
+# Le moteur refuse plus de 256 phrases de percussion (`MAX_PHRASES`) : le `son` en garde 72 (019, P2), les quatre autres sous-styles se partagent le
+# reste (46 chacun) : trois niveaux × deux formes de phrase × (trois motifs de grosse caisse aux densités 1 et 2 + une phrase à la densité 0) = 42.
+KIT_PHRASES = [([0, 1], 6, "any"), ([0, 1], 3, "part_end")]
 KIT_SOURCES = {  # sources directes de la couche batterie (poids) ; médiane par pas si trois, moyenne pondérée sinon
     "cha_cha": {"groove2groove": 1, "midi_archives": 1},
     "bolero": {"groove2groove": 1, "lmd": 1, "midi_archives": 1},
     "mambo": {"groove2groove": 1, "midi_archives": 1},
     "songo": {"gmd": 2, "groove2groove": 1},
 }
-PHRASE_PATTERNS = [([0, 1], 3, "any"), ([0, 1, 0, 1], 2, "any"), ([1, 0], 1, "any"), ([0, 1], 3, "part_end")]
 
 
 def kit_vectors(refs: Path, sub: str) -> dict[str, list[float]]:
@@ -312,6 +319,26 @@ def kit_vectors(refs: Path, sub: str) -> dict[str, list[float]]:
             total = sum(w for w, _ in vectors)
             out[role] = [sum(w * v[step] for w, v in vectors) / total for step in range(16)]
     return out
+
+
+def kick_motifs(refs: Path, sub: str) -> list[tuple[str, int]]:
+    """Motifs de grosse caisse d'une mesure (`x` attaque, `.` silence, 16 pas) du kit d'un sous-style et leur poids (entier, centièmes) :
+    `kick_patterns` de chaque source du kit (vus dans au moins deux pièces), part renormalisée sur les motifs de la grille droite, moyenne
+    pondérée par `KIT_SOURCES` ; au plus `KICK_MAX_MOTIFS` motifs de part ≥ `KICK_MIN_SHARE`, renormalisés."""
+    data = json.loads((refs / f"afrocuban_{sub}.json").read_text(encoding="utf-8"))
+    acc: dict[str, float] = {}
+    total = 0.0
+    for sid, weight in KIT_SOURCES[sub].items():
+        patterns = [p for p in data["sources"][sid]["drums"].get("kick_patterns", []) if p["grid"] == GRID]
+        if not patterns:
+            continue
+        mass = sum(p["share"] for p in patterns)
+        for p in patterns:
+            acc[p["pattern"]] = acc.get(p["pattern"], 0.0) + weight * p["share"] / mass
+        total += weight
+    kept = sorted(((m, v / total) for m, v in acc.items() if v / total >= KICK_MIN_SHARE), key=lambda mv: (-mv[1], mv[0]))[:KICK_MAX_MOTIFS]
+    mass = sum(v for _, v in kept)
+    return [(m, max(1, round(100 * v / mass))) for m, v in kept]
 
 
 def kit_hits(vectors: dict[str, list[float]], density: int) -> list[dict]:
@@ -449,25 +476,33 @@ def percussion_block(refs: Path, base: dict[str, int]) -> str:
     out = [f'[[voices]]\nname = "{name}"\nnote = {note}\nvelocity = {vel}\ntrack = "PercussionHigh"\n' for name, note, vel in NEW_VOICES]
     index = {}
     n = 36  # patterns existants : 0 à 35
+    motifs = {}
     for sub in SUBS:
         vectors = kit_vectors(refs, sub)
+        motifs[sub] = kick_motifs(refs, sub)
         for density in range(3):
             kit = with_kit_delta(sub, kit_hits(vectors, density), base)
+            variants = [(None, 1)] if density == 0 else motifs[sub]
             for level in LEVELS:
                 for bar in "AB":
-                    hits = latin_hits(sub, level, bar, base) + kit
-                    hits.sort(key=lambda h: (h["step"], h["voice"]))
-                    index[sub, density, level, bar] = n
-                    out.append(f"# {n} : {sub}, densité {density}, {level}, mesure {bar}.\n[[patterns]]\ndensity = {density}\n"
-                               f'tag = "{sub}_{level}"\nweight = 1\nhits = [\n'
-                               + "".join("  " + inline(**h) + ",\n" for h in hits) + "]\n")
-                    n += 1
+                    for k, (motif, weight) in enumerate(variants):
+                        kick = with_kit_delta(sub, [dict(step=step, voice="kick") for step in steps(motif)], base) if motif else []
+                        hits = latin_hits(sub, level, bar, base) + kit + kick
+                        hits.sort(key=lambda h: (h["step"], h["voice"]))
+                        index[sub, density, level, bar, k] = n
+                        label = f", grosse caisse {motif}" if motif else ""
+                        out.append(f"# {n} : {sub}, densité {density}, {level}, mesure {bar}{label}.\n[[patterns]]\ndensity = {density}\n"
+                                   f'tag = "{sub}_{level}"\nweight = {weight}\nhits = [\n'
+                                   + "".join("  " + inline(**h) + ",\n" for h in hits) + "]\n")
+                        n += 1
     for sub in SUBS:
         for density in range(3):
+            variants = [(None, 1)] if density == 0 else motifs[sub]
             for level in LEVELS:
-                for seq, weight, at in PHRASE_PATTERNS:
-                    ids = [index[sub, density, level, "AB"[i]] for i in seq]
-                    out.append(f'[[phrases]]\ndensity = {density}\ntag = "{sub}_{level}"\nweight = {weight}\nat = "{at}"\npatterns = {ids}\n')
+                for k, (_, mweight) in enumerate(variants):
+                    for seq, weight, at in KIT_PHRASES:
+                        ids = [index[sub, density, level, "AB"[i], k] for i in seq]
+                        out.append(f'[[phrases]]\ndensity = {density}\ntag = "{sub}_{level}"\nweight = {weight * mweight}\nat = "{at}"\npatterns = {ids}\n')
     return "\n".join(out)
 
 
@@ -908,7 +943,9 @@ def main() -> None:
     # 3b. harmonie : banque de boucles par sous-style (remplace les cinq boucles de 019, sans étiquette)
     text = profile.read_text(encoding="utf-8")
     old = re.compile(r"^\[harmony\.parts\.Grille\]\n.*?^\]\n", re.S | re.M)
-    if old.search(text):
+    if "# p1:début harmonie" in text:
+        splice(profile, "harmonie", harmonie_block(), before=r"^\[accompaniment\]")
+    elif old.search(text):
         profile.write_text(old.sub(lambda _: "# p1:début harmonie\n" + harmonie_block() + "\n# p1:fin harmonie\n", text, count=1), encoding="utf-8")
     else:
         splice(profile, "harmonie", harmonie_block(), before=r"^\[accompaniment\]")

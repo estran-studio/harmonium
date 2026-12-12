@@ -409,12 +409,14 @@ fn la_batterie_monte_du_timekeeper_a_l_ossature_puis_aux_notes_fantomes() -> Tes
 }
 
 #[test]
-fn le_train_beat_joue_la_caisse_claire_continue_a_vitesse_de_balais_sans_grosse_caisse()
+fn le_train_beat_joue_la_caisse_claire_continue_aux_balais_sur_la_grosse_caisse_des_styles_train_beat()
 -> TestResult {
-    // Mesuré dans les styles Band-in-a-Box « Train Beat » (`C_VINCE`, `C_VINCE2` ; 021/P4) : caisse claire en croches ou en doubles
-    // croches (9,1 coups par mesure), vélocité moyenne 44,5, aucune grosse caisse. Hors relances (qui viennent du GMD, grosse caisse
-    // comprise), hors breaks.
-    let (mut bars, mut kickless, mut velocities) = (0, 0, Vec::new());
+    // Mesuré dans les styles Band-in-a-Box « Train Beat » (`C_VINCE`, `C_VINCE2` ; 021/P4, remesuré en 021/R2 avec la grosse caisse
+    // General MIDI 35, que la première mesure ne lisait pas) : caisse claire en croches ou en doubles croches (9,0 coups par mesure,
+    // vélocité 44,5 : balais séquencés) SUR une grosse caisse à 2,87 coups par mesure, vélocité 84,8 (`C_VINCE` aux quatre temps dans
+    // 92,5 % de ses mesures, vélocité 87 ; `C_VINCE2` en 1 et 3 dans 92,3 %, vélocité 80). Hors relances (qui viennent du GMD), hors breaks.
+    let (mut bars, mut grounded, mut kicks, mut kick_velocities, mut snare_velocities) =
+        (0, 0, 0, Vec::new(), Vec::new());
     for seed in 1..=6u64 {
         let flow = plain_stream("train_beat", seed, 1)?;
         for snap in &flow {
@@ -422,17 +424,34 @@ fn le_train_beat_joue_la_caisse_claire_continue_a_vitesse_de_balais_sans_grosse_
             let snares: Vec<_> = notes.iter().filter(|n| n.pitch == 38).collect();
             if snares.len() >= 6 {
                 bars += 1;
-                kickless += usize::from(notes.iter().all(|n| n.pitch != 36));
-                velocities.extend(snares.iter().map(|n| usize::from(n.velocity)));
+                let on = |step: usize| notes.iter().any(|n| n.pitch == 36 && n.start_step == step);
+                grounded += usize::from(on(0) && on(8));
+                let bar_kicks: Vec<_> = notes.iter().filter(|n| n.pitch == 36).collect();
+                kicks += bar_kicks.len();
+                kick_velocities.extend(bar_kicks.iter().map(|n| usize::from(n.velocity)));
+                snare_velocities.extend(snares.iter().map(|n| usize::from(n.velocity)));
             }
         }
     }
     assert!(bars >= 6 * TUNE / 2, "{bars} mesures de train beat sur {}", 6 * TUNE);
-    assert!(kickless * 10 >= bars * 9, "{kickless} mesures sans grosse caisse sur {bars}");
-    let mean = velocities.iter().sum::<usize>() / velocities.len();
     assert!(
-        (35..=60).contains(&mean),
-        "vélocité moyenne de la caisse claire {mean} (banque : 44,5)"
+        grounded * 10 >= bars * 9,
+        "{grounded} mesures avec la grosse caisse en 1 et 3 sur {bars}"
+    );
+    let per_bar = kicks as f64 / bars as f64;
+    assert!(
+        (2.0..=3.9).contains(&per_bar),
+        "{per_bar:.2} coups de grosse caisse par mesure (banque : 2,87)"
+    );
+    let kick = kick_velocities.iter().sum::<usize>() / kick_velocities.len();
+    assert!(
+        (70..=100).contains(&kick),
+        "vélocité moyenne de la grosse caisse {kick} (banque : 84,8)"
+    );
+    let snare = snare_velocities.iter().sum::<usize>() / snare_velocities.len();
+    assert!(
+        (35..=60).contains(&snare),
+        "vélocité moyenne de la caisse claire {snare} (banque : 44,5)"
     );
     Ok(())
 }
