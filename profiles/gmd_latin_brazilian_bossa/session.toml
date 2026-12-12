@@ -18,6 +18,7 @@ exposed = ["sous_style"]
 [[variants]]
 group = "sous_style"
 name = "bossa"
+updated = "2026-12-11"
 weight = 3
 comping = [{ tag = "sparse" }, { tag = "medium" }, { tag = "dense" }]
 percussion = [{ tag = "ride", weight = 3 }, { tag = "hat" }]
@@ -27,6 +28,7 @@ harmony = [{ tag = "bossa" }]
 [[variants]]
 group = "sous_style"
 name = "slow_bossa"
+updated = "2026-12-11"
 weight = 1
 comping = [{ tag = "slow_bossa_sparse" }, { tag = "slow_bossa_medium" }, { tag = "slow_bossa_dense" }]
 percussion = [{ tag = "slow_bossa_ride", weight = 3 }, { tag = "slow_bossa_hat" }]

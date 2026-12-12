@@ -571,10 +571,19 @@ fn reset_returns_to_the_active_profile_defaults_at_bar_one() -> Result<(), Strin
 // === Variantes de session (sous-styles) ===
 
 /// Le profil de contrat des sous-styles : `sous_style` et `clave` exposés, `tempo`, `energie` et
-/// `kit` tirés par la graine.
+/// `kit` tirés par la graine. `bolero` et `mambo` portent une date de dernière modification
+/// (`updated`), `son` n'en a pas.
 fn sous_styles() -> Result<StyleProfile, String> {
     let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/../tests/fixtures/profiles/grille_sous_styles");
-    StyleProfile::load(dir).map_err(|e| e.to_string())
+    let mut profile = StyleProfile::load(dir).map_err(|e| e.to_string())?;
+    for variant in &mut profile.session.variants {
+        variant.updated = match (variant.group.as_str(), variant.name.as_str()) {
+            ("sous_style", "bolero") => Some("2026-12-01".to_owned()),
+            ("sous_style", "mambo") => Some("2026-12-09".to_owned()),
+            _ => None,
+        };
+    }
+    Ok(profile)
 }
 
 /// Une session sur le profil de sous-styles, la graine du test, quelques mesures jouées.
@@ -622,7 +631,13 @@ fn the_view_lists_the_exposed_groups_and_every_drawn_variant() -> Result<(), Str
     let exposed: Vec<&str> = view.variant_groups.iter().map(|group| group.group.as_str()).collect();
     assert_eq!(exposed, ["sous_style", "clave"], "seulement les groupes exposés, dans leur ordre");
     let sous_style = group_of(&view, "sous_style").ok_or("sous_style")?;
-    assert_eq!(sous_style.names, ["bolero", "mambo", "son"]);
+    let names: Vec<&str> = sous_style.variants.iter().map(|v| v.name.as_str()).collect();
+    assert_eq!(names, ["bolero", "mambo", "son"]);
+    // La date de chaque variante est celle que le profil publie (`updated`), sans date : rien.
+    let dates: Vec<Option<&str>> = sous_style.variants.iter().map(|v| v.updated.as_deref()).collect();
+    assert_eq!(dates, [Some("2026-12-01"), Some("2026-12-09"), None]);
+    let clave = group_of(&view, "clave").ok_or("clave")?;
+    assert!(clave.variants.iter().all(|variant| variant.updated.is_none()));
     assert_eq!(sous_style.chosen, None, "rien d'imposé : la graine décide");
     // Tous les groupes, exposés ou non, sont montrés avec ce que la mesure publie.
     let groups: Vec<&str> = view.drawn_variants.iter().map(|(group, _)| group.as_str()).collect();

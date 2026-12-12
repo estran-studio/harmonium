@@ -18,6 +18,7 @@ exposed = ["sous_style"]
 [[variants]]
 group = "sous_style"
 name = "contemporary"
+updated = "2026-12-11"
 weight = 6
 bpm = [90.0, 140.0]
 comping = [{ tag = "contemporary" }]
@@ -27,6 +28,7 @@ bass = [{ tag = "contemporary" }]
 [[variants]]
 group = "sous_style"
 name = "two_step"
+updated = "2026-12-11"
 weight = 2
 bpm = [100.0, 165.0]
 comping = [{ tag = "two_step" }]
@@ -36,6 +38,7 @@ bass = [{ tag = "two_step" }]
 [[variants]]
 group = "sous_style"
 name = "ballad"
+updated = "2026-12-11"
 weight = 2
 bpm = [70.0, 120.0]
 comping = [{ tag = "ballad" }]
@@ -45,6 +48,7 @@ bass = [{ tag = "ballad" }]
 [[variants]]
 group = "sous_style"
 name = "bluegrass"
+updated = "2026-12-11"
 weight = 1
 bpm = [85.0, 165.0]
 comping = [{ tag = "bluegrass" }]
@@ -54,6 +58,7 @@ bass = [{ tag = "bluegrass" }]
 [[variants]]
 group = "sous_style"
 name = "train_beat"
+updated = "2026-12-11"
 weight = 1
 bpm = [110.0, 135.0]
 comping = [{ tag = "train_beat" }]

@@ -393,10 +393,16 @@ exposed = ["sous_style"]
 # Mêmes étiquettes, intensités, densités et breaks que `arc.toml` (valeurs de métier).
 
 
+# Date de dernière modification des sous-styles (`updated`, affichée par le studio) ; à mettre à jour quand l'un change
+# (profiles/README.md, « Date d'une variante »).
+UPDATED = "2026-12-11"
+
+
 def group(name: str, rows: list[tuple]) -> list[str]:
     out = []
     for row in rows:
-        out.append(f'[[variants]]\ngroup = "{name}"\nname = "{row[0]}"\nweight = {row[1]}\n' + row[2])
+        stamp = f'updated = "{UPDATED}"\n' if name == "sous_style" else ""
+        out.append(f'[[variants]]\ngroup = "{name}"\nname = "{row[0]}"\n{stamp}weight = {row[1]}\n' + row[2])
     return out
 
 

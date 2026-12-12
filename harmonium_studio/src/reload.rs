@@ -79,6 +79,13 @@ impl ProfileWatch {
         &self.files
     }
 
+    /// La date de modification la plus récente des fichiers surveillés, telle que la dernière
+    /// lecture l'a vue ; `None` si aucun n'a de date.
+    #[must_use]
+    pub fn newest_modification(&self) -> Option<SystemTime> {
+        self.seen.iter().flatten().map(|(modified, _)| *modified).max()
+    }
+
     /// À appeler souvent : rend le rechargement quand les fichiers ont changé puis sont restés
     /// au repos [`DEBOUNCE`] ; `None` sinon. Un profil invalide rend l'erreur, une fois : le
     /// rechargement suivant attend une nouvelle modification.

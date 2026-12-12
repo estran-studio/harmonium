@@ -19,6 +19,9 @@ import argparse
 import re
 from pathlib import Path
 
+# Date de dernière modification des variantes du groupe `grille` (`updated`, affichée par le studio) ; à mettre à jour quand une grille change
+# (profiles/README.md, « Date d'une variante »).
+UPDATED = "2026-12-11"
 DEG = {"I": 0, "bII": 1, "II": 2, "bIII": 3, "III": 4, "IV": 5, "bV": 6, "V": 7, "bVI": 8, "VI": 9, "bVII": 10, "VII": 11}
 Chord = tuple[str, str, float]  # (degré, qualité, mesures)
 
@@ -140,7 +143,7 @@ def session_block(spec: dict) -> str:
         "",
     ]
     for name, weight, tags in spec["variants"]:
-        lines += ["[[variants]]", 'group = "grille"', f'name = "{name}"']
+        lines += ["[[variants]]", 'group = "grille"', f'name = "{name}"', f'updated = "{UPDATED}"']
         if weight != 1:
             lines.append(f"weight = {weight}")
         lines.append("harmony = [" + ", ".join(f'{{ tag = "{t}", weight = {w} }}' for t, w in tags) + "]")

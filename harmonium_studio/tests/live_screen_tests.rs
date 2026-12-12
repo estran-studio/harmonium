@@ -327,7 +327,15 @@ fn the_variant_selectors_impose_a_sub_style_and_random_gives_it_back() -> Result
 
     let fixture =
         concat!(env!("CARGO_MANIFEST_DIR"), "/../tests/fixtures/profiles/grille_sous_styles");
-    let profile = StyleProfile::load(fixture).map_err(|e| e.to_string())?;
+    let mut profile = StyleProfile::load(fixture).map_err(|e| e.to_string())?;
+    // Deux des trois sous-styles portent une date de dernière modification, `son` n'en a pas.
+    for variant in &mut profile.session.variants {
+        variant.updated = match variant.name.as_str() {
+            "bolero" => Some("2026-12-01".to_owned()),
+            "mambo" => Some("2026-12-09".to_owned()),
+            _ => None,
+        };
+    }
     rig.session.with(|session| {
         session.perform(Intent::Command(EngineCommand::SetStyleProfile(Box::new(profile))))
     })?;
@@ -347,7 +355,18 @@ fn the_variant_selectors_impose_a_sub_style_and_random_gives_it_back() -> Result
     rig.harness.step();
     assert!(rig.harness.query_by_label_contains("kit: ").is_some());
 
-    pick(&mut rig, 1, "mambo")?;
+    // Chaque entrée de la liste dit la date de dernière modification du sous-style ; sans date, le
+    // nom seul. Les entrées du groupe `clave` n'en portent pas.
+    rig.harness.get_all_by_role(Role::ComboBox).nth(1).ok_or("selector")?.click();
+    rig.harness.step();
+    for entry in ["bolero · 2026-12-01", "mambo · 2026-12-09", "son"] {
+        assert!(rig.harness.query_by_label(entry).is_some(), "{entry} in the list");
+    }
+    assert!(rig.harness.query_by_label_contains("son ·").is_none());
+    rig.harness.key_press(egui::Key::Escape);
+    rig.harness.step();
+
+    pick(&mut rig, 1, "mambo · 2026-12-09")?;
     assert_eq!(chosen(&rig), [("sous_style".to_string(), "mambo".to_string())]);
     rig.play(40);
     assert!(rig.harness.query_by_label("sous_style: mambo").is_some(), "la variante jouée");
@@ -375,6 +394,25 @@ fn the_variant_selectors_impose_a_sub_style_and_random_gives_it_back() -> Result
     rig.harness.step();
     assert!(chosen(&rig).is_empty());
     assert_eq!(random_selectors(&rig), 0);
+    Ok(())
+}
+
+#[test]
+fn the_style_selector_says_when_the_style_was_last_updated() -> Result<(), String> {
+    let mut rig = Rig::new()?;
+    rig.play(10);
+    match harmonium_studio::dates::profile_updated("reel_quebecois") {
+        Some(date) => {
+            assert!(rig.harness.query_by_label(&format!("updated {date}")).is_some(), "{date}");
+        }
+        None => {
+            assert!(
+                !harmonium_studio::dates::HISTORY_AVAILABLE,
+                "avec l'historique git, chaque profil distribué a une date"
+            );
+            assert!(rig.harness.query_by_label_contains("updated ").is_none());
+        }
+    }
     Ok(())
 }
 

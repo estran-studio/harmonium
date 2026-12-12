@@ -38,6 +38,9 @@ import gmd_batterie as B  # noqa: E402
 import habillage as H  # noqa: E402
 
 ID = "gmd_country"
+# Date de dernière modification des cinq sous-styles (`updated`, affichée par le studio) : R2 (11 déc.) a regénéré la batterie de tous.
+# À mettre à jour quand un sous-style change (profiles/README.md, « Date d'une variante »).
+UPDATED = "2026-12-11"
 CHORD_TONES = ("root", "fifth")
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -664,7 +667,7 @@ def session_toml(ctx: dict[str, Any]) -> str:
 exposed = ["sous_style"]
 """]
     for s in SUBS:
-        out += ["[[variants]]", 'group = "sous_style"', f'name = "{s["name"]}"', f"weight = {s['weight']}", f"bpm = [{s['bpm'][0]}, {s['bpm'][1]}]",
+        out += ["[[variants]]", 'group = "sous_style"', f'name = "{s["name"]}"', f'updated = "{UPDATED}"', f"weight = {s['weight']}", f"bpm = [{s['bpm'][0]}, {s['bpm'][1]}]",
                 f"comping = [{{ tag = \"{s['name']}\" }}]", f"percussion = [{{ tag = \"{s['name']}\" }}]", f"bass = [{{ tag = \"{s['name']}\" }}]", ""]
     for name, key, w in KEYS:
         out += ["[[variants]]", 'group = "tonalite"', f'name = "{name}_ionian"', f"weight = {w}", f'tonality = {{ key = {key}, mode = "ionian" }}', ""]

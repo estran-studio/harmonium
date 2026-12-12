@@ -84,6 +84,31 @@ const fn default_weight() -> u32 {
     1
 }
 
+/// Vrai pour une date calendaire `AAAA-MM-JJ` (année de quatre chiffres, mois et jour existants,
+/// années bissextiles comprises).
+fn is_iso_date(text: &str) -> bool {
+    let bytes = text.as_bytes();
+    if bytes.len() != 10 || bytes[4] != b'-' || bytes[7] != b'-' {
+        return false;
+    }
+    let number = |range: std::ops::Range<usize>| {
+        let digits = &text[range];
+        digits.bytes().all(|b| b.is_ascii_digit()).then(|| digits.parse::<u32>().ok()).flatten()
+    };
+    let (Some(year), Some(month), Some(day)) = (number(0..4), number(5..7), number(8..10)) else {
+        return false;
+    };
+    let leap = year % 4 == 0 && (year % 100 != 0 || year % 400 == 0);
+    let days = match month {
+        1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
+        4 | 6 | 9 | 11 => 30,
+        2 if leap => 29,
+        2 => 28,
+        _ => return false,
+    };
+    (1..=days).contains(&day)
+}
+
 /// Tempo d'une variante : une valeur, ou une sous-plage dont la graine tire un BPM entier.
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -184,6 +209,10 @@ pub struct SessionVariant {
     /// Nom lisible, publié avec la variante tirée.
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub name: String,
+    /// Date de dernière modification de la variante (`AAAA-MM-JJ`), pour l'affichage d'un hôte :
+    /// donnée de provenance, non revendiquée, sans effet sur la musique ni sur les snapshots.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub updated: Option<String>,
     /// Poids du tirage dans le groupe.
     #[serde(default = "default_weight")]
     pub weight: u32,
@@ -259,6 +288,7 @@ impl Default for SessionVariant {
         Self {
             group: default_group(),
             name: String::new(),
+            updated: None,
             weight: default_weight(),
             bpm: None,
             tonality: None,
@@ -902,6 +932,13 @@ impl ProfileSession {
             let field = format!("session.variants[{v}]");
             require(!variant.group.is_empty(), format!("{field}.group"), "groupe non vide requis")?;
             require(variant.weight > 0, format!("{field}.weight"), "poids positif requis")?;
+            if let Some(updated) = &variant.updated {
+                require(
+                    is_iso_date(updated),
+                    format!("{field}.updated"),
+                    "date calendaire au format AAAA-MM-JJ requise",
+                )?;
+            }
             let total = totals.entry(&variant.group).or_default();
             *total += u64::from(variant.weight);
             require(

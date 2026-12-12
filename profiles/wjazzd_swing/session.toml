@@ -30,21 +30,25 @@ exposed = ["sous_style"]
 [[variants]]
 group = "sous_style"
 name = "slow"
+updated = "2026-12-11"
 weight = 5
 
 [[variants]]
 group = "sous_style"
 name = "medium"
+updated = "2026-12-11"
 weight = 7
 
 [[variants]]
 group = "sous_style"
 name = "medium_up"
+updated = "2026-12-11"
 weight = 7
 
 [[variants]]
 group = "sous_style"
 name = "up_tempo"
+updated = "2026-12-11"
 weight = 8
 
 # ── Tonalité : le blues et l'AABA sont écrits relativement à la tonique, la variante les transpose.

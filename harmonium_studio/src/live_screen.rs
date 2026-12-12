@@ -18,10 +18,11 @@ use harmonium_core::{
 use web_time::Instant;
 
 use crate::{
+    dates::{StyleStamp, files_stamp, history_stamp},
     link::{Opening, ProfileRef},
     live::{
         BarView, BeatView, Intent, LiveView, MixerStrip, NoteView, RECORD_FORMATS, ScoreView,
-        Session, TRACKS, WINDOW_BARS, format_label, track_label,
+        Session, TRACKS, VariantChoice, WINDOW_BARS, format_label, track_label,
     },
     platform::{RecordingSink, SessionHandle, clock_time, share_link},
     reload::ProfileWatch,
@@ -82,6 +83,10 @@ impl Recent {
 /// désigne.
 struct Watched {
     watch: ProfileWatch,
+    /// Le dossier a été désigné par son chemin (lien, atelier) : la date du style est celle de ses
+    /// fichiers. Un dossier trouvé par identifiant (`profile=<id>`, le dossier `profiles/<id>` du
+    /// dépôt) garde la date de l'historique du dépôt.
+    explicit: bool,
     /// Identifiant du profil chargé depuis ce dossier : le dossier ne vaut que tant que le
     /// profil qui joue porte cet identifiant.
     profile_id: String,
@@ -179,11 +184,13 @@ impl LiveScreen {
             None => (None, None),
         };
         let profile_id = profile.as_ref().map(|profile| profile.meta.id.clone());
+        let explicit = matches!(request.profile, Some(ProfileRef::Folder(_)));
         match self.session.with(|session| session.open(&request, profile.clone())) {
             Ok(warnings) => {
                 if let Some(profile_id) = profile_id {
-                    self.folder =
-                        watch.clone().map(|watch| Watched { watch, profile_id, status: None });
+                    self.folder = watch
+                        .clone()
+                        .map(|watch| Watched { watch, explicit, profile_id, status: None });
                 }
                 // La piste ouverte devient la première bulle ; un avis périmé s'efface.
                 let profile =
@@ -335,6 +342,18 @@ impl LiveScreen {
 
     // === Barre du haut ===
 
+    /// La date de dernière modification du style qui joue : celle des fichiers d'un dossier
+    /// désigné par son chemin (ses commits ne sont pas ceux du dépôt), sinon celle du dernier
+    /// commit de `profiles/<id>/` ; rien quand ni l'une ni l'autre n'existe.
+    fn style_stamp(&self, view: &LiveView) -> Option<StyleStamp> {
+        match &self.folder {
+            Some(folder) if folder.explicit && folder.profile_id == view.profile_id => {
+                folder.watch.newest_modification().map(files_stamp)
+            }
+            _ => history_stamp(&view.profile_id),
+        }
+    }
+
     fn top_bar(&mut self, ui: &mut egui::Ui, view: &LiveView, intents: &mut Vec<Intent>) {
         ui.horizontal_wrapped(|ui| {
             ui.heading("Harmonium Studio");
@@ -363,6 +382,9 @@ impl LiveScreen {
                         }
                     }
                 });
+            if let Some(stamp) = self.style_stamp(view) {
+                ui.weak(stamp.label()).on_hover_text(stamp.hover());
+            }
             variant_selectors(ui, view, intents);
             ui.separator();
             self.reload_status(ui);
@@ -690,8 +712,9 @@ impl LiveScreen {
         let command = Intent::Command(EngineCommand::SetStyleProfile(Box::new(resolved.profile)));
         match self.session.with(|session| session.perform(command)) {
             Ok(()) => {
-                self.folder =
-                    resolved.watch.map(|watch| Watched { watch, profile_id, status: None });
+                self.folder = resolved
+                    .watch
+                    .map(|watch| Watched { watch, explicit: true, profile_id, status: None });
             }
             Err(error) => self.notify(error, true),
         }
@@ -884,6 +907,16 @@ pub const RANDOM_VARIANT: &str = "Random (seed)";
 /// Au-delà de ce nombre de groupes tirés, la liste des variantes tirées est repliée.
 const DRAWN_OPEN_LIMIT: usize = 4;
 
+/// L'entrée de liste d'une variante : son nom, puis sa date de dernière modification quand le
+/// profil la donne (« bolero · 2026-12-10 »).
+#[must_use]
+pub fn variant_entry(variant: &VariantChoice) -> String {
+    match &variant.updated {
+        Some(date) => format!("{} · {date}", variant.name),
+        None => variant.name.clone(),
+    }
+}
+
 /// Un sélecteur par groupe que le profil expose (`session.exposed`), dans la barre du haut, près
 /// du choix du style : « Random (seed) » ou l'une des variantes du groupe. Rien pour un profil
 /// sans groupe exposé. Sans choix, la variante que la graine a tirée est écrite à côté.
@@ -899,12 +932,13 @@ fn variant_selectors(ui: &mut egui::Ui, view: &LiveView, intents: &mut Vec<Inten
                 {
                     intents.push(Intent::Variant { group: group.group.clone(), name: None });
                 }
-                for name in &group.names {
-                    let selected = current == Some(name.as_str());
-                    if ui.selectable_label(selected, name.as_str()).clicked() && !selected {
+                for variant in &group.variants {
+                    let selected = current == Some(variant.name.as_str());
+                    if ui.selectable_label(selected, variant_entry(variant)).clicked() && !selected
+                    {
                         intents.push(Intent::Variant {
                             group: group.group.clone(),
-                            name: Some(name.clone()),
+                            name: Some(variant.name.clone()),
                         });
                     }
                 }

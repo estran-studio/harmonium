@@ -291,18 +291,21 @@ breaks = [{ start = -2, bars = 2, tracks = ["Chords", "Bass"], keep_steps = [0] 
 [[variants]]
 group = "grille"
 name = "vamp"
+updated = "2026-12-11"
 weight = 3
 harmony = [{ tag = "vamp", weight = 5 }, { tag = "vamp_un", weight = 1 }, { tag = "pont", weight = 1 }]
 
 [[variants]]
 group = "grille"
 name = "pont"
+updated = "2026-12-11"
 weight = 3
 harmony = [{ tag = "pont", weight = 4 }, { tag = "vamp", weight = 1 }]
 
 [[variants]]
 group = "grille"
 name = "mobile"
+updated = "2026-12-11"
 weight = 4
 harmony = [{ tag = "mobile", weight = 4 }, { tag = "pont", weight = 1 }]
 # g1:fin grille

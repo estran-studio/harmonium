@@ -709,6 +709,13 @@ ARC_VARIANTS = [  # (nom, sous-style, poids, arc nommé ou None = [arc] par déf
     ("mambo", "mambo", 2, "mambo"), ("mambo_cuivres", "mambo", 1, "mambo_cuivres"),
     ("songo", "songo", 1, "songo"),
 ]
+# Date de dernière modification de chaque variante des groupes exposés (`updated`, affichée par le studio) : le dernier PR qui a
+# changé ce que la variante joue. `son` : banque de boucles d'accords de H2 (10 déc.) ; cha_cha, bolero, mambo, songo : kit remesuré de R2
+# (11 déc.) ; claves : P1 (6 déc.), jamais retouchées. À mettre à jour quand une variante change (profiles/README.md, « Date d'une variante »).
+UPDATED = {
+    "son": "2026-12-10", "cha_cha": "2026-12-11", "bolero": "2026-12-11", "mambo": "2026-12-11", "songo": "2026-12-11",
+    "trois_deux": "2026-12-06", "deux_trois": "2026-12-06", "au_hasard": "2026-12-06",
+}
 CLAVE = [("trois_deux", 1, "three_two"), ("deux_trois", 1, "two_three"), ("au_hasard", 2, "either")]
 
 
@@ -738,6 +745,7 @@ exposed = ["sous_style", "clave"]
         out.append(f"""[[variants]]
 group = "sous_style"
 name = "{name}"
+updated = "{UPDATED[name]}"
 weight = {weight}
 comping = [{tg}]
 percussion = [{tg}]
@@ -745,7 +753,7 @@ bass = [{inline(tag=name)}]
 harmony = [{inline(tag=name)}]
 """)
     for name, weight, value in CLAVE:
-        out.append(f'[[variants]]\ngroup = "clave"\nname = "{name}"\nweight = {weight}\nclave = "{value}"\n')
+        out.append(f'[[variants]]\ngroup = "clave"\nname = "{name}"\nupdated = "{UPDATED[name]}"\nweight = {weight}\nclave = "{value}"\n')
     out.append("# Tempo : bornes de `meter.min_bpm..max_bpm` (80 à 200), une plage par sous-style (deux modes pour `son` et `mambo`).\n")
     for name, subs, weight, (lo, hi) in TEMPO:
         out.append(f'[[variants]]\ngroup = "tempo"\nname = "{name}"\nweight = {weight}\n{when(subs)}bpm = [{lo:.1f}, {hi:.1f}]\n')

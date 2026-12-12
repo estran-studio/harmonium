@@ -19,6 +19,7 @@ exposed = ["sous_style"]
 [[variants]]
 group = "sous_style"
 name = "one_drop"
+updated = "2026-12-11"
 weight = 3
 comping = [{ tag = "one_drop_sparse" }, { tag = "one_drop_medium" }, { tag = "one_drop_dense" }]
 percussion = [{ tag = "one_drop" }]
@@ -27,6 +28,7 @@ bass = [{ tag = "one_drop" }]
 [[variants]]
 group = "sous_style"
 name = "rockers"
+updated = "2026-12-11"
 weight = 3
 comping = [{ tag = "rockers_sparse" }, { tag = "rockers_medium" }, { tag = "rockers_dense" }]
 percussion = [{ tag = "rockers" }]
@@ -35,6 +37,7 @@ bass = [{ tag = "rockers" }]
 [[variants]]
 group = "sous_style"
 name = "steppers"
+updated = "2026-12-11"
 weight = 2
 comping = [{ tag = "sparse" }, { tag = "medium" }, { tag = "dense" }]
 percussion = [{ tag = "steppers" }]

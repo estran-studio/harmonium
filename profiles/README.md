@@ -71,6 +71,8 @@ Phase 021, N1 : `gmd_country` est un profil d'accompagnement country sous une gr
 
 Phase 021, P4 (`TUNING_VERSION` 40) : le sous-style `train_beat` de `gmd_country` suit une référence corrigée (styles Band-in-a-Box « Train Beat », caisse claire en croches ou doubles croches, sans grosse caisse) : batterie et comping refaits depuis ce groupe, train beat du GMD retiré ; les autres sous-styles et profils gardent leurs notes. Voir `specs/021-sous-styles/p4-train-beat.md` et le README du profil.
 
+Phase 021, intégration du lot 1 (`TUNING_VERSION` 47) : R2 (reprises de la batterie), G1 (harmonie de `gmd_funk` et `gmd_blues_shuffle`), G2 (sous-styles de la bossa), G3 (sous-styles du swing) et G4 (sous-styles du reggae) arrivent ensemble. Les versions 42 à 46 citées plus bas, dans les README de profil et dans les comptes rendus `specs/021-sous-styles/{g1,g2,g3,g4,r2}-*.md` n'ont existé que sur leur branche : elles se lisent « livrées dans la version 47 ». Le champ de variante `updated` (date de dernière modification, affichée par le studio) est ajouté sans effet sur la musique. Voir `specs/021-sous-styles/i2-integration-lot1.md`.
+
 Phase 021, R2 (`TUNING_VERSION` 46) : la mesure du labo ne lisait pas la grosse caisse General MIDI 35 ; la batterie de `gmd_country` (le `train_beat` rejoue la grosse caisse de la référence, 2,87 coups par mesure ; les autres sous-styles n'ont plus de mesures sans grosse caisse) et le kit de `gmd_afrocuban` (`cha_cha`, `bolero`, `mambo`, `songo`) sont refaits sur les références remesurées ; les autres profils gardent leurs notes. Voir `specs/021-sous-styles/r2-reprises-batterie.md`.
 
 Phase 021, G4 (`TUNING_VERSION` 45) : `gmd_reggae` reçoit trois sous-styles (`one_drop` : grosse caisse sur le 3 seulement ; `rockers` : sur les temps 1 et 3 ; `steppers` : à chaque noire), classés par la grosse caisse des pièces de la banque du labo (aucune source ne les étiquette ; `roots` et `dancehall` ne sont pas séparés), chacun avec son tempo, ses patterns de batterie (un pattern par source, sous-style et densité), ses gabarits de basse et ses motifs de comping mesurés ; `tempo` et `arc` dépendent du sous-style par `when`. Données écrites par `specs/021-sous-styles/g4/construire.py`. Voir `specs/021-sous-styles/g4-reggae.md` et le README du profil.
@@ -2218,6 +2220,7 @@ clave = "two_three"                   # remplace [clave].direction pour la sessi
 | `when = { groupe = ["nom", …] }` (variante) | le groupe cité **précède** celui de la variante dans l'ordre d'apparition (tirage en un passage) ; liste non vide de noms existants dans ce groupe. Plusieurs groupes cités : **tous** doivent concorder (ET), les noms d'un groupe sont des alternatives (OU) | `session.variants[v].when.<groupe>` |
 | couverture | pour **toute combinaison** des variantes des groupes cités par un groupe (y compris celles qu'une imposition peut atteindre hors condition), au moins une variante du groupe est tirable ; le produit est borné à **1 024** combinaisons par groupe | `session.variants[v].when` (la première variante conditionnelle du groupe ; le message donne la combinaison) |
 | `clave = "three_two" \| "two_three" \| "either"` (variante) | exige `[clave]` dans le profil ; revendiqué comme tout champ (deux groupes ne la règlent pas, plusieurs variantes d'un même groupe oui) | `session.variants[v].clave` |
+| `updated = "AAAA-MM-JJ"` (variante) | date calendaire de dernière modification de la variante (années bissextiles comprises). **Donnée de provenance** : non revendiquée (deux groupes peuvent en porter), sans effet sur la musique, les snapshots ni `TUNING_VERSION` (non sérialisée quand elle est absente : dumps inchangés) ; l'hôte l'affiche à côté du nom de la variante. Obligatoire, par test, sur chaque variante d'un groupe exposé d'un profil distribué | `session.variants[v].updated` |
 
 **Tirage.** Les groupes se tirent dans l'ordre d'apparition. Pour un groupe, le moteur retient les
 variantes **tirables** (celles dont le `when` est satisfait par les variantes déjà retenues, tirées
@@ -2241,6 +2244,13 @@ session, partout où la clave est lue : comping, batterie et cadre des phrases (
 | groupes dépendants d'un groupe imposé | tirés parmi leurs variantes tirables selon la variante imposée | imposés eux aussi : l'imposition de l'hôte l'emporte sur la condition |
 | sens de la clave | `clave` de la variante tirée, sinon `[clave].direction` | imposer la variante du groupe qui règle `clave` |
 | tempo, tonalité, swing | comme plus haut : la variante tirée règle (`bpm`, `tonality`, `swing`) | `SetBpm`, `[fixed_tonality]`, `SetSwing` l'emportent sur la variante, quel que soit son groupe |
+
+**Date d'une variante (`updated`).** Un hôte qui laisse choisir un sous-style peut dire quand il a été retouché pour la dernière fois.
+La date est celle du dernier changement de **ce que la variante joue** (ses banques de batterie, de basse, de comping, ses
+boucles d'accords), pas d'un changement de documentation ni d'un autre sous-style du profil. Elle s'écrit à la main dans le
+`session.toml`, ou par le générateur du profil (`UPDATED` de `p1/construire.py`, `n1/generer.py`, `g1/construire.py`,
+`g2/construire.py`, `g4/construire.py`) : **quand tu changes une variante, change sa date dans le même commit**. La date d'un
+sous-style ne dépasse jamais celle du profil (le studio la tire de l'historique git, voir `harmonium_studio/README.md`).
 
 Côté hôte (D6, hors dépôt) : lire `StyleProfile.session.exposed` puis, pour chaque groupe exposé,
 les `name` de ses variantes (`session.variants` filtrées par `group`) ; libellés traduits côté hôte
@@ -2338,7 +2348,7 @@ se **retirent** depuis la graine de session, parmi leurs variantes tirables, com
 le ferait, sauf ceux déjà imposés par l'hôte (`ForceSessionVariant*`, `…AtBoundary`) qui gardent la leur ; tous
 les autres groupes gardent la variante en vigueur. Un groupe dont dépend (`when`) un groupe qui règle `bpm`,
 `tonality`, `arc` ou des zones `odin` est **refusé** comme ce dernier (le retirer déplacerait le tempo, la
-tonalité, l'arc ou les presets) : sur `gmd_afrocuban`, `gmd_country`, `gmd_latin_brazilian_bossa` et `wjazzd_swing`, `sous_style` ne se change pas à chaud
+tonalité, l'arc ou les presets) : sur `gmd_afrocuban`, `gmd_country`, `gmd_latin_brazilian_bossa`, `gmd_reggae` et `wjazzd_swing`, `sous_style` ne se change pas à chaud
 (`ForceSessionVariantNamed`, depuis la mesure 1), alors que `clave`, `kit`, `voicing`, `energie`… se changent (sur `wjazzd_swing`, `kit` est cité par `arc` : il ne se change pas non plus, mais `comping`, `basse`, `voicing`, `registre` et `energie` oui).
 `RedrawSessionVariants` respecte les mêmes conditions : un groupe retiré ne prend qu'une variante que son `when`
 permet avec les variantes déjà retenues ce tirage-ci, un groupe cité par un groupe lié au tempo, à la tonalité,

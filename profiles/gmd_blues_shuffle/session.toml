@@ -326,18 +326,21 @@ breaks = [{ start = -2, bars = 2, tracks = ["Chords", "Bass"], keep_steps = [0] 
 [[variants]]
 group = "grille"
 name = "classique"
+updated = "2026-12-11"
 weight = 5
 harmony = [{ tag = "basique", weight = 1 }, { tag = "changement_rapide", weight = 1 }]
 
 [[variants]]
 group = "grille"
 name = "jazz"
+updated = "2026-12-11"
 weight = 3
 harmony = [{ tag = "jazz", weight = 1 }]
 
 [[variants]]
 group = "grille"
 name = "mineur"
+updated = "2026-12-11"
 weight = 2
 harmony = [{ tag = "mineur", weight = 1 }]
 # g1:fin grille

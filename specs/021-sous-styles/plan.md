@@ -98,7 +98,7 @@ Observable :
 
 ## État
 
-Mis à jour par I1 (2026-12-06). Branche d'intégration moteur : `feat/021-sous-styles` (M1, P1, Q1/Q2, N1 fusionnés ;
+Mis à jour par I1 (2026-12-06), puis par I2 (2026-12-12). Branche d'intégration moteur : `feat/021-sous-styles` (M1, P1, Q1/Q2, N1 fusionnés ;
 `TUNING_VERSION` 37, une seule rupture pour la phase, cf. D7) ; rien n'est poussé ni fusionné dans `main`.
 
 | Tâche | État |
@@ -112,3 +112,17 @@ Mis à jour par I1 (2026-12-06). Branche d'intégration moteur : `feat/021-sous-
 | N1 | livrée et fusionnée : profil `gmd_country`, mis sur le schéma 021 par I1 (`exposed`, `when`) ; compte rendu `n1-country.md` ; écoute en attente |
 | T1 | côté training : branche `feat/021-sous-styles` de `harmonium_training` (sélecteur « Variante », groupes exposés, grille iReal → profil et variante ; dernier commit `a4a2261`, `make quality` vert d'après son compte rendu), non fusionnée dans `master` ; ne couvre pas `gmd_country` ni les clés i18n de ses sous-styles |
 | I1 | livrée : fusions, `gmd_country` sur le schéma 021, distance avant/après (`i1-integration.md`), acceptation complète |
+| P2 | livrée, `main` (PR #38) : percussion latine du `son` et du `songo` ; compte rendu `p2-percussions-latines.md` |
+| P3 | livrée, `main` (PR #39) : mambo ; compte rendu `p3-mambo.md` |
+| P4 | livrée, `main` (PR #40) : `train_beat` de `gmd_country` ; compte rendu `p4-train-beat.md` (la grosse caisse du `train_beat` est reprise par R2) |
+| H1 | livrée côté labo (`references/styles/harmonie/`, mesures de l'harmonie par style) |
+| H2 | livrée, `main` (PR #42) : banques de boucles d'accords étiquetées, `gmd_afrocuban` ; compte rendu `h2-harmonie.md` |
+| S1 | livrée, `main` (PR #43) : sélecteurs de variantes exposées dans le studio (barre du haut) |
+| R1 | livrée côté labo : la mesure de batterie lit la grosse caisse General MIDI 35 et le tom 41 |
+| L5 | livrée côté labo : référence « Train Beat » droite (`country_train_beat_straight`) |
+| R2 | livrée, intégrée par I2 (PR #49) : reprises de la batterie de `gmd_country` et de `gmd_afrocuban` ; compte rendu `r2-reprises-batterie.md` |
+| G1 | livrée, intégrée par I2 (PR #45) : harmonie de `gmd_funk` et `gmd_blues_shuffle`, groupe `grille` ; compte rendu `g1-harmonie-funk-blues.md` |
+| G2 | livrée, intégrée par I2 (PR #47) : sous-styles de la bossa (`bossa`, `slow_bossa`) ; compte rendu `g2-bossa.md` |
+| G3 | livrée, intégrée par I2 (PR #46) : sous-styles du swing (`slow`, `medium`, `medium_up`, `up_tempo`) ; compte rendu `g3-swing.md` |
+| G4 | livrée, intégrée par I2 (PR #44) : sous-styles du reggae (`one_drop`, `rockers`, `steppers`) ; compte rendu `g4-reggae.md` |
+| I2 | livrée : fusion de G1–G4 et R2 dans `main` en une rupture (`TUNING_VERSION` 47), champ de variante `updated` et dates du style et des sous-styles dans le studio ; compte rendu `i2-integration-lot1.md`. **Écoute de William en attente** pour tout le lot |

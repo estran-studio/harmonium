@@ -46,6 +46,13 @@ profils dont la courbe retombait (9 traditionnels, `isaac_*`, `nt_desert`) ; le 
 de l'arc ou de la session est relatif au réglage de l'hôte ; un niveau qui rendrait la mesure à
 l'identique du niveau inférieur fait sonner le coup probabiliste le plus probable du pattern
 (`specs/019-bibliotheque-accompagnements/e18-energie-batterie.md`).
+`TUNING_VERSION = 47` (021, intégration du lot 1) : une seule rupture pour cinq branches (les versions 42 à 46 n'ont existé que sur
+elles). G1 (42) : `gmd_funk` et `gmd_blues_shuffle` jouent une banque de boucles d'accords étiquetées, une boucle tirée à chaque chorus
+sous les étiquettes du nouveau groupe de session `grille` (`specs/021-sous-styles/g1-harmonie-funk-blues.md`). G2 (43) : `gmd_latin_brazilian_bossa`
+en deux sous-styles, `bossa` et `slow_bossa` (`g2-bossa.md`). G3 (44) : `wjazzd_swing` en quatre sous-styles, `slow`, `medium`, `medium_up`, `up_tempo`
+(`g3-swing.md`). G4 (45) : `gmd_reggae` en trois sous-styles, `one_drop`, `rockers`, `steppers` (`g4-reggae.md`). R2 (46) : voir la ligne suivante.
+Le champ de variante de session `updated` (date `AAAA-MM-JJ` de dernière modification, validée au chargement) est ajouté : donnée de provenance
+pour l'hôte, sans effet sur la musique ni sur les snapshots.
 `TUNING_VERSION = 46` (021, R2) : la batterie de `gmd_country` (tous les sous-styles ; le `train_beat` rejoue la grosse caisse des styles
 « Train Beat ») et le kit de `gmd_afrocuban` (`cha_cha`, `bolero`, `mambo`, `songo`) sont refaits sur les références remesurées avec la grosse
 caisse GM 35 et le tom GM 41 ; les autres profils gardent leurs notes (`specs/021-sous-styles/r2-reprises-batterie.md`).

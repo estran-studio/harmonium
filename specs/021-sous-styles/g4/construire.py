@@ -29,6 +29,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 PROFIL = ROOT / "profiles" / "gmd_reggae"
 SUBS = ("one_drop", "rockers", "steppers")
+# Date de dernière modification des sous-styles (`updated`, affichée par le studio) ; à mettre à jour quand l'un change
+# (profiles/README.md, « Date d'une variante »).
+UPDATED = "2026-12-11"
 LEVELS = ("sparse", "medium", "dense")
 GRID = "4/4 droit (16 pas)"
 DEFAULT_SUB = "steppers"   # ses étiquettes ne sont pas préfixées : l'arc par défaut (`arc.toml`) est le sien
@@ -489,6 +492,7 @@ exposed = ["sous_style"]
         out.append(f"""[[variants]]
 group = "sous_style"
 name = "{name}"
+updated = "{UPDATED}"
 weight = {weight}
 comping = [{tg}]
 percussion = [{inline(tag=name)}]
