@@ -46,6 +46,9 @@ profils dont la courbe retombait (9 traditionnels, `isaac_*`, `nt_desert`) ; le 
 de l'arc ou de la session est relatif au réglage de l'hôte ; un niveau qui rendrait la mesure à
 l'identique du niveau inférieur fait sonner le coup probabiliste le plus probable du pattern
 (`specs/019-bibliotheque-accompagnements/e18-energie-batterie.md`).
+`TUNING_VERSION = 46` (021, R2) : la batterie de `gmd_country` (tous les sous-styles ; le `train_beat` rejoue la grosse caisse des styles
+« Train Beat ») et le kit de `gmd_afrocuban` (`cha_cha`, `bolero`, `mambo`, `songo`) sont refaits sur les références remesurées avec la grosse
+caisse GM 35 et le tom GM 41 ; les autres profils gardent leurs notes (`specs/021-sous-styles/r2-reprises-batterie.md`).
 `TUNING_VERSION = 41` (021, H2) : `gmd_afrocuban` joue une banque de boucles d'accords par sous-style, une boucle tirée à chaque chorus
 (étiquettes d'harmonie `tag` / `harmony`, `profiles/README.md`) ; les autres profils gardent leurs notes (le 40 est le train beat, plus bas).
 `TUNING_VERSION = 40` (021, P4) : le sous-style `train_beat` de `gmd_country` change (batterie : caisse claire en croches ou
