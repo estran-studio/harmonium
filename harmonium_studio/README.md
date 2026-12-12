@@ -76,7 +76,15 @@ Le site public ne prend pas les banques locales : `make studio/web/resources` (a
 - à la main : `make studio/site/deploy` (`wrangler login`, ou `CLOUDFLARE_API_TOKEN` et `CLOUDFLARE_ACCOUNT_ID`) ;
 - par la CI (`.github/workflows/site.yml`) : chaque PR construit le site avec les ressources vérifiées ; chaque push sur `main` le déploie, si le dépôt a le secret `CLOUDFLARE_API_TOKEN` (jeton « Cloudflare Pages : Edit ») et la variable `CLOUDFLARE_ACCOUNT_ID` ; sans eux, le job le signale par un avertissement et ne déploie pas.
 
-Cloudflare Pages limite un fichier à 25 Mio : le wasm (≈ 19 Mo) et la banque SF3 passent, pas la banque SF2 (32 Mo).
+Cloudflare Pages limite un fichier à 25 Mio : le wasm (≈ 20,2 Mio) et la banque SF3 passent, pas la banque SF2 (32 Mo).
+
+### Taille du wasm
+
+Le `_bg.wasm` est surtout des données (≈ 15 Mio sur 20,2) : les tables d'ondes d'Odin (≈ 9,5 Mio), les profils distribués embarqués par `include_str!` (≈ 2,9 Mio, **une seule copie**) et les polices. Chaque nouveau profil ou banque de percussion s'y ajoute. Trois règles le tiennent sous la limite :
+
+- `DISTRIBUTED_FILES` (`harmonium_core/src/style_profile.rs`) est un `static`, jamais un `const` : un `const` est recopié à chaque usage, et les profils étaient trois fois dans le wasm (25,7 Mio, la PR #50 a dépassé la limite). Même règle pour toute nouvelle table embarquée volumineuse.
+- Trunk applique déjà `wasm-opt` en `--release` (niveau `z` par défaut) et le wasm n'a pas de section des noms : rien à gagner de ce côté (essayé : `data-wasm-opt="z"` explicite donne le même fichier). Le profil `release` du dépôt n'est pas touché (déterminisme et performances natives intacts).
+- Garde-fou : `make studio/site/check-size` (`scripts/check_site_size.sh`) échoue si un fichier de `target/site` dépasse 24 Mio. La CI du site l'exécute après le build, à chaque PR comme sur `main`, donc avant le déploiement ; `make studio/site/deploy` l'exécute aussi. Pour voir ce qui pèse : `cargo install twiggy`, puis `twiggy top -n 25 target/site/studio/*_bg.wasm` (les segments `data[…]` dominent).
 
 ## Chargement
 

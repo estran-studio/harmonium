@@ -830,7 +830,10 @@ impl std::error::Error for ProfileError {}
 
 /// Fichiers d'origine de chaque profil distribué (`profile.toml` puis ses banques), générés
 /// par `build.rs` : `[(nom relatif, contenu)]`, `reel_quebecois` d'abord.
-const DISTRIBUTED_FILES: &[&[(&str, &str)]] =
+///
+/// Un `static` et non un `const` : un `const` est recopié à chaque usage (ici trois), ce qui
+/// triplait les profils dans le binaire (+5,8 Mio de wasm, au-delà des 25 Mio de Cloudflare Pages).
+static DISTRIBUTED_FILES: &[&[(&str, &str)]] =
     include!(concat!(env!("OUT_DIR"), "/distributed_profiles.rs"));
 
 /// Nom du fichier racine d'un profil.
