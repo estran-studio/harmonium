@@ -10,9 +10,15 @@ use crate::{
     style_profile::StyleProfile,
 };
 
-/// Version du contrat : 46 (021, R2) reprend la batterie de `gmd_country` (tous les sous-styles) et le kit de `gmd_afrocuban` (`cha_cha`,
+/// Version du contrat : 47 (021, intégration du lot 1) réunit en une seule rupture les cinq branches du lot : R2 (#49, reprises de la batterie), G1 (#45, harmonie de
+/// `gmd_funk` et `gmd_blues_shuffle`), G2 (#47, sous-styles de la bossa), G3 (#46, sous-styles du swing) et G4 (#44, sous-styles du reggae) ; les autres profils gardent leurs notes, et le champ de données `updated`
+/// des variantes de session (date de dernière modification, affichée par le studio) n'agit ni sur la musique ni sur les instantanés. Les versions 42 à 46 n'ont existé que sur ces branches : 46 (021, R2) reprend la batterie de `gmd_country` (tous les sous-styles) et le kit de `gmd_afrocuban` (`cha_cha`,
 /// `bolero`, `mambo`, `songo`) sur les références remesurées avec la grosse caisse General MIDI 35 et le tom 41 (le `train_beat` rejoue la
-/// grosse caisse de `C_VINCE` et `C_VINCE2`) ; les autres profils gardent leurs notes. 41 (021, H2) donne au profil `gmd_afrocuban` une banque de boucles d'accords par sous-style (une boucle
+/// grosse caisse de `C_VINCE` et `C_VINCE2`) ; les autres profils gardent leurs notes. 45 (021, G4) donne au profil `gmd_reggae` trois sous-styles (`one_drop`, `rockers`, `steppers` : tempo, arc, banques de basse, de
+/// comping et de batterie couplés au sous-style par `when`, patterns de batterie tirés source par source des références du labo). 44 (021, G3) donne à `wjazzd_swing` des sous-styles (`slow`, `medium`, `medium_up`, `up_tempo` : le groupe `rythme` devient `sous_style`, qui règle
+/// par `when` le tempo, le kit et l'arc de la graine ; mêmes plages, mêmes poids). 43 (021, G2) donne au profil `gmd_latin_brazilian_bossa` deux sous-styles (`bossa`, `slow_bossa` : tempo, basse, comping, batterie et
+/// banque de boucles d'accords par sous-style, une boucle tirée à chaque chorus). 42 (021, G1) donne à `gmd_funk` et `gmd_blues_shuffle` une banque de boucles d'accords étiquetées (funk : vamps à un ou deux accords, ponts, grilles
+/// mobiles ; blues : douze mesures de base, à changement rapide, de jazz, mineures) et le groupe de session `grille`. 41 (021, H2) donne au profil `gmd_afrocuban` une banque de boucles d'accords par sous-style (une boucle
 /// tirée à chaque chorus sous les étiquettes d'harmonie de la variante `sous_style`) ; les autres profils gardent leurs notes. 40 (021, P4) refait la batterie, le comping et les vélocités du sous-style `train_beat` de `gmd_country`
 /// (références « Train Beat » de la banque : caisse claire en croches ou doubles croches, sans grosse caisse) ; les autres
 /// sous-styles et les autres profils gardent leurs notes. 39 (021, P3) refait le mambo de `gmd_afrocuban` (kit tiré de la référence corrigée, basse à étendue et
@@ -49,7 +55,7 @@ use crate::{
 /// probabilistes. S0 (26) tire la graine d'accompagnement une fois par air après la mélodie ;
 /// R1 (25) intègre P1/P2 aux profils `nt_desert`, `isaac_basement`, `isaac_burning` et
 /// `isaac_downpour`.
-pub const TUNING_VERSION: u32 = 46;
+pub const TUNING_VERSION: u32 = 47;
 
 /// Paramètres de réalisation de la mélodie du profil.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
