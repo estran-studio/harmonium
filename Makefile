@@ -1,4 +1,4 @@
-.PHONY: web/build soundfont run run/debug studio studio/assets studio/open studio/install-handler studio/uninstall-handler studio/web/build studio/web/serve studio/web/resources studio/site studio/site/deploy bevy/demo bevy/test bevy/check test test/sheet test/lab-export test/determinism wasm/check fmt lint audit quality
+.PHONY: web/build soundfont run run/debug studio studio/assets studio/open studio/install-handler studio/uninstall-handler studio/web/build studio/web/serve studio/web/resources studio/site studio/site/check-size studio/site/deploy bevy/demo bevy/test bevy/check test test/sheet test/lab-export test/determinism wasm/check fmt lint audit quality
 
 # ════════════════════════════════════════════════════════════════════
 # ════════════════════════════════════════════════════════════════════
@@ -114,9 +114,14 @@ studio/site: studio/web/resources
 	rm -f $(SITE_DIR)/studio/.trunk-lock
 	cp -R harmonium_studio/site/. $(SITE_DIR)/
 
+## Cloudflare Pages refuse un fichier de plus de 25 MiB : échoue si un fichier du site dépasse 24 MiB.
+studio/site/check-size:
+	harmonium_studio/scripts/check_site_size.sh $(SITE_DIR)
+
 ## Déploie target/site sur Cloudflare Pages (`wrangler login`, ou CLOUDFLARE_API_TOKEN et CLOUDFLARE_ACCOUNT_ID).
 CLOUDFLARE_PROJECT ?= harmonium-website
 studio/site/deploy: studio/site
+	$(MAKE) studio/site/check-size
 	npx --yes wrangler@4 pages deploy $(SITE_DIR) --project-name $(CLOUDFLARE_PROJECT) --branch main
 
 # BEVY : natif, ressources lues directement par AssetServer, aucune copie dans le studio.
