@@ -1,0 +1,27 @@
+import type { HarmoniumBridge, EngineState } from '../../bridge';
+type $$ComponentProps = {
+    bridge: HarmoniumBridge;
+    state: EngineState;
+    enableRhythm?: boolean;
+    enableHarmony?: boolean;
+    enableMelody?: boolean;
+    enableVoicing?: boolean;
+    fixedKick?: boolean;
+    bpm?: number;
+    rhythmMode?: number;
+    rhythmSteps?: number;
+    rhythmPulses?: number;
+    rhythmRotation?: number;
+    rhythmDensity?: number;
+    rhythmTension?: number;
+    secondarySteps?: number;
+    secondaryPulses?: number;
+    secondaryRotation?: number;
+    harmonyValence?: number;
+    harmonyTension?: number;
+    melodySmoothness?: number;
+    voicingDensity?: number;
+};
+declare const TechnicalControls: import("svelte").Component<$$ComponentProps, {}, "">;
+type TechnicalControls = ReturnType<typeof TechnicalControls>;
+export default TechnicalControls;

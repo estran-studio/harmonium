@@ -1,0 +1,14 @@
+import { type Writable, type Readable } from 'svelte/store';
+import type { EngineState, HarmoniumBridge } from '../bridge';
+export declare const engineState: Writable<EngineState>;
+export declare const bridge: Writable<HarmoniumBridge | null>;
+export declare const isPlaying: Readable<boolean>;
+export declare const currentChord: Readable<string>;
+export declare const currentMeasure: Readable<number>;
+export declare const currentStep: Readable<number>;
+export declare const isEmotionMode: Readable<boolean>;
+export declare const calculatedBpm: Readable<number>;
+export declare const currentRhythmMode: Readable<number>;
+export declare const progressionChords: Writable<string[]>;
+export declare function syncBridgeToStores(bridgeInstance: HarmoniumBridge): () => void;
+export declare function resetStores(): void;
